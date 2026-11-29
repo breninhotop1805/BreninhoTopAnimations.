@@ -13,6 +13,13 @@ def mix(a, b, u): return a + (b - a)*u
 def e_io(x): x = clamp(x); return 4*x**3 if x < .5 else 1 - (-2*x + 2)**3/2
 def e_out(x): x = clamp(x); return 1 - (1 - x)**3
 def e_in_(x): x = clamp(x); return x**3
+def sm_lin(u, r=0.14):
+    """progresso quase reto: rampa curtissima no inicio/fim (velocidade continua, sem engasgo)"""
+    u = clamp(u); v = 1/(1 - r)
+    if u < r: return v*u*u/(2*r)
+    if u > 1 - r: return 1 - v*(1 - u)**2/(2*r)
+    return v*(u - r/2)
+def zexp(z, k): return z**k          # zoom em escala logaritmica = aproximacao com velocidade percebida constante
 def spring(u, k=320.0, c=16.0):
     if u <= 0: return 0.0
     w0 = math.sqrt(k); z = c/(2*w0); wd = w0*math.sqrt(max(1 - z*z, 1e-6))
@@ -36,9 +43,18 @@ def blit(dst, spr, cx, cy, sx=1.0, sy=None, rot=0.0, alpha=1.0, pivot=None):
     r = cv2.warpAffine(spr, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     a = r[..., 3:4]*alpha; roi = dst[y0:y1, x0:x1]; roi *= (1 - a); roi += r[..., :3]*alpha
 
+def src_fps(src):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip()
+    try: a, b = r.split("/"); return float(a)/float(b)
+    except Exception: return 60.0
+
 def read_frames(src, start, dur, crop=None, size=None, fps=FPS):
-    vf = [f"fps={fps}"]
+    # fontes < 50 fps: reduz primeiro e INTERPOLA com compensacao de movimento (nunca duplica quadros)
+    vf = []
+    low = src_fps(src) < 50
     if crop: vf.append("crop=%d:%d:%d:%d" % crop)
+    if low: vf.append(f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")   # na resolucao nativa (mais rapido)
+    else: vf.append(f"fps={fps}")
     if size: vf.append(f"scale={size[0]}:{size[1]}:flags=lanczos")
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", src, "-t", f"{dur + 0.2:.3f}", "-map", "0:v:0",
                           "-vf", ",".join(vf), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
@@ -145,12 +161,12 @@ class Video:
 
     # ---- takes ----
     def take_img(self, tk, t):
-        fr = tk["_fr"]; j = min(int((t - tk["a"])*FPS), len(fr) - 1); img = fr[j].astype(np.float32)/255
+        fr = tk["_fr"]; j = min(int(round((t - tk["a"])*FPS)), len(fr) - 1); img = fr[j].astype(np.float32)/255
         u = clamp((t - tk["a"])/max(tk["b"] - tk["a"], 0.1)); z0, z1 = tk.get("z", (1.0, 1.10))
-        z = mix(z0, z1, u)/1.12; h, w = img.shape[:2]
+        z = zexp(z1/z0, sm_lin(u, 0.25))*z0/1.12; h, w = img.shape[:2]
         cx, cy = mix(*tk.get("px", (w/2, w/2)), u), h/2
         M = np.float32([[z, 0, BOX[2]/2 - z*cx], [0, z, BOX[3]/2 - z*cy]])
-        return cv2.warpAffine(img, M, (BOX[2], BOX[3]), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        return cv2.warpAffine(img, M, (BOX[2], BOX[3]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
     def box_sprite(self, tk, t):
         img = self.take_img(tk, t)
@@ -167,17 +183,17 @@ class Video:
         for pz in self.cfg.get("push", []):
             a, b, z, who = pz[:4]; back = pz[4] if len(pz) > 4 else 0.0
             if who != alvo: continue
-            if a <= t < b: return 1 + (z - 1)*(t - a)/(b - a)           # aproximacao reta
-            if back > 0 and b <= t < b + back: return 1 + (z - 1)*(1 - e_io((t - b)/back))   # volta afastando
+            if a <= t < b: return zexp(z, sm_lin((t - a)/(b - a)))           # aproximacao reta (suave)
+            if back > 0 and b <= t < b + back: return zexp(z, 1 - e_io((t - b)/back))   # volta afastando
         return 1.0
 
     UP, BACK, ZB = 0.95, 0.26, 0.26
     def zoom_state(self, t):
         """(zoom, desfoque) da aproximacao no personagem"""
         for (a, b, z, mode) in self.cfg.get("fpush", []):
-            if a <= t < b: return 1 + (z - 1)*(t - a)/(b - a), 0.0
+            if a <= t < b: return zexp(z, sm_lin((t - a)/(b - a))), 0.0
             if mode == "ease" and b <= t < b + self.ZB:
-                u = (t - b)/self.ZB; return z + (1 - z)*e_out(u), 0.0
+                u = (t - b)/self.ZB; return zexp(z, 1 - e_out(u)), 0.0
         return 1.0, 0.0
 
     def take_state(self, t):
@@ -284,14 +300,14 @@ class Video:
         zp, bl = self.zoom_state(t)
         if zp != 1.0 or bl > 0:
             M = cv2.getRotationMatrix2D((W/2, GLASS_Y + 560), 0, zp)
-            f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
             if bl > 0.3: f = cv2.GaussianBlur(f, (0, 0), bl)
         z = 1.0
         for (a, b, z0, z1) in self.cfg.get("modoB", []):
             if a <= t < b: z *= mix(z0, z1, e_io((t - a)/(b - a)))
         if abs(z - 1) < 1e-3: return f
         M = cv2.getRotationMatrix2D((W/2, 1250), 0, z)
-        return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        return cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
     def screen_whip(self, f, t):
         for T0 in self.cfg.get("whip", []):

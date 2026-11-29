@@ -143,3 +143,14 @@
   e a pose escolhida tem que refletir **o sentido exato** daquele trecho (pergunta = pensando, número/fato = dedo, empolgação = gancho,
   confiança = cintura/óculos, dúvida/"bugou" = mão na cabeça, ceticismo = braços cruzados...).
 - **Sombra do Foxy maior** (desfoque 18 px, opacidade ~56%, deslocada 16 px pra direita e 8 px pra baixo), em todas as poses.
+
+## REGRA: CÂMERAS SUAVES E SEM TRAVAR (29/11/2026) — OBRIGATÓRIA
+Todo movimento de câmera (aproximar, afastar, ir pros lados, zoom lento dentro do take, push no personagem) tem que parecer câmera profissional: contínuo, sem engasgo, sem tremor.
+**Causas reais encontradas (auditoria do vídeo Minecraft×GTA) e correções já feitas no motor:**
+1. `int((t-a)*60)` no índice do quadro do take: erro de ponto flutuante fazia **repetir um quadro e pular o seguinte** (ex.: 23 pares num take de 2 s) → engasgo. **Sempre `round()`.**
+2. Fonte de 30 fps convertida com `fps=60` = cada quadro duplicado (movimento em "degraus"). **Fonte < 50 fps é interpolada com `minterpolate` (mci/aobmc/bidir) na resolução nativa** (nunca duplicar).
+3. Zoom linear que começa/para de repente (velocidade descontínua). **`sm_lin`: quase reto, com rampa curtíssima (14%) no início/fim** — continua parecendo "curva reta", sem arrancar nem frear seco.
+4. Zoom em escala linear parece acelerar. **Zoom em escala log (`z**p`)** = velocidade percebida constante.
+5. Reamostragem bilinear cintila em zoom lento. **`INTER_CUBIC`** nos warps de câmera e do take; matrizes em float (sub-pixel), nunca arredondar posição pra inteiro.
+6. Zoom lento do take usa o mesmo suavizador (rampa 25%).
+**Checklist antes de entregar:** (a) medir quadros repetidos/pulados por take; (b) conferir pts constante (1/60); (c) olhar sequência de quadros nas emendas das partes e nos pushes; (d) nada de movimento que comece ou termine em degrau.

@@ -232,3 +232,6 @@ Copiar o estilo de edição quase igual, **sem o rosto falando** (onde ele apare
 - **Outros recursos que aparecem:** card de UI do jogo inclinado em 3D girando num fundo preto; o vídeo encolhendo até virar
   um "cartão" no fundo preto; elemento de HUD isolado e ampliado (ex.: "- $5"); recorte de personagem em fundo branco;
   card do canal creditado. Tudo limpo, sem poluir.
+
+## Câmeras suaves e sem travar (regra geral, vale pra todos os formatos)
+Índice de quadro sempre com `round()`; fonte <50 fps é interpolada (nunca duplicada); zoom em escala log com rampa curta no início/fim; warps com INTER_CUBIC e posição em sub-pixel; verificar pts regular e ausência de quadros repetidos/pulados antes de entregar. Detalhes em GUIA_PNGTUBER.md.
