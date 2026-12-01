@@ -2,7 +2,7 @@
 
 ## Formato de entrega
 - Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena.
-- Duração média da narração: 2:10 a 2:20 (pode variar se a história pedir; nunca encher linguiça).
+- Duração da narração: entre 1:40 e 2:00 no máximo (varia conforme o vídeo; nunca passar de 2:00 nem encher linguiça).
 - Ideias: quando pedir, entregar ideias no estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
 - Variar os títulos: não usar só "NÃO faça X".
 
