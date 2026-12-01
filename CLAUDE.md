@@ -578,3 +578,16 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
   (c) Checagem automática `emptyBgCheck` (kit.js, já dentro do `qa()`): raios na faixa do horizonte precisam bater em objeto real
   em até 90 un.; chão liso marcado `userData.ground = true` não conta → `LOG FUNDO_VAZIO`. Zero logs antes de renderizar.
   (d) Na conferência visual dos stills, olhar o FUNDO de cada cena, não só os personagens.
+
+## Lições do EP05 "Nesta cidade" (técnicas — aplicar sempre)
+- **Texto 3D (TextGeometry, three 0.160)**: a profundidade é o parâmetro `height` (o `depth` só existe em versões novas). Sem ele a
+  extrusão vira 50 unidades e o número dourado sai GIGANTE atravessando a câmera. Passar `height` E `depth` (props5.js).
+- **Desempenho**: cada PointLight entra no shader de TODO pixel. Rua com uma luz por número + uma por vestíbulo (~40 luzes) foi
+  pra ~9 s/quadro. Manter só as luzes que a câmera vê de verdade (podar em sets.js; números continuam brilhando pelo emissive).
+  Medir com `RS=0.8 node render.mjs video out/bench.mp4 0 2` antes do render inteiro (alvo ≤ 2 s/quadro).
+- **Rosto sempre visível**: depois de `lookTo`, conferir se a cabeça não virou de costas pra câmera (olhar pra algo atrás dele = nuca).
+  Melhor: personagem de frente olhando pra cima/lado e o objeto atrás dele no quadro.
+- **Papel/desenho na mão de criança**: segurar na altura do peito (alvo do IK baixo), nunca na frente do rosto.
+- **Câmera perto de armário/porta aberta**: a folha aberta vira um bloco escuro no primeiro plano → câmera do outro lado.
+- **Plano aéreo de mesa com 4 pessoas no vertical**: câmera alta na ponta da mesa olhando ao longo dela (a mesa "sobe" no quadro).
+- Cena noturna interna: luz ≥ 0,5 + tint azul (0,05 deixava o rosto preto). Pendente (lustre) não pode ficar entre câmera e mesa.
