@@ -223,8 +223,8 @@ export function makeShots(ctx) { const { C, S, P, FX, camera, grade, bloom } = c
     frame(x, [headP(m, 0.8), headP(h, 0.6), headP(m, -2.2)], V(1, 0.1, 0.15), { fov: 42, m: 0.66 }); return s; });
   // 66 "Que nós nascemos em dois." — FLASHBACK (warm): the hospital, two bassinets, two babies
   const flash = () => { tint(1.0, 0.94, 0.84); grade.vig.value = 0.55; grade.sat.value = 1.45; };
-  at(111.02, 'dois', x => { const s = S.hospital; flash(); const m = put(x, s, MAE, -0.6, -4.6, Math.PI / 2 - 0.35, 0); alive(m, x.t, 1, 1); m.setFace({ eyes: 'happy', mouth: 'smile', blush: 0.6 }); lookTo(m, V(2.2, 3, -5.4), 1); const p = put(x, s, PAI, 9.4, -4.6, -Math.PI / 2 + 0.35, 0); alive(p, x.t, 1, 2); p.setFace({ eyes: 'happy', mouth: 'grin' });
-    p.noFrame = true; m.torso.rotation.x += 0.2; frame(x, [V(2.2, 3.2, -5.4), V(6.6, 3.2, -5.4), headP(m, 0.6)], V(0.45, 0.7, 1), { fov: 42, m: 0.7 }); return s; });
+  at(111.02, 'dois', x => { const s = S.hospital; flash(); const m = put(x, s, MAE, 3.4, -7.5, 0.35, 0); alive(m, x.t, 1, 1); m.setFace({ eyes: 'happy', mouth: 'smile', blush: 0.6 }); lookTo(m, V(2.2, 3.6, -5.4), 1); const p = put(x, s, PAI, 7.8, -7.4, -0.35, 0); alive(p, x.t, 1, 2); p.setFace({ eyes: 'happy', mouth: 'grin' }); lookTo(p, V(6.6, 3.6, -5.4), 1);
+    camAt(x, V(5.5, 4.7, 11.0 - 1.6 * eio(x.u)), V(5.5, 3.3, -7.0), 46); return s; });
   // 67 "Que o Tomás viveu só um dia." — one bassinet: a soft golden light rises from it, slowly
   at(112.42, 'um_dia', x => { const s = S.hospital; flash(); const p = V(6.6, 3.6 + 1.6 * eio(x.u), -5.4); presence(x, s, p, sm(seg(x.L, 0.1, 0.6)), 1.3); shot(x, V(6.6, 3.6, -5.4), V(0.2, 0.35, 1), 6.5, 40, { push: 0.06 }); return s; }, { noQA: true });
   // 68 "Que os médicos disseram que seria mais fácil nunca mais falar dele." — the doctor talks; the parents look down
