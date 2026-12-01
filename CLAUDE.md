@@ -594,3 +594,18 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - **Quadro preto isolado no render** (EP05: 1 quadro com retângulo preto no meio da cena do hospital, sem erro no log): depois de
   todo render, varrer o vídeo inteiro procurando quadro cujo brilho difere muito dos DOIS vizinhos (ffmpeg → gray 54×96 → numpy)
   e re-renderizar esses quadros com `render.mjs frames` + emenda (trim/concat). Também olhar a folha final atrás de personagem de costas/visto de cima.
+
+## Feedback dele no EP05 (aceito, "sempre dá pra melhorar") — REGRAS FIXAS
+1. **Personagem "saindo da parede" no começo** (abertura do EP05: ele começou colado na fachada, ao lado da porta, e andou pra frente —
+   parece que nasceu de dentro da parede). Quem entra em cena: (a) já está no meio da ação longe de parede/objeto no quadro 0, ou
+   (b) entra pela borda do quadro, ou (c) sai por uma porta que JÁ está aberta, passando pelo centro do vão. Nunca começar um
+   `walkPath` a menos de ~1,5 da face de uma parede. Conferir SEMPRE os 3 primeiros quadros de cada cena (não só 15/55/90%).
+2. **Câmera lenta demais.** O push-in de ~5%/s (média das refs) ficou parado aos olhos dele. Padrão agora: câmera VIVA em todo plano —
+   push-in ~10–15%/s, somado a deriva/órbita curta (2–4°/s) ou travelling acompanhando quem anda; punch-in rápido (+30–40% em
+   ~0,25 s, ease-out) na palavra-chave; grua/tilt quando a ação sobe/desce. Inserts também se movem (push forte ou rotação leve).
+   Nenhum plano com a câmera "quase parada".
+3. **Atravessamentos que o QA não pega** (mãos × props/mesa/prato/papel, braço × cabelo, pé × tapete/degrau, objeto segurado × corpo):
+   a checagem automática só cobre peças R15 × personagens/obstáculos. Fazer contact sheet de CLOSES das cenas com mão em objeto,
+   gente sentada à mesa e personagens próximos, nos quadros 0/50/100% de cada uma, e corrigir antes do render. Sempre que der,
+   adicionar o prop à checagem (`obst(s, prop, nome, true)`) em vez de confiar no olho.
+4. Ele roda o Opus nos vídeos: entregar SEMPRE o melhor resultado possível (revisar a direção inteira, não só bugs).
