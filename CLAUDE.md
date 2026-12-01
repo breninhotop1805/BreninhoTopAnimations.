@@ -591,3 +591,6 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - **Câmera perto de armário/porta aberta**: a folha aberta vira um bloco escuro no primeiro plano → câmera do outro lado.
 - **Plano aéreo de mesa com 4 pessoas no vertical**: câmera alta na ponta da mesa olhando ao longo dela (a mesa "sobe" no quadro).
 - Cena noturna interna: luz ≥ 0,5 + tint azul (0,05 deixava o rosto preto). Pendente (lustre) não pode ficar entre câmera e mesa.
+- **Quadro preto isolado no render** (EP05: 1 quadro com retângulo preto no meio da cena do hospital, sem erro no log): depois de
+  todo render, varrer o vídeo inteiro procurando quadro cujo brilho difere muito dos DOIS vizinhos (ffmpeg → gray 54×96 → numpy)
+  e re-renderizar esses quadros com `render.mjs frames` + emenda (trim/concat). Também olhar a folha final atrás de personagem de costas/visto de cima.
