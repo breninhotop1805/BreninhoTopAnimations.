@@ -63,6 +63,9 @@ def blah(d=1.6):  # cartoon speech babble (the mayor)
 def murmur(d=2.4):
     t = tt(d); y = sum(bp(noise(d), 250 + 80 * k, 900 + 100 * k)[:len(t)] * (0.5 + 0.5 * np.sin(2 * np.pi * (2 + k * 0.7) * t + k)) for k in range(5)); return norm(fade(y, 0.2, 0.4), 0.4)
 def slowdown(seed=3): return tune(MEL[:6], MDUR[:6], 'box', slow=1.6, seed=seed)
+# sem melodias: tune/flute/riff/slowdown viram silencio (pedido: so efeitos padrao + musica padrao)
+for _n in ('tune','flute','riff','slowdown'):
+    globals()[_n] = (lambda *a, **k: np.zeros(int(0.05 * SR)))
 D = 114.6; T = Timeline(D); A = T.add
 # ---- ambiences (very low)
 A(birds(7.3, 1), 0.0, 0.03, 0.3); A(birds(3.2, 2), 7.25, 0.03); A(room_tone(5.0), 8.23, 0.03); A(birds(3.0, 3), 10.36, 0.03); A(room_tone(6.6), 13.35, 0.03); A(murmur(2.5), 16.78, 0.03)
