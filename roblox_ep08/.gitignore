@@ -34,3 +34,6 @@ out/sh_*.jpg
 out/sbn.jpg
 out/t0/
 out/op/
+out/sb3/
+out/S[0-9]_*.jpg
+out/SB8_*.jpg
