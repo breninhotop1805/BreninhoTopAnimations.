@@ -609,3 +609,13 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
    gente sentada à mesa e personagens próximos, nos quadros 0/50/100% de cada uma, e corrigir antes do render. Sempre que der,
    adicionar o prop à checagem (`obst(s, prop, nome, true)`) em vez de confiar no olho.
 4. Ele roda o Opus nos vídeos: entregar SEMPRE o melhor resultado possível (revisar a direção inteira, não só bugs).
+
+## Feedback do EP09 "Os monstros" ("ficou inferior") — REGRAS FIXAS
+1. **Bocas sem sentido**: boca/mandíbula de criatura precisa ser anatomicamente coerente — UMA boca, no lugar certo do rosto,
+   abrindo pra baixo a partir de um eixo plausível, dentes saindo da gengiva (não flutuando), língua dentro da boca, nada de
+   arcos de sorriso/carranca desenhados por cima de uma boca aberta ao mesmo tempo. Conferir cada rosto em close (aberto/fechado,
+   frente e 3/4) ANTES das cenas; se não ficar natural, simplificar.
+2. **Física respeitada SEMPRE**: nada flutuando sem motivo (objetos apoiados, quem cai cai com gravidade e para no chão), nada
+   atravessando cama/parede/chão, peso nos movimentos (antecipação, impacto, assentamento), objetos lançados em parábola, coisas
+   que voam (pássaros, papéis) com direção = velocidade, inclinação nas curvas, e pousando em cima da superfície (nem enterrado,
+   nem acima). Checar por máquina sempre que der (pontos dos objetos × caixas dos personagens/obstáculos).
