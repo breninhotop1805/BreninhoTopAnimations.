@@ -630,3 +630,8 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - **Render lento (4–5 s/quadro)**: a causa eram 29 PointLights visíveis (luz de vestíbulo de cada casa do `house()`, até nas casas a
   90 un.). Agora `lamp.userData.vest = true` e o main.js só liga as que estão a < 24 un. da câmera → ~2,3 s/quadro por processo.
   Medir antes: luzes visíveis, `page.screenshot` (é onde a GPU de software realmente desenha) e não o `renderAt`. QA desligado na render (`window.NOQA`).
+
+## Retomada automática (pedido dele)
+- Quando a sessão voltar depois do limite de tokens/contexto ou de um reinício do worker, **continuar sozinho de onde parou**, sem esperar
+  comando dele: conferir o estado (processos de render, quadros em `out/fr`, logs) e retomar (a render `frames` é retomável — apagar só
+  os últimos quadros possivelmente cortados e relançar).
