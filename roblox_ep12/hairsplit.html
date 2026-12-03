@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search); const g = await new GLTFLoader().loadAsync('/assets/glb/' + q.get('f')); g.scene.updateMatrixWorld(true);
+let mesh; g.scene.traverse(o => { if (o.isMesh && o.name === q.get('m')) mesh = o; });
+const geo = mesh.geometry, P = geo.attributes.position, n = P.count, v = new THREE.Vector3(), W = [];
+for (let i = 0; i < n; i++) { if (mesh.isSkinnedMesh) mesh.getVertexPosition(i, v); else v.fromBufferAttribute(P, i); v.applyMatrix4(mesh.matrixWorld); W.push(v.clone()); }
+// union-find over indices + merge identical positions
+const par = new Int32Array(n).map((_, i) => i); const f = a => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; }; const u = (a, b) => { a = f(a); b = f(b); if (a !== b) par[a] = b; };
+const idx = geo.index ? geo.index.array : [...Array(n).keys()]; for (let i = 0; i < idx.length; i += 3) { u(idx[i], idx[i + 1]); u(idx[i], idx[i + 2]); }
+const key = new Map(); W.forEach((p, i) => { const k = p.x.toFixed(4) + ',' + p.y.toFixed(4) + ',' + p.z.toFixed(4); if (key.has(k)) u(i, key.get(k)); else key.set(k, i); });
+const comps = new Map(); for (let i = 0; i < n; i++) { const r = f(i); if (!comps.has(r)) comps.set(r, { n: 0, b: new THREE.Box3() }); const c = comps.get(r); c.n++; c.b.expandByPoint(W[i]); }
+const L = [...comps.values()].sort((a, b) => b.n - a.n).map(c => [c.n, c.b.min.toArray().map(x => +x.toFixed(2)), c.b.max.toArray().map(x => +x.toFixed(2))]);
+window.INFO = { ncomp: L.length, top: L.slice(0, 25) }; window.DONE = 1;
+</script></body></html>

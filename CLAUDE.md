@@ -635,3 +635,20 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - Quando a sessão voltar depois do limite de tokens/contexto ou de um reinício do worker, **continuar sozinho de onde parou**, sem esperar
   comando dele: conferir o estado (processos de render, quadros em `out/fr`, logs) e retomar (a render `frames` é retomável — apagar só
   os últimos quadros possivelmente cortados e relançar).
+
+## EP12 "Comando de admin" — técnicas novas e lições (aplicar sempre)
+- **Cabelos dos modelos GLB que ele mandou** (`roblox_ep12/src/hairglb.js`): a malha real do catálogo (girl_b = longo, bacon_f = coque,
+  bacon_m = bagunçado) é deformada na CPU, a cabeça original é REMOVIDA (componente conexo) e o cabelo é encaixado na nossa cabeça;
+  cor = textura de fios em luminância × cor nova. Estilos derivados: long, mid, bob, pony, bun/bunLow, messy, short, side. NUNCA usar a
+  skin/roupa bacon — só o formato do cabelo. Elenco variado em `roblox_ep12/src/cast.js` (padrão novo pros próximos vídeos).
+- **Celular com interface** (`props12.js adminPhone`): tela CanvasTexture redesenhada por quadro (bloqueio com senha, lista, digitar,
+  ENTER, OK, busca vazia, contador). Insert de celular: a câmera vai até o celular virado pra frente/cima (`insertPh`), a câmera NUNCA
+  entra na cabeça de quem segura e a tela inteira fica no quadro.
+- **Personagem deitado** (`lie()`): coloca no assento pela caixa do corpo (nada flutuando); com manta, `tuck` põe as mãos por IK na
+  frente da barriga com o cotovelo pra baixo (`reach(..., { out, back })`) — senão o braço de cima atravessa a manta.
+  Manta (`blanket()`): arco sobre a caixa do corpo (incluindo mãos), dobrada nas mãos enquanto é levada.
+- `c.noCollide`/`c.allowObst` são SEMPRE `Set` (true quebra o QA). Pose larga de braço (giz no ar) colide com o vizinho → versão
+  mais fechada quando há alguém ao lado (`chalkUp2`).
+- Plano com o personagem de costas pra câmera apareceu 3 vezes (tentei, primeiro, cobri): ao posicionar, conferir PRA ONDE ele olha
+  e colocar a câmera do lado do rosto; virar o corpo pra câmera no fim do plano quando ele "mostra" algo.
+- Janela com persianas que abrem pra fora: começar já entreaberta — fechada, ela tapa o quadro inteiro no 1º quadro.
