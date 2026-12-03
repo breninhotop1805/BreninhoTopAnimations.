@@ -619,3 +619,14 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
    atravessando cama/parede/chão, peso nos movimentos (antecipação, impacto, assentamento), objetos lançados em parábola, coisas
    que voam (pássaros, papéis) com direção = velocidade, inclinação nas curvas, e pousando em cima da superfície (nem enterrado,
    nem acima). Checar por máquina sempre que der (pontos dos objetos × caixas dos personagens/obstáculos).
+
+## EP11 "As vidas de NPC" — casquinha GIGANTE atravessando a cabeça (ele brigou: "erro que NÃO ERA mais pra se repetir")
+- **Prop de mão = tamanho real, conferido contra a mão**: casquinha ≈ 1,5× o punho (escala 0,5 do `iceCone`), segurada pela METADE
+  (punho fechado em volta do cone, bola de sorvete acima do punho), na altura do PEITO e à frente do corpo — nunca na altura do
+  rosto, nunca "em pé" em cima da palma. Usar um helper único (`holdCone` em roblox_ep11/src/shots.js) com escala fixa pro vídeo todo.
+- **Todo prop segurado entra no QA automático**: `x.blobs.push({ obj, center, r, hold: { nomeDoPersonagem: 'R'|'L' } })` — o `blobQA`
+  (main.js) testa a esfera do prop contra cabeça/tronco/membros de TODOS, liberando só o braço que segura. Zero logs antes do render.
+- Em insert/close, a câmera se aproxima do prop; o prop NÃO cresce pra aparecer.
+- **Render lento (4–5 s/quadro)**: a causa eram 29 PointLights visíveis (luz de vestíbulo de cada casa do `house()`, até nas casas a
+  90 un.). Agora `lamp.userData.vest = true` e o main.js só liga as que estão a < 24 un. da câmera → ~2,3 s/quadro por processo.
+  Medir antes: luzes visíveis, `page.screenshot` (é onde a GPU de software realmente desenha) e não o `renderAt`. QA desligado na render (`window.NOQA`).
