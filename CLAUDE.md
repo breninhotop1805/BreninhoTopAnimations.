@@ -656,3 +656,24 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - Plano com o personagem de costas pra câmera apareceu 3 vezes (tentei, primeiro, cobri): ao posicionar, conferir PRA ONDE ele olha
   e colocar a câmera do lado do rosto; virar o corpo pra câmera no fim do plano quando ele "mostra" algo.
 - Janela com persianas que abrem pra fora: começar já entreaberta — fechada, ela tapa o quadro inteiro no 1º quadro.
+
+## Feedback do EP12 + lições do EP13 "Parede invisível" (REGRAS FIXAS)
+- **EP12 (ele pegou): lençol cintilando sobre o colchão e a cabeça atravessando o colchão ao levantar.** "Isso já foi conversado,
+  não vai mais se repetir." Regras: manta/lençol nunca no mesmo plano do colchão (afastar ≥ 0,03 ou ficar por cima de verdade, conferido
+  em close sem DOF); quem deita/levanta tem a cabeça e o tronco testados contra o colchão/cama/travesseiro em TODOS os quadros (cama
+  registrada como obstáculo com `obst`, liberando só o assento), e o levantar é uma rotação em volta do quadril ACIMA do colchão.
+  Atravessamentos "bobos" (mão no prop, braço na mesa, cabelo na parede) também contam — conferir closes das mãos em todo plano com objeto.
+- **QA com caixa precisa por peça** (`obstacleCheck` em kit.js agora usa `setFromObject(peça, true)` e nomeia a peça: mãoD, antE, braçoD…):
+  pega mão/antebraço entrando na mesa que a caixa grossa do personagem não pegava. Sempre ler QUAL peça bate antes de mexer.
+- **Personagem sentado à mesa** (computador): cadeira perto o bastante pra mão alcançar teclado/mouse SEM esticar (o braço R15 tem
+  alcance fixo); alvo da mão ~0,55 acima do tampo; cotovelo pra fora (`reach(..., { out: 1.6, back: 0.1 })`) senão o antebraço afunda no
+  tampo; mão livre no colo perto do quadril (lerp quadril→joelho 0,3), nunca na borda da mesa. Lado: personagem virado pra −z tem a mão
+  DIREITA no +x do mundo.
+- **Reset de estado entre cenas usa as MESMAS constantes do cenário** (o `main.js` resetava o mouse numa posição antiga → mouse "voando"
+  longe da mão e câmera mostrando só madeira). Nunca número solto: importar `RM` do sets.
+- **Celular/prop pequeno na mão de adulto**: escala ~1,6 do celular e mais baixo (altura do peito) senão some dentro do punho ou tapa o
+  rosto; insert de celular = câmera de frente, um pouco acima, mostrando rosto + celular (por trás da cabeça o cabelo tapa tudo).
+- **Cadeira girando com alguém sentado**: braços pra cima (perto do eixo) e sem `lap()` calculado antes da rotação — o braço varria a mesa.
+- **Fundo vazio (FUNDO_VAZIO) em mar/céu**: o mundo continua (ilhas, morros, promontório, barracas, quiosque, cidade atrás do muro);
+  `bgMaxD` por cenário aberto e `x.noBg = true` SÓ em plano de céu/mar/insert conferido a olho.
+- Pose/posição da câmera em cômodo: conferir os stills 0/15/55/90% — `CAMERA_DENTRO` monitor e câmera atrás da folha/cabelo aparecem só assim.
