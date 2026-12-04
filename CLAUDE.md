@@ -635,6 +635,10 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - Quando a sessão voltar depois do limite de tokens/contexto ou de um reinício do worker, **continuar sozinho de onde parou**, sem esperar
   comando dele: conferir o estado (processos de render, quadros em `out/fr`, logs) e retomar (a render `frames` é retomável — apagar só
   os últimos quadros possivelmente cortados e relançar).
+- REGRA FIXA (ele repetiu no EP12): ao voltar do limite/reinício, NUNCA parar pra perguntar nem só resumir — retomar direto a próxima
+  etapa pendente (render → upscale → mux → varredura de quadros → folha final → entrega → commit+push). Limitação técnica: eu só
+  "acordo" quando chega algum evento na sessão (mensagem dele ou aviso de tarefa em segundo plano); por isso deixar sempre um comando
+  em segundo plano esperando a render terminar, pra o aviso dele me acordar e eu seguir sozinho.
 
 ## EP12 "Comando de admin" — técnicas novas e lições (aplicar sempre)
 - **Cabelos dos modelos GLB que ele mandou** (`roblox_ep12/src/hairglb.js`): a malha real do catálogo (girl_b = longo, bacon_f = coque,
