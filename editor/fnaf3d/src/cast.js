@@ -1,0 +1,97 @@
+// Elenco: carrega cada personagem ja normalizado (ossos bip_*, altura em metros, frente +Z) + configuracao de rosto.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Char } from './rig.js';
+import { SpecGloss } from './specgloss.js';
+import { autoRig, renameBones } from './autorig.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const loader = new GLTFLoader(); loader.register(p => SpecGloss(p));
+export const loadGLB = u => new Promise((res, rej) => loader.load(u, res, undefined, rej));
+const mirror = (j, k, [x, y, z]) => { j[k + 'L'] = [x, y, z]; };
+
+const WFOXY = {
+  joints: { pelvis: [0, 11.4, -0.7], sp: [0, 13.2, -0.7], chest: [0, 17.9, -0.8], neck0: [0, 18.9, -0.8], head0: [0, 20.5, -0.6], headTop: [0, 24.5, -0.3],
+    jaw0: [0, 20.4, -0.4], jawTip: [0, 20, 4.2],
+    shL: [2.8, 17.9, -0.8], elL: [6.85, 17.9, -0.8], wrL: [10.3, 17.8, -0.6], tipL: [13.3, 17, -0.6],
+    shR: [-2.8, 17.9, -0.8], elR: [-6.85, 17.9, -0.8], wrR: [-10.3, 17.8, -0.8], tipR: [-14.9, 17.5, -0.8],
+    hipL: [1.47, 11.2, -0.72], knL: [1.78, 6.25, -0.48], anL: [2.1, 1.12, -0.88], toeL: [2.3, 0.4, 3.3],
+    hipR: [-1.47, 11.2, -0.72], knR: [-1.78, 6.25, -0.48], anR: [-2.1, 1.12, -0.88], toeR: [-2.3, 0.4, 3.3],
+    eyeL: [0.98, 22.52, 0.52], eyeR: [-0.84, 22.52, 0.52], earLb: [1.0, 22.9, -0.2], earLt: [2.75, 24.5, -0.3], earRb: [-1.8, 23.2, -0.5], earRt: [-4.8, 25, -0.5] },
+  rigid: {
+    bip_jaw: ['TEMP_WitheredFoxymo000_Teeth', 'TEMP_WitheredFoxymo002_', 'TEMP_WitheredFoxymo031_'],
+    bip_eyelid_L: ['TEMP_WitheredFoxymo060_'], bip_eyelid_R: ['TEMP_WitheredFoxymo013_'],
+    bip_eye_L: ['TEMP_WitheredFoxymo012_Eyes'], bip_eye_R: ['TEMP_WitheredFoxymo072_Eyes'],
+    bip_ear_L: ['RIG_WitheredFoxymo001_', 'TEMP_WitheredFoxymo032', 'TEMP_WitheredFoxymo033', 'TEMP_WitheredFoxymo024'], bip_ear_R: ['TEMP_WitheredFoxymo003_'],
+    bip_head: ['TEMP_WitheredFoxymo028_', 'TEMP_WitheredFoxymo007_Teeth', 'TEMP_WitheredFoxymo005_Black', 'TEMP_WitheredFoxymo004_Black', 'TEMP_WitheredFoxymo006_Black',
+      'TEMP_WitheredFoxymo062', 'TEMP_WitheredFoxymo061', 'TEMP_WitheredFoxymo048', 'TEMP_WitheredFoxymo029', 'TEMP_WitheredFoxymo019', 'TEMP_WitheredFoxymo011',
+      'NurbsPath026', 'NurbsPath027', 'NurbsPath001', 'NurbsPath028', 'NurbsPath019', 'TEMP_WitheredFoxymo045', 'TEMP_WitheredFoxymo020'],
+    bip_hand_R: ['TEMP_WitheredFoxymo015_Hook', 'TEMP_WitheredFoxymo014_Hook'],
+  }, sigma: 0.6, mech: true,
+};
+const YENNDO = {
+  joints: { pelvis: [-1, 8.8, 0], sp: [-1, 10.5, 0], chest: [-1, 13.4, -0.2], neck0: [-1, 14.6, -0.3], head0: [-1, 15.9, -0.3], headTop: [-1, 19.8, -0.2],
+    jaw0: [-1, 15.85, -0.7], jawTip: [-1, 15.1, 1.7],
+    shL: [1.6, 13.4, -0.3], elL: [4.66, 13.4, -0.2], wrL: [7.61, 13.5, 0], tipL: [11.17, 13.5, 0],
+    shR: [-3.6, 13.4, -0.3], elR: [-6.67, 13.4, -0.3], wrR: [-9.52, 13.5, -0.2], tipR: [-13.07, 13.6, -0.2],
+    hipL: [0.45, 8.0, 0.1], knL: [0.45, 5.0, 0.2], anL: [0.5, 1.55, 0.4], toeL: [0.6, 0.4, 3.0],
+    hipR: [-2.45, 8.0, 0.1], knR: [-2.45, 5.0, 0.2], anR: [-2.5, 1.55, 0.4], toeR: [-2.6, 0.4, 3.0],
+    eyeL: [-0.21, 17.6, 0.9], eyeR: [-1.84, 17.6, 0.9], earLb: [1.1, 18.0, 0.1], earLt: [1.74, 18.6, 0.1], earRb: [-3.1, 18.0, 0.1], earRt: [-3.76, 18.6, 0.1] },
+  rigid: { bip_jaw: ['Object_274', 'Object_276', 'Object_278'], bip_head: ['Object_281', 'Object_283', 'Object_285', 'Object_252', 'Object_256', 'Object_266', 'Object_270'],
+    bip_eye_L: ['Object_246', 'Object_248'], bip_eye_R: ['Object_262', 'Object_260'], bip_ear_L: ['Object_226', 'Object_228', 'Object_232'], bip_ear_R: ['Object_236', 'Object_238', 'Object_242'] },
+  sigma: 0.5, mech: true,
+};
+const NMARI = {
+  joints: { pelvis: [0, 148, 0], sp: [0, 168, 0], chest: [0, 215, 0], neck0: [0, 226, 0], head0: [0, 234, 2], headTop: [0, 273, 0],
+    shL: [19, 226, 0], elL: [76, 226, 0], wrL: [125, 226, 0], tipL: [161, 226, 0], shR: [-19, 226, 0], elR: [-76, 226, 0], wrR: [-125, 226, 0], tipR: [-161, 226, 0],
+    hipL: [7, 146, 0], knL: [7.3, 85, 0], anL: [7, 12, 0], toeL: [7, 0.9, 3], hipR: [-7, 146, 0], knR: [-7.3, 85, 0], anR: [-7, 12, 0], toeR: [-7, 0.9, 3],
+    eyeL: [5, 247, 19], eyeR: [-5, 247, 19] },
+  rigid: { bip_head: ['Object_2', 'Object_3', 'Object_4', 'Object_5', 'Object_6', 'Object_7', 'Object_8', 'Object_12', 'Object_13'] },
+  sigma: 6, mech: false,
+};
+function bonesFor(spec, { jaw = false, ears = false, lids = false } = {}) {
+  const b = [['bip_pelvis', null, 'pelvis', 'sp'], ['bip_spine', 'bip_pelvis', 'sp', 'chest'], ['bip_neck', 'bip_spine', 'neck0', 'head0'], ['bip_head', 'bip_neck', 'head0', 'headTop'],
+    ['bip_eye_L', 'bip_head', 'eyeL', 'eyeL', { noAuto: 1 }], ['bip_eye_R', 'bip_head', 'eyeR', 'eyeR', { noAuto: 1 }]];
+  if (jaw) b.push(['bip_jaw', 'bip_head', 'jaw0', 'jawTip', { noAuto: 1 }]);
+  if (lids) b.push(['bip_eyelid_L', 'bip_head', 'eyeL', 'eyeL', { noAuto: 1 }], ['bip_eyelid_R', 'bip_head', 'eyeR', 'eyeR', { noAuto: 1 }]);
+  if (ears) b.push(['bip_ear_L', 'bip_head', 'earLb', 'earLt', { noAuto: 1 }], ['bip_ear_R', 'bip_head', 'earRb', 'earRt', { noAuto: 1 }]);
+  for (const s of ['L', 'R']) b.push(['bip_upperarm_' + s, 'bip_spine', 'sh' + s, 'el' + s], ['bip_lowerarm_' + s, 'bip_upperarm_' + s, 'el' + s, 'wr' + s], ['bip_hand_' + s, 'bip_lowerarm_' + s, 'wr' + s, 'tip' + s],
+    ['bip_hip_' + s, 'bip_pelvis', 'hip' + s, 'kn' + s], ['bip_knee_' + s, 'bip_hip_' + s, 'kn' + s, 'an' + s], ['bip_foot_' + s, 'bip_knee_' + s, 'an' + s, 'toe' + s]);
+  return { ...spec, bones: b };
+}
+// rosto: palpebras (eixo, angulo fechado), sobrancelhas, olhos; calibrado por personagem
+export const FACE = {
+  freddy: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: ['bip_eyebrow_L', 'bip_eyebrow_R'], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  bonnie: { lids: [['bip_eyelid_0_L', 1], ['bip_eyelid_0_R', 1], ['bip_eyelid_1_L', -0.4], ['bip_eyelid_1_R', -0.4]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  chica: { lids: [['bip_eyeLid_0_L', 1], ['bip_eyeLid_0_R', 1], ['bip_eyeLid_1_L', -0.4], ['bip_eyeLid_1_R', -0.4]], lidAng: 0.9, brows: ['bip_eyebrow_L', 'bip_eyebrow_R'], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  foxy: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: ['bip_eyebrow_L', 'bip_eyebrow_R'], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  pfoxy: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  wfoxy: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 1.0, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  yenndo: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  puppet: { lids: [], brows: [], eyes: [] },
+  nmarionne: { lids: [], brows: [], eyes: [] },
+};
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95 };
+export async function loadChar(n, base = '/assets/') {
+  let g;
+  if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
+  else if (n === 'yenndo') g = autoRig(await loadGLB(base + 'yenndo.glb'), bonesFor(YENNDO, { jaw: 1, ears: 1 }));
+  else if (n === 'nmarionne') g = autoRig(await loadGLB(base + 'nmarionne.glb'), bonesFor(NMARI));
+  else {
+    g = await loadGLB(base + n + '.glb');
+    if (n === 'puppet') renameBones(g.scene, [[/^bip_pelvis_01$/, 'bip_pelvis'], [/^bip_spine_9_060$/, 'bip_spine'], [/^bip_spine_4_055$/, 'bip_spine_mid'], [/^bip_neck_0113$/, 'bip_neck'], [/^bip_head_0118$/, 'bip_head'],
+      [/^bip_eye_r_0116$/, 'bip_eye_R'], [/^bip_eye_l_0117$/, 'bip_eye_L'], [/^bip_mask_0119$/, 'bip_mask'],
+      [/^bip_upperarm_r_061$/, 'bip_upperarm_R'], [/^bip_lowerarm_r_067$/, 'bip_lowerarm_R'], [/^bip_hand_r_074$/, 'bip_hand_R'],
+      [/^bip_upperarm_l_087$/, 'bip_upperarm_L'], [/^bip_lowerarm_l_093$/, 'bip_lowerarm_L'], [/^bip_hand_l_0100$/, 'bip_hand_L'],
+      [/^bip_hip_r_02$/, 'bip_hip_R'], [/^bip_knee_r_09$/, 'bip_knee_R'], [/^bip_foot_r_020$/, 'bip_foot_R'],
+      [/^bip_hip_l_026$/, 'bip_hip_L'], [/^bip_knee_l_035$/, 'bip_knee_L'], [/^bip_foot_l_046$/, 'bip_foot_L']]);
+    if (n === 'pfoxy') renameBones(g.scene, [[/Pelvis_Phantom/, 'bip_pelvis'], [/Bip01_Spine_/, 'bip_spine'], [/Bip01_Neck_/, 'bip_neck'], [/Bip01_Head_/, 'bip_head'],
+      [/R_UpperArm/, 'bip_upperarm_R'], [/L_UpperArm/, 'bip_upperarm_L'], [/L_ForeArm/, 'bip_lowerarm_L'], [/L_Hand_/, 'bip_hand_L'],
+      [/R_Thigh/, 'bip_hip_R'], [/R_Calf/, 'bip_knee_R'], [/R_Foot/, 'bip_foot_R'], [/L_Thigh/, 'bip_hip_L'], [/L_Calf/, 'bip_knee_L'], [/L_Foot/, 'bip_foot_L'],
+      [/^Control_Jaw/, 'bip_jaw'], [/^EyeLidR_/, 'bip_eyelid_R'], [/^EyeLidL_/, 'bip_eyelid_L'], [/^EyeR_/, 'bip_eye_R'], [/^EyeL_/, 'bip_eye_L'], [/^EarR_/, 'bip_ear_R'], [/^EarL_/, 'bip_ear_L'], [/^Control_EyePatch/, 'bip_eyepatch']]);
+  }
+  const opt = { name: n, height: HEIGHT[n] };
+  if (n === 'nmarionne') opt.forward = V(0, 0, 1);
+  const c = new Char(g, opt);
+  c.face = FACE[n] || { lids: [], brows: [], eyes: [] };
+  return c;
+}

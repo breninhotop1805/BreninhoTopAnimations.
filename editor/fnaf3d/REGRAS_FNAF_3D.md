@@ -1,0 +1,202 @@
+# Regras — Animações FNAF 3D realistas (ler inteiro antes de qualquer vídeo)
+
+> Novo rumo do canal (dez/2026): animações de FNAF **realistas em modelos 3D** (rigs completos), com o mesmo nível de
+> exigência dos vídeos FNAF antigos (estilo Minecraft) — só que um nível acima, mais profissional.
+> Herda todas as regras dos vídeos FNAF anteriores (branch `claude/fnaf-minecraft-3d-animation-1fmiye`, `REGRAS_DO_CANAL.md`),
+> **sem a parte de skins/Minecraft**. Precedência: o que o dono disser agora > este arquivo > regras antigas.
+
+## 0. Fluxo obrigatório
+1. Ele manda **o roteiro (e a narração) ANTES** de qualquer animação.
+2. Eu transcrevo a narração palavra por palavra (só pra temporizar) e faço a **tabela fala → cena**: em cada trecho, o que o
+   espectador vê e por quê. Cada cena ilustra **literalmente** a frase. Se não dá pra justificar em uma linha, a cena muda.
+3. Planejo as cenas (cenário, ângulo, ação, movimento de câmera) e **digo exatamente o que preciso**: quais modelos 3D e quais
+   cenários faltam. Os que ele não tiver, eu monto um parecido juntando peças de outros cenários (ex.: chão de uma pizzaria
+   + parede de outra).
+4. Arquivos grandes vêm pelo Drive (`vídeos do Claude/CENARIOS 3D`, modelos etc.).
+5. Testes de modelo/close antes das cenas → prévia de todas as cenas em 3 momentos (15%, 50%, 90%) → render → conferir
+   quadros do vídeo final → entregar. Ajuste pequeno = re-renderizar só o trecho e emendar.
+
+## 1. Formato e entrega
+- Vertical **1080×1920**, animação fluida (60 fps para câmera/andar realmente lisos; 30 fps só se ele pedir).
+- **Cenas rápidas: no máximo ~2,5 s cada, de preferência menos**, trocando sempre pra não enjoar. Troca de cena **e de cenário
+  constantemente** (no máximo ~3 cenas seguidas no mesmo cenário/ângulo; variar lente, altura, lado, close/plano médio).
+- Sem legendas (ele coloca no CapCut) e sem música, salvo pedido — só efeitos sonoros.
+- Duas versões: `NOME.mp4` (narração + efeitos) e `NOME_SO_NARRACAO.mp4`.
+- Sem ícones de like/sino. Logo só quando ele pedir, na fala certa.
+
+## 2. Sincronia (o erro clássico)
+- Cada corte começa no início exato da palavra-chave; a ação principal (olho acendendo, susto, porta, passo, virar a cabeça)
+  acontece **na sílaba** que a descreve. Sem atrasar nem adiantar. Conferir assistindo com o áudio.
+- O **primeiro quadro** é o personagem principal, grande, de frente e bem iluminado, já em ação (nunca teto/chão/cenário vazio).
+
+## 3. Animação (o mais importante)
+- **Fluida, bonita e com emoção.** Movimentos em **curvas/arcos**, trajetórias **retas e contínuas**, mas todo movimento
+  **começa e termina suave em no máximo ~0,3 s** (rampa de aceleração/desaceleração) — nunca parar ou arrancar seco.
+- Ninguém parado como estátua: respiração, troca de peso, cabeça viva (inclina, vira pro outro, olha pra câmera).
+- Gestos com preparação, overshoot e acomodação suave. Não repetir o mesmo gesto mais de 1–2× no vídeo.
+- **Andar/correr** com peso de animatrônico (pesado, mecânico mas liso), pés sem deslizar no chão; ao parar, desacelera
+  em 1–2 passos e termina em pose neutra. Quem anda até o fim da cena continua andando.
+- **Rosto:** mandíbula, pálpebras, olhos e sobrancelhas articulados (rig) — fala/grito/susto com a mandíbula, olhar com os
+  olhos, emoção com pálpebras/sobrancelhas. Animatrônico não pisca "humano"; pálpebra só pra emoção.
+- **NADA travado/duro (regra do dono, teste de 10 s):** cabeça do personagem andando NUNCA fica dura/fixa — balança com o
+  passo (bob/inclinação acompanhando o peso), olha em volta, reage; pescoço com atraso e acomodação. Vale pra tudo:
+  braços, mãos/dedos, orelhas, tronco — sempre com vida, mesmo parado.
+- **Ritmo:** vídeos de verdade são MAIS RÁPIDOS que o teste: planos de ~0,8–1,8 s, troca constante de cena e cenário.
+- **Cabeça não pode pular no começo da cena**: já começa na pose certa no quadro 0; viradas com ≥ 0,4 s.
+- Animatrônicos principais centralizados e de frente pra câmera quando falam/reagem.
+- Nada some do nada: sair com fade, sair do quadro ou corte.
+
+## 4. NUNCA atravessar (reforço máximo)
+- Nenhum personagem, mão, braço, cabeça, **orelha**, gancho ou peça atravessando parede, mesa, outro personagem ou o
+  próprio corpo. **Boca nunca bugada** (mandíbula não entra no peito/pescoço; dentes saindo da boca).
+- Dois personagens lado a lado: gestos com o braço de fora, bem separados.
+- Checagem automática por quadro (mãos/cotovelos/cabeça/orelhas contra corpos e contra o cenário) + conferência visual em close.
+  Só entregar com ZERO ocorrências.
+
+## 5. Câmera
+- **Sempre em movimento, fluida e inteligente, seguindo o personagem principal** e buscando a ideia central da frase:
+  travelling acompanhando o andar, push-in lento, órbita curta, grua leve, punch-in rápido (~0,25 s, com ease) no rosto
+  na palavra-chave.
+- **Câmeras suaves e sem travar** (regra geral do canal): velocidade contínua, rampas curtas no início/fim, nada de
+  solavanco; posição suavizada (sem tremer); conferir quadros repetidos/pulados.
+- Altura dos olhos ou levemente de baixo (animatrônicos imponentes); personagem grande no quadro; nada de plano vazio.
+- Vertical: o importante perto do centro. Câmera nunca dentro/atrás de objeto, nunca na nuca do personagem;
+  nada grande tapando o primeiro plano. **Fundo desfocado nos closes** (profundidade de campo).
+
+## 6. Iluminação, texturas e cenários
+- **Iluminação de qualidade em todos os cenários**, vinda do ambiente (lâmpadas, spot do palco, luzes coloridas,
+  telas, lanterna) — nada de luz de estúdio presa na câmera nem fill que achata tudo. Sombras reais, contraste.
+- **Nada estourado**: rostos/brancos e olhos brilhando sem clipar (tone mapping filmico, exposição conferida em cada close).
+- Personagem principal sempre bem iluminado e destacado (luz de recorte/rim colorida, ex.: roxo/azul das referências).
+- Texturas PBR do próprio modelo; cenário fiel ao jogo. Props apoiados em algo, nunca flutuando.
+- Nada de lupas/círculos ✗/✓; destacar com câmera, luz e animação. Nada de "olho vermelho" barato pra indicar perigo:
+  usar luz falhando, o personagem aparecendo mais perto no escuro, luz fria.
+
+## 7. Efeitos sonoros
+- Profissionais, proporcionais e audíveis: média dos efeitos ~14–18 dB abaixo da voz (medir antes de entregar).
+- Brutos mais baixos (estrondo, grito, estática, passos robóticos em sequência). Sem poluição; máx. ~3 chimes por vídeo.
+- Começo sempre com efeitos marcantes (clique de luz, zumbido, passos, whoosh) sem exagero.
+
+## 8. Referências de estilo (5 vídeos que ele mandou, 1080×1920 30 fps, canal "fabricadeidiotas")
+São de humor (os dele não são) — servem para **estilo de animação e câmera**:
+- Personagem enche o quadro: close de cabeça/ombros ou plano médio, câmera na altura dos olhos ou de baixo.
+- Rostos muito expressivos (pálpebras pesadas, sobrancelha, mandíbula falando), olhar dirigido.
+- Cores saturadas, contraste alto, luz de recorte colorida (cortina roxa da Pirate Cove), fundo desfocado.
+- Cortes de 0,5 a 3,5 s; em cada plano, câmera com deriva/push-in lento; reações com punch-in.
+- Cenários reconhecíveis do jogo (palco, Pirate Cove, quarto do FNAF 4, escritório) bem iluminados.
+
+## 9. Material disponível
+- Modelos (rigs estilo SFM, sem animações prontas exceto Foxy com 9 poses "ragdoll"):
+  - **Freddy** (139 k tri, 59 ossos): pélvis/coluna/pescoço/cabeça, quadril/joelho/pé, braços/mão + 4 dedos articulados,
+    mandíbula (+ endojaw), olhos, pálpebras (2 por olho), sobrancelhas, orelhas, chapéu, gravata, **microfone**, olhos brilhando.
+  - **Bonnie** (193 k tri, 63 ossos): idem + orelhas em 3 segmentos, máscara, mandíbula superior/inferior do endo, ombreiras.
+  - **Foxy** (73 k tri, 37 ossos): mandíbula, olhos, pálpebras, **tapa-olho**, sobrancelhas, orelhas, dedos.
+  - **Chica** (29 k tri, 64 ossos): mandíbula + endo, olhos, pálpebras, sobrancelhas, "cabelo", joelheiras/ombreiras + ossos jiggle.
+- Cenários: `CENARIOS 3D/fnaf_pizzeria.glb` (pizzaria do FNAF 1 completa, 1,29 M tri: palco, Pirate Cove, salão com mesas
+  e chapéus, cozinha, escritório com ventilador e monitores, corredores, desenhos das crianças).
+
+## 10. Regras novas (vídeo 1 "mais rápidos", dez/2026)
+- **Nada morto:** personagens piscam (quem tem pálpebra), mexem sobrancelhas, olhos e cabeça DE ACORDO com o momento
+  (susto = olhos arregalados/sobrancelha sobe; ameaça = pálpebra baixa/sobrancelha franzida). Quem não tem pálpebra
+  (Puppet, Nightmarionne, Yenndo) usa brilho/pupila, inclinação de cabeça e respiração mecânica.
+- Corrida e braços com a mesma qualidade do andar (IK, sem deslizar, peso, física respeitada).
+- **Objetos 3D que eu crio:** formato e textura FIÉIS ao jogo, bonitos. Se precisar de referência, pedir pra ele liberar.
+- **Física respeitada** sempre (contato com chão, peso, portas com inércia, nada flutuando sem motivo).
+- **Iluminação de cada jogo** (padrão do ambiente, qualidade máxima, foco no personagem do plano):
+  - FNaF 1: amarelada/quente fraca, lâmpadas do teto, porta com luz do corredor, escritório com ventilador.
+  - FNaF 2: escuro frio, lanterna (cone branco) revelando o personagem, luzes de festa apagadas.
+  - FNaF 3: VERDE (paredes verdes — se o modelo não vier verde, eu deixo verde), luz fraca esverdeada, monitor.
+  - FNaF 4: quarto escuro azulado, lanterna; versão Halloween com abóboras laranja acesas.
+  - FNaF SL: Private Room escura, luz das telas (azul/ciano), alarme vermelho.
+- **Efeitos sonoros: SEMPRE criados por mim**, característicos de FNaF (porta de metal, passos de animatrônico, estática,
+  câmera, jumpscare, caixinha de música, respiração, zumbido de lâmpada, lanterna, alarme de oxigênio, sino 6 AM...).
+  Nada de efeitos de meme/transição do pack de 70. Sempre abaixo da voz.
+- **Narração 3× mais alta (+9,5 dB) com tratamento** (EQ, compressão, de-esser), sem estourar (limitador).
+- **Música: as do Drive (pasta MÚSICAS DO CANAL), NUNCA Numbers.** São **3 faixas por vídeo**: uma pra **intro**, uma pro **meio**
+  e outra **mais pro final**, todas tratadas com o **clima do vídeo** (FNaF: escuro/abafado). Troca no flash pós-intro
+  (regra do canal) e na virada pro trecho final. Regras de uso das faixas no `editor/GUIA_PNGTUBER.md` §6.
+- **Legenda:** a dos vídeos de GTA (palavra por palavra, Komika Axis, contorno preto), pop com mola elástica leve e um
+  pouco de desfoque, mas **surgindo de BAIXO pra cima** (ponto de partida um pouco abaixo da base da palavra).
+- Escolher sempre o melhor local de cada mapa para a frase; verificar 0 bugs ANTES de renderizar.
+
+## 11. Continuidade
+- Quando a sessão bater o limite de tokens/contexto ou reiniciar, **continuar sozinho de onde parou**, sem esperar comando do usuário.
+- Partes tipo **"no FNaF 1"** ganham uma **animaçãozinha de título** (cartela do jogo). **Pedir imagens ao usuário**
+  (logos/artes) quando precisar, antes de montar.
+
+## 12. Correções do vídeo 1 (feedback do dono) — REGRAS FIXAS
+**Áudio**
+- Voz: **2× (≈ +6 dB), não 3×**, com tratamento de qualidade (limpeza, EQ, compressão suave, de-esser) e **limitador
+  com folga**: NUNCA estourada/distorcida. Qualidade de áudio acima de volume.
+- Músicas: **velocidade/tom NORMAIS (nada de slowed/underwater/abafado)**, escolhidas pelo clima do trecho
+  (tensão, feliz...), **sempre num volume bom** (audível, abaixo da voz).
+- **Intro = do começo até o fim da petição de likes/inscrição.** No fim dela, sincronizado: **transição de flash
+  (com efeito sonoro)** + troca de música.
+- **NUNCA duas músicas ao mesmo tempo** (nada de "musiquinha"/caixinha de música por cima da trilha).
+- Efeitos sonoros: de **boa qualidade**, realistas e com corpo (camadas, reverb do ambiente), nada de bipe tosco.
+**Legendas**
+- **Sem desfoque**; elástico **rápido**; posição **um pouco mais pra cima**.
+**Cartelas "No FNaF X"**
+- Usar a **logo/arte oficial de cada jogo** (o dono manda; recortar cada uma). Animação: **pop giratório elástico
+  (pouco)** e saída **arrastada pra cima em curva "S"**. Leve desfoque **só aqui** (no movimento).
+**Câmera e animação**
+- Câmera **sempre com o personagem centralizado** e **se mexendo rápido ao redor dele** (arcos/órbitas rápidas),
+  trocas de câmera frequentes, fluidez.
+- Movimentos **mais expressivos** (cabeça, tronco, braços, mandíbula, olhar).
+- **Proporção**: personagem proporcional ao cenário (nem pequeno nem gigante).
+- **Toda cena precisa ser identificável e fazer sentido** (nada de câmera mostrando "coisas pretas" sem leitura).
+**Bugs (ZERO tolerância)**
+- Nada atravessando parede/objeto (checar automaticamente ossos x cenário em todos os quadros), nada flutuando
+  (olhos/pupilas extras soltos), props bem modelados (nada torto/deformado).
+**Cenário e luz**
+- Ambientes **bonitos e com vida**: luz motivada e caprichada, atmosfera (poeira no ar, feixes de luz, névoa,
+  luzes piscando, cores do jogo). **Ser criativo e ir além do pedido** — editor profissional sabe o que funciona.
+
+### 12.1 Como a rev2 garante isso (automatico — usar SEMPRE)
+- `node check_v1.mjs <mapa> 3` precisa dar **TOTAL 0** em todos os mapas antes de renderizar (atravessar cenario, pe abaixo do chao, camera encostada/bloqueada). Oclusao intencional so via `ctx.checkAllow` documentado no mapa.
+- Chao de cada mapa medido e compensado (`MAPS[x].dy`); nunca posicionar personagem dentro de quina — medir paredes antes (raycast).
+- Orbita automatica da camera no runner (personagem sempre centralizado, gira rapido em volta), com desvio de paredes; desligada em POV/CCTV/tablet/jumpscare.
+- Camada expressiva no `pose()` (tronco, bracos vivos, trancos de cabeca de animatronico) ligada por padrao.
+- Ambientacao: poeira iluminada pelo cone de luz + feixe volumetrico suave em todos os planos (atmos.js).
+- SFX: `audio/sfx_v2.py` (estereo, reverb de sala, impactos modais, passos em camadas, flash com efeito); sem melodias.
+- Mix: voz -10 LUFS, musica -12,5 dB da voz, SFX -15 dB da voz.
+
+## 13. Feedback da rev2 (dono) — REGRAS FIXAS, valem pra TODO video
+**Camera (o mais importante)**
+- NUNCA orbita automatica/aleatoria. Cada plano tem UM movimento desenhado e controlado: aproxima (push-in), afasta (pull-out), gira em volta (orbita lenta e suave), segue o personagem (follow/travelling). Variar entre planos, ritmo organizado e satisfatorio.
+- Sempre fluida: curvas suaves (easing), sem engasgo, sem pulo, sem ir de um lado pro outro rapido. Nada de troca discreta de posicao por colisao.
+- Abertura: no 1o segundo, a chegada de camera mais brusca do video todo (1–2 s): vem de longe, com leve desfoque de movimento (SO nessa da intro) e chega na acao do personagem inicial.
+
+**Animacao**
+- Nada duro nem engasgando. Movimentos organicos (arcos, antecipacao, follow-through), sem estalos.
+- Jumpscares: PERTO da camera, rapidos, com tremor de tela, sensacao de estar ali (POV).
+
+**Ambiente / luz / cor**
+- Clima de FNaF de verdade: varias luzes motivadas (lampadas, telas, neon, lanterna), contraluz/rim destacando o animatronic, fundo com profundidade, nevoa.
+- Mais cor (bonita, sem estourar saturacao). Nada de "uma luz so" com cara de video barato.
+- Toda cena faz sentido e e identificavel. Telas/monitores: conteudo SEMPRE dentro dos limites da tela.
+
+**Cartelas "No FNaF X"**
+- Entram sobre uma parte do cenario SEM animatronic. O animatronic so aparece quando a narracao fala o nome dele ("e o Foxy", "o Phantom Foxy"...).
+- SFX na chegada e na saida da cartela (discretos, abaixo da voz).
+
+**Transicao de flash**
+- Bonita, com duracao boa e SINCRONIZADA com a troca de cena. SFX = o efeito de flash que o dono mandou na epoca do PNGtuber (usar esse, nunca sintetizado).
+
+**Musica**
+- 4 faixas por video: intro + 2 no meio + final. Intro deste video = "Mysterious Strange Things"; meio 1 = Fallen Down (Undertale); meio 2 = outra no mesmo clima; final = Ghost Fight.
+- TODAS no mesmo volume padrao (medir LUFS e igualar: a mais alta abaixa, a mais baixa sobe).
+
+**SFX**
+- Melhorar nunca e tirar: cobrir todas as acoes. Profissionais, caracteristicos de FNaF, sempre fazendo sentido no momento. NUNCA efeitos musicais.
+
+**Postura**
+- Refazer do zero quando o resultado lembra a versao anterior. Pensar como editor profissional. Nao gastar tokens a toa, mas sempre a melhor qualidade.
+
+### 11.1 Continuidade (reforco do dono)
+- Sempre que o limite de tokens voltar ou o worker reiniciar: continuar IMEDIATAMENTE de onde parou, sem pedir comando e sem recapitular.
+
+## 14. Feedback rev3 (aprovada, "melhorou muito") — regras fixas
+- **Volume das músicas de ouvido**: além de nivelar em LUFS, conferir a sensação de volume de cada música; se uma parecer mais alta (ex.: Fallen Down), baixar até soar igual às outras.
+- **Enquadramento**: as câmeras mostram o personagem COMPLETO ou quase completo (no mínimo dos joelhos pra cima). NUNCA plano só da cabeça/cortado. Exceção: jumpscare em POV (rosto encher a tela é o susto).
+- **(pós-entrega rev3)** Mesmo com LUFS igual, a música da intro (Mysterious Strange Things) ainda soa ALTA. Nos próximos vídeos: baixar a da intro (~-3 dB, conferir de ouvido) até TODAS as músicas soarem na mesma altura. Medidor não basta: a sensação de volume é o que vale. (Não mexer no vídeo dos "mais rápidos", que já foi aprovado.)

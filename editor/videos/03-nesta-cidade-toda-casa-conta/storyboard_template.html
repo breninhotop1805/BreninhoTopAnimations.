@@ -1,0 +1,85 @@
+<title>Storyboard Toda Casa Conta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: leitura de cima pra baixo em cartas; ouro (número da porta) é o único acento sobre azul-noite. */
+:root{--bg:#f6f3ee;--fg:#1c2030;--mute:#5b6073;--card:#ffffff;--line:#e0dbd0;--gold:#a8741a;--goldbg:#f7ecd3;--ink:#2a3150;--chip:#e9ecf6;
+--head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1322;--fg:#e9eaf2;--mute:#9aa0b8;--card:#171c32;--line:#272e4c;--gold:#f0b94a;--goldbg:#2b2413;--ink:#c9d0f2;--chip:#232a49;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1322;--fg:#e9eaf2;--mute:#9aa0b8;--card:#171c32;--line:#272e4c;--gold:#f0b94a;--goldbg:#2b2413;--ink:#c9d0f2;--chip:#232a49;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--head);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,7vw,40px)} h2{font-size:22px;margin-bottom:10px}
+.sub{color:var(--mute);margin:6px 0 0}
+.gold{color:var(--gold)}
+section{display:flex;flex-direction:column;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box.dest{background:var(--goldbg);border-color:var(--gold)}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.cena{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cena header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tempo{font-family:var(--head);font-variant-numeric:tabular-nums}
+.clipe{background:var(--goldbg);color:var(--gold);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.fala{margin:0;font-style:italic;color:var(--ink)} .take,.fx{margin:0}.fx{color:var(--mute);font-size:13.5px}
+.poses{display:flex;flex-wrap:wrap;gap:6px}.pose{background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12.5px}.pose.cont{opacity:.6}
+.lista{list-style:none;padding:0}.lista li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.meta{color:var(--mute);font-size:13px}
+.cont{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.cont li{display:flex;justify-content:space-between;background:var(--chip);border-radius:8px;padding:4px 10px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tw{overflow-x:auto}
+</style>
+<main>
+<header><h1>Toda casa conta<span class="gold">.</span> Storyboard</h1><p class="sub">Vídeo 3 do Foxy · narração de 2 min 46 s · 60 fps, 1080×1920. Nada vai pro render final sem o seu OK.</p></header>
+
+<section><h2>1. Câmeras suaves: o que eu achei e já consertei</h2>
+<div class="box"><p style="margin:0 0 8px">Você tinha razão. Medi o vídeo anterior quadro a quadro. O tempo dos quadros estava perfeito, então o problema era dentro do motor:</p>
+<ul>
+<li><b>Quadros repetidos e pulados nos takes.</b> Um arredondamento errado repetia um quadro e pulava o seguinte (23 pares num único take de 2 s). Isso é o engasgo que você via.</li>
+<li><b>Takes de 30 fps duplicados</b> em vez de interpolados, deixando o movimento em degraus. Agora eu interpolo com compensação de movimento.</li>
+<li><b>Zoom que arranca e freia seco.</b> Agora ele começa e termina com uma rampa curtíssima, continua “reto”, e a escala é logarítmica (velocidade parece constante).</li>
+<li><b>Reamostragem que cintila</b> em zoom lento. Trocada por filtro cúbico, com posição em sub-pixel.</li>
+</ul><p class="meta" style="margin:8px 0 0">Virou regra no guia (“Câmeras suaves e sem travar”), com checklist de conferência antes de entregar.</p></div>
+<div class="box"><b>Sobre trocar de Opus 5.5 para Sonnet 5.5:</b> as regras, o motor e o método de conferir quadro a quadro estão salvos no repositório, então o padrão não cai. O que pode variar é o gosto em escolhas criativas. Se algo parecer mais fraco, me avise na hora que eu corrijo e anoto.</div>
+</section>
+
+<section><h2>2. Decisões que preciso de você</h2>
+<div class="box dest"><ul>
+<li><b>Takes:</b> a história é cinematográfica, então preciso dos {{NCLIPES}} clipes da seção 4 (geração por IA serve). Os números dourados, o “MUITOS”, o papel do Tomás e o 4→5 eu faço em cima do seu clipe, com o mesmo visual em todos.</li>
+<li><b>Foxy sorrindo em cena triste:</b> as 13 poses são todas animadas. Nas partes pesadas eu uso só neutro, pensando, mão na cabeça e braços cruzados. Se quiser, mande 2 ou 3 poses sérias/tristes e eu uso.</li>
+<li><b>Tchau no final:</b> a regra manda acenar no fim, mas a última fala é “Fomos nós que esquecemos de contar.” Recomendo terminar neutro, sem aceno. Fica sem aceno, a menos que você diga “com tchau”.</li>
+<li><b>Fundo escurecendo:</b> proponho o parkour ficar mais escuro e menos saturado de 1:36 a 2:20 (a noite do armário até a revelação) e voltar morno no jantar. Sem isso o fundo alegre briga com a história.</li>
+</ul></div></section>
+
+<section><h2>3. Música e efeitos</h2>
+<div class="tw"><table><tr><th>Trecho</th><th>Faixa</th><th>Por quê</th></tr>
+<tr><td>0:00 – 0:07,8</td><td>Pokémon Lavender Town</td><td>Intro (mistério), como a regra pede.</td></tr>
+<tr><td>0:07,8 – 1:36</td><td>Mysterious Strange Things</td><td>Entra cheia no flash. É o clima de “algo estranho está acontecendo”.</td></tr>
+<tr><td>1:36 – 2:20</td><td>Celeste Resurrections</td><td>Noite do armário, a caixa, a revelação.</td></tr>
+<tr><td>2:20 – fim</td><td>Fallen Down (Reprise)</td><td>O jantar do Tomás e o fechamento.</td></tr></table></div>
+<p class="meta">São quatro faixas porque o vídeo passa de 2 minutos e a mudança de clima é grande. Todas normalizadas em -15 LUFS, fades de 0,3–0,5 s, narração sempre por cima.</p>
+<div class="box"><ul>
+<li><b>Abertura:</b> tela branca, tremor, som XP. <b>Flash</b> em 7,82 s com a troca de música no mesmo quadro.</li>
+<li><b>Aproximações no Foxy (3):</b> 0:54–0:57 (corte seco em “o Tomás”), 2:05–2:08 (volta rápida), 2:29–2:33 (corte seco com som de dano em “Tomás, o jantar tá pronto”).</li>
+<li><b>Whip de tela inteira (2):</b> 1:36 e 2:20, junto das trocas de música.</li>
+<li><b>Soco de zoom só no Foxy:</b> “Quatro”, “Tomás” (1:48) e “A nossa nunca errou”.</li>
+<li><b>Sons:</b> clique do Minecraft nos cortes, whoosh nos deslizes, pop nos pops, ding dourado nos números, riser antes da revelação. Sem poluir.</li>
+<li><b>Parkour (trechos inéditos dos 8 min):</b> 6:24–7:24 até 0:59, 1:00–1:53 até 1:52, 4:48–5:42 até o fim. Nenhum se repete com os vídeos anteriores.</li>
+<li><b>Legenda:</b> Komika Axis, blocos de 2–3 palavras, tempos por alinhamento forçado (491 palavras, nenhuma sem tempo).</li>
+</ul></div></section>
+
+<section><h2>4. Checklist: {{NCLIPES}} clipes 16:9 pra você mandar</h2>
+<p class="sub">Sem rostos nítidos de pessoas e sem texto escrito nas imagens (eu coloco os textos). Mande clipes com a duração mínima indicada, câmera lenta ou parada, 1080p ou mais, no Drive. Quanto mais longo, melhor: eu escolho o melhor pedaço.</p>
+<ul class="lista">
+{{CLIPES}}
+</ul></section>
+
+<section><h2>5. Decupagem cena a cena</h2>
+<p class="sub">Cada cena traz a fala, o take, os efeitos e as poses do Foxy. Total: {{NPOSES}} trocas de pose, cada uma entre 1,5 e 3 s, sempre no início de frase ou bloco de legenda, sem repetir em sequência.</p>
+{{CENAS}}
+</section>
+
+<section><h2>6. Uso das poses</h2><ul class="cont">{{POSES}}</ul>
+<p class="meta">Acenando não aparece (veja a decisão do tchau). Gancho, apresentando e cintura aparecem pouco de propósito: são poses de empolgação e a história é tensa.</p></section>
+
+<section><h2>Próximo passo</h2><div class="box dest">Responda as 4 decisões da seção 2 e mande os clipes. Quando chegarem, eu monto o animatic de baixa resolução pra você aprovar e só depois faço o render final.</div></section>
+</main>

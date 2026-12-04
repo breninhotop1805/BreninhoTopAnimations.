@@ -1,0 +1,57 @@
+// QA automatico do video 1: personagem atravessando cenario/props, camera dentro de objeto ou bloqueada.
+import * as THREE from 'three';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+export async function install(ctx) {
+  const { scene, C, cam } = ctx;
+  THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
+  const charRoots = Object.values(C).map(c => c.root);
+  const inChar = o => { for (let p = o; p; p = p.parent) if (charRoots.includes(p)) return true; return false; };
+  const solid = []; scene.traverse(o => { if (o.isMesh && !inChar(o) && !o.userData.noCheck && o.geometry && o.geometry.attributes.position) { o.geometry.computeBoundsTree(); o.geometry.computeBoundingBox(); solid.push(o); } });
+  const visOK = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
+  const ray = new THREE.Raycaster(); ray.firstHitOnly = true;
+  const samp = {}; for (const [n, c] of Object.entries(C)) { const l = []; c.root.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.geometry)) { const N = o.geometry.attributes.position.count; const k = Math.max(1, Math.floor(N / 500)); for (let i = 0; i < N; i += k) l.push([o, i]); } }); samp[n] = l; }
+  const hb = new THREE.Box3(), bb = new THREE.Box3();
+  // fluidez: posicao/direcao da camera e cabeca/maos dos personagens visiveis (para medir trancos)
+  window.APP.motion = (t) => {
+    window.APP.renderAt(t, true); const sh = window.APP._shot; const d = V(0, 0, -1).applyQuaternion(cam.quaternion);
+    const o = { shot: sh.name, cam: cam.position.toArray(), dir: d.toArray(), ch: {} };
+    for (const [n, c] of Object.entries(C)) if (c.root.visible) o.ch[n] = ['bip_head', 'bip_hand_L', 'bip_hand_R'].filter(b => c.bones[b]).map(b => c.bones[b].getWorldPosition(V()).toArray());
+    return o;
+  };
+  window.APP.check = (t) => {
+    window.APP.renderAt(t, true);
+    const sh = window.APP._shot; const out = { t, shot: sh.name, probs: [] };
+    scene.updateMatrixWorld(true);
+    const live = solid.filter(visOK); const boxes = live.map(o => bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).clone());
+    for (const [n, c] of Object.entries(C)) {
+      if (!c.root.visible) continue;
+      const pts = samp[n].map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));
+      hb.setFromPoints(pts); const cand = live.filter((m, i) => boxes[i].intersectsBox(hb));
+      if (!cand.length) continue;
+      const ctr = c.bones['bip_spine'].getWorldPosition(V()); const hd = c.bones['bip_head'].getWorldPosition(V());
+      let nHit = 0, worst = 0, what = '', wp = null;
+      // centro do tronco e da cabeca -> cada vertice: se cruza superficie do cenario, esta atravessando
+      for (const p of pts) {
+        const o = p.distanceTo(ctr) < p.distanceTo(hd) ? ctr : hd;
+        const d = p.clone().sub(o); const L = d.length(); if (L < 1e-4) continue; ray.set(o, d.normalize()); ray.far = L;
+        const h = ray.intersectObjects(cand, false)[0];
+        if (h && h.distance < L - 0.015 && !(ctx.checkAllow && ctx.checkAllow(n, h.object, p))) { nHit++; const pen = L - h.distance; if (pen > worst) { worst = pen; wp = p; what = (h.object.material && h.object.material.name) || h.object.name; } }
+      }
+      // pes abaixo do chao
+      if (hb.min.y < c.root.position.y - 0.04) out.probs.push(`${n} abaixo do chao ${(c.root.position.y - hb.min.y).toFixed(2)} m`);
+      if (nHit >= 2 && worst > 0.02) out.probs.push(`${n} atravessa ${what}: ${nHit} pts, ${(worst * 100).toFixed(1)} cm @${wp.toArray().map(v => v.toFixed(2)).join(',')}`);
+    }
+    // camera dentro/encostada em objeto (corta pelo near plane)
+    for (const d of [V(1, 0, 0), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(0, 0, -1)]) {
+      ray.set(cam.position, d); ray.far = 0.06; const h = ray.intersectObjects(live, false)[0];
+      if (h) { out.probs.push(`camera encostada em ${(h.object.material && h.object.material.name) || h.object.name} (${h.distance.toFixed(3)} m)`); break; }
+    }
+    // camera bloqueada: algo entre a camera e a cabeca do personagem principal
+    const main = sh.vis.map(n => C[n]).find(c => c.root.visible);
+    if (main) { const tg = main.bones['bip_head'].getWorldPosition(V()); const d = tg.clone().sub(cam.position); const L = d.length();
+      ray.set(cam.position, d.normalize()); ray.far = L - 0.35; const h = ray.intersectObjects(live, false)[0];
+      if (h && !h.object.userData.see && !(ctx.checkAllow && ctx.checkAllow(null, h.object, tg)) && !(h.object.material && (h.object.material.transparent && h.object.material.opacity < 0.7 || /glass|vidro|puerta_de_seguridad/i.test(h.object.material.name)))) out.probs.push(`camera bloqueada por ${(h.object.material && h.object.material.name) || h.object.name} a ${h.distance.toFixed(2)} m`); }
+    return out;
+  };
+}

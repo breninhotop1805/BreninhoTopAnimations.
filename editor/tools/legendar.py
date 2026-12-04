@@ -10,6 +10,9 @@ T1 = float(sys.argv[5]) if len(sys.argv) > 5 else 1e9
 Y = 1470            # centro vertical da legenda (terco inferior)
 SIZE = 84
 LEAD = 2/60         # entra 2 quadros antes do inicio da palavra (percepcao de sincronia)
+import os
+DE_BAIXO = os.environ.get("DE_BAIXO") == "1"   # FNaF 3D: palavra nasce um pouco abaixo da base e sobe com mola
+if DE_BAIXO: Y = 1395   # FNaF 3D: um pouco mais alto
 
 words = [w for w in json.load(open(WORDS)) if w["s"] is not None]
 def clean(w):
@@ -53,12 +56,13 @@ def pop(u, k=700.0, c=26.0):
 def draw(f, c, t):
     if c["t"] not in SPR: SPR[c["t"]] = sprite(c["t"])
     spr = SPR[c["t"]]; u = t - c["s"]
-    p = pop(u); s = 0.62 + 0.38*p
+    p = pop(u, 2600.0, 60.0) if DE_BAIXO else pop(u); s = 0.62 + 0.38*p   # FNaF 3D: mola rapida
     a = 1.0   # sem fade: a palavra ja nasce opaca
-    blur = max(0.0, 7.0*(1 - u/0.09))
+    blur = 0.0 if DE_BAIXO else max(0.0, 7.0*(1 - u/0.09))   # FNaF 3D: sem desfoque
     hh, ww = spr.shape[:2]
-    M = cv2.getRotationMatrix2D((ww/2, hh/2), 0, s); M[0, 2] += W/2 - ww/2; M[1, 2] += Y - hh/2 - 14*(1 - p)
-    x0, y0 = max(0, int(W/2 - ww*s/2) - 2), max(0, int(Y - hh*s/2) - 20); x1, y1 = min(W, int(W/2 + ww*s/2) + 2), min(H, int(Y + hh*s/2) + 4)
+    dy = 30*(1 - p) if DE_BAIXO else -14*(1 - p)
+    M = cv2.getRotationMatrix2D((ww/2, hh/2), 0, s); M[0, 2] += W/2 - ww/2; M[1, 2] += Y - hh/2 + dy
+    x0, y0 = max(0, int(W/2 - ww*s/2) - 2), max(0, int(Y - hh*s/2) - 20); x1, y1 = min(W, int(W/2 + ww*s/2) + 2), min(H, int(Y + hh*s/2) + 4 + (40 if DE_BAIXO else 0))
     M[0, 2] -= x0; M[1, 2] -= y0
     r = cv2.warpAffine(spr, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)
     if blur > 0.3: r = cv2.GaussianBlur(r, (0, 0), blur)

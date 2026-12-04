@@ -1,0 +1,237 @@
+// Atuacao procedural: pose base (braços abaixados), respiracao, olhar, mandibula, caminhada por pegadas com IK.
+import * as THREE from 'three';
+import { clamp, mix, smooth, rampLin, noise1, e_io } from './core.js';
+import { qAxis, qFrame } from './rig.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
+const smoother = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
+const nm = (c, base) => c.has(base) ? base : base.replace('upperarm', 'upperArm').replace('lowerarm', 'lowerArm');
+
+// ---------- caminhada planejada por pegadas ----------
+// path: {p0: Vector3, p1: Vector3} (linha reta no chao), t0/t1: inicio/fim do deslocamento, step: tamanho do passo
+export function planWalk(c, { p0, p1, t0, t1, step = 0.6, ramp = 0.3, lift = 0.11, run = false }) {
+  const D = p0.distanceTo(p1); const N = Math.max(2, Math.round(D / step)); const d = D / N;
+  const dir = p1.clone().sub(p0).normalize(); const side = V().crossVectors(Y, dir).normalize();   // +side = esquerda do personagem
+  const T = t1 - t0; const sAt = t => D * rampLin(t - t0, T, ramp);
+  const tAt = s => { if (s <= 0) return t0; if (s >= D) return t1; let a = t0, b = t1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (sAt(m) < s) a = m; else b = m; } return (a + b) / 2; };
+  const wL = Math.abs(c.cp('bip_foot_L').x), wR = Math.abs(c.cp('bip_foot_R').x);
+  const sgnL = Math.sign(c.cp('bip_foot_L').x) || 1;
+  const steps = []; const pos = { L: 0, R: 0 };
+  const first = 'L';
+  for (let k = 1; k <= N + 1; k++) {
+    const f = (k % 2 === 1) ? first : (first === 'L' ? 'R' : 'L');
+    const sTo = Math.min(k, N) * d; const sFrom = pos[f];
+    let tl = tAt(Math.max(0, (k - (run ? 1.55 : 1.25)) * d)), tg = tAt(Math.min(D, (k - (run ? 0.25 : 0.45)) * d));
+    if (k === 1) tl = t0 + 0.02;
+    if (k === N + 1) { tl = tAt((N - 0.3) * d); tg = Math.max(t1 - 0.02, tl + 0.35); }
+    if (tg - tl < (run ? 0.2 : 0.3)) tl = tg - (run ? 0.2 : 0.3);
+    steps.push({ f, sFrom, sTo, tl, tg }); pos[f] = sTo;
+  }
+  return { c, p0, p1, D, d, dir, side, wL, wR, sgnL, sAt, steps, t0, t1, lift, run, yaw: Math.atan2(dir.x, dir.z) };
+}
+function footS(W, f, t) {        // posicao ao longo do caminho + altura + fase do pe f no tempo t
+  let s = 0, h = 0, pitch = 0, air = false;
+  for (const st of W.steps) {
+    if (st.f !== f) continue;
+    if (t < st.tl) { s = st.sFrom; break; }
+    if (t <= st.tg) { const u = (t - st.tl) / (st.tg - st.tl); s = mix(st.sFrom, st.sTo, smoother(u)); h = W.lift * Math.sin(Math.PI * Math.min(1, u * 1.08)) ** 2 * Math.min(1, (st.sTo - st.sFrom) / W.d + 0.25);
+      pitch = 0.2 * Math.sin(Math.PI * clamp(u / 0.5)) ** 2 * (u < 0.5 ? 1 : 0) - 0.14 * Math.sin(Math.PI * clamp((u - 0.5) / 0.5)) ** 2 * (u > 0.5 ? 1 : 0); air = true; break; }   // sin^2: comeca/termina com velocidade zero
+    s = st.sTo;
+  }
+  return { s, h, pitch, air };
+}
+
+// altura que a pelvis precisa abaixar no tempo tt (analitico, pelas pegadas) e versao filtrada no tempo (sem trancos)
+function needAt(c, W, tt) {
+  const base = W.p0.clone().addScaledVector(W.dir, W.sAt(clamp(tt, W.t0, W.t1)));
+  const needs = [0.012 * c.height];
+  for (const f of ['L', 'R']) {
+    const fs = footS(W, f, tt); const lat = (f === 'L' ? W.wL : W.wR) * (f === 'L' ? W.sgnL : -W.sgnL);
+    const g = W.p0.clone().addScaledVector(W.dir, fs.s).addScaledVector(W.side, lat).sub(base);
+    const fwd = g.dot(W.dir), sd = g.dot(W.side);
+    const hip = c.cp('bip_hip_' + f); const ty = c.cp('bip_foot_' + f).y + fs.h + 0.05 * c.height * Math.abs(Math.sin(fs.pitch)) + FOOT_CLEAR;
+    const tx = -sd * Math.sign(W.sgnL) * 0 + (c.cp('bip_foot_' + f).x), tz = fwd;     // lateral fixa (pegada), frente = avanço
+    const dx = Math.hypot(tx - hip.x, tz - hip.z); const L = 0.985 * c.legLen;
+    needs.push(hip.y - ty - Math.sqrt(Math.max(0, L * L - dx * dx)));
+  }
+  return Math.max(...needs);
+}
+const FOOT_CLEAR = 0.009;      // sola um pouco acima do chao (evita afundar)
+function dropAt(c, W, t) {
+  let acc = 0, wsum = 0;
+  for (let i = -6; i <= 6; i++) { const w = Math.exp(-0.5 * (i / 3) ** 2); acc += w * needAt(c, W, t + i * 0.02); wsum += w; }
+  return acc / wsum;
+}
+
+// ---------- pose completa de um quadro ----------
+// st: { walk, pos, yaw, look (Vector3 mundo), lookW, jaw, breathe, armsOut, lean, extra(c) }
+export function pose(c, t, st = {}) {
+  c.reset();
+  const W = st.walk; let walking = false, sw = 0, swingL = 0, swingR = 0, pelvisYaw = 0, sway = 0;
+  // posicao/rumo da raiz
+  let base, yaw;
+  if (W) {
+    const s = W.sAt(clamp(t, W.t0, W.t1)); base = W.p0.clone().addScaledVector(W.dir, s); yaw = W.yaw;
+    walking = t > W.t0 && t < W.t1 + 0.4;
+  } else { base = st.pos.clone(); yaw = st.yaw || 0; }
+  if (st.yaw !== undefined && W) yaw = st.yaw;
+  c.root.position.copy(base); c.root.rotation.set(0, yaw, 0);
+  // pes (mundo -> espaco do personagem)
+  const feet = {};
+  for (const f of ['L', 'R']) {
+    if (W) {
+      const fs = footS(W, f, t); const lat = (f === 'L' ? W.wL : W.wR) * (f === 'L' ? W.sgnL : -W.sgnL);
+      const g = W.p0.clone().addScaledVector(W.dir, fs.s).addScaledVector(W.side, lat * Math.sign(1));
+      const hc = fs.h + 0.05 * c.height * Math.abs(Math.sin(fs.pitch));   // gira no calcanhar/ponta, nao no tornozelo
+      feet[f] = { g, h: hc, pitch: fs.pitch, air: fs.air, s: fs.s };
+    }
+  }
+  if (W) {
+    const sp = W.sAt(clamp(t, W.t0, W.t1));
+    swingL = (feet.L.s - sp) / W.d; swingR = (feet.R.s - sp) / W.d;          // ~[-1,1]: pe a frente (+) / atras (-)
+    const amp = smoother((t - W.t0) / 0.5) * smoother((W.t1 + 0.25 - t) / 0.5);   // entra/sai sem tranco
+    sw = amp; pelvisYaw = 0.07 * (swingR - swingL) / 2 * amp;
+    { let acc = 0, ws = 0; for (let i = -6; i <= 6; i++) { const w = Math.exp(-0.5 * (i / 3) ** 2), tt = t + i * 0.025; acc += w * clamp((footS(W, 'R', tt).h - footS(W, 'L', tt).h) / W.lift, -1, 1); ws += w; } sway = acc / ws; }   // peso vai pro pe apoiado (filtrado)
+  }
+  // respiracao / vida
+  const br = Math.sin(t * 2 * Math.PI / 3.4) * (st.breathe ?? 1);
+  const n1 = noise1(t * 0.7, c.name.length), n2 = noise1(t * 0.5, c.name.length + 3);
+  // pelvis e coluna
+  c.add('bip_pelvis', qAxis(Y, pelvisYaw).multiply(qAxis(Z, 0.015 * n2)));
+  const lean = (st.lean ?? 0) + (W && W.run ? 0.26 : 0.06) * sw;
+  c.add('bip_spine', qAxis(X, lean + 0.012 * br).multiply(qAxis(Y, -pelvisYaw * 1.6 + 0.02 * n1)));
+  // bracos: pose A + balanço oposto as pernas + cotovelo
+  for (const s of ['L', 'R']) {
+    const ua = nm(c, 'bip_upperarm_' + s), la = nm(c, 'bip_lowerarm_' + s), ha = 'bip_hand_' + s;
+    if (!c.has(ua)) continue;
+    if (!c.has(la)) { c.add(ua, qAxis(X, -((s === 'L' ? swingR : swingL) * 0.3 * sw))); continue; }   // braco inteirico (ex.: gancho do Phantom Foxy)
+    const d0 = c.dirBind(ua, la); const sideX = Math.sign(d0.x);
+    const out = st.armsOut ?? 0.3;
+    const swing = (s === 'L' ? swingR : swingL) * (W && W.run ? 0.75 : 0.34) * sw + 0.03 * br;      // braço oposto a perna
+    let dir = V(sideX * out, -1, 0.05).normalize().applyQuaternion(qAxis(X, -swing));
+    c.aim(ua, d0, Z, dir, Z.clone().applyQuaternion(qAxis(X, -swing)));
+    if (c.has(la) && c.has(ha)) {
+      const e0 = c.dirBind(la, ha); const bend = (W && W.run ? 0.22 + 1.05 * sw : 0.22) + Math.max(0, swing) * 0.9 + 0.05 * br;
+      const ax = V().crossVectors(e0, Z).normalize();
+      c.add(la, qAxis(ax, bend));
+    }
+  }
+  // ---- vida expressiva (st.expr: 0 desliga, 1 padrao, >1 mais intenso) ----
+  const ex = st.expr ?? 1;
+  if (ex > 0) {
+    const sd = c.name.length * 1.7, n3 = noise1(t * 0.9, sd + 11), n4 = noise1(t * 1.3, sd + 17), n5 = noise1(t * 0.6, sd + 23);
+    c.add('bip_spine', qAxis(Y, 0.07 * ex * n3).multiply(qAxis(Z, 0.035 * ex * n5)));          // tronco gira/inclina
+    if (c.has('bip_spine_mid')) c.add('bip_spine_mid', qAxis(X, 0.03 * ex * n4));
+    if (!walking) for (const s2 of ['L', 'R']) {                                                 // bracos vivos parados
+      const ua = nm(c, 'bip_upperarm_' + s2), la = nm(c, 'bip_lowerarm_' + s2); if (!c.has(ua)) continue;
+      const nn = noise1(t * 0.8, sd + (s2 === 'L' ? 31 : 37)), mm = noise1(t * 1.1, sd + (s2 === 'L' ? 41 : 43));
+      c.add(ua, qAxis(X, -0.16 * ex * nn).multiply(qAxis(Z, (s2 === 'L' ? 1 : -1) * 0.05 * ex * (0.5 + 0.5 * br))));
+      if (c.has(la) && c.has('bip_hand_' + s2)) { const e0 = c.dirBind(la, 'bip_hand_' + s2); const ax = V().crossVectors(e0, Z).normalize(); if (ax.lengthSq() > 0.1) c.add(la, qAxis(ax, 0.22 * ex * (0.5 + 0.5 * mm))); }
+    }
+  }
+  if (st.arms) st.arms(c, t);
+  // pernas (IK)
+  c.root.updateMatrixWorld(true);
+  const hasLegs = c.has('bip_foot_L') && c.has('bip_foot_R');
+  if (W && hasLegs) {
+    // altura da pelvis: abaixa o necessario para os pes alcançarem o chao (+ flexao base)
+    const needs = [0.012 * c.height];
+    const tmp = {};
+    for (const f of ['L', 'R']) {
+      const hip = c.cur('bip_hip_' + f); const ankH = c.cp('bip_foot_' + f).y;
+      const tg = c.root.worldToLocal(feet[f].g.clone()).add(V(0, ankH + feet[f].h, 0));
+      tmp[f] = tg; const dx = Math.hypot(tg.x - hip.x, tg.z - hip.z); const L = 0.985 * c.legLen;
+      const need = hip.y - tg.y - Math.sqrt(Math.max(0, L * L - dx * dx));
+      needs.push(need);                                                         // need ja inclui a altura do pe (continuo)
+    }
+    const drop = dropAt(c, W, t);   // filtrado no tempo: quadril sobe/desce liso
+    c.root.position.y = base.y - drop; c.root.position.addScaledVector(W.side, 0.025 * sway * sw);
+    c.root.updateMatrixWorld(true);
+    for (const f of ['L', 'R']) {
+      const ankH = c.cp('bip_foot_' + f).y;
+      const tg = c.root.worldToLocal(feet[f].g.clone()).add(V(0, ankH + feet[f].h + FOOT_CLEAR, 0));
+      legIK(c, f, tg, feet[f].pitch);
+    }
+  } else if (hasLegs) {
+    const drop = 0.012 * c.height + 0.004 * c.height * (0.5 + 0.5 * br) + (st.crouch ?? 0);
+    c.root.position.y = base.y - drop; c.root.updateMatrixWorld(true);
+    for (const f of ['L', 'R']) { const g = c.cp('bip_foot_' + f); g.y += drop; legIK(c, f, g, 0); }
+  }
+  else { c.root.position.y = base.y; c.root.updateMatrixWorld(true); }
+  // cabeça: olhar + vida
+  if (st.look) lookAt(c, st.look, st.lookW ?? 1, t);
+  else { c.add('bip_neck', qAxis(Y, 0.04 * n1)); c.add('bip_head', qAxis(X, 0.02 * n2)); }
+  if (st.headTilt) c.add('bip_head', qAxis(Z, st.headTilt));
+  if (ex > 0 && st.twitch !== false) { const tw = twitchAt(c.name, t); c.add('bip_head', qAxis(Z, 0.14 * ex * tw.r).multiply(qAxis(Y, 0.12 * ex * tw.y)).multiply(qAxis(X, 0.05 * ex * tw.p))); }
+  if (ex > 0) c.add('bip_head', qAxis(Z, 0.05 * ex * noise1(t * 0.7, c.name.length + 51)));
+  // mandibula
+  const jaw = st.jaw ?? 0; if (jaw) { c.add('bip_jaw', qAxis(X, jaw)); if (c.has('bip_endojaw')) c.add('bip_endojaw', qAxis(X, jaw * 0.8)); if (c.has('bip_jawendo')) c.add('bip_jawendo', qAxis(X, jaw * 0.8)); if (c.has('bip_lowerEndoJaw')) c.add('bip_lowerEndoJaw', qAxis(X, jaw * 0.8)); }
+  face(c, t, st);
+  if (st.extra) st.extra(c, t);
+  c.root.updateMatrixWorld(true);
+}
+
+export function legIK(c, f, T, pitch = 0) {
+  const h = 'bip_hip_' + f, k = 'bip_knee_' + f, a = 'bip_foot_' + f;
+  const Hb = c.cp(h), Kb = c.cp(k), Ab = c.cp(a); const l1 = Hb.distanceTo(Kb), l2 = Kb.distanceTo(Ab);
+  const H = c.cur(h); const D = T.clone().sub(H); let dist = D.length(); dist = clamp(dist, Math.abs(l1 - l2) + 1e-3, (l1 + l2) * 0.999);
+  const Dn = D.normalize(); const ca = clamp((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist), -1, 1); const ang = Math.acos(ca);
+  const pole = V(0, 0, 1).addScaledVector(V(Math.sign(Hb.x), 0, 0), 0.08).normalize();
+  const pp = pole.clone().addScaledVector(Dn, -pole.dot(Dn)).normalize();
+  const K = H.clone().addScaledVector(Dn, l1 * Math.cos(ang)).addScaledVector(pp, l1 * Math.sin(ang));
+  const Tn = H.clone().addScaledVector(Dn, dist);
+  const td0 = Kb.clone().sub(Hb).normalize(), sd0 = Ab.clone().sub(Kb).normalize();
+  const td = K.clone().sub(H).normalize(), sd = Tn.clone().sub(K).normalize();
+  c.orient(h, qFrame(td0, Z, td, pp));
+  c.orient(k, qFrame(sd0, Z, sd, pp));
+  c.orient(a, qAxis(X, -pitch));
+}
+
+export function lookAt(c, target, w = 1, t = 0) {
+  c.root.updateMatrixWorld(true);
+  const hp = c.cur('bip_head'); const tl = c.root.worldToLocal(target.clone()); const d = tl.sub(hp);
+  const yaw = clamp(Math.atan2(d.x, d.z), -1.2, 1.2) * w, pitch = clamp(Math.atan2(-d.y, Math.hypot(d.x, d.z)), -0.6, 0.6) * w;
+  c.add('bip_neck', qAxis(Y, yaw * 0.4).multiply(qAxis(X, pitch * 0.35)));
+  // cabeca: compensa o que o pescoco ja girou (rotacoes no referencial do pai)
+  c.add('bip_head', qAxis(Y, yaw * 0.6).multiply(qAxis(X, pitch * 0.65)));
+}
+export { smoother };
+
+// ---------- rosto vivo: piscar, palpebra por emocao, sobrancelhas, olhos (microssacadas), orelhas ----------
+// st.lid (0 aberto normal .. 1 fechado; negativo = arregalado), st.brow (-1 franze/raiva .. +1 sobe/susto), st.blinks (false desliga),
+// st.eyeLook (Vector3 mundo pra onde os olhos olham), st.ears (0..1 orelhas pra tras = ameaca)
+export function blinkAt(name, t) {
+  const seed = name.length * 7.31; let k = 0, tb = 0.6 + (hash01(seed) * 1.5);
+  while (tb < t - 0.3 && k < 200) { k++; tb += 2.3 + hash01(seed + k * 3.7) * 2.6; }
+  const u = t - tb; if (u < 0 || u > 0.22) return 0;
+  return u < 0.07 ? smoother(u / 0.07) : 1 - smoother((u - 0.07) / 0.15);
+}
+export function twitchAt(name, t) {
+  const seed = name.length * 3.17 + 5; let k = 0, tb = 0.4 + hash01(seed) * 1.2;
+  while (tb + 1.0 < t && k < 300) { k++; tb += 1.4 + hash01(seed + k * 2.3) * 1.2; }
+  const u = t - tb; if (u < 0 || u > 1.0) return { r: 0, y: 0, p: 0 };
+  const a = u < 0.3 ? smoother(u / 0.3) : 1 - smoother((u - 0.55) / 0.45);   // olhada suave (sem estalo)
+  const h = k * 1.91 + seed; return { r: a * (hash01(h) * 2 - 1), y: a * (hash01(h + 1) * 2 - 1), p: a * (hash01(h + 2) * 2 - 1) };
+}
+function hash01(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+export function face(c, t, st = {}) {
+  const F = c.face || { lids: [], brows: [], eyes: [] };
+  const bl = st.blinks === false ? 0 : blinkAt(c.name, t);
+  const lid = clamp((st.lid ?? 0) + (1 - (st.lid ?? 0)) * bl, -0.35, 1);
+  for (const [n, sgn] of F.lids) if (c.has(n)) c.add(n, qAxis(X, lid * (F.lidAng || 0.9) * sgn));
+  // sobrancelhas: sobe/desce e inclina (raiva = pontas internas pra baixo)
+  const brow = st.brow ?? 0; const h = c.height;
+  F.brows.forEach((n, i) => { if (!c.has(n)) return; const side = c.cp(n).x >= 0 ? 1 : -1;
+    c.offset(n, V(0, 0.012 * h * brow + 0.002 * h * noise1(t * 0.6, i + 5), 0));
+    if (brow < 0) c.add(n, qAxis(Z, -0.28 * brow * side)); });
+  // olhos: microssacadas + direcao
+  const sac = V(0.06 * stepNoise(t, c.name.length), 0.04 * stepNoise(t + 9.1, c.name.length + 1), 0);
+  for (const n of F.eyes) if (c.has(n)) c.add(n, qAxis(Y, sac.x).multiply(qAxis(X, sac.y)));
+  // orelhas (Foxys, Freddy, Bonnie, Yenndo): tremidinha viva + pra tras na ameaca
+  for (const s of ['L', 'R']) { const n = c.has('bip_ear_' + s) ? 'bip_ear_' + s : (c.has('bip_ear_0_' + s) ? 'bip_ear_0_' + s : null); if (!n) continue;
+    const tw = 0.05 * noise1(t * 1.3, s === 'L' ? 3 : 4) + 0.25 * (st.ears ?? 0); c.add(n, qAxis(X, -tw)); }
+}
+function stepNoise(t, seed) {      // olhar que "pula" (sacada) e fica: degraus suaves de 0,05 s a cada ~0,6-1,4 s
+  const k = Math.floor(t / 0.9), u = t / 0.9 - k; const a = hash01(seed + k) * 2 - 1, b = hash01(seed + k + 1) * 2 - 1;
+  return mix(a, b, smoother(clamp((u - 0.94) / 0.06)));
+}

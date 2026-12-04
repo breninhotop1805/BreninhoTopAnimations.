@@ -1,0 +1,11 @@
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const root = path.dirname(new URL(import.meta.url).pathname);
+const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : p.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); r.end(d); }); });
+await new Promise(r => srv.listen(0, r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const pg = await b.newPage({ viewport: { width: 216, height: 384 } });
+await pg.goto(`http://localhost:${srv.address().port}/teste10.html?w=216&h=384`);
+await pg.waitForFunction(() => window.APP && (window.APP.ready || window.APP.error), null, { timeout: 900000 });
+for (const t of process.argv.slice(2).map(Number)) console.log(t, JSON.stringify(await pg.evaluate(t => { window.APP.renderAt(t, true); return globalThis.__dbg; }, t)));
+await b.close(); srv.close(); process.exit(0);
