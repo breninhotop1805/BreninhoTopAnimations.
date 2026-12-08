@@ -171,10 +171,11 @@ export function pose(c, t, st = {}) {
   const applyJaw = j => { for (const k of JB) { const q = qAxis(X, k === 'bip_jaw' ? j : j * 0.8); c.R[k] = R0[k] ? q.multiply(R0[k]) : q; c.apply(k); } c.root.updateMatrixWorld(true); };
   if (jaw) applyJaw(jaw);
   // REGRA RIGIDA: a boca nunca atravessa o corpo (fecha a boca / levanta a cabeca o quanto precisar)
-  if (st.guard !== false && c.has('bip_jaw')) c.jawUsed = guardJaw(c, jaw, applyJaw, a => { c.add('bip_head', qAxis(X, -a)); c.root.updateMatrixWorld(true); });
   face(c, t, st);
   if (st.extra) st.extra(c, t);
   c.root.updateMatrixWorld(true);
+  // REGRA RIGIDA (por ultimo, depois de tudo que mexe na cabeca): a boca nunca atravessa o corpo
+  if (st.guard !== false && c.has('bip_jaw')) c.jawUsed = guardJaw(c, jaw, applyJaw, a => { c.add('bip_head', qAxis(X, -a)); c.root.updateMatrixWorld(true); });
 }
 
 export function legIK(c, f, T, pitch = 0) {

@@ -1,7 +1,7 @@
 // QA automatico do video 1: personagem atravessando cenario/props, camera dentro de objeto ou bloqueada.
 import * as THREE from 'three';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
-import { jawClearance } from '../selfhit.js';
+import { jawOcc } from '../selfhit.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export async function install(ctx) {
   const { scene, C, cam } = ctx;
@@ -11,7 +11,7 @@ export async function install(ctx) {
   const solid = []; scene.traverse(o => { if (o.isMesh && !inChar(o) && !o.userData.noCheck && o.geometry && o.geometry.attributes.position) { o.geometry.computeBoundsTree(); o.geometry.computeBoundingBox(); solid.push(o); } });
   const visOK = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
   const ray = new THREE.Raycaster(); ray.firstHitOnly = true;
-  const samp = {}; for (const [n, c] of Object.entries(C)) { const l = []; c.root.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.geometry)) { const N = o.geometry.attributes.position.count; const k = Math.max(1, Math.floor(N / 500)); for (let i = 0; i < N; i += k) l.push([o, i]); } }); samp[n] = l; }
+  const samp = {}; for (const [n, c] of Object.entries(C)) { const l = []; c.root.traverse(o => { if (!o.userData.guardProxy && (o.isSkinnedMesh || (o.isMesh && o.geometry))) { const N = o.geometry.attributes.position.count; const k = Math.max(1, Math.floor(N / 500)); for (let i = 0; i < N; i += k) l.push([o, i]); } }); samp[n] = l; }
   const hb = new THREE.Box3(), bb = new THREE.Box3();
   // fluidez: posicao/direcao da camera e cabeca/maos dos personagens visiveis (para medir trancos)
   window.APP.motion = (t) => {
@@ -30,7 +30,7 @@ export async function install(ctx) {
       const pts = samp[n].map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));
       hb.setFromPoints(pts); const cand = live.filter((m, i) => boxes[i].intersectsBox(hb));
       // REGRA RIGIDA: boca nunca atravessa o proprio corpo
-      if (c.has('bip_jaw')) { const jc = jawClearance(c); if (jc < 0.01) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (folga ${(jc * 100).toFixed(1)} cm)`); }
+      if (c.has('bip_jaw')) { const jo = jawOcc(c); if (jo > 2) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (${jo} px)`); }
       if (!cand.length) continue;
       const ctr = c.bones['bip_spine'].getWorldPosition(V()); const hd = c.bones['bip_head'].getWorldPosition(V());
       let nHit = 0, worst = 0, what = '', wp = null;

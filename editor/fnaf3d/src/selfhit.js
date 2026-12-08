@@ -1,107 +1,110 @@
-// REGRA RIGIDA: a boca (mandibula) nunca pode atravessar o proprio corpo.
-// jawHit(c) mede quantos vertices da mandibula estao "dentro" do tronco/pescoco (atras da superficie,
-// pela normal do vertice do corpo mais proximo), descontando o que ja estava assim na pose de repouso.
+// REGRA RIGIDA: a boca (mandibula) nunca pode entrar no proprio corpo (peito, gola, pescoco, tronco).
+// Teste VISUAL exato: renderiza mapas de profundidade pequenos (ortograficos) da parte externa da mandibula e
+// do corpo, de 5 angulos (frente, 3/4, lados, de cima-frente). Se em algum pixel o corpo fica NA FRENTE da
+// mandibula (ela entrou/afundou atras da superficie do corpo), e falha. So se desconta o que ja existe na pose
+// de repouso do modelo original (calibracao). Funciona com malha com pele e com pecas rigidas.
 import * as THREE from 'three';
-const V = () => new THREE.Vector3();
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const JAW = /^bip_(jaw|endojaw|jawendo|lowerEndoJaw)$/;
-const BODY = /^bip_(spine|chest|neck|pelvis|clavicle)/;
-function setup(c) {
-  if (c._sh) return c._sh;
-  const key = new Map(Object.entries(c.bones).map(([k, b]) => [b, k]));
-  const jaw = [], body = [];
-  c.root.updateMatrixWorld(true);
-  c.root.traverse(o => {
-    if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || o.visible === false) return;
-    const P = o.geometry.attributes.position, N = o.geometry.attributes.normal; if (!N) return;
-    if (o.isSkinnedMesh) {
-      const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
-      for (let i = 0; i < P.count; i++) {
-        let bi = 0, bw = -1; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; bi = si.getComponent(i, j); } }
-        const bone = o.skeleton.bones[bi]; const k = key.get(bone) || ''; const e = { o, i, bone, bi };
-        if (JAW.test(k)) jaw.push(e); else if (BODY.test(k)) body.push(e);
-      }
-    } else {
-      let k = ''; for (let p = o.parent; p; p = p.parent) if (key.has(p)) { k = key.get(p); break; }
-      const tgt = JAW.test(k) ? jaw : BODY.test(k) ? body : null; if (!tgt) return;
-      for (let i = 0; i < P.count; i++) tgt.push({ o, i, bone: null });
-    }
-  });
-  const thin = (l, n) => { const s = Math.max(1, Math.floor(l.length / n)); return l.filter((_, i) => i % s === 0); };
-  c._sh = { jaw: thin(jaw, 400), body: thin(body, 2500), base: null };
-  return c._sh;
-}
-const m4 = new THREE.Matrix4(), m3 = new THREE.Matrix3();
-function nrm(e) {
-  const n = V().fromBufferAttribute(e.o.geometry.attributes.normal, e.i);
-  if (e.bone) { m4.multiplyMatrices(e.bone.matrixWorld, e.o.skeleton.boneInverses[e.bi]); m3.getNormalMatrix(m4); }
-  else m3.getNormalMatrix(e.o.matrixWorld);
-  return n.applyMatrix3(m3).normalize();
-}
-const pos = e => (e.o.isSkinnedMesh ? e.o.getVertexPosition(e.i, V()) : V().fromBufferAttribute(e.o.geometry.attributes.position, e.i)).applyMatrix4(e.o.matrixWorld);
-function inside(S, depth) {
-  const bp = S.body.map(pos), bn = S.body.map(nrm); const out = new Set();
-  S.jaw.forEach((e, j) => { const p = pos(e); let bd = 1e9, bk = -1;
-    for (let k = 0; k < bp.length; k++) { const d = p.distanceToSquared(bp[k]); if (d < bd) { bd = d; bk = k; } }
-    if (bk >= 0 && Math.sqrt(bd) < 0.12 && p.clone().sub(bp[bk]).dot(bn[bk]) < -depth) out.add(j); });
-  return out;
-}
-// jawHit(c, reposeClosed): c ja posado. reposeClosed() deve posar IGUAL mas com jaw=0 (base).
-// Retorna { n } = vertices da boca que entraram no corpo por causa da abertura da boca.
-export function jawHit(c, reposeClosed, depth = 0.015) {
-  const S = setup(c); if (!S.jaw.length || !S.body.length) return { n: 0, ok: true };
-  c.root.updateMatrixWorld(true); const now = inside(S, depth);
-  if (!now.size) return { n: 0, ok: true };
-  const snap = Object.fromEntries(Object.entries(c.bones).map(([k, b]) => [k, b.quaternion.clone()]));
-  reposeClosed(); c.root.updateMatrixWorld(true); const base = inside(S, depth * 0.5);
-  for (const [k, q] of Object.entries(snap)) c.bones[k].quaternion.copy(q); c.root.updateMatrixWorld(true);
-  let n = 0; for (const j of now) if (!base.has(j)) n++;
-  return { n, ok: n < 3 };
-}
+const BODY = /^bip_(spine|chest|pelvis|clavicle|collar)/;   // tronco/gola (o pescoco fica DENTRO da boca aberta: nao conta)
+const LAYER = 5, RES = 112, TOL_PX = 2;
+let R = null; export function setGuardRenderer(r) { R = r; }
 
-// ---------- GUARDA (usada dentro de pose): a ponta da boca nunca entra no peito ----------
-// Pontas = vertices da mandibula mais distantes do pivo. Corpo = vertices do tronco (sem pescoco) perto da boca.
-const BODY_G = /^bip_(spine|chest|pelvis|clavicle)/;
-function gsetup(c) {
-  if (c._g !== undefined) return c._g;
-  const S = setup(c); const jb = c.bones['bip_jaw'];
-  if (!jb || !S.jaw.length) return (c._g = null);
-  c.root.updateMatrixWorld(true);
-  const piv = jb.getWorldPosition(V());
-  const tips = S.jaw.map(e => ({ e, d: pos(e).distanceTo(piv) })).sort((a, b) => b.d - a.d).slice(0, 16).map(x => x.e);
-  const tc = tips.map(pos).reduce((a, p) => a.add(p), V()).multiplyScalar(1 / tips.length);
-  // corpo: todos os vertices do tronco (nao amostrados) a ate 0.9 m da ponta na pose de repouso
-  const key = new Map(Object.entries(c.bones).map(([k, b]) => [b, k])); const body = [];
-  c.root.traverse(o => {
-    if (!o.isMesh || !o.geometry || !o.geometry.attributes.normal || o.visible === false) return;
-    const P = o.geometry.attributes.position;
-    if (o.isSkinnedMesh) { const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
-      for (let i = 0; i < P.count; i++) { let bi = 0, bw = -1; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; bi = si.getComponent(i, j); } }
-        const bone = o.skeleton.bones[bi]; if (!BODY_G.test(key.get(bone) || '')) continue; const e = { o, i, bone, bi }; if (pos(e).distanceTo(tc) < 0.9) body.push(e); } }
-    else { let k = ''; for (let p = o.parent; p; p = p.parent) if (key.has(p)) { k = key.get(p); break; } if (!BODY_G.test(k)) return;
-      for (let i = 0; i < P.count; i++) { const e = { o, i, bone: null }; if (pos(e).distanceTo(tc) < 0.9) body.push(e); } }
-  });
-  const step = Math.max(1, Math.floor(body.length / 3000));
-  return (c._g = body.length ? { tips, body: body.filter((_, i) => i % step === 0) } : null);
+function domBone(o, i, key) {
+  if (!o.isSkinnedMesh) { for (let p = o.parent; p; p = p.parent) if (key.has(p)) return key.get(p); return ''; }
+  const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight; let bi = 0, bw = -1;
+  for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; bi = si.getComponent(i, j); } }
+  return key.get(o.skeleton.bones[bi]) || '';
 }
-// menor "folga" (m) entre as pontas da boca e a superficie do tronco; negativo = dentro do corpo
-export function jawClearance(c) {
-  const G = gsetup(c); if (!G) return 1;
-  c.root.updateMatrixWorld(true);
-  const bp = G.body.map(pos); let worst = 1;
-  for (const e of G.tips) { const p = pos(e); let bd = 1e9, bk = -1;
-    for (let k = 0; k < bp.length; k++) { const d = p.distanceToSquared(bp[k]); if (d < bd) { bd = d; bk = k; } }
-    if (bk < 0) continue; const dist = Math.sqrt(bd); const sgn = p.clone().sub(bp[bk]).dot(nrm(G.body[bk])) < 0 ? -1 : 1;
-    worst = Math.min(worst, sgn * dist); }
-  return worst;
+const vpos = (o, i, out) => (o.isSkinnedMesh ? o.getVertexPosition(i, out) : out.fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld);
+const depthMat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+
+function proxy(o, idx) {
+  const g = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(o.geometry.attributes)) g.setAttribute(k, a); g.setIndex(idx);
+  const m = o.isSkinnedMesh ? new THREE.SkinnedMesh(g, depthMat) : new THREE.Mesh(g, depthMat);
+  if (o.isSkinnedMesh) { m.bind(o.skeleton, o.bindMatrix); m.bindMode = o.bindMode; }
+  m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale);
+  m.layers.set(LAYER); m.frustumCulled = false; m.userData.noCheck = true; m.userData.guardProxy = true; o.parent.add(m); return m;
 }
-export const JAW_MARGIN = 0.035;   // folga minima (3,5 cm) entre a boca e o peito
-// applyJaw(j) reposiciona a mandibula com abertura j; headUp(a) levanta a cabeca a rad (acumulativo)
+function setup(c) {
+  if (c._jg !== undefined) return c._jg;
+  if (!c.bones['bip_jaw']) return (c._jg = null);
+  const key = new Map(Object.entries(c.bones).map(([k, b]) => [b, k]));
+  c.root.updateMatrixWorld(true);
+  const meshes = []; c.root.traverse(o => { if (o.isMesh && !o.userData.guardProxy && o.geometry && o.geometry.attributes.position && o.visible !== false) meshes.push(o); });
+  const piv = c.bones['bip_jaw'].getWorldPosition(V());
+  // distancia maxima da dobradica entre os vertices da mandibula
+  const info = meshes.map(o => { const P = o.geometry.attributes.position; const k = new Array(P.count), d = new Float32Array(P.count);
+    for (let i = 0; i < P.count; i++) { k[i] = domBone(o, i, key); if (JAW.test(k[i])) d[i] = vpos(o, i, V()).distanceTo(piv); } return { o, k, d }; });
+  let dmax = 0; for (const f of info) for (let i = 0; i < f.d.length; i++) if (JAW.test(f.k[i])) dmax = Math.max(dmax, f.d[i]);
+  if (!dmax) return (c._jg = null);
+  const jawP = [], bodyP = []; const tip = V(); let nt = 0;
+  for (const { o, k, d } of info) {
+    const P = o.geometry.attributes.position, I = o.geometry.index; const n = I ? I.count : P.count; const ji = [], bi = [];
+    for (let t = 0; t < n; t += 3) { const a = I ? I.getX(t) : t, b = I ? I.getX(t + 1) : t + 1, cc = I ? I.getX(t + 2) : t + 2;
+      const J = JAW.test(k[a]) + JAW.test(k[b]) + JAW.test(k[cc]); const B = BODY.test(k[a]) + BODY.test(k[b]) + BODY.test(k[cc]);
+      if (J === 3 && Math.min(d[a], d[b], d[cc]) > 0.35 * dmax) { ji.push(a, b, cc); if (d[a] > 0.8 * dmax) { tip.add(vpos(o, a, V())); nt++; } }
+      else if (B >= 2) bi.push(a, b, cc); }
+    if (ji.length) jawP.push(proxy(o, ji)); if (bi.length) bodyP.push(proxy(o, bi));
+  }
+  if (!jawP.length || !bodyP.length) return (c._jg = null);
+  tip.multiplyScalar(1 / Math.max(1, nt));
+  // frente do rosto no espaco do personagem (da dobradica para a ponta, no plano horizontal)
+  const fwd = c.root.worldToLocal(tip.clone()).sub(c.root.worldToLocal(piv.clone())); fwd.y = 0; fwd.normalize();
+  const all = [...jawP, ...bodyP]; all.forEach(m => m.visible = false);
+  const rt = new THREE.WebGLRenderTarget(RES, RES); const cam = new THREE.OrthographicCamera(-0.5, 0.5, 0.5, -0.5, 0.01, 4); cam.layers.set(LAYER);
+  c._jg = { jawP, bodyP, fwd, rt, cam, buf: new Uint8Array(RES * RES * 4), base: null, size: Math.max(0.5, dmax * 2.6) };
+  return c._jg;
+}
+const unpack = (b, i) => (b[i] / 255) / 16777216 + (b[i + 1] / 255) / 65536 + (b[i + 2] / 255) / 256 + (b[i + 3] / 255);
+function depthMap(G, scene, set) {
+  G.jawP.forEach(m => m.visible = set === 'jaw'); G.bodyP.forEach(m => m.visible = set === 'body');
+  const prev = R.getRenderTarget(), pc = R.getClearColor(new THREE.Color()), pa = R.getClearAlpha(), bg = scene.background, ov = scene.overrideMaterial, fog = scene.fog;
+  scene.background = null; scene.overrideMaterial = null; scene.fog = null;
+  R.setRenderTarget(G.rt); R.setClearColor(0xffffff, 1); R.clear(); R.render(scene, G.cam);
+  R.readRenderTargetPixels(G.rt, 0, 0, RES, RES, G.buf);
+  R.setRenderTarget(prev); R.setClearColor(pc, pa); scene.background = bg; scene.overrideMaterial = ov; scene.fog = fog;
+  G.jawP.forEach(m => m.visible = false); G.bodyP.forEach(m => m.visible = false);
+  const out = new Float32Array(RES * RES); for (let i = 0; i < RES * RES; i++) { const b = G.buf; out[i] = (b[i * 4] === 255 && b[i * 4 + 1] === 255 && b[i * 4 + 2] === 255 && b[i * 4 + 3] === 255) ? 2 : unpack(b, i * 4); } return out;
+}
+const VIEWS = [[0, 0], [0.75, 0], [-0.75, 0], [1.45, 0], [-1.45, 0], [0, 0.7], [0, -0.4], [0.6, -0.35], [-0.6, -0.35]];   // [yaw relativo a frente, elevacao]
+// numero de pixels (por vista) em que o corpo cobre a mandibula
+function occ(c, G) {
+  let scene = c.root; while (scene.parent) scene = scene.parent;
+  c.root.updateMatrixWorld(true);
+  const piv = c.bones['bip_jaw'].getWorldPosition(V()); const ctr = piv.clone().add(V(0, -G.size * 0.18, 0));
+  const fw = G.fwd.clone().transformDirection(c.root.matrixWorld); const res = [];
+  const h = G.size / 2; Object.assign(G.cam, { left: -h, right: h, top: h, bottom: -h }); G.cam.updateProjectionMatrix();
+  for (const [yw, el] of VIEWS) {
+    const d = fw.clone().applyAxisAngle(V(0, 1, 0), yw); d.y = 0; d.normalize(); d.multiplyScalar(Math.cos(el)); d.y = Math.sin(el);
+    G.cam.position.copy(ctr).addScaledVector(d, 2); G.cam.lookAt(ctr); G.cam.updateMatrixWorld(true);
+    const J = depthMap(G, scene, 'jaw'), B = depthMap(G, scene, 'body'); let n = 0; const eps = 0.006 / 4;
+    const mask = new Uint8Array(J.length); for (let i = 0; i < J.length; i++) { if (J[i] < 1.5 && B[i] < J[i] - eps) { n++; mask[i] = 2; } else if (J[i] < 1.5) mask[i] = 1; else if (B[i] < 1.5) mask[i] = 3; }
+    if (G.dbg) G.dbg.push(mask); res.push(n);
+  }
+  return res;
+}
+function calib(c, G) {
+  if (G.base) return;
+  const snap = Object.fromEntries(Object.entries(c.bones).map(([k, b]) => [k, [b.quaternion.clone(), b.position.clone()]])); const RR = c.R;
+  c.reset(); c.root.updateMatrixWorld(true); G.base = occ(c, G);
+  for (const [k, [qq, pp]] of Object.entries(snap)) { c.bones[k].quaternion.copy(qq); c.bones[k].position.copy(pp); } c.R = RR; c.root.updateMatrixWorld(true);
+}
+// pixels "a mais" que o repouso em que o corpo cobre a boca (0 = perfeito). -1 se nao ha como testar.
+export function jawOcc(c) {
+  const G = setup(c); if (!G || !R) return -1; calib(c, G);
+  const o = occ(c, G); return Math.max(0, ...o.map((v, i) => v - G.base[i]));
+}
+export function jawDebug(c) { const G = setup(c); calib(c, G); G.dbg = []; const o = occ(c, G); const m = G.dbg; G.dbg = null; return { o, m: m.map(a => Array.from(a)), base: G.base, res: RES }; }
+export function jawBase(c) { const G = setup(c); if (!G || !R) return null; calib(c, G); return G.base; }
+// applyJaw(j): reposiciona a mandibula; headUp(a): levanta a cabeca a rad (acumulativo)
+// Ordem: 1) mantem a boca e levanta a cabeca ate 0,3 rad (gesto natural de rugir/rir); 2) se nao bastar, fecha o necessario.
 export function guardJaw(c, jaw, applyJaw, headUp) {
-  if (!gsetup(c)) return jaw;
-  if (jawClearance(c) >= JAW_MARGIN) return jaw;
-  let lo = 0, hi = jaw;                                     // 1) fecha a boca o necessario
-  applyJaw(0); if (jawClearance(c) >= JAW_MARGIN) { for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; applyJaw(m); if (jawClearance(c) >= JAW_MARGIN) lo = m; else hi = m; } applyJaw(lo); return lo; }
-  applyJaw(jaw); for (let i = 0; i < 10 && jawClearance(c) < JAW_MARGIN; i++) headUp(0.06);   // 2) mesmo fechada encosta: levanta a cabeca e mantem a boca
-  if (jawClearance(c) < JAW_MARGIN) { applyJaw(0); for (let i = 0; i < 10 && jawClearance(c) < JAW_MARGIN; i++) headUp(0.06); return 0; }
-  return jaw;
+  const G = setup(c); if (!G || !R) return jaw;
+  const ok = () => jawOcc(c) <= TOL_PX;
+  if (ok()) return jaw;
+  let lift = 0; while (lift < 0.3 - 1e-6) { headUp(0.05); lift += 0.05; if (ok()) return jaw; }
+  let lo = 0, hi = jaw; applyJaw(0);
+  if (!ok()) { for (let i = 0; i < 10 && !ok(); i++) headUp(0.05); }
+  for (let i = 0; i < 6; i++) { const m = (lo + hi) / 2; applyJaw(m); if (ok()) lo = m; else hi = m; } applyJaw(lo); return lo;
 }

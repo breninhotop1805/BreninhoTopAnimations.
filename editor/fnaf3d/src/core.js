@@ -1,5 +1,6 @@
 // Nucleo: renderizador, pos-processamento (bloom, DOF, grade de cor, grao, vinheta), utilitarios de tempo/curvas.
 import * as THREE from 'three';
+import { setGuardRenderer } from './selfhit.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -62,6 +63,7 @@ export function makeRenderer(W, H) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
   document.body.appendChild(renderer.domElement);
+  setGuardRenderer(renderer);   // regra rigida: guarda da boca usa o renderer
   return renderer;
 }
 
