@@ -92,8 +92,10 @@ function calib(c, G) {
 }
 // pixels "a mais" que o repouso em que o corpo cobre a boca (0 = perfeito). -1 se nao ha como testar.
 export function jawOcc(c) {
-  const G = setup(c); if (!G || !R) return -1; calib(c, G);
-  const o = occ(c, G); return Math.max(0, ...o.map((v, i) => v - G.base[i]));
+  const G = setup(c); if (!G || !R) return -1;
+  // mede sempre com o personagem visivel (o plano pode te-lo escondido no quadro anterior, ex.: aparicoes com falha)
+  const hid = []; for (let o = c.root; o; o = o.parent) if (!o.visible) { hid.push(o); o.visible = true; }
+  try { calib(c, G); const o = occ(c, G); return Math.max(0, ...o.map((v, i) => v - G.base[i])); } finally { for (const o of hid) o.visible = false; }
 }
 export function jawDebug(c) { const G = setup(c); calib(c, G); G.dbg = []; const o = occ(c, G); const m = G.dbg; G.dbg = null; return { o, m: m.map(a => Array.from(a)), base: G.base, res: RES }; }
 export function jawBase(c) { const G = setup(c); if (!G || !R) return null; calib(c, G); return G.base; }
