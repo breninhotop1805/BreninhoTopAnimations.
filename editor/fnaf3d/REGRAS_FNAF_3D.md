@@ -200,3 +200,29 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - **Volume das músicas de ouvido**: além de nivelar em LUFS, conferir a sensação de volume de cada música; se uma parecer mais alta (ex.: Fallen Down), baixar até soar igual às outras.
 - **Enquadramento**: as câmeras mostram o personagem COMPLETO ou quase completo (no mínimo dos joelhos pra cima). NUNCA plano só da cabeça/cortado. Exceção: jumpscare em POV (rosto encher a tela é o susto).
 - **(pós-entrega rev3)** Mesmo com LUFS igual, a música da intro (Mysterious Strange Things) ainda soa ALTA. Nos próximos vídeos: baixar a da intro (~-3 dB, conferir de ouvido) até TODAS as músicas soarem na mesma altura. Medidor não basta: a sensação de volume é o que vale. (Não mexer no vídeo dos "mais rápidos", que já foi aprovado.)
+
+## 15. Vídeo 2 ("animatrônicos mais INTELIGENTES") — instruções novas (fixas daqui pra frente)
+- **CÂMERAS (principal mudança)**: estudar os vídeos de referência (pasta `ref_cameras/`) — câmeras RÁPIDAS que
+  ACOMPANHAM o personagem/elemento central. Só a linguagem de câmera vale desses vídeos (nada de estilo/assunto).
+- **Animação**: linda, SEM NENHUM bug, partes do corpo mexendo de forma congruente, piscando, expressando, ligada ao contexto.
+- **Modelos impecáveis**, iluminação excepcional e própria de cada ambiente, personagens proporcionais.
+- **SFX: MUITO mais** que no vídeo 1 (ficou pobre). Profissionais, nunca toscos, sempre com sentido e clima
+  (animatrônico correndo, porta de metal fechando de verdade, jumpscare fiel ao jogo). Nada aleatório.
+  Sempre ABAIXO da narração, volume agradável: nem estourado, nem baixinho.
+- **Músicas**: quase as mesmas do vídeo anterior; trocar uma ou duas do meio/final, combinando com o clima. Intro mais baixa (§14).
+- **Legenda**: o "Ballon BOST-" é proposital (zoeira) — manter escrito assim. Legendas sincronizadas e bonitas.
+- **Sincronia total**: cenas, SFX e narração congruentes. Cenas planejadas, com sentido, fiéis às MECÂNICAS do jogo
+  (como cada um ataca). Pode pesquisar na internet (liberado).
+- **Mike (segurança)**: usar pouco, só quando ficar daora.
+- **Circus Baby**: não existe cenário dela → improvisar com a Ballora Gallery (deixar com cara da Baby) e/ou a sala SL
+  que já tenho. Pedir outro cenário de SL ao usuário se precisar.
+- **Gancho do Foxy invadindo a casa**: igual ao esquema do Freddy no escritório do FNaF 1 (correndo e entrando), agora com o Foxy.
+- **Enquadramento §14 continua**: corpo inteiro / quase inteiro (exceto jumpscare POV).
+- **Análise das câmeras de referência (4 vídeos, dez/2026)**:
+  1. Câmera CONTÍNUA dentro de cada cena (quase sem cortes secos): sempre viva, com leve empurrão/deriva e respiração de mão.
+  2. Na palavra da narração, a câmera MERGULHA rápido (0,3–0,6 s, ease in-out) pro elemento citado (rosto → mão → objeto)
+     e assenta; segura enquanto a fala dura. O centro do quadro é sempre o sujeito da frase.
+  3. Troca de cena = CHICOTE (whip pan) com borrão de movimento forte (~6–10 quadros), não corte seco.
+  4. Inserts em POV (mãos do jogador: tablet, lanterna) pras ações do jogador.
+  5. Revelações: recuo + subida rápida (~0,6 s) pra mostrar o ambiente, e volta pro personagem.
+  6. Ângulos levemente de baixo, lente média-angular; personagem grande no quadro (com §14: corpo inteiro/quase).
