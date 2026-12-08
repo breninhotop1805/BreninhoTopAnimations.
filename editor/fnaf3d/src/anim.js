@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { clamp, mix, smooth, rampLin, noise1, e_io } from './core.js';
 import { qAxis, qFrame } from './rig.js';
+import { guardJaw } from './selfhit.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 const smoother = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -165,7 +166,12 @@ export function pose(c, t, st = {}) {
   if (ex > 0 && st.twitch !== false) { const tw = twitchAt(c.name, t); c.add('bip_head', qAxis(Z, 0.14 * ex * tw.r).multiply(qAxis(Y, 0.12 * ex * tw.y)).multiply(qAxis(X, 0.05 * ex * tw.p))); }
   if (ex > 0) c.add('bip_head', qAxis(Z, 0.05 * ex * noise1(t * 0.7, c.name.length + 51)));
   // mandibula
-  const jaw = st.jaw ?? 0; if (jaw) { c.add('bip_jaw', qAxis(X, jaw)); if (c.has('bip_endojaw')) c.add('bip_endojaw', qAxis(X, jaw * 0.8)); if (c.has('bip_jawendo')) c.add('bip_jawendo', qAxis(X, jaw * 0.8)); if (c.has('bip_lowerEndoJaw')) c.add('bip_lowerEndoJaw', qAxis(X, jaw * 0.8)); }
+  const jaw = st.jaw ?? 0;
+  const JB = ['bip_jaw', 'bip_endojaw', 'bip_jawendo', 'bip_lowerEndoJaw'].filter(k => c.has(k)); const R0 = Object.fromEntries(JB.map(k => [k, c.R[k] ? c.R[k].clone() : null]));
+  const applyJaw = j => { for (const k of JB) { const q = qAxis(X, k === 'bip_jaw' ? j : j * 0.8); c.R[k] = R0[k] ? q.multiply(R0[k]) : q; c.apply(k); } c.root.updateMatrixWorld(true); };
+  if (jaw) applyJaw(jaw);
+  // REGRA RIGIDA: a boca nunca atravessa o corpo (fecha a boca / levanta a cabeca o quanto precisar)
+  if (st.guard !== false && c.has('bip_jaw')) c.jawUsed = guardJaw(c, jaw, applyJaw, a => { c.add('bip_head', qAxis(X, -a)); c.root.updateMatrixWorld(true); });
   face(c, t, st);
   if (st.extra) st.extra(c, t);
   c.root.updateMatrixWorld(true);

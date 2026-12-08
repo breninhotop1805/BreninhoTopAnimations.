@@ -19,13 +19,14 @@ function basis(d, p) {
 }
 
 export class Char {
-  constructor(gltf, { name, height, faceFix = 0, tint = null, props = false, forward = null }) {
+  constructor(gltf, { name, height, faceFix = 0, tint = null, props = false, forward = null, rigid = false }) {
+    this.rigid = rigid;
     this.name = name; this.root = new THREE.Group(); this.root.name = name;
     this.inner = new THREE.Group(); this.root.add(this.inner); this.inner.add(gltf.scene);
     const sc = gltf.scene;
     this.props = [];
     sc.traverse(o => {
-      if (o.isMesh && !o.isSkinnedMesh) { this.props.push(o); o.visible = props; }   // objetos soltos (ex.: guitarra do Bonnie): escondidos por padrao
+      if (o.isMesh && !o.isSkinnedMesh && !rigid) { this.props.push(o); o.visible = props; }   // objetos soltos (ex.: guitarra do Bonnie): escondidos por padrao
       if (o.isMesh) {
         o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
         const ms = Array.isArray(o.material) ? o.material : [o.material];
@@ -58,7 +59,7 @@ export class Char {
     this.height = height;
     this.legLen = this.has('bip_hip_L') && this.has('bip_foot_L') ? this.cp('bip_hip_L').distanceTo(this.cp('bip_knee_L')) + this.cp('bip_knee_L').distanceTo(this.cp('bip_foot_L')) : 1;
   }
-  skinBox(sc) { const b = new THREE.Box3(); sc.traverse(o => { if (o.isSkinnedMesh) b.expandByObject(o); }); return b; }
+  skinBox(sc) { const b = new THREE.Box3(); sc.traverse(o => { if (o.isSkinnedMesh || (this.rigid && o.isMesh && o.visible)) b.expandByObject(o); }); return b; }
   showProps(v = true) { this.props.forEach(o => o.visible = v); }
   has(n) { return !!this.bones[n]; }
   wp(n) { return this.bones[n].getWorldPosition(V()); }

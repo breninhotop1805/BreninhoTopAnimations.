@@ -226,3 +226,11 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
   4. Inserts em POV (mãos do jogador: tablet, lanterna) pras ações do jogador.
   5. Revelações: recuo + subida rápida (~0,6 s) pra mostrar o ambiente, e volta pro personagem.
   6. Ângulos levemente de baixo, lente média-angular; personagem grande no quadro (com §14: corpo inteiro/quase).
+- **Storyboard (dez/2026)**: NÃO pedir aprovação do storyboard. O usuário confia: planejar SEMPRE o melhor plano de cenas e seguir direto.
+- **Modelos vetados**: pchica.glb (textura ruim) NÃO usar. Mike: só usar se o material ficar correto (texturizado); se ficar branco, NÃO usar.
+
+## REGRA RÍGIDA — BOCA NUNCA ATRAVESSA O CORPO (todos os personagens, todos os vídeos)
+- A mandíbula (boca) de NENHUM personagem pode entrar no próprio peito/tronco, nem com a boca bem aberta, nem com a cabeça abaixada (bote, olhar pra baixo, jumpscare).
+- Garantido em código: `pose()` chama `guardJaw` (src/selfhit.js) em todo quadro: mede a folga entre a ponta da boca e o tronco (mínimo 3,5 cm); se faltar, fecha a boca o necessário e, se mesmo fechada encostar, levanta a cabeça. Nunca desligar (`guard:false`) num plano final.
+- O checador (check_v2.mjs) acusa `BOCA ATRAVESSA O CORPO` — TOTAL tem que ser 0 antes de renderizar.
+- Na revisão visual, olhar SEMPRE de perfil os planos de bote/jumpscare.

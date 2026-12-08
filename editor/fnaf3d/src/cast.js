@@ -69,8 +69,42 @@ export const FACE = {
   yenndo: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   puppet: { lids: [], brows: [], eyes: [] },
   nmarionne: { lids: [], brows: [], eyes: [] },
+  bb: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  springtrap: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  nfredbear: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  pfreddy: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  baby: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  ennard: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  mike: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
 };
-export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95 };
+// ---- elenco do video 2: renomeia ossos para bip_* (nome curto sanitizado, sem sufixo numerico) ----
+const RN = {
+  bb: { Hip_Bn: 'bip_pelvis', Neck_Bn: 'bip_spine', Head_Bn: 'bip_head', L_Eye_Bn: 'bip_eye_L', R_Eye_Bn: 'bip_eye_R', L_UpperLid_Bn: 'bip_eyelid_L', R_UpperLid_Bn: 'bip_eyelid_R',
+    L_Arm_01_Bn: 'bip_upperarm_L', L_Arm_02_Bn: 'bip_lowerarm_L', L_Arm_03_Bn: 'bip_hand_L', R_Arm_01_Bn: 'bip_upperarm_R', R_Arm_02_Bn: 'bip_lowerarm_R', R_Arm_03_Bn: 'bip_hand_R',
+    L_Leg_01_Bn: 'bip_hip_L', L_Leg_02_Bn: 'bip_knee_L', L_Leg_03_Bn: 'bip_foot_L', R_Leg_01_Bn: 'bip_hip_R', R_Leg_02_Bn: 'bip_knee_R', R_Leg_03_Bn: 'bip_foot_R' },
+  springtrap: { Waist: 'bip_pelvis', Torso: 'bip_spine', Neck: 'bip_neck', Head: 'bip_head', EyeR: 'bip_eye_R', EyeL: 'bip_eye_L', UpperEyelidR: 'bip_eyelid_R', UpperEyelidL: 'bip_eyelid_L', Jaw: 'bip_jaw',
+    Arm_01R: 'bip_upperarm_R', Arm_02R: 'bip_lowerarm_R', HandR: 'bip_hand_R', Arm_01L: 'bip_upperarm_L', Arm_02L: 'bip_lowerarm_L', HandL: 'bip_hand_L',
+    Leg_01R: 'bip_hip_R', Leg_02R: 'bip_knee_R', FootR: 'bip_foot_R', Leg_01L: 'bip_hip_L', Leg_02L: 'bip_knee_L', FootL: 'bip_foot_L', Ear_01R: 'bip_ear_R', Ear_01L: 'bip_ear_L' },
+  nfredbear: { bip_pelvis_NFBRig: 'bip_pelvis', bip_spine_NFBRig: 'bip_spine', bip_neck_NFBRig: 'bip_neck', bip_head_NFBRig: 'bip_head', bip_jaw_NFBRig: 'bip_jaw', bip_endojaw1_NFBRig: 'bip_endojaw',
+    bip_eyeL_NFBRig: 'bip_eye_L', bip_eyeR_NFBRig: 'bip_eye_R', bip_eyelidL1_NFBRig: 'bip_eyelid_L', bip_eyelidR1_NFBRig: 'bip_eyelid_R', bip_earL_NFBRig: 'bip_ear_L', bip_earR_NFBRig: 'bip_ear_R',
+    bip_upperArmL_NFBRig: 'bip_upperarm_L', bip_lowerArmL_NFBRig: 'bip_lowerarm_L', bip_handL_NFBRig: 'bip_hand_L', bip_upperArmR_NFBRig: 'bip_upperarm_R', bip_lowerArmR_NFBRig: 'bip_lowerarm_R', bip_handR_NFBRig: 'bip_hand_R',
+    bip_upperLegL_NFBRig: 'bip_hip_L', bip_lowerLegL_NFBRig: 'bip_knee_L', bip_footL_NFBRig: 'bip_foot_L', bip_upperLegR_NFBRig: 'bip_hip_R', bip_lowerLegR_NFBRig: 'bip_knee_R', bip_footR_NFBRig: 'bip_foot_R' },
+  pfreddy: { ValveBipedBip01_Pelvis: 'bip_pelvis', ValveBipedBip01_Spine: 'bip_spine', ValveBipedBip01_Neck: 'bip_neck', Head: 'bip_head', EyeR: 'bip_eye_R', EyeL: 'bip_eye_L', Jaw: 'bip_jaw',
+    ValveBipedBip01_R_UpperArm: 'bip_upperarm_R', ValveBipedBip01_R_ForeArm: 'bip_lowerarm_R', ValveBipedBip01_R_Hand: 'bip_hand_R', ValveBipedBip01_L_UpperArm: 'bip_upperarm_L', ValveBipedBip01_L_ForeArm: 'bip_lowerarm_L', ValveBipedBip01_L_Hand: 'bip_hand_L',
+    ValveBipedBip01_R_Thigh: 'bip_hip_R', ValveBipedBip01_R_Calf: 'bip_knee_R', ValveBipedBip01_R_Foot: 'bip_foot_R', ValveBipedBip01_L_Thigh: 'bip_hip_L', ValveBipedBip01_L_Calf: 'bip_knee_L', ValveBipedBip01_L_Foot: 'bip_foot_L' },
+  baby: { Bone_Armature: 'bip_pelvis', Bone001_Armature: 'bip_spine', Bone002_Armature: 'bip_head', Bone002_L_Armature: 'bip_eye_R', Bone002_R_Armature: 'bip_eye_L',
+    Bone001_L001_Armature: 'bip_upperarm_L', Bone001_L002_Armature: 'bip_lowerarm_L', Bone001_L003_Armature: 'bip_hand_L', Bone001_R001_Armature: 'bip_upperarm_R', Bone001_R002_Armature: 'bip_lowerarm_R', Bone001_R003_Armature: 'bip_hand_R',
+    Bone_L_Armature: 'bip_hip_L', Bone_L001_Armature: 'bip_knee_L', Bone_L002_Armature: 'bip_foot_L', Bone_R_Armature: 'bip_hip_R', Bone_R001_Armature: 'bip_knee_R', Bone_R002_Armature: 'bip_foot_R' },
+  ennard: { Root_jnt: 'bip_pelvis', Spine2_jnt: 'bip_spine', Neck_jnt: 'bip_neck', Head_jnt: 'bip_head', L_Eye_jnt: 'bip_eye_L', R_Eye_jnt: 'bip_eye_R', Jaw_jnt: 'bip_jaw' },
+  mike: {},
+};
+// renomeia ossos e as trilhas das animacoes oficiais (para o AnimationMixer continuar achando os ossos)
+function remap(g, M) {
+  const ren = {};
+  g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
+  for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
+}
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
@@ -89,9 +123,16 @@ export async function loadChar(n, base = '/assets/') {
       [/R_Thigh/, 'bip_hip_R'], [/R_Calf/, 'bip_knee_R'], [/R_Foot/, 'bip_foot_R'], [/L_Thigh/, 'bip_hip_L'], [/L_Calf/, 'bip_knee_L'], [/L_Foot/, 'bip_foot_L'],
       [/^Control_Jaw/, 'bip_jaw'], [/^EyeLidR_/, 'bip_eyelid_R'], [/^EyeLidL_/, 'bip_eyelid_L'], [/^EyeR_/, 'bip_eye_R'], [/^EyeL_/, 'bip_eye_L'], [/^EarR_/, 'bip_ear_R'], [/^EarL_/, 'bip_ear_L'], [/^Control_EyePatch/, 'bip_eyepatch']]);
   }
+  if (RN[n]) remap(g, RN[n]);
   const opt = { name: n, height: HEIGHT[n] };
   if (n === 'nmarionne') opt.forward = V(0, 0, 1);
+  if (n === 'baby' || n === 'nfredbear') opt.rigid = true;
+  if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || /^Cube022/.test(o.name))) o.visible = false; });
   const c = new Char(g, opt);
   c.face = FACE[n] || { lids: [], brows: [], eyes: [] };
+  c.clips = (g.animations || []).map(a => { a.tracks = a.tracks.filter(tr => !/^(Transform_Bn|C_World_jnt|Plane_Bn|EyePlane|_rootJoint|Root_Bn)/.test(tr.name));
+    if (n === 'ennard') for (const tr of a.tracks) if (tr.name === 'bip_pelvis.position') {      // posicao do mundo do jogo -> relativa ao repouso
+      const v = tr.values, p0 = [v[0], v[1], v[2]], r = c.bind.bip_pelvis.p; for (let i = 0; i < v.length; i += 3) { v[i] += r.x - p0[0]; v[i + 1] += r.y - p0[1]; v[i + 2] += r.z - p0[2]; } }
+    return a; });
   return c;
 }

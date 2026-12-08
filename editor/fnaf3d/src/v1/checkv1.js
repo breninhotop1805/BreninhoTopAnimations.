@@ -1,6 +1,7 @@
 // QA automatico do video 1: personagem atravessando cenario/props, camera dentro de objeto ou bloqueada.
 import * as THREE from 'three';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+import { jawClearance } from '../selfhit.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export async function install(ctx) {
   const { scene, C, cam } = ctx;
@@ -28,6 +29,8 @@ export async function install(ctx) {
       if (!c.root.visible) continue;
       const pts = samp[n].map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));
       hb.setFromPoints(pts); const cand = live.filter((m, i) => boxes[i].intersectsBox(hb));
+      // REGRA RIGIDA: boca nunca atravessa o proprio corpo
+      if (c.has('bip_jaw')) { const jc = jawClearance(c); if (jc < 0.01) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (folga ${(jc * 100).toFixed(1)} cm)`); }
       if (!cand.length) continue;
       const ctr = c.bones['bip_spine'].getWorldPosition(V()); const hd = c.bones['bip_head'].getWorldPosition(V());
       let nHit = 0, worst = 0, what = '', wp = null;
