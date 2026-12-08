@@ -677,3 +677,18 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - **Fundo vazio (FUNDO_VAZIO) em mar/céu**: o mundo continua (ilhas, morros, promontório, barracas, quiosque, cidade atrás do muro);
   `bgMaxD` por cenário aberto e `x.noBg = true` SÓ em plano de céu/mar/insert conferido a olho.
 - Pose/posição da câmera em cômodo: conferir os stills 0/15/55/90% — `CAMERA_DENTRO` monitor e câmera atrás da folha/cabelo aparecem só assim.
+
+## Lições do EP14 "O substituto" (aplicar sempre)
+- **Largura do quadro vertical é MUITO estreita**: largura visível ≈ d·tan(fov/2)·2·0,5625. Com fov 44 a 6 un. de distância cabem só ~2,7 un.
+  na horizontal → corpo inteiro pede ~10 un.; dois personagens lado a lado precisam estar alinhados na profundidade (um atrás do outro)
+  ou a câmera bem longe. Calcular antes de posicionar, em vez de "aproximar" a câmera e cortar gente.
+- **Varredura da folha da porta**: a folha aberta ocupa o quarto de círculo em volta da dobradiça (raio = largura da porta). Câmera e
+  personagens NUNCA dentro dessa área (vira tela vermelha/folha na cara). Quem abre/fecha fica do lado da maçaneta, virado pra câmera
+  (corpo paralelo à parede), e a câmera fica fora do raio, de frente pro rosto.
+- **`faceShot(x, c, dist, ang, up, fov)`** (roblox_ep14/src/shots.js): câmera calculada a partir da direção do ROSTO — acabou com planos
+  de nuca. Usar sempre que o plano é sobre a reação de alguém.
+- **Close de mão pegando objeto**: a câmera fica do lado do braço que pega e de frente pro rosto (trocar o braço/lado do personagem se
+  preciso); câmera "atrás do ombro" num close vira um borrão preto do terno/cabelo na frente da lente.
+- Objeto pequeno na mão (giz) some dentro do punho: segurar na frente do peito com offset pra fora do punho + brilho leve, câmera de frente.
+- Foto "envelhecida" por década: render do grupo num RenderTarget → canvas com sépia/P&B/grão/vinheta (main.js `portraits()`).
+- Quadros iniciais (FRAC=0.02) além de 15/55/90%: pegaram personagem cortado na borda e câmera atravessando no 1º quadro.
