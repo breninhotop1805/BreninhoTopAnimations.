@@ -231,6 +231,7 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 
 ## REGRA RÍGIDA — BOCA NUNCA ATRAVESSA O CORPO (todos os personagens, todos os vídeos)
 - A mandíbula (boca) de NENHUM personagem pode entrar no próprio peito/tronco, nem com a boca bem aberta, nem com a cabeça abaixada (bote, olhar pra baixo, jumpscare).
-- Garantido em código: `pose()` chama `guardJaw` (src/selfhit.js) em todo quadro: mede a folga entre a ponta da boca e o tronco (mínimo 3,5 cm); se faltar, fecha a boca o necessário e, se mesmo fechada encostar, levanta a cabeça. Nunca desligar (`guard:false`) num plano final.
+- Garantido em código: no FIM de `pose()` (depois de olhar, rosto e extras) roda `guardJaw` (src/selfhit.js). Teste VISUAL exato: mapas de profundidade da parte externa da mandíbula vs tronco/gola de 6 ângulos (frente, 3/4, lados, de cima); se o corpo cobre a boca em mais de 2 px além do que o modelo original já tem em repouso, falha. Correção: 1º levanta a cabeça (até 0,3 rad, gesto natural de rugir/rir) mantendo a boca; 2º fecha a boca o necessário. Nunca desligar (`guard:false`) num plano final.
+- Vistas de baixo NÃO servem (o peito naturalmente fica na frente do queixo vindo de baixo = falso positivo).
 - O checador (check_v2.mjs) acusa `BOCA ATRAVESSA O CORPO` — TOTAL tem que ser 0 antes de renderizar.
 - Na revisão visual, olhar SEMPRE de perfil os planos de bote/jumpscare.

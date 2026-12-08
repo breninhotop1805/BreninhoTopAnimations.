@@ -67,7 +67,7 @@ function depthMap(G, scene, set) {
   G.jawP.forEach(m => m.visible = false); G.bodyP.forEach(m => m.visible = false);
   const out = new Float32Array(RES * RES); for (let i = 0; i < RES * RES; i++) { const b = G.buf; out[i] = (b[i * 4] === 255 && b[i * 4 + 1] === 255 && b[i * 4 + 2] === 255 && b[i * 4 + 3] === 255) ? 2 : unpack(b, i * 4); } return out;
 }
-const VIEWS = [[0, 0], [0.75, 0], [-0.75, 0], [1.45, 0], [-1.45, 0], [0, 0.7], [0, -0.4], [0.6, -0.35], [-0.6, -0.35]];   // [yaw relativo a frente, elevacao]
+const VIEWS = [[0, 0], [0.75, 0], [-0.75, 0], [1.45, 0], [-1.45, 0], [0, 0.7]];   // [yaw relativo a frente, elevacao]
 // numero de pixels (por vista) em que o corpo cobre a mandibula
 function occ(c, G) {
   let scene = c.root; while (scene.parent) scene = scene.parent;

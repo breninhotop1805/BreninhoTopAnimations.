@@ -175,7 +175,7 @@ export function pose(c, t, st = {}) {
   if (st.extra) st.extra(c, t);
   c.root.updateMatrixWorld(true);
   // REGRA RIGIDA (por ultimo, depois de tudo que mexe na cabeca): a boca nunca atravessa o corpo
-  if (st.guard !== false && c.has('bip_jaw')) c.jawUsed = guardJaw(c, jaw, applyJaw, a => { c.add('bip_head', qAxis(X, -a)); c.root.updateMatrixWorld(true); });
+  if (st.guard !== false && c.has('bip_jaw')) c.jawUsed = guardJaw(c, jaw, applyJaw, a => { const q0 = c.R['bip_head'] ? c.R['bip_head'].clone() : new THREE.Quaternion(); c.R['bip_head'] = q0.multiply(qAxis(X, -a)); c.apply('bip_head'); c.root.updateMatrixWorld(true); });
 }
 
 export function legIK(c, f, T, pitch = 0) {
