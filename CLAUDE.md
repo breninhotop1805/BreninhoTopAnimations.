@@ -51,5 +51,23 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Fatos de lore precisam estar corretos (canal perde credibilidade se errar). Separar o que é fato do jogo e o que é teoria.
 - Poppy Playtime e The Amazing Digital Circus: SÓ quando o usuário pedir. Por enquanto, só FNAF.
 
-### Fórmula
-(A preencher depois de transcrever e analisar os vídeos de referência de FNAF do usuário.)
+### Fórmula (análise de 18 shorts do canal)
+Ritmo real do narrador: ~3,3 palavras/segundo → 50s–1:10 = 170 a 220 palavras.
+
+O que funcionou melhor (listas "mais rápidos" / "secretos de cada FNAF"): promessa clara + loop aberto pro final ("o último é tão rápido que te mata em menos de um segundo") + um item por jogo, escalando + o fã reconhece cada jogo + final que gera debate ("faltou algum?").
+
+O que falhou (ganchos fracos):
+- Começar repetindo o título em forma de pergunta ("Por que o X faz Y?"). A pessoa já leu o título.
+- Segunda frase explicando contexto antes de criar tensão.
+- Frases de transição repetidas em todo vídeo ("o buraco é mais embaixo", "detalhe que quase ninguém notou", "a verdade é bem mais sombria").
+- Continuar falando depois da revelação (dilui o impacto).
+
+Estrutura padrão:
+1. 0–3s: AFIRMAÇÃO forte que contradiz o que o fã acredita, ou imagem concreta chocante. Nunca pergunta-título.
+2. 3–8s: a crença comum em 1 frase ("Todo mundo acha que...") + loop aberto ("a prova tá num lugar que você já viu e não percebeu").
+3. Pistas concretas e visuais, uma a cada 5–7s, com verbo de apontar ("olha pro peito dele", "repara na mão esquerda").
+4. Revelação perto de 80–85% do vídeo, numa frase curta.
+5. Frase de impacto final (1 linha, de preferência callback do gancho).
+6. CTA com pergunta binária que gera debate + "comenta aí e me segue pra mais mistérios" (marca do canal).
+
+Ideias: só coisas que quase ninguém sabe, inteligentes, com prova no próprio jogo (minigame, arquivo, fala, detalhe visual). Nada de curiosidade óbvia. Conferir os fatos antes (nomes certos: Henry, não "Harry"; Ultimate Custom Night; L.E.F.T.E. = Lure, Encapsulate, Fuse, Transport & Extract).
