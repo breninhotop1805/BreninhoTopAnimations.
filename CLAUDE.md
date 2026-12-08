@@ -70,4 +70,6 @@ Estrutura padrão:
 5. Frase de impacto final (1 linha, de preferência callback do gancho).
 6. CTA com pergunta binária que gera debate + "comenta aí e me segue pra mais mistérios" (marca do canal).
 
+Formato visual: os vídeos são ANIMAÇÃO 3D (estilo do vídeo "Animatronics mais rápidos"). A animação foca nos animatrônicos e nas histórias. Evitar ideias que dependem de jornal, texto na tela, cartas ou minigame 2D (não rendem bem em 3D). Preferir coisas que dá pra MOSTRAR com os animatrônicos: comportamento, aparência, cenas de história. Mesmo assim, não se limitar ao básico: ideias diferentes, inteligentes e que prendem.
+
 Ideias: só coisas que quase ninguém sabe, inteligentes, com prova no próprio jogo (minigame, arquivo, fala, detalhe visual). Nada de curiosidade óbvia. Conferir os fatos antes (nomes certos: Henry, não "Harry"; Ultimate Custom Night; L.E.F.T.E. = Lure, Encapsulate, Fuse, Transport & Extract).
