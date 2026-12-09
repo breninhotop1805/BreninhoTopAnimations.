@@ -23,7 +23,8 @@ export async function build(ctx) {
   let door = null, handle = null, doorR = null, handleR = null;
   map.traverse(o => { if (!o.isMesh) return; if (o.name === 'BDoor_Left_Doorframe_0') door = o; if (o.name === 'BDoor_Left_DoorHandle_0') handle = o;
     if (o.name === 'BDoor_Right_Doorframe_0') doorR = o; if (o.name === 'BDoor_Right_DoorHandle_0') handleR = o;
-    if (/Bed|Dresser|Table|Lamp|Clothes|Doorframe/.test(o.name)) o.castShadow = true; });
+    if (/Bed|Dresser|Table|Lamp|Doorframe/.test(o.name)) o.castShadow = true;
+    if (/^Clothes/.test(o.name)) o.visible = false; });   // fiel ao jogo: armario sem roupas nem barra de cabide
   const hinge = new THREE.Group(); hinge.position.set(-3.48, 0, -1.94); scene.add(hinge); hinge.updateMatrixWorld(true); if (door) hinge.attach(door); if (handle) hinge.attach(handle);
   const hingeR = new THREE.Group(); hingeR.position.set(3.48, 0, -1.94); scene.add(hingeR); hingeR.updateMatrixWorld(true); if (doorR) hingeR.attach(doorR); if (handleR) hingeR.attach(handleR);
   const doors = (l, r) => { hinge.rotation.y = -1.75 * l; hingeR.rotation.y = 1.75 * r; hinge.updateMatrixWorld(true); hingeR.updateMatrixWorld(true); };
@@ -33,7 +34,12 @@ export async function build(ctx) {
   const torch = (p, tg, I, ang = 0.32) => { L.spot(L.key, p, tg, I, 0xeef2ff, ang); L.key.penumbra = 0.5; L.key.distance = 20; };
   const ROOM = V(0, 1.55, -2.7);
   const flash = (t, t0) => (t < t0 ? 0 : (t - t0 < 0.05 ? 0.6 : (t - t0 < 0.09 ? 0 : 1)));        // clique da lanterna com tremida
-  const nfPose = (t, pos, yaw, look, o = {}) => pose(NF, t, Object.assign({ pos, yaw, look, lookW: 1, brow: -0.9, lid: 0.15, ears: 1, expr: 1, breathe: 1.1 }, o));
+  const nfPose = (t, pos, yaw, look, o = {}) => (headOnly(false), pose(NF, t, Object.assign({ pos, yaw, look, lookW: 1, brow: -0.9, lid: 0.15, ears: 1, expr: 1, breathe: 1.1 }, o)));
+  // so a cabeca (cama): esconde tudo que nao pende do osso da cabeca
+  const headSet = new Set(); NF.bones['bip_head'].traverse(o => { if (o.isMesh) headSet.add(o); });
+  const bodyMeshes = []; NF.root.traverse(o => { if (o.isMesh && !headSet.has(o) && !o.userData.guardProxy) bodyMeshes.push(o); });
+  const headOnly = on => { for (const m of bodyMeshes) m.visible = !on; NF.headOnly = on; };
+  const headBox = () => { const b = new THREE.Box3(); for (const m of headSet) if (m.visible) b.expandByObject(m); return b; };
   const SH = [];
   ctx.checkAllow = (n, o, p) => n === null && ((window.APP._shot.name === 'f4_porta' && /Door/.test(o.name)) || (window.APP._shot.name === 'f4_armario' && /Clothes/.test(o.name)));
 
@@ -98,35 +104,37 @@ export async function build(ctx) {
   } });
 
   // ======================= "pelo armario": ele se ergue por tras das roupas (46,78 – 48,06) =======================
-  const cP = V(0.25, 0, -8.0);
+  const cP = V(0.25, 0, -7.3);
   SH.push({ a: 46.78, b: 48.06, name: 'f4_armario', vis: ['nfredbear'], fn: (t, lt, u) => {
     doors(1, 1);
     const rise = e_io((t - 47.05) / 0.7);
     const r = seq(t, [
       { t: 46.78, p: V(0.3, 1.5, -2.9), l: V(0.3, 1.4, -7.0), f: 48, dr: V(0, 0.03, -0.5) },
-      { t: 47.4, d: 0.55, e: 'settle', p: V(0.3, 2.05, -4.6), l: () => head(NF).add(V(0, -0.1, 0)), f: 40, dr: V(0, 0, -0.06) },
+      { t: 47.4, d: 0.55, e: 'settle', p: V(0.3, 1.85, -4.5), l: () => head(NF).add(V(0, -0.1, 0)), f: 40, dr: V(0, 0, -0.06) },
     ], { seed: 44, hand: 1.1 });
-    nfPose(t, cP, 0, r.pos, { crouch: mix(0.5, 0.12, rise), lean: mix(0.3, 0.16, rise), lookW: mix(0.3, 1, rise), headTilt: 0.18 * e_io((t - 47.6) / 0.4), jaw: 0.14 * e_out((t - 47.75) / 0.15) });
+    nfPose(t, cP, 0, r.pos, { crouch: 0.14, lean: mix(0.0, 0.2, rise), lookW: mix(0.3, 1, rise), headTilt: 0.18 * e_io((t - 47.6) / 0.4), jaw: 0.14 * e_out((t - 47.75) / 0.15) });
     r.whip = whip(t, 46.78, 48.06, 1, 1); r.ap = 0.0012;
-    r.light = () => { night(); moon(0.6); const hp = head(NF); torch(V(0.5, 1.45, -3.2), V(0.3, 1.7, -7.4), 26, 0.3);
+    r.light = () => { night(); moon(0.6); const hp = head(NF); torch(V(0.5, 1.45, -3.2), V(0.3, 1.7, -7.2), 30 * flash(t, 47.32), 0.3);
       L.spot(L.rim, V(0.3, 2.9, -10.5), hp, 30, 0x6a5cff, 0.55); L.pt(0, V(0.3, 2.6, -8.5), 0.7, 0xffa860, 3.5); };
     gE.set(NF, r.pos, 0.55 * rise, 0.07);
     return r;
   } });
 
   // ======================= "ou ate mesmo de cima da sua cama" (48,06 – 49,62) =======================
-  const bP = V(0.05, 0.755, 0.35);
+  const bP = V(0.1, 0.755, -0.4);
   SH.push({ a: 48.06, b: 49.62, name: 'f4_cama', vis: ['nfredbear'], fn: (t, lt, u) => {
     doors(1, 1);
     const lunge = e_out((t - 49.18) / 0.16);
     const r = seq(t, [
       // vira de costas pro armario: chicote 180 pra cama
-      { t: 48.06, p: V(0.4, 1.55, -3.3), l: () => head(NF).add(V(0, -0.3, 0)), f: 48, dr: V(0, 0, 0.12) },
+      { t: 48.06, p: V(0.45, 1.5, -3.1), l: bP.clone().add(V(0, 0.32, 0)), f: 40, dr: V(-0.04, -0.03, 0.14) },
       // "cama": ele avanca da cama na lente
-      { t: 49.14, d: 0.16, e: 'settle', p: V(0.3, 1.6, -2.95), l: () => head(NF).add(V(0, -0.1, 0)), f: 40 },
+      { t: 49.14, d: 0.16, e: 'settle', p: V(0.28, 1.36, -2.15), l: bP.clone().add(V(0, 0.5, -0.25)), f: 34 },
     ], { seed: 45, hand: t > 49.18 ? 2.2 : 1.1 });
-    nfPose(t, bP, Math.PI, r.pos, { crouch: 0.62 - 0.08 * lunge, lean: 0.25 + 0.3 * lunge, jaw: 0.08 + 0.4 * lunge, brow: -1, lid: lunge > 0 ? -0.2 : 0.15, headTilt: 0.1 * Math.sin(t * 2) * (1 - lunge),
-      arms: c => { if (lunge <= 0) return; for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s; if (c.has(ua)) c.add(ua, qAxis(V(1, 0, 0), -1.0 * lunge)); } } });
+    // so a cabeca do Nightmare Fredbear em cima da cama, encarando; no "cama" ela se ergue e abre a boca
+    nfPose(t, V(0, 0, 0), Math.PI, r.pos, { breathe: 0, expr: 0.5, jaw: 0.06 + 0.42 * lunge, brow: -1, lid: lunge > 0 ? -0.2 : 0.15, headTilt: 0.28 * (1 - lunge) + 0.04 * Math.sin(t * 2), twitch: false });
+    headOnly(true); NF.root.updateMatrixWorld(true);
+    { const hb = headBox(), c = hb.getCenter(V()); NF.root.position.add(V(bP.x - c.x, bP.y + 0.012 - hb.min.y + 0.22 * lunge, bP.z - c.z - 0.25 * lunge)); NF.root.updateMatrixWorld(true); }
     r.shake = impact(t, 49.22, 0.04, 6);
     r.whip = whip(t, 48.06, 49.62, -1, 1, { amt: 2.2, inD: 0.24 }); r.ap = 0.0012;
     r.light = () => { night(); moon(0.8); const hp = head(NF); torch(r.pos.clone().add(V(0.15, -0.25, 0.05)), chest(NF).lerp(hp, 0.5), 30, 0.34);

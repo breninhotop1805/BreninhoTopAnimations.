@@ -27,12 +27,13 @@ export async function install(ctx) {
     const live = solid.filter(visOK); const boxes = live.map(o => bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).clone());
     for (const [n, c] of Object.entries(C)) {
       if (!c.root.visible) continue;
-      const pts = samp[n].map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));
+      const pts = samp[n].filter(([o]) => visOK(o)).map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));
       hb.setFromPoints(pts); const cand = live.filter((m, i) => boxes[i].intersectsBox(hb));
       // REGRA RIGIDA: boca nunca atravessa o proprio corpo
       if (c.has('bip_jaw')) { const jo = jawOcc(c); if (jo > 2) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (${jo} px)`); }
       if (!cand.length) continue;
-      const ctr = c.bones['bip_spine'].getWorldPosition(V()); const hd = c.bones['bip_head'].getWorldPosition(V());
+      let ctr = c.bones['bip_spine'].getWorldPosition(V()); let hd = c.bones['bip_head'].getWorldPosition(V());
+      if (c.headOnly) { hd = hb.getCenter(V()); ctr = hd; }   // so a cabeca visivel (corpo escondido): raios saem do centro da cabeca
       let nHit = 0, worst = 0, what = '', wp = null;
       // centro do tronco e da cabeca -> cada vertice: se cruza superficie do cenario, esta atravessando
       for (const p of pts) {

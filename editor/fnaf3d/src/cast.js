@@ -127,7 +127,7 @@ export async function loadChar(n, base = '/assets/') {
   const opt = { name: n, height: HEIGHT[n] };
   if (n === 'nmarionne') opt.forward = V(0, 0, 1);
   if (n === 'baby' || n === 'nfredbear') opt.rigid = true;
-  if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || /^Cube022/.test(o.name))) o.visible = false; });
+  if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || (/^Cube\d*_0$/.test(o.name) && o.material.name === 'Blue'))) o.visible = false; });   // pinos roxos soltos nas juntas
   const c = new Char(g, opt);
   c.face = FACE[n] || { lids: [], brows: [], eyes: [] };
   c.clips = (g.animations || []).map(a => { a.tracks = a.tracks.filter(tr => !/^(Transform_Bn|C_World_jnt|Plane_Bn|EyePlane|_rootJoint|Root_Bn)/.test(tr.name));
