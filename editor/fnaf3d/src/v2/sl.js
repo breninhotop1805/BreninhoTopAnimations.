@@ -95,7 +95,7 @@ export async function build(ctx) {
     let dir = rest.clone(); let bend = 0.25;
     if (s === 'R' && pt > 0) { dir.lerp(V(sx * 0.55, 0.15, 0.85).normalize(), pt); bend = mix(0.25, 0.1, pt); }
     if (wide > 0) { dir.lerp(V(sx * 0.85, -0.05, 0.55).normalize(), wide); bend = mix(bend, 0.55, wide); }
-    c.aim(ua, d0, V(0, 0, 1), dir.normalize(), V(0, 0, 1)); const e0 = c.dirBind(la, ha); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize(); c.add(la, qAxis(ax, bend)); } };
+    c.aim(ua, d0, V(0, 0, 1), dir.normalize(), V(0, 0, 1)); const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize(); c.add(la, qAxis(ax, bend)); } };
   const SH = [];
   const reset = () => { SC.piv.rotation.set(0, 0, 0.12); SC.lamp.emissiveIntensity = 0; bulbsOn(0, 0); gEn.off(); gBa.off(); };
 
@@ -131,7 +131,8 @@ export async function build(ctx) {
     const warn = e_io((t - 54.0) / 0.25) * (1 - e_io((t - 54.95) / 0.3));
     const prot = e_io((t - 55.15) / 0.35);
     const lookAt = warn > 0.3 ? V(3.0, 1.9, 0.9) : camP;
-    babyPose(t, lookAt, { lookW: 1, lean: 0.06 * prot + 0.03 * guide, headTilt: 0.14 * Math.sin(t * 1.4) + 0.1 * prot, arms: gesture(Math.max(guide, warn), prot) });
+    babyPose(t, lookAt, { lookW: 1, lean: 0.06 * prot + 0.03 * guide, headTilt: 0.14 * Math.sin(t * 1.4) + 0.1 * prot, arms: gesture(Math.max(guide, warn), prot),
+      hands: { R: { point: Math.max(guide, warn), curl: mix(0.32, 0.75, Math.max(guide, warn)) * (1 - prot) + 0.12 * prot, spread: prot }, L: { curl: mix(0.32, 0.12, prot), spread: prot } } });
     const fh = () => head(BA).add(V(0, 0.05, 0));
     const r = seq(t, [
       // orbita suave e "confiavel" ao redor dela

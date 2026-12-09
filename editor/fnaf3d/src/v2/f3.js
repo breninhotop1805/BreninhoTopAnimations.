@@ -36,7 +36,7 @@ export async function build(ctx) {
       brow: -0.3, lid: 0.25 - 0.2 * sh2, jaw: 0.05 + 0.08 * sh2, headTilt: 0.2 * shrug, expr: 0.9,
       arms: c => { if (sh2 <= 0) return; for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s, la = 'bip_lowerarm_' + s, ha = 'bip_hand_' + s; if (!c.has(la)) continue;
         const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; c.aim(ua, d0, V(0, 0, 1), V(sx * 0.55, -0.8, 0.25).normalize().lerp(V(sx * 0.3, -1, 0.05).normalize(), 1 - sh2).normalize(), V(0, 0, 1));
-        const e0 = c.dirBind(la, ha); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize(); c.add(la, qAxis(ax, 1.25 * sh2)); } } });
+        const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize(); c.add(la, qAxis(ax, 1.25 * sh2)); } } });
     const sp = () => head(ST);
     const r = seq(t, [
       // escritorio vazio, empurrando pra janela; ele passa atras do vidro

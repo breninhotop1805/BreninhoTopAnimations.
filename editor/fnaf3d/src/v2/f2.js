@@ -41,7 +41,7 @@ export async function build(ctx) {
   const faceYaw = p => Math.atan2(POV.x - p.x, POV.z - p.z);
   const wave = (k, t) => c => { if (k <= 0) return; const s = 'R'; const ua = 'bip_upperarm_' + s, la = 'bip_lowerarm_' + s, ha = 'bip_hand_' + s;
     const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; const cur = V(sx * 0.3, -1, 0.05).normalize(); const up = V(sx * 0.55, 0.8, 0.22).normalize();
-    c.aim(ua, d0, V(0, 0, 1), cur.lerp(up, k).normalize(), V(0, 0, 1)); const e0 = c.dirBind(la, ha); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize();
+    c.aim(ua, d0, V(0, 0, 1), cur.lerp(up, k).normalize(), V(0, 0, 1)); const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize();
     c.add(la, qAxis(ax, k * (0.35 + 0.45 * Math.sin(t * 13)))); };
   const bbPose = (t, o) => pose(BB, t, Object.assign({ brow: 0, lid: 0, expr: 1.1, breathe: 1.2 }, o));
   SH.push({ a: 21.5, b: 26.14, name: 'f2_ventilacao', vis: ['bb'], fn: (t, lt, u) => {

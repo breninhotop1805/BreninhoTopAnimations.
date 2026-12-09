@@ -112,7 +112,8 @@ export function pose(c, t, st = {}) {
     let dir = V(sideX * out, -1, 0.05).normalize().applyQuaternion(qAxis(X, -swing));
     c.aim(ua, d0, Z, dir, Z.clone().applyQuaternion(qAxis(X, -swing)));
     if (c.has(la) && c.has(ha)) {
-      const e0 = c.dirBind(la, ha); const bend = (W && W.run ? 0.22 + 1.05 * sw : 0.22) + Math.max(0, swing) * 0.9 + 0.05 * br;
+      straightenElbow(c, ua, la, ha);
+      const e0 = c.dirBind(ua, la); const bend = (W && W.run ? 0.22 + 1.05 * sw : 0.22) + Math.max(0, swing) * 0.9 + 0.05 * br;
       const ax = V().crossVectors(e0, Z).normalize();
       c.add(la, qAxis(ax, bend));
     }
@@ -127,10 +128,11 @@ export function pose(c, t, st = {}) {
       const ua = nm(c, 'bip_upperarm_' + s2), la = nm(c, 'bip_lowerarm_' + s2); if (!c.has(ua)) continue;
       const nn = noise1(t * 0.8, sd + (s2 === 'L' ? 31 : 37)), mm = noise1(t * 1.1, sd + (s2 === 'L' ? 41 : 43));
       c.add(ua, qAxis(X, -0.16 * ex * nn).multiply(qAxis(Z, (s2 === 'L' ? 1 : -1) * 0.05 * ex * (0.5 + 0.5 * br))));
-      if (c.has(la) && c.has('bip_hand_' + s2)) { const e0 = c.dirBind(la, 'bip_hand_' + s2); const ax = V().crossVectors(e0, Z).normalize(); if (ax.lengthSq() > 0.1) c.add(la, qAxis(ax, 0.22 * ex * (0.5 + 0.5 * mm))); }
+      if (c.has(la) && c.has('bip_hand_' + s2)) { const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, Z).normalize(); if (ax.lengthSq() > 0.1) c.add(la, qAxis(ax, 0.22 * ex * (0.5 + 0.5 * mm))); }
     }
   }
   if (st.arms) st.arms(c, t);
+  hands(c, t, st);
   // pernas (IK)
   c.root.updateMatrixWorld(true);
   const hasLegs = c.has('bip_foot_L') && c.has('bip_foot_R');
@@ -242,3 +244,71 @@ function stepNoise(t, seed) {      // olhar que "pula" (sacada) e fica: degraus 
   const k = Math.floor(t / 0.9), u = t / 0.9 - k; const a = hash01(seed + k) * 2 - 1, b = hash01(seed + k + 1) * 2 - 1;
   return mix(a, b, smoother(clamp((u - 0.94) / 0.06)));
 }
+
+// ---- maos vivas (todos os personagens): punho com movimento + dedos curvados com vida ----
+// st.hands = { L: { curl, point, spread }, R: {...} }  curl: 0 relaxado .. 1 punho fechado; point: indicador esticado (0..1)
+function fingerRig(c) {
+  if (c._fing !== undefined) return c._fing;
+  const out = {};
+  for (const s of ['L', 'R']) {
+    const hn = 'bip_hand_' + s; if (!c.has(hn)) continue;
+    const hb = c.bones[hn]; const keyOf = b => Object.keys(c.bones).find(k => c.bones[k] === b);
+    const fingers = [];
+    for (const ch of hb.children) { if (!ch.isBone) continue; const chain = []; let b = ch;
+      while (b && b.isBone && chain.length < 4) { const k = keyOf(b); if (!k || /end|WireBase/i.test(k)) break; chain.push(k); b = b.children.find(x => x.isBone); }
+      if (chain.length) fingers.push({ chain, thumb: /thumb|Finger0$/i.test(chain[0]) }); }
+    if (!fingers.length) { out[s] = { fingers: [], hn }; continue; }
+    const hp = c.cp(hn), bases = fingers.map(f => c.cp(f.chain[0]));
+    // polegar sem nome: base mais afastada das outras
+    if (!fingers.some(f => f.thumb) && fingers.length >= 4) { let bi = 0, bd = -1; bases.forEach((b, i) => { let d = 0; bases.forEach((o, j) => { if (j !== i) d += b.distanceTo(o); }); if (d > bd) { bd = d; bi = i; } }); fingers[bi].thumb = true; }
+    const nt = fingers.map((f, i) => [f, bases[i]]).filter(([f]) => !f.thumb);
+    const cen = V(); nt.forEach(([, b]) => cen.add(b)); cen.multiplyScalar(1 / Math.max(1, nt.length));
+    const hdir = cen.clone().sub(hp).normalize();
+    let lat = V(1, 0, 0); if (nt.length >= 2) { let a = nt[0][1], bb = nt[1][1], bd = 0; for (const [, p] of nt) for (const [, q] of nt) { const d = p.distanceTo(q); if (d > bd) { bd = d; a = p; bb = q; } } lat = bb.clone().sub(a).normalize(); }
+    let n = V().crossVectors(hdir, lat).normalize();
+    // lado da palma: curvatura de bind dos dedos -> polegar -> palma pra dentro/baixo
+    let sc = 0; for (const f of fingers) if (!f.thumb && f.chain.length >= 2) { const k = f.chain; const d0 = c.dirBind(hn === k[0] ? k[0] : k[0], k[1]); const tipK = k[k.length - 1]; const d1 = c.cp(tipK).sub(c.cp(k[0])).normalize(); sc += d1.sub(hdir).dot(n) - 0 * d0.x; }
+    if (Math.abs(sc) < 0.02) { const th = fingers.find(f => f.thumb); if (th) sc = c.cp(th.chain[0]).sub(cen).dot(n); }
+    if (Math.abs(sc) < 0.005) { const sx = Math.sign(hp.x) || 1; sc = n.dot(V(-sx, -1, 0)); }
+    if (sc < 0) n.negate();
+    out[s] = { fingers, hn, n, hdir };
+  }
+  c._fing = out; return out;
+}
+function hands(c, t, st) {
+  if (typeof window !== "undefined" && window.__noHands) return;
+  const R = fingerRig(c); const sd = c.name.length * 2.3, ex = st.expr ?? 1;
+  for (const s of ['L', 'R']) {
+    const H = R[s]; if (!H) continue; const o = (st.hands && st.hands[s]) || {};
+    const k = s === 'L' ? 0 : 7;
+    // punho: nunca travado no bind
+    const la = nm(c, 'bip_lowerarm_' + s);
+    if (c.has(la) && H.hdir) { const e0 = c.dirBind(la, H.hn); const ax = V().crossVectors(e0, H.n).normalize(); if (ax.lengthSq() > 0.1) c.add(H.hn, qAxis(ax, (0.12 + 0.1 * noise1(t * 0.7, sd + k)) * ex).multiply(qAxis(e0, 0.12 * noise1(t * 0.5, sd + k + 3) * ex))); }
+    else if (c.has(la)) { const e0 = c.dirBind(la, H.hn); c.add(H.hn, qAxis(X, 0.14 * noise1(t * 0.7, sd + k) * ex).multiply(qAxis(e0, 0.1 * noise1(t * 0.5, sd + k + 3) * ex))); }
+    if (!H.fingers.length) continue;
+    const curl = clamp(o.curl ?? 0.32), point = clamp(o.point ?? 0), spread = o.spread ?? 0;
+    H.fingers.forEach((f, i) => {
+      const wav = 0.08 * noise1(t * 0.9 + i * 0.37, sd + k + i * 5) * ex;            // cada dedo com vida propria
+      const isIdx = !f.thumb && i === H.fingers.findIndex(g => !g.thumb && /index|Finger1$/i.test(g.chain[0]));
+      let a = mix(0.28, 1.35, curl) + wav; if (isIdx) a = mix(a, 0.03, point);
+      if (f.thumb) a = mix(0.18, 0.55, curl) + 0.5 * wav;
+      f.chain.forEach((b, j) => {
+        const nb = f.chain[j + 1]; const dir = nb ? c.dirBind(b, nb) : c.dirBind(f.chain[Math.max(0, j - 1)], b);
+        if (!nb && j === 0) return;
+        const ax = V().crossVectors(dir, H.n); if (ax.lengthSq() < 1e-4) return; ax.normalize();
+        let q = qAxis(ax, a * (j === 0 ? 0.85 : 1.0));
+        if (j === 0 && spread && !f.thumb) q = qAxis(H.n, spread * (i - (H.fingers.length - 1) / 2) * 0.08).multiply(q);
+        c.add(b, q);
+      });
+    });
+  }
+}
+
+// rigs com cotovelo dobrado no bind (Springtrap, Nightmare Fredbear): endireita o antebraco no eixo do braco antes
+// de dobrar, senao a dobra do bind vira um braco cruzando a barriga quando o braco desce
+function straightenElbow(c, ua, la, ha) {
+  const d0 = c.dirBind(ua, la), e0 = c.dirBind(la, ha);
+  if (d0.angleTo(e0) < 0.2) return;
+  c.add(la, new THREE.Quaternion().setFromUnitVectors(e0, d0));
+}
+export { straightenElbow };

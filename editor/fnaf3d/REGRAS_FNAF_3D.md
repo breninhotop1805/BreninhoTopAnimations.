@@ -235,3 +235,13 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - Vistas de baixo NÃO servem (o peito naturalmente fica na frente do queixo vindo de baixo = falso positivo).
 - O checador (check_v2.mjs) acusa `BOCA ATRAVESSA O CORPO` — TOTAL tem que ser 0 antes de renderizar.
 - Na revisão visual, olhar SEMPRE de perfil os planos de bote/jumpscare.
+
+## REGRA RÍGIDA — NADA FICA DURO / PARADO NA POSE DO MODELO (todos os personagens)
+- Mãos, dedos, punhos, cotovelos: NUNCA na pose crua do modelo 3D. Tudo congruente e animado, nada fica pra trás.
+- Em código: `hands()` (src/anim.js) roda em todo `pose()`: punho com movimento e dedos curvados com vida própria
+  (descobre os dedos sozinho: filhos do osso da mão; polegar por nome ou geometria). Gestos via `st.hands = { L/R: { curl, point, spread } }`
+  (apontar = indicador esticado; abraço/proteção = mão aberta e dedos abertos; punho = curl 1).
+- Rigs com cotovelo dobrado no bind (Springtrap, Nightmare Fredbear): `straightenElbow` endireita antes de dobrar
+  (senão o braço cruza a barriga). Dobras de cotovelo nos planos usam o eixo do braço (`dirBind(ua, la)`).
+- Na revisão: close nas mãos de cada personagem (scratchpad handcam.mjs) antes de renderizar.
+- Velocidade: rodar prévias/checadores em paralelo (2 por vez), revisar só o que mudou.
