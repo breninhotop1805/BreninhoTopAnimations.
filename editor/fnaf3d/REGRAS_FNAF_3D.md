@@ -245,3 +245,14 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
   (senão o braço cruza a barriga). Dobras de cotovelo nos planos usam o eixo do braço (`dirBind(ua, la)`).
 - Na revisão: close nas mãos de cada personagem (scratchpad handcam.mjs) antes de renderizar.
 - Velocidade: rodar prévias/checadores em paralelo (2 por vez), revisar só o que mudou.
+
+## VELOCIDADE (medido em dez/2026) — próximos vídeos mais rápidos sem perder qualidade
+- Gargalo medido: a máquina da sessão em nuvem não tem placa de vídeo (sem /dev/dri); cada quadro 1080x1920 é rasterizado na CPU
+  (4 núcleos): ~1,5–2,5 s/quadro; a lógica da cena (poses, guarda da boca) custa só 3–20 ms. 64 s a 60 fps = ~3.900 quadros.
+  Mesa llvmpipe (`--use-angle=gl-egl`) e SwiftShader empatam com a CPU cheia.
+- Regras de fluxo:
+  1. Renderizar cada mapa ASSIM que ele passa no checador (render e QA em paralelo), nunca esperar o vídeo inteiro.
+  2. Prévias só dos planos alterados (filtro do preview2.sh) e closes com cams3/handcam (página leve 270 px).
+  3. Juntar todas as correções de um mapa numa rodada só antes de re-prever; não refazer checagem de mapa que não mudou.
+  4. No máximo 4 processos pesados ao mesmo tempo (4 núcleos); mais que isso só divide a CPU.
+  5. Se o usuário conectar o computador dele (Remote Control) com placa de vídeo, renderizar lá: dezenas de vezes mais rápido.
