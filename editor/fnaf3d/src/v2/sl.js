@@ -140,7 +140,7 @@ export async function build(ctx) {
       // "avisa dos perigos": ela aponta pro lado do Scooper — a camera acompanha o gesto
       { t: 54.05, d: 0.5, p: () => orb(ang).add(V(0, 0.08, 0.25)), l: () => chest(BA).lerp(fh(), 0.4).add(V(0.35, 0, 0)), f: 48 },
       // "te protege a noite inteira": aproxima, ela abre os bracos pra lente
-      { t: 55.2, d: 0.6, e: 'settle', p: () => orb(ang * 0.6).add(V(0, 0.1, -0.35)).lerp(fh(), 0.1), l: () => chest(BA).lerp(fh(), 0.8), f: 46 },
+      { t: 55.2, d: 0.6, e: 'settle', p: () => orb(ang * 0.6).add(V(0, 0.1, -0.35)).lerp(fh(), 0.1), l: () => fh().add(V(0, 0.22, 0)), f: 46 },
     ], { seed: 52, hand: 0.8 });
     r.ap = 0.0012;
     r.light = () => { circus(t); const hp = fh();
@@ -157,9 +157,9 @@ export async function build(ctx) {
     babyPose(t, camP0, { lookW: 1, headTilt: mix(0.1, 0.34, turn), lean: 0.08 * turn, crouch: 0.02 * turn, expr: 0.4 });
     const fh = () => head(BA).add(V(0, 0.05, 0));
     const r = seq(t, [
-      { t: 56.48, p: V(0.9, 1.6, -0.3), l: () => fh().add(V(0, 0.08, 0)), f: 44 },
+      { t: 56.48, p: V(0.9, 1.6, -0.3), l: () => fh().add(V(0, 0.25, 0)), f: 44 },
       // "descobrir": aperta forte no rosto
-      { t: 57.05, d: 0.32, e: 'settle', p: camP0.clone().add(V(0.05, 0.12, 0.3)), l: () => fh().add(V(0, 0.12, 0)), f: 36, dr: V(-0.02, 0, -0.04) },
+      { t: 57.05, d: 0.32, e: 'settle', p: camP0.clone().add(V(0.05, 0.12, 0.3)), l: () => fh().add(V(0, 0.32, 0)), f: 38, dr: V(-0.02, 0, -0.04) },
     ], { seed: 53, hand: 1.0 });
     r.whip = whip(t, 56.48, 58.66, 0, 1); r.ap = 0.0013;
     const cut = clamp((t - 56.5) / 0.08);
@@ -171,7 +171,7 @@ export async function build(ctx) {
   } });
 
   // ======================= "porque precisava do seu corpo pra fugir": Scooper + olhos do Ennard + flash (58,66 – 60,98) =======================
-  const enP = V(-2.7, 0.41, -3.4);
+  const enP = V(-2.4, 0.41, -1.5);
   SH.push({ a: 58.66, b: 60.98, name: 'sl_scooper', vis: ['baby', 'ennard'], fn: (t, lt, u) => {
     reset();
     // Scooper: arma pra tras (58,7–59,4), espera, golpeia na lente (60,05–60,36)
@@ -179,13 +179,13 @@ export async function build(ctx) {
     SC.piv.rotation.set(0.0 + 0.55 * strike, 0, 0.12 + 0.45 * wind - 1.05 * strike); SC.piv.updateMatrixWorld(true);
     SC.lamp.emissiveIntensity = 2.5 + 1.5 * Math.sin(t * 20);
     babyPose(t, V(0.6, 1.55, 0.9), { lookW: 1, headTilt: 0.3, lean: 0.08, expr: 0.4 });
-    pose(EN, t, { pos: enP, yaw: 0.65, look: V(0.6, 1.6, 0.9), lookW: 1, lean: 0.15, crouch: 0.1, expr: 0.6, jaw: 0.05 });
+    pose(EN, t, { pos: enP, yaw: 0.65, look: V(1.0, 1.6, 3.4), lookW: 1, lean: 0.15, crouch: 0.1, expr: 0.6, jaw: 0.05 });
     const sh = () => SC.head.localToWorld(V(0, 0, 0));
     const r = seq(t, [
       // "porque precisava": vira pro Scooper que se arma no teto
       { t: 58.66, p: V(1.4, 1.35, 2.4), l: () => sh().lerp(V(3.15, 3.0, 0.9), 0.35), f: 46, dr: V(0.05, 0.03, -0.05) },
       // "do seu corpo": chicote de volta pro palco: Baby no vermelho, olhos do Ennard no escuro atras
-      { t: 59.5, d: 0.3, p: V(1.6, 1.5, 0.4), l: V(-0.95, 1.55, -2.75), f: 46, dr: V(-0.03, 0, -0.08) },
+      { t: 59.5, d: 0.3, p: V(1.0, 1.55, 3.4), l: V(-0.91, 1.7, -1.22), f: 50, dr: V(-0.02, 0, -0.1) },
       // "pra fugir": o Scooper vem na lente
       { t: 60.02, d: 0.25, p: V(1.45, 1.6, 1.85), l: () => sh(), f: 46 },
     ], { seed: 54, hand: 1.2 });

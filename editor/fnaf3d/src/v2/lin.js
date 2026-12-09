@@ -31,9 +31,9 @@ export async function build(ctx) {
   const { C, L, scene } = ctx;
   const FR = C.freddy, BB = C.bb, ST = C.springtrap, NF = C.nfredbear, BA = C.baby;
   // arco: Freddy, BB | Baby (centro, mais ao fundo) | Springtrap, Nightmare Fredbear
-  const P = { freddy: V(-2.75, 0, -0.35), bb: V(-1.35, 0, 0.25), baby: V(0, 0, -0.85), springtrap: V(1.4, 0, 0.2), nfredbear: V(2.95, 0, -0.4) };
+  const P = { freddy: V(-1.75, 0, -0.55), bb: V(-0.88, 0, 0.45), baby: V(0, 0, -0.95), springtrap: V(0.9, 0, 0.35), nfredbear: V(1.85, 0, -0.65) };
   const ORDER = [['freddy', FR, 0.0, 0xffd6a0], ['bb', BB, 0.48, 0xbfe0ff], ['springtrap', ST, 0.76, 0xb6ff9a], ['nfredbear', NF, 1.38, 0xc8b0ff], ['baby', BA, 2.22, 0xff8cb4]];
-  const BM = {}; for (const [n] of ORDER) BM[n] = beam(scene, P[n].clone().setY(4.6), n === 'bb' ? 0.75 : 1.0);
+  const BM = {}; for (const [n] of ORDER) BM[n] = beam(scene, P[n].clone().setY(4.6), n === 'bb' ? 0.55 : 0.75);
   const GL = { freddy: glints(scene, 0xfff0d0), bb: glints(scene, 0xd8ecff), springtrap: glints(scene, 0xfff2c0), nfredbear: glints(scene, 0xffe0a0), baby: glints(scene, 0x9dffb0) };
   const yawTo = (p, q) => Math.atan2(q.x - p.x, q.z - p.z);
   // flicker de acender (lampada de palco): 2 piscadas rapidas e fica
@@ -56,14 +56,14 @@ export async function build(ctx) {
 
   // ======================= INTRO 1: "Esses sao os animatronicos mais inteligentes de cada FNAF" (0 – 3,38) =======================
   SH.push({ a: 0, b: 3.38, name: 'lin_intro', vis: ['freddy', 'bb', 'springtrap', 'nfredbear', 'baby'], fn: (t, lt, u) => {
-    const camW = V(0, 1.75, 6.4);
+    const camW = V(0, 1.8, 8.9);
     // travelling lateral rapido acompanhando os holofotes que acendem
-    const lx = t < 2.22 ? mix(-2.75, 2.95, e_io(t / 1.75)) : mix(2.95, 0, e_io((t - 2.22) / 0.35));
+    const lx = t < 2.22 ? mix(-1.75, 1.85, e_io(t / 1.75)) : mix(1.85, 0, e_io((t - 2.22) / 0.35));
     const r = seq(t, [
-      { t: 0, p: V(-3.6, 1.25, 3.1), l: V(-2.75, 1.6, -0.35), f: 44 },
+      { t: 0, p: V(-2.6, 1.25, 2.9), l: V(-1.75, 1.6, -0.55), f: 44 },
       { t: 0.15, d: 1.55, e: 'settle', p: () => V(lx + 0.6, 1.35, 3.3), l: () => V(lx, 1.45, -0.1), f: 42 },
       // "de cada FNAF": recua revelando os 5 em arco
-      { t: 2.22, d: 0.5, p: camW, l: V(0, 1.35, -0.3), f: 46, dr: V(0, 0, -0.35) },
+      { t: 2.22, d: 0.5, p: camW, l: V(0, 1.3, -0.2), f: 46, dr: V(0, 0, -0.35) },
     ], { seed: 3, hand: 1.0 });
     allPose(t, r.pos, { ex: { baby: { headTilt: 0.15 * e_io((t - 2.4) / 0.4) } } });
     const I = {}; for (const [n, , t0] of ORDER) I[n] = ignite(t, t0);
@@ -81,9 +81,9 @@ export async function build(ctx) {
     const r = seq(t, [
       { t: 3.38, p: V(0.15, 1.5, 2.4), l: () => chest(BA).lerp(fh(), 0.55), f: 42 },
       // empurrao lento e constante ate o rosto
-      { t: 3.5, d: 2.5, e: e => e_io(e), p: () => fh().add(V(0.12, -0.02, 1.15)), l: fh, f: 34 },
+      { t: 3.5, d: 2.5, e: e => e_io(e), p: () => fh().add(V(0.15, -0.02, 1.7)), l: fh, f: 34 },
       // "agradeceu": ultimo aperto
-      { t: 5.44, d: 0.6, e: 'settle', p: () => fh().add(V(0.08, -0.03, 0.82)), l: () => fh().add(V(0, -0.02, 0)), f: 32 },
+      { t: 5.44, d: 0.6, e: 'settle', p: () => fh().add(V(0.1, -0.03, 1.35)), l: () => fh().add(V(0, -0.02, 0)), f: 32 },
     ], { seed: 4, hand: 0.7 });
     const smile = e_io((t - 5.44) / 0.4);
     allPose(t, r.pos, { ex: { baby: { lookW: 1, headTilt: mix(0.04, 0.22, e_io((t - 4.5) / 1.2)), jaw: 0.1 * smile, lid: 0.12 * smile, brow: 0.3 * smile, lean: 0.03 } } });
@@ -103,7 +103,7 @@ export async function build(ctx) {
     const r = seq(t, [
       { t: 60.98, p: V(0.2, 1.55, 2.0), l: V(0, 1.6, -0.6), f: 40 },
       // recua devagar revelando todos
-      { t: 61.1, d: 2.2, e: 'settle', p: V(0, 1.85, 6.6), l: V(0, 1.3, -0.3), f: 46, dr: V(0, 0.04, 0.25) },
+      { t: 61.1, d: 2.2, e: 'settle', p: V(0, 1.85, 8.2), l: V(0, 1.3, -0.2), f: 46, dr: V(0, 0.04, 0.2) },
     ], { seed: 6, hand: 0.8 });
     // "faltou algum?": todos inclinam a cabeca juntos pra camera
     const ask = e_io((t - 61.72) / 0.45);
