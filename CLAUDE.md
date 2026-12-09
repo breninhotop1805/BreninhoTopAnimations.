@@ -692,3 +692,10 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - Objeto pequeno na mão (giz) some dentro do punho: segurar na frente do peito com offset pra fora do punho + brilho leve, câmera de frente.
 - Foto "envelhecida" por década: render do grupo num RenderTarget → canvas com sépia/P&B/grão/vinheta (main.js `portraits()`).
 - Quadros iniciais (FRAC=0.02) além de 15/55/90%: pegaram personagem cortado na borda e câmera atravessando no 1º quadro.
+
+## Lições do EP15 "Nesta cidade" (titãs: robô + monstro GLB)
+- **Titãs (src/titans.js, anim15.js)**: robô = juntas rígidas FK (ROBOT_H 44); monstro = SkinnedMesh com pesos automáticos (MONSTER_H 48, matiz girado pra verde). `titanCheck` no QA; `A.armTo/punchTo/holdTo` = IK numérico dos braços.
+- **Cockpit**: `P.cabin` segue o osso da cabeça do robô (`A.followHead`), cabeça do robô oculta, herói sentado (`sit15`) segurando o controle grande por IK; câmera `cabCam`. Luz da cabine baixa (senão estoura).
+- **Truque da sala de troféus**: robô fora da sala, afundado em y=−17 num chão externo, pra o punho alcançar a vitrine.
+- **Estádio**: câmeras dentro do campo (arquibancada começa em z±37,5); `bgThr`/`x.noBg` só em planos de céu/mar conferidos.
+- Render: 2 processos, ~2,4 s/quadro; `rall.sh` é retomável (apagar os últimos quadros ao retomar). Sem permissão pra apagar quadros de outros episódios: render coube nos 4–5 GB livres (upscale por ffmpeg direto).
