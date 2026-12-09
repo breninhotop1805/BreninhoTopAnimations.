@@ -17,6 +17,7 @@ export const POSE15 = {
   cheer: { arms: c => [[c.armR, c.torso, V(-1.05, 3.3, 0.25)], [c.armL, c.torso, V(1.05, 3.3, 0.25)]], head: [-0.25, 0, 0], torso: [-0.05, 0, 0], bounce: 0.06, face: { eyes: 'happy', mouth: 'laugh' } },
   scared: { arms: c => [[c.armR, c.head, V(-0.55, 0.45, 0.95)], [c.armL, c.head, V(0.55, 0.45, 0.95)]], head: [0.06, 0, 0], torso: [-0.16, 0, 0], shake: 0.018, face: { eyes: 'circle', mouth: 'grimace', brow: -0.8, sweat: 1 } },
   holdFront: { arms: c => [[c.armR, c.torso, V(-0.26, 1.2, 0.9)], [c.armL, c.torso, V(0.26, 1.2, 0.9)]] },
+  behind: { torso: [0.04, 0, 0], arms: c => [[c.armR, c.torso, V(-0.42, 0.85, -0.72)], [c.armL, c.torso, V(0.42, 0.85, -0.72)]] },
   phone: { arms: c => [[c.armR, c.head, V(-0.7, 0.55, 0.12)]], head: [0, 0, -0.12] },
   facepalm: { arms: c => [[c.armR, c.head, V(0.02, 0.78, 0.8)]], head: [0.32, 0, 0], face: { eyes: 'closed', mouth: 'frown' } },
   hips: { arms: c => [[c.armR, c.torso, V(-0.78, 0.6, 0.18)], [c.armL, c.torso, V(0.78, 0.6, 0.18)]], head: [-0.06, 0, 0.1], face: { mouth: 'smirk' } },

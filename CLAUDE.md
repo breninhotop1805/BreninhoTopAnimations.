@@ -699,3 +699,29 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 - **Truque da sala de troféus**: robô fora da sala, afundado em y=−17 num chão externo, pra o punho alcançar a vitrine.
 - **Estádio**: câmeras dentro do campo (arquibancada começa em z±37,5); `bgThr`/`x.noBg` só em planos de céu/mar conferidos.
 - Render: 2 processos, ~2,4 s/quadro; `rall.sh` é retomável (apagar os últimos quadros ao retomar). Sem permissão pra apagar quadros de outros episódios: render coube nos 4–5 GB livres (upscale por ffmpeg direto).
+
+## REPROVAÇÃO do EP15 v1 ("VÍDEO FEIO! BUGADO! A CÂMERA ATRAVESSA A MONTANHA!") — remake cena por cena — REGRAS FIXAS
+O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a frase, animações duras, objetos atravessando, alvo
+(olhos do titã, bola) fora do quadro, multidão invisível, respingos virando "postes brancos". O QA antigo não pegava nada disso.
+- **QA novo obrigatório em todo vídeo (roblox_ep15/src/qa15.js, já no `qa()`):**
+  - `lensCheck`: grade de raios saindo da câmera contra TODA malha visível (dupla face) → `LOG CAMERA_DENTRO`/`PRIMEIRO_PLANO`
+    (câmera dentro de terreno/casa/titã ou objeto enorme tapando a lente). Também vale pra morro, lago e chão.
+  - `needCheck` (`need/needH/needM/needR/needP` em cada cena): os pontos que a FRASE exige (olhos do monstro, bola, rosto,
+    placa) precisam estar dentro da área segura e sem nada na frente → `LOG ALVO_FORA`/`ALVO_TAPADO`. Toda cena declara o que
+    TEM que aparecer; só renderiza com zero. `box` próprio só quando o alvo pode ficar abaixo da legenda (ex.: bola no chão).
+  - Quando a câmera segue algo que voa (bola chutada), o alvo do `lookAt` acompanha o objeto com `eo` rápido (≤0,25 s) —
+    lerp lento deixa a bola fora do quadro; o personagem que sai do quadro na hora vira `noFrame`.
+- **Mundo**: o chão continua além de todo marco (morro, lago, praia); nada de casas em cima do lago/morro; quedas de titã com
+  rotação em ordem `YXZ`. Arquibancada sobe PRA FORA do campo (degraus `i*2.6` pra longe), torcida em cima dos degraus
+  (`y = 2.2*(fila+1)`), espalhada no x do campo inteiro. Câmera NUNCA atrás da trave/rede (vira grade na cara) nem dentro da
+  arquibancada (a lente empurra a câmera e o enquadramento não muda — se a mudança de câmera "não faz efeito", é isso).
+- **Efeitos de água**: gotas = esferas pequenas (Icosahedron) que crescem e somem; nunca cilindros finos esticados (viram "postes").
+  Respingo só onde tem água no quadro (não na areia).
+- **Plano de dois titãs no vertical**: contraplano por cima do ombro (um de frente, o outro de costas) e depois o inverso;
+  não tentar pôr os dois de perfil no quadro estreito. Gigante + humano pequeno: plano de situação largo (os dois inteiros)
+  seguido de close do humano.
+- **Código em uma linha**: NUNCA comentário `//` no meio de linha de código (comenta o resto da linha e quebra a cena em silêncio).
+- Bichinho/figurante novo (cachorro etc.): modelo arredondado com olhos/brilho/coleira, conferido em close antes de usar.
+  Texto em calendário/placa: auto-encolher pra caber na largura.
+- Processo do remake que funcionou: storyboard fala→cena; folhas em 3 momentos (3%/50%/92%) por parte; `check` por parte até
+  zero; `chk.sh` no vídeo inteiro; `colorqa`; só então render.

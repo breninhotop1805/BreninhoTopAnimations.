@@ -239,7 +239,7 @@ export function flickerCheck(t, s, cam, log = console.log, o = {}) { const S = s
   for (const z of S) { const toC = cp.clone().sub(z.p); const dist = toC.length(); if (toC.dot(z.n) <= 0 || dist > (o.maxDist || 90)) continue; const nd = z.p.clone().project(cam); if (nd.z > 1 || Math.abs(nd.x) > 1 || Math.abs(nd.y) > 1) continue;
     const px = z.area * (f / dist) ** 2 * Math.abs(toC.normalize().dot(z.n)); if (px < (o.minPx || 40)) continue;
     _rc.set(cp, z.p.clone().sub(cp).normalize()); _rc.camera = cam; _rc.far = dist + 0.05; _rc.layers.mask = cam.layers.mask; const hit = _rc.intersectObject(s, true).find(h => h.object.visible && !h.object.isSprite && (!h.object.material || h.object.material.opacity > 0.5));
-    if (!hit || (hit.object !== z.a && hit.object !== z.b && hit.distance < dist - 0.03)) continue; n++; if (!z.lastLog || Math.abs(z.lastLog - t) > 1) { z.lastLog = t; log(`LOG CINTILACAO_VISIVEL t=${t.toFixed(2)} ${z.lab} ~${Math.round(px)}px`); } } return n; }
+    if (!hit || hit.distance < dist - 0.03) continue; /* anything in front of the spot (even the pair's own front face, e.g. a skirting board) hides it */ n++; if (!z.lastLog || Math.abs(z.lastLog - t) > 1) { z.lastLog = t; log(`LOG CINTILACAO_VISIVEL t=${t.toFixed(2)} ${z.lab} ~${Math.round(px)}px`); } } return n; }
 // EMPTY BACKGROUND (EP04 error: the school yard had NO world behind the camera side — just bare floor + pale sky to the horizon).
 // Rays near the horizon line (elevation -6°..+14°) spread across the frame must hit a REAL object (building, tree, wall, fence,
 // hill, character) within maxD. Bare floors (userData.ground = true) and the sky don't count. > 40% empty -> LOG FUNDO_VAZIO.
