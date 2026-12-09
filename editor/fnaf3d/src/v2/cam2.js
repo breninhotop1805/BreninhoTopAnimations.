@@ -19,6 +19,9 @@ export const hand = (t, k = 1, s = 1) => V(hn(t, s) * 0.006 * k, hn(t, s + 5) * 
  * Mistura cada chave sobre a anterior: o movimento e continuo mesmo com sujeitos em movimento.
  */
 export function seq(t, keys, o = {}) {
+  // REGRA rev3: sem movimentos espremidos — chave com menos de 0,75 s ate a proxima (ou ate o corte) e descartada
+  const B = window.__shotB ?? 1e9;
+  keys = keys.filter((k, i) => { const ok = i === 0 || ((keys[i + 1] ? keys[i + 1].t : B) - k.t >= 0.75); if (!ok && window.__drops) window.__drops.add(B + ':' + k.t); return ok; });
   let P = null, L = null, F = 0, R = 0;
   for (let i = 0; i < keys.length; i++) {
     const k = keys[i]; if (i > 0 && t < k.t) break;
@@ -30,10 +33,13 @@ export function seq(t, keys, o = {}) {
     const ef = k.e === 'settle' ? settleE : (typeof k.e === 'function' ? k.e : swoopE);
     // regra: movimento profissional — duracao minima pela distancia (aceleracao <= ~22 m/s2 e <= ~26 rad/s2)
     // duracao minima pela distancia — so com valores FIXOS (funcoes dependem de t e mudariam a duracao a cada quadro)
-    let dd = Math.max(0.7, k.d ?? 0.7);
+    let dd = Math.max(1.1, 1.6 * (k.d ?? 0.7));
     const pk = keys[i - 1]; if (typeof pk.p !== 'function' && typeof k.p !== 'function' && typeof pk.l !== 'function' && typeof k.l !== 'function') {
       const dist = pk.p.distanceTo(k.p), ang = pk.l.clone().sub(pk.p).normalize().angleTo(k.l.clone().sub(k.p).normalize()), K = k.e === 'settle' ? 9.2 : 5.8;
-      dd = Math.max(dd, Math.sqrt(K * dist / 22), Math.sqrt(K * ang / 26)); }
+      dd = Math.max(dd, Math.sqrt(K * dist / 9), Math.sqrt(K * ang / 10)); }
+    // REGRA rev3: a transicao SEMPRE termina antes da proxima chave e antes do corte
+    const nx = keys[i + 1] ? keys[i + 1].t : (window.__shotB ?? 1e9);
+    dd = Math.max(0.35, Math.min(dd, nx - k.t - (keys[i + 1] ? 0.02 : 0.12)));
     k._dd = dd;
     const w = ef((t - k.t) / k._dd);
     P.lerp(p, w); L.lerp(l, w); F += (f - F) * w; R += (r - R) * w;
@@ -46,7 +52,7 @@ export function whipOut(t, tEnd, dir = 1, d = 0.22, amt = 0.7) { const u = cl((t
 /** chicote de entrada: comeca girado e desacelera ate o enquadramento nos primeiros `d` s depois de tStart */
 export function whipIn(t, tStart, dir = 1, d = 0.28, amt = 0.7) { const u = cl((t - tStart) / d); const k = (1 - u) ** 3; return { x: dir * amt * k, y: 0 }; }
 export function whip(t, a, b, dIn, dOut, o = {}) {
-  const w = { x: 0, y: 0 };
+  const w = { x: 0, y: 0 }; if (!window.__whipOn) return w;   // REGRA rev3: sem chicote lateral (transicao incompleta)
   if (dIn) { const q = whipIn(t, a, dIn, o.inD ?? 0.32, Math.min(0.4, o.amt ?? 0.35)); w.x += q.x; }
   if (dOut) { const q = whipOut(t, b, dOut, o.outD ?? 0.24, Math.min(0.4, o.amt ?? 0.35)); w.x += q.x; }
   return w;

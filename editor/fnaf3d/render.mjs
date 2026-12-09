@@ -30,7 +30,7 @@ if (mode === 'probe') {
 } else if (mode === 'video') {
   const FPS = parseFloat(a4 || '60'); const dur = await page.evaluate(() => window.APP.duration);
   const from = parseFloat(a2 || '0'), to = parseFloat(a3 || dur);
-  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-', '-vf', `scale=${W}:${H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', a1], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-', '-vf', `scale=${W}:${H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', a1], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n0 = Math.round(from * FPS), n1 = Math.round(to * FPS); const t0 = Date.now();
   for (let i = n0; i < n1; i++) {
     const b = await grab(i / FPS); if (!ff.stdin.write(b)) await new Promise(r => ff.stdin.once('drain', r));

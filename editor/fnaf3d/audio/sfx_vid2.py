@@ -249,7 +249,7 @@ roomtone(49.62, 56.48, 'hum', 0.045); roomtone(56.48, 60.98, 'drone', 0.07); roo
 # ---------------- INTRO (montagem 5 x 1,23 s) ----------------
 # clique do Minecraft SO nas trocas de cena da intro (regra do usuario); resto da faixa = sons dos personagens
 CK, _c = sf.read('../sfx/corte_clique_limpo.wav'); CK = CK if CK.ndim == 2 else np.stack([CK, CK], 1)
-for t0 in (1.23, 2.46, 3.70, 4.93): add(norm(CK, 1.0), t0, 0.55, 0, 0.05)
+for t0 in (1.23, 2.46, 3.70, 4.93): add(norm(CK, 1.0), t0, 1.15, 0, 0.05)
 add(whoosh(0.5, True, (-0.5, 0.3)), 0.0, 0.3); add(sting(0.9, 48), 0.0, 0.3)
 add(servo(0.35, 260), 0.45, 0.16, -0.2)                                                     # Freddy vira a cabeca
 add(servo(0.4, 520), 1.4, 0.14, -0.3); add(thump(90, 0.25, 0.5), 1.95, 0.2, -0.3)           # BB acena (sem voz sintetica)
@@ -317,10 +317,10 @@ add(whoosh(0.3, True), 51.18, 0.2); add(whoosh(0.3, True, (0.4, -0.4)), 52.72, 0
 add(servo(0.4, 320), 53.3, 0.2); add(servo(0.35, 360), 54.0, 0.2, 0.3); add(whoosh(0.3, True, (-0.4, 0.4)), 54.88, 0.2); add(servo(0.5, 280), 55.15, 0.22)
 add(whoosh(0.35, True), 56.45, 0.35); add(sting(1.2, 40), 56.5, 0.4); alarm(56.55, 58.6, 0.5, 0.05)
 add(servo(0.5, 230), 57.05, 0.18); add(breath(0.8, True), 57.5, 0.1)
-add(whoosh(0.3, True, (0.5, -0.5)), 58.62, 0.3); add(creak(0.7, 90), 58.8, 0.22, -0.4)       # Ennard sai do escuro
-for k, t0 in enumerate(np.arange(58.85, 59.65, 0.27)): add(metal_hit(240 + 40 * (k % 3), 0.35, 0.7, 2.0), t0, 0.14, -0.4, 0.4)   # arrasta cabos de metal no piso
-add(hiss(0.9) * 0.5, 59.2, 0.16, -0.3); add(sting(0.8, 44), 59.55, 0.3)
-add(whoosh(0.3, True, (0.5, 0.0)), 59.66, 0.4); add(growl(0.6, 60), 59.95, 0.3); add(metal_hit(110, 1.4, 0.9, 1.0), 60.2, 0.4)
+add(creak(0.7, 90), 58.8, 0.18, -0.2)       # Baby desce do palco e anda ate voce
+steps(58.8, 60.15, 0.46, 0.5, 1.1, 0.75, -0.2, 0.1)
+add(hiss(0.9) * 0.5, 59.2, 0.12, -0.1); add(sting(0.8, 44), 59.55, 0.3)
+add(growl(0.6, 60) * 0.6, 59.95, 0.22); add(metal_hit(110, 1.4, 0.9, 1.0), 60.2, 0.3)
 add(sting(1.0, 40), 60.34, 0.6); add(metal_hit(110, 1.4, 0.9, 1.0), 60.34, 0.45)
 
 # ---------------- FINAL ----------------

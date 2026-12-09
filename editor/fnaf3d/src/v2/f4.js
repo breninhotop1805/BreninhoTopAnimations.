@@ -80,7 +80,7 @@ export async function build(ctx) {
     // contra-plano baixo, de dentro do quarto colado no batente: lanterna acende no rosto dele
     const r = seq(t, [
       { t: 42.7, p: V(-2.2, 1.0, -3.05), l: () => head(NF).add(V(0, -0.2, 0)), f: 42, dr: V(-0.15, 0.12, 0.02) },
-      { t: 43.1, d: 0.5, e: 'settle', p: V(-2.85, 1.5, -2.7), l: () => head(NF).add(V(0, -0.08, 0)), f: 36, dr: V(-0.03, 0, 0) },
+      { t: 42.98, d: 0.5, e: 'settle', p: V(-2.85, 1.5, -2.7), l: () => head(NF).add(V(0, -0.08, 0)), f: 36, dr: V(-0.03, 0, 0) },
     ], { seed: 47, hand: 1.2 });
     nfPose(t, hL, Math.PI / 2, r.pos, { crouch: 0.32, lean: 0.12 + 0.1 * e_io((t - 43.05) / 0.3), jaw: 0.2 * e_io((t - 43.1) / 0.2), headTilt: 0.12 * e_io((t - 43.15) / 0.3) });
     const fl = flash(t, 42.72);
@@ -93,16 +93,18 @@ export async function build(ctx) {
   } });
 
   // ======================= "os outros escolhem apenas um caminho": corredor esquerdo, corredor direito (43,74 – 45,62) =======================
-  const hallShot = (a, b, side, name, seed) => SH.push({ a, b, name, vis: [], fn: (t, lt, u) => {
+  const hallShot = (a, b, side, name, seed) => SH.push({ a, b, name, vis: ['nfredbear'], fn: (t, lt, u) => {
     doors(1, 1);
     const x = side;
+    const P = (x < 0 ? hL : hR).clone().add(V(1.1 * x, 0, 0)), yaw = x < 0 ? Math.PI / 2 : -Math.PI / 2;   // REGRA: o personagem sempre aparece (no fundo do corredor)
     const r = seq(t, [
       { t: a, p: V(1.0 * x, 1.55, -3.2), l: V(5.5 * x, 1.2, -2.6), f: 50, dr: V(0.6 * x, 0.0, 0.05) },
     ], { seed, hand: 1.0 });
+    nfPose(t, P, yaw, r.pos, { crouch: 0.2, lean: 0.1, jaw: 0.08, headTilt: 0.1 * x });
     r.whip = whip(t, a, b, side, side); r.ap = 0.001;
     r.light = () => { night(0.06); moon(); L.pt(0, V(5.0 * x, 2.6, -2.6), 1.2, 0xffa860, 4); L.pt(2, V(0, 2.7, -2.0), 0.7, 0x8aa0ff, 6);
-      torch(r.pos.clone().add(V(0.15, -0.3, 0)), r.tgt, 24, 0.34); };
-    gE.off();
+      torch(r.pos.clone().add(V(0.15, -0.3, 0)), r.tgt, 24, 0.34); L.spot(L.rim, P.clone().add(V(1.2 * x, 2.8, -1.5)), head(NF), 40, 0x6a5cff, 0.55); };
+    gE.set(NF, r.pos, 0.5, 0.07);
     return r;
   } });
   hallShot(43.74, 44.68, -1, 'f4_caminhoE', 42);
@@ -133,7 +135,7 @@ export async function build(ctx) {
     const rise = e_io((t - 47.05) / 0.7);
     const r = seq(t, [
       { t: 46.78, p: V(0.3, 1.5, -2.9), l: V(0.3, 1.4, -7.0), f: 48, dr: V(0, 0.03, -0.5) },
-      { t: 47.4, d: 0.55, e: 'settle', p: V(0.3, 1.85, -4.5), l: () => head(NF).add(V(0, -0.1, 0)), f: 40, dr: V(0, 0, -0.06) },
+      { t: 47.3, d: 0.55, e: 'settle', p: V(0.3, 1.85, -4.5), l: () => head(NF).add(V(0, -0.1, 0)), f: 40, dr: V(0, 0, -0.06) },
     ], { seed: 44, hand: 1.1 });
     nfPose(t, cP, 0, r.pos, { crouch: 0.14, lean: mix(0.0, 0.2, rise), lookW: mix(0.3, 1, rise), headTilt: 0.18 * e_io((t - 47.6) / 0.4), jaw: 0.14 * e_out((t - 47.75) / 0.15) });
     r.whip = whip(t, 46.78, 48.06, 1, 1); r.ap = 0.0012;
@@ -152,7 +154,7 @@ export async function build(ctx) {
       // vira de costas pro armario: chicote 180 pra cama
       { t: 48.06, p: V(0.45, 1.5, -3.1), l: bP.clone().add(V(0, 0.32, 0)), f: 40, dr: V(-0.04, -0.03, 0.14) },
       // "cama": ele avanca da cama na lente
-      { t: 49.14, d: 0.16, e: 'settle', p: V(0.28, 1.36, -2.15), l: bP.clone().add(V(0, 0.5, -0.25)), f: 34 },
+      { t: 48.85, d: 0.6, e: 'settle', p: V(0.28, 1.36, -2.15), l: bP.clone().add(V(0, 0.5, -0.25)), f: 34 },
     ], { seed: 45, hand: t > 49.18 ? 2.2 : 1.1 });
     // so a cabeca do Nightmare Fredbear em cima da cama, encarando; no "cama" ela se ergue e abre a boca
     nfPose(t, V(0, 0, 0), Math.PI, r.pos, { breathe: 0, expr: 0.5, jaw: 0.06 + 0.42 * lunge, brow: -1, lid: lunge > 0 ? -0.2 : 0.15, headTilt: 0.28 * (1 - lunge) + 0.04 * Math.sin(t * 2), twitch: false });

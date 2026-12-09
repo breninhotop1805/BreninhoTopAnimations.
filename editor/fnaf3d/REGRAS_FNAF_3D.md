@@ -278,3 +278,11 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - A mao que segura o BALAO fica PARADA, esticada pro lado, como no jogo (`FIXED_ARM` em anim.js). So a mao da PLACA anima/acena.
 - Balao e placa seguem a mao E nunca atravessam o corpo (`holdApply` testa esferas cabeca/tronco/pelvis; o checador acusa "OBJETO ATRAVESSA O CORPO").
 - Regra geral: NADA atravessa NADA (corpo, objeto, parede).
+
+## Rev3 do vídeo 2 (regras novas — seguir SEMPRE)
+- TODO começo de vídeo vem de LONGE e aproxima no personagem (push-in contínuo). Personagem nunca "olha pra cima" bugado.
+- Câmera: NADA de chicote lateral (whip pan) que começa a virar e corta antes de terminar. Toda transição termina antes do corte.
+- Câmera lenta e variada: alternar push-in, pull-out, grua (subir/descer), arco/órbita suave, travelling lateral. Nunca repetir o mesmo movimento em planos seguidos. Nada de "ir pros dois lados".
+- Cabeça nunca treme (ex.: Phantom Freddy). Nada de ruído de cabeça alto.
+- Ennard: não colocar grudado/sem sentido. Se não faz sentido na cena, tirar e usar o personagem certo (Baby andando).
+- SFX um pouco mais altos (sempre abaixo da voz); clique do Minecraft bem mais alto.

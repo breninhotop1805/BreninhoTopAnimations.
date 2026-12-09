@@ -70,12 +70,10 @@ export async function build(ctx) {
       // "e o": aproxima baixo da boca da ventilacao
       { t: 23.0, d: 0.7, e: 'settle', p: V(-1.05, 0.72, 4.1), l: V(-4.4, 0.55, 4.55), f: 44, dr: V(-0.08, 0, 0.0) },
       // "Balloon": ele aparece
-      { t: 23.92, d: 0.3, p: V(-1.7, 0.82, 3.55), l: bh, f: 42 },
       // "BOST-": zoom comico na cara
       { t: 24.3, d: 0.5, e: 'settle', p: V(-2.8, 1.12, 4.22), l: bh, f: 32, roll: -0.07 },
       // "ele nem tenta te matar": abre de novo, ele sai e encara
-      { t: 24.62, d: 0.7, p: () => V(-0.85, 1.0, 2.75), l: () => chest(BB).add(V(0, 0.12, 0)), f: 46, dr: V(0.05, 0, 0.04) },
-      { t: 25.5, d: 0.6, e: 'settle', p: () => V(-1.35, 0.95, 3.05), l: () => bh().add(V(0, -0.06, 0)), f: 40 },
+      { t: 25.05, d: 0.7, p: () => V(-0.85, 1.0, 2.75), l: () => chest(BB).add(V(0, 0.12, 0)), f: 46, dr: V(0.05, 0, 0.04) },
     ], { seed: 21, hand: 1.1 });
     r.whip = whip(t, 21.5, 26.14, 1, 1); r.ap = 0.0012;
     r.light = () => { office(); const bp = chest(BB); if (t < 23.4) { L.hemi.intensity = 0.11; L.pt(4, V(0.4, 2.2, 4.3), 1.6, 0xbcd0ff, 4); L.pt(5, V(-2.4, 1.0, 4.4), 1.2, 0xff4aa0, 3); }

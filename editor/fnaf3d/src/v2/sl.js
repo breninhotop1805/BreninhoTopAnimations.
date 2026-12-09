@@ -193,36 +193,29 @@ export async function build(ctx) {
 
   // ======================= "porque precisava do seu corpo" (58,66 – 59,7): o Ennard sai do escuro atras dela =======================
   // Ennard: animacoes OFICIAIS do jogo (andar ate a porta / jumpscare) tocadas por tempo (deterministico)
-  const enMix = new THREE.AnimationMixer(EN.inner.children[0]);
-  const enAct = n => { const cl = EN.clips.find(a => a.name.includes(n)); const ac = enMix.clipAction(cl); ac.setLoop(THREE.LoopOnce); ac.clampWhenFinished = true; return ac; };
-  const A_WALK = enAct('Walk_LeftDoor_SK'), A_JS = enAct('JumpScare');
-  const enPlay = (act, x, pos, yaw) => { EN.reset(); enMix.stopAllAction(); act.reset(); act.play(); enMix.setTime(Math.max(0, x));
-    EN.root.position.copy(pos); EN.root.rotation.set(0, yaw, 0); EN.root.updateMatrixWorld(true); };
-  const ENCAM = V(0.45, 1.55, 1.75);
-  const EN0 = V(-0.9, 0.41, -1.7);   // o clipe oficial anda ~2 m pra esquerda: comeca longe da parede
-  const enYaw = Math.atan2(ENCAM.x - EN0.x, ENCAM.z - EN0.z);
-  const enLight = (t, I = 1) => { red(t, 0.8); const hp = head(EN);
-    L.spot(L.key, V(-0.9, 0.5, 0.6), hp, 22 * I, 0xff3a28, 0.45); L.spot(L.rim, V(-3.6, 3.2, -3.4), hp, 30 * I, 0x8aa0ff, 0.5); L.ac(0, V(0.3, 3.2, 0.2), chest(EN), 6 * I, 0xb0c0ff, 0.5);
-    L.ac(1, V(-0.13, 0.55, -1.4), fhB(), 14, 0xff2a20, 0.4); };
-  window.__enTest = (n, x) => enPlay(enAct(n), x, EN0, enYaw);
-  SH.push({ a: 58.66, b: 59.7, name: 'sl_corpo', vis: ['baby', 'ennard'], seen: { ennard: [58.7, 59.7] }, fn: (t, lt, u) => {
+  // REGRA rev3: sem Ennard grudado sem sentido — a Baby ANDA ate voce ("precisava do seu corpo... pra fugir")
+  const bW = planWalk(BA, { p0: V(-0.75, STG.y, -2.95), p1: V(0.12, STG.y, -2.3), t0: 58.72, t1: 60.1, step: 0.4, lift: 0.1, ramp: 0.35 });
+  const bAt = t => bW.p0.clone().addScaledVector(bW.dir, bW.sAt(clamp(t, bW.t0, bW.t1)));
+  const bWalkPose = (t, look, o = {}) => { const sw = clamp((t - (bW.t1 + 0.25)) / 0.3); const walking = t < bW.t1 + 0.25;
+    pose(BA, t, Object.assign({ walk: walking ? bW : null, pos: walking ? undefined : bW.p1, yaw: bW.yaw, look, lookW: 1, expr: 1, breathe: 1 }, o)); return sw; };
+  SH.push({ a: 58.66, b: 59.7, name: 'sl_corpo', vis: ['baby'], fn: (t, lt, u) => {
     reset();
-    babyPose(t, V(0.6, 1.55, 0.9), { lookW: 1, headTilt: 0.3, lean: 0.08, expr: 0.4 });
-    enPlay(A_WALK, 1.2 + (t - 58.66), EN0, enYaw);
-    const r = cam1(t, 58.66, EN0.clone().add(V(Math.sin(enYaw) * 2.3 + 0.5, 1.25, Math.cos(enYaw) * 2.3 - 0.3)), () => head(EN).add(V(0, -0.2, 0)), 46, V(-0.15, 0.03, -0.2), 61, 1.0);
-    r.whip = whip(t, 58.66, 59.7, 1, 0); r.ap = 0.0012; r.light = () => enLight(t, e_io((t - 58.7) / 0.4));
-    gEn.set(EN, r.pos, clamp((t - 58.85) / 0.25) * (0.85 + 0.15 * Math.sin(t * 13)), 0.09); gBa.set(BA, r.pos, 0.3, 0.05);
+    const r = seq(t, [{ t: 58.66, p: () => bAt(t).add(V(2.5, 1.35, 2.7)), l: () => chest(BA).lerp(fhB(), 0.45), f: 42 }], { seed: 61, hand: 0.9 });
+    bWalkPose(t, r.pos, { lookW: 0.8, headTilt: 0.12, brow: -0.5, lid: 0.2 });
+    r.ap = 0.0012; r.light = () => { red(t, 1); redKey(t, 1); L.hemi.intensity *= 0.5; };
+    gBa.set(BA, r.pos, 0.35, 0.05);
     return r;
   } });
-  // ======================= "pra fugir." (59,7 – 60,98): ele estende a mao pra voce (seu corpo) -> flash =======================
-  SH.push({ a: 59.7, b: 60.98, name: 'sl_fugir', vis: ['ennard'], fn: (t, lt, u) => {
+  // ======================= "pra fugir." (59,7 – 60,98): ela chega, estende a mao pra voce -> flash =======================
+  SH.push({ a: 59.7, b: 60.98, name: 'sl_fugir', vis: ['baby'], fn: (t, lt, u) => {
     reset();
-    enPlay(A_JS, 0.1 + (t - 59.7) * 0.6, EN0, enYaw);   // jumpscare oficial termina no "fugir" (60,38)
-    const r = cam1(t, 59.7, V(0.9, 1.6, 1.5), () => head(EN).lerp(V(-1.7, 2.5, -2.1), 0.5), 46, V(0.05, 0.02, 0.1), 62, 1.2);
+    const r = seq(t, [{ t: 59.7, p: V(0.75, 2.15, 0.45), l: () => chest(BA).lerp(fhB(), 0.6), f: 42, dr: V(-0.03, 0.0, -0.1) }], { seed: 62, hand: 1.0 });
+    const reach = e_io((t - 60.05) / 0.35);
+    bWalkPose(t, r.pos, { lookW: 1, headTilt: 0.18 * reach, brow: -0.8 * reach - 0.3, lid: 0.2, lean: 0.1 * reach, arms: gesture(reach, 0), hands: { R: { curl: mix(0.32, 0.05, reach), spread: reach } } });
     const flash = t > 60.36 ? Math.exp(-(t - 60.36) * 5) : 0;
     r.fx = g => { g.uFlash.value = flash * 1.6; g.uFade.value = clamp((t - 60.62) / 0.3); };
-    r.shake = impact(t, 60.34, 0.04, 6); r.ap = 0.0012; r.light = () => enLight(t);
-    gEn.set(EN, r.pos, 0.9 + 0.1 * Math.sin(t * 13), 0.09);
+    r.shake = impact(t, 60.34, 0.025, 6); r.ap = 0.0012; r.light = () => { red(t, 1); redKey(t, 1); L.hemi.intensity *= 0.5; };
+    gBa.set(BA, r.pos, 0.4, 0.05);
     return r;
   } });
   ctx.checkAllow = (n, o, p) => !!(o && o.userData && o.userData.noCheck);

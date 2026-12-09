@@ -15,7 +15,7 @@ export const MAPS = {
   f2: { file: 'fnaf2_map.glb', s: 0.2, chars: ['bb', 'wfoxy', 'mike'], bg: 0x010204, fog: [0x04060b, 0.07], env: 0.05, dark: 0.55, grade: { sh: [0.0, 0.01, 0.045], hi: [0.02, 0.0, 0.03], vib: 0.4, sat: 1.08 } },
   f3: { file: 'fnaf3_map.glb', s: 0.38, chars: ['springtrap', 'pfreddy', 'pfoxy'], dy: -0.031, bg: 0x010301, fog: [0x030a04, 0.05], grade: { sh: [0.0, 0.03, 0.012], hi: [0.035, 0.02, -0.01], vib: 0.35, sat: 1.06 } },
   f4: { file: 'fnaf4_map.glb', s: 1.0, chars: ['nfredbear'], bg: 0x010104, fog: [0x03040c, 0.06], env: 0.04, dark: 0.6, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.45, sat: 1.1 } },
-  sl: { file: 'ballora_gallery.glb', s: 1.0, chars: ['baby', 'ennard'], bg: 0x020103, fog: [0x0a0206, 0.05], env: 0.06, grade: { sh: [0.02, 0.0, 0.03], hi: [0.05, 0.01, 0.0], vib: 0.45, sat: 1.1 } },
+  sl: { file: 'ballora_gallery.glb', s: 1.0, chars: ['baby'], bg: 0x020103, fog: [0x0a0206, 0.05], env: 0.06, grade: { sh: [0.02, 0.0, 0.03], hi: [0.05, 0.01, 0.0], vib: 0.45, sat: 1.1 } },
 };
 
 export async function setup(mapKey, W, H) {
@@ -70,6 +70,21 @@ export const eyes = c => (c.has('bip_eye_L') && c.has('bip_eye_R')) ? c.wp('bip_
 export const hand = (t, a, b, k = 0.006) => V(noise1(t * a, b) * k, noise1(t * a, b + 9) * k, noise1(t * a, b + 4) * k * 0.5);
 export const shake = (t, amt, seed = 1) => V(noise1(t * 23, seed) * amt, noise1(t * 21, seed + 5) * amt, 0);
 
+// REGRA rev3: variedade de camera — cada plano ganha um movimento continuo proprio (push-in, arco, grua, pull-out),
+// alternando na ordem do video (nunca o mesmo movimento em planos seguidos), lento e do corte ao corte
+const ORDER = 'intro_freddy intro_bb intro_springtrap intro_nfredbear intro_baby f1_gancho f1_procura f1_palco f1_portas f1_4b f1_tablet f2_ventilacao f2_lanterna f2_escuro f2_corrida f2_jumpscare f3_janela f3_matar f3_alucina f4_porta f4_rosto f4_caminhoE f4_caminhoD f4_qualquerD f4_qualquerE f4_armario f4_cama sl_circo sl_campea sl_guia sl_avisa sl_protege sl_verdade sl_vivo sl_corpo sl_fugir lin_final'.split(' ');
+const STY = ['push', 'arcR', 'craneUp', 'push', 'arcL', 'craneDown', 'pull'];
+export function addMove(sh, t, r) {
+  if (sh.noMove || /jumpscare|matar/.test(sh.name)) return;
+  const i = ORDER.indexOf(sh.name); const st = sh.move || (sh.name.startsWith('intro_') ? 'push' : STY[(i < 0 ? 0 : i) % STY.length]);
+  const x = Math.max(0, Math.min(1, (t - sh.a) / (sh.b - sh.a))); const sm = x * x * (3 - 2 * x); const u = 0.65 * x + 0.35 * sm - 0.5;   // -0,5..0,5 quase constante
+  r.pos = r.pos.clone(); r.tgt = r.tgt.clone(); const dv = r.tgt.clone().sub(r.pos); const d = dv.length(); dv.normalize();
+  const k = sh.name.startsWith('intro_') ? 1.6 : 1;
+  if (st === 'push') r.pos.addScaledVector(dv, u * Math.min(0.9, 0.16 * d) * k);
+  else if (st === 'pull') r.pos.addScaledVector(dv, -u * Math.min(0.5, 0.1 * d));
+  else if (st === 'craneUp' || st === 'craneDown') { const s = st === 'craneUp' ? 1 : -1; r.pos.y += s * u * Math.min(0.3, 0.09 * d); r.tgt.y += s * u * 0.03; }
+  else { const s = st === 'arcR' ? 1 : -1; const a = s * u * 0.16; const o = r.pos.clone().sub(r.tgt); const c = Math.cos(a), sn = Math.sin(a); r.pos.set(r.tgt.x + o.x * c - o.z * sn, r.pos.y, r.tgt.z + o.x * sn + o.z * c); }
+}
 // pose de camera: posicao, alvo, fov, rolagem, chicote (giro rapido de yaw/pitch), tremor
 export function camPose(cam, r) {
   cam.position.copy(r.pos); cam.fov = r.fov ?? 38; cam.up.set(0, 1, 0); cam.updateProjectionMatrix(); cam.lookAt(r.tgt);
@@ -89,9 +104,10 @@ export function runner(ctx, SHOTS) {
     g.uCA.value = 0.0012; g.uShadow.value.set(...(G.sh || [0.0, 0.012, 0.03])); g.uHigh.value.set(...(G.hi || [0.03, 0.012, -0.01]));
     if (ctx.extraReset) ctx.extraReset();
     // camera meio quadro antes (obturador 180 graus) -> borrao; depois o quadro atual
+    window.__shotB = sh.b;
     const tp = Math.max(sh.a, t - 1 / 120); let rp = null;
-    if (tp < t - 1e-4 && !window.__noMB) { sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); rp = sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); /* 2x: alvos que leem ossos usam a pose DESTE instante */ camPose(cam, rp); cam.updateMatrixWorld(true); rp.vp = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse); }
-    sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a)); const r = sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a));   // idem (sem atraso de 1 quadro entre camera e personagem)
+    if (tp < t - 1e-4 && !window.__noMB) { sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); rp = sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); if (!window.__noMove) addMove(sh, tp, rp); /* 2x: alvos que leem ossos usam a pose DESTE instante */ camPose(cam, rp); cam.updateMatrixWorld(true); rp.vp = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse); }
+    sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a)); const r = sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a)); if (!window.__noMove) addMove(sh, t, r);   // idem (sem atraso de 1 quadro entre camera e personagem)
     if (r.light) r.light();
     if (window.__kill) window.__kill(L);
     if (window.__camOv) { r.pos = window.__camOv.pos(); r.tgt = window.__camOv.tgt(r.tgt); r.fov = window.__camOv.fov ?? r.fov; }
@@ -104,7 +120,7 @@ export function runner(ctx, SHOTS) {
       const z = (rp.pos.distanceTo(rp.tgt) - r.pos.distanceTo(r.tgt)) / Math.max(0.3, r.pos.distanceTo(r.tgt)) + ((rp.fov ?? 38) - (r.fov ?? 38)) / 40;
       if (Math.abs(z) > 0.004) post.mb.uniforms.uZ.value = THREE.MathUtils.clamp(0.5 * z * (r.mbk ?? 1), -0.03, 0.03);
     }
-    post.bokeh.enabled = true; post.bokeh.uniforms.focus.value = r.focus ?? cam.position.distanceTo(r.tgt); post.bokeh.uniforms.aperture.value = 0.5 * (r.ap ?? 0.0014); post.bokeh.uniforms.maxblur.value = 0.0028;
+    post.bokeh.enabled = !!window.__dof; post.bokeh.uniforms.focus.value = r.focus ?? cam.position.distanceTo(r.tgt); post.bokeh.uniforms.aperture.value = 0.5 * (r.ap ?? 0.0014); post.bokeh.uniforms.maxblur.value = 0.0028;
     if (ctx.atm) ctx.atm.update(t, r.tgt, L.key, { dust: r.dust ?? (r.ap === 0 ? 0 : 1), shaft: r.shaft ?? (r.ap === 0 ? 0 : 1), dustCol: ctx.M.dustCol });
     if (r.fx) r.fx(g);
     if (r.pre) r.pre();

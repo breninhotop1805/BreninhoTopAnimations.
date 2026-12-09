@@ -64,14 +64,13 @@ export async function build(ctx) {
       arms: (c) => { if (lg <= 0) return; for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s; if (!c.has(ua)) continue; c.add(ua, qAxis(V(1, 0, 0), -1.1 * lg)); } } };
     if (t < 8.5) o.walk = t < 7.3 ? runA : runB; else o.pos = base;   // troca so depois do andar zerar (t1+0,25)
     pose(FX, t, o);
-    const fh = () => fxPos(t).add(V(0, 1.15, 0));
+    const fh = () => fxPos(t).add(V(0, 1.5, 0)).lerp(head(FX), 0.4);
     const P = fxPos(t);
     const K = [
       // corredor oeste: camera na frente, recuando enquanto ele dispara pra lente
-      { t: 6.16, p: () => V(-4.55, 1.05, smin(13.05, P.z + 2.9, 1.2)), l: () => P.clone().add(V(-0.05, 1.05, 0)), f: 44, dr: V(0, 0.02, 0) },
+      { t: 6.16, p: () => V(-4.55, 1.05, smin(13.05, P.z + 2.9, 1.2)), l: () => P.clone().add(V(-0.05, 1.5, 0)), f: 56, dr: V(0, 0.02, 0) },
       // "invadir": ele vira na porta — a camera (ainda no corredor) o acompanha de perfil
-      { t: 6.95, d: 0.7, p: () => V(-4.25, 1.3, 12.7), l: fh, f: 48 },
-      { t: 7.55, d: 0.7, p: () => V(-4.25, 1.4, 12.7), l: fh, f: 50, dr: V(0.22, 0, 0) },
+      { t: 6.95, d: 0.7, p: () => V(-4.4, 1.45, 12.85), l: fh, f: 66 },
       // CORTE: dentro do escritorio, gira pela frente dele enquanto procura
       { t: 7.75, e: 'settle', p: () => V(1.15, 1.5, 12.95), l: () => head(FX).lerp(chest(FX), 0.35), f: 46, dr: V(0.1, 0, -0.03) },
       // "canal": encara e da o bote na lente
@@ -96,14 +95,16 @@ export async function build(ctx) {
   const stageLight = (I = 1) => { warm(); L.spot(L.key, V(0.4, 3.6, -7.2), V(0, 1.4, -10.9), 34 * I, 0xffe2bf, 0.62); L.spot(L.rim, V(0, 3.6, -12.9), V(0, 2.2, -10.9), 46, 0x8a63ff, 0.7); L.ac(0, V(-3.2, 0.5, -8.5), V(-1.8, 2.0, -11.0), 26, 0xff3a9a, 0.5); L.ac(1, V(3.2, 0.5, -8.5), V(1.9, 2.0, -11.0), 26, 0x3aa0ff, 0.5); L.pt(5, V(0, 0.9, -9.6), 1.4, 0xffb060, 3);
     lamps(V(0, 3, -8.5), 5); L.fill.position.set(-1.5, 1.6, -8.2); L.fill.intensity = 1.6; };
   // ======================= INTRO 1/5 (0 – 1,23): Freddy no palco vira a cabeca pra lente =======================
-  SH.push({ a: 0, b: 1.23, name: 'intro_freddy', vis: ['freddy', 'bonnie', 'chica'], fn: (t, lt, u) => {
-    const r = seq(t, [
-      { t: 0, p: V(-1.25, 1.95, -6.9), l: V(-0.25, 1.75, -10.9), f: 42, dr: V(0.7, -0.08, -1.0) },
-    ], { seed: 31 });
-    const turn = e_io((t - 0.25) / 0.5);
-    pose(FR, t, { pos: pF, yaw: mix(0.35, 0, turn), look: V(-2.2, 1.9, -9.8).lerp(r.pos, turn), lookW: 1, brow: mix(0, -0.7, turn), lid: mix(0.1, 0.3, turn), jaw: 0.14 * Math.sin(Math.PI * clamp((t - 0.75) / 0.4)), headTilt: 0.06 * turn });
-    pose(BO, t, { pos: pB, yaw: 0.22, look: V(0, 1.9, -10.9), lookW: 0.5, headTilt: 0.06 });
-    pose(CH, t, { pos: pC, yaw: -0.22, look: V(0, 1.9, -10.9), lookW: 0.5, headTilt: -0.05 });
+  SH.push({ a: 0, b: 1.23, name: 'intro_freddy', noMove: 1, vis: ['freddy', 'bonnie', 'chica'], fn: (t, lt, u) => {
+    // REGRA: o video comeca de LONGE e aproxima no personagem (push-in continuo, desacelerando ate o rosto)
+    const x = Math.sin(Math.PI / 2 * clamp(t / 1.23)), ee = x * 0.85 + 0.15 * (t / 1.23);
+    const r = { pos: V(0.45, 2.3, -3.9).lerp(V(-0.42, 2.08, -7.45), ee), tgt: V(0, 1.95, -10.9).lerp(V(-0.04, 2.15, -10.9), ee), fov: 44 - 6 * ee };
+    r.pos.add(hand(t, 1, 31));
+    const turn = e_io((t - 0.35) / 0.6);
+    const lk = V(r.pos.x * turn, 2.45, mix(-8.5, r.pos.z, turn));   // olha pra frente na altura da cabeca (nunca pra cima)
+    pose(FR, t, { pos: pF, yaw: mix(0.18, 0, turn), look: lk, lookW: 0.55, brow: mix(0, -0.5, turn), lid: mix(0.1, 0.25, turn), jaw: 0.1 * Math.sin(Math.PI * clamp((t - 0.75) / 0.4)), headTilt: 0.04 * turn });
+    pose(BO, t, { pos: pB, yaw: 0.22, look: V(0, 2.3, -7), lookW: 0.4, headTilt: 0.05 });
+    pose(CH, t, { pos: pC, yaw: -0.22, look: V(0, 2.3, -7), lookW: 0.4, headTilt: -0.04 });
     r.ap = 0.0012; r.light = () => stageLight(0.6 + 0.4 * e_out(t / 0.25));
     return r;
   } });
@@ -131,7 +132,7 @@ export async function build(ctx) {
     const r = seq(t, [
       { t: 12.32, p: V(-0.2, 1.42, 12.05), l: bonP.clone().add(V(0, 1.25, 0)), f: 52, dr: V(-0.18, 0, -0.03) },
       { t: 12.62, d: 0.6, p: V(0.25, 1.42, eDoor.z + 0.1), l: chiP.clone().add(V(0, 1.25, 0)), f: 50, dr: V(0.22, 0, 0) },
-      { t: 13.75, d: 0.4, e: 'settle', p: V(0.85, 1.4, eDoor.z + 0.45), l: V(eDoor.x, 1.25, eDoor.z), f: 48 },
+      { t: 13.66, d: 0.4, e: 'settle', p: V(0.85, 1.4, eDoor.z + 0.45), l: V(eDoor.x, 1.25, eDoor.z), f: 48 },
     ], { seed: 6 });
     r.shake = impact(t, 14.07, 0.03, 7);
     r.whip = whip(t, 12.32, 14.44, 1, 1); r.ap = 0.0012;
@@ -149,7 +150,7 @@ export async function build(ctx) {
     const r = seq(t, [
       { t: 14.44, p: V(3.95, 1.25, 9.95), l: fc.clone().add(V(0, 1.2, 0)), f: 46, dr: V(0.2, 0.02, 0.05) },
       { t: 15.28, d: 0.55, e: 'settle', p: V(5.85, 1.05, 10.1), l: fc.clone().add(V(0, 1.15, 0)), f: 44, dr: V(-0.08, 0.04, 0.04) },
-      { t: 16.3, d: 0.6, p: V(4.85, 2.35, 8.3), l: fc.clone().add(V(0, 0.9, 0)), f: 52, dr: V(0, 0.05, -0.25) },
+      { t: 16.25, d: 0.6, p: V(4.85, 2.35, 8.3), l: fc.clone().add(V(0, 0.9, 0)), f: 52, dr: V(0, 0.05, -0.25) },
     ], { seed: 7 });
     pose(FR, t, { pos: fc, yaw: Math.PI - 0.12, look: V(5.0, 1.6, 9.0), lookW: 0.8, brow: -0.6, lid: 0.3, expr: 0.25, twitch: false, breathe: 0.4 });
     r.whip = whip(t, 14.44, 17.02, 1, 0); r.ap = 0.0012; r.light = cornerLight;

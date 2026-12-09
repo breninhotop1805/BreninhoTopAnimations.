@@ -96,17 +96,16 @@ export async function build(ctx) {
   const ghost = (t, t0, t1) => { if (t < t0 || t > t1) return 0; const a = clamp((t - t0) / 0.25), b = clamp((t1 - t) / 0.3); const k = Math.min(a, b); return noise1(t * 30, t0) > 0.6 - 1.4 * k ? 1 : 0; };
   SH.push({ a: 39.5, b: 41.7, name: 'f3_alucina', vis: ['pfreddy', 'pfoxy'], fn: (t, lt, u) => {
     const gF = ghost(t, 39.55, 40.95), gX = ghost(t, 39.95, 41.0);
-    pose(PF, t, { pos: pfP, yaw: Math.atan2(CAM.x - pfP.x, CAM.z - pfP.z), look: CAM, lookW: 1, crouch: 0.04, lean: 0.12, brow: -0.6, lid: 0.25, jaw: 0.12 + 0.06 * Math.sin(t * 7), headTilt: 0.18 * Math.sin(t * 3), expr: 1.4 });
-    pose(PX, t, { pos: pxP, yaw: Math.atan2(CAM.x - pxP.x, CAM.z - pxP.z), look: CAM, lookW: 1, lean: 0.1, brow: -0.8, lid: 0.15, jaw: 0.15 + 0.08 * Math.sin(t * 9), headTilt: -0.15 * Math.sin(t * 2.6), expr: 1.4 });
+    pose(PF, t, { pos: pfP, yaw: Math.atan2(CAM.x - pfP.x, CAM.z - pfP.z), look: CAM, lookW: 1, crouch: 0.04, lean: 0.12, brow: -0.6, lid: 0.25, jaw: 0.14 + 0.03 * Math.sin(t * 1.6), headTilt: 0.06 * Math.sin(t * 0.9), expr: 1.4 });
+    pose(PX, t, { pos: pxP, yaw: Math.atan2(CAM.x - pxP.x, CAM.z - pxP.z), look: CAM, lookW: 1, lean: 0.1, brow: -0.8, lid: 0.15, jaw: 0.16 + 0.03 * Math.sin(t * 1.8), headTilt: -0.05 * Math.sin(t * 1.1), expr: 1.4 });
     PF.root.visible = gF > 0; PX.root.visible = gX > 0;
     const r = seq(t, [
-      { t: 39.5, p: CAM.clone().add(V(-0.2, 0.05, 0.2)), l: V(3.0, 1.3, -0.6), f: 48, dr: V(0.1, 0, -0.08) },
+      { t: 39.5, p: CAM.clone().add(V(0.3, 0.02, -0.1)), l: pfP.clone().add(V(0, 1.4, 0)), f: 42, dr: V(0.12, 0, -0.08) },
       // "o resto": vira pro Phantom Freddy no canto
-      { t: 39.72, d: 0.35, p: () => CAM.clone().add(V(0.6, 0, -0.3)), l: () => pfP.clone().add(V(0, 1.45, 0)), f: 40, dr: V(0.15, 0, -0.1) },
       // "sao so": chicote pro Phantom Foxy do outro lado
-      { t: 40.1, d: 0.22, p: () => CAM.clone().add(V(-0.3, 0, -0.4)), l: () => pxP.clone().add(V(0, 1.4, 0)), f: 38, dr: V(-0.1, 0, -0.1) },
+      { t: 40.05, d: 0.7, p: () => CAM.clone().add(V(-0.3, 0, -0.4)), l: () => pxP.clone().add(V(0, 1.4, 0)), f: 38, dr: V(-0.1, 0, -0.1) },
       // "alucinacoes": abre o quadro, os dois somem na estatica, alarme
-      { t: 40.6, d: 0.5, e: 'settle', p: V(2.3, 1.75, 2.9), l: V(2.4, 1.1, -0.6), f: 52 },
+      { t: 40.85, d: 0.7, e: 'settle', p: V(2.3, 1.75, 2.9), l: V(2.4, 1.1, -0.6), f: 52 },
     ], { seed: 33, hand: 1.4 });
     const glitch = Math.max(gF !== ghost(t - 0.03, 39.55, 40.95) ? 1 : 0, gX !== ghost(t - 0.03, 39.95, 41.0) ? 1 : 0);
     const alarm = t > 40.9 ? (Math.sin((t - 40.9) * 12) > 0 ? 1 : 0.15) : 0;
