@@ -288,4 +288,4 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - SFX um pouco mais altos (sempre abaixo da voz); clique do Minecraft bem mais alto.
 - A câmera do COMEÇO é sempre a mais rápida, agressiva e bonita do vídeo (mergulho de longe, expo-out, assenta no rosto).
 - Objeto que o personagem atravessa (mesa/gaveta) é REMOVIDO de vez do cenário em todos os planos (nada aparece/some do nada).
-- Entrega final sempre em resolução cheia (SCALE=1).
+- Render padrão: SCALE=0.62 (rápido). Resolução cheia só se o usuário pedir.
