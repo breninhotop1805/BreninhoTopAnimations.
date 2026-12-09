@@ -4,8 +4,9 @@ import * as THREE from 'three';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const cl = x => Math.max(0, Math.min(1, x));
 // curva do mergulho: arranca rapido e assenta macio (sem parar seco)
-export const swoopE = u => { u = cl(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
-export const settleE = u => { u = cl(u); return 1 - Math.pow(1 - u, 4); };       // chegada "expo": rapida e longa assentada
+const ss5 = u => u * u * u * (u * (6 * u - 15) + 10);
+export const swoopE = u => ss5(cl(u));                                          // quintica: aceleracao continua (sem tranco)
+export const settleE = u => ss5(Math.pow(cl(u), 0.75));                          // chega mais cedo e assenta longo, sem arranque seco
 const val = (x, t) => (typeof x === 'function' ? x(t) : x);
 // camera na mao: deriva lenta + micro tremor organico (amplitude em metros)
 const hn = (t, s) => Math.sin(t * 1.1 + s) * 0.55 + Math.sin(t * 2.3 + s * 1.7) * 0.3 + Math.sin(t * 4.1 + s * 3.1) * 0.15;
@@ -27,20 +28,27 @@ export function seq(t, keys, o = {}) {
     const f = val(k.f ?? keys[0].f ?? 40, t), r = k.roll ?? 0;
     if (P === null) { P = p; L = l; F = f; R = r; continue; }
     const ef = k.e === 'settle' ? settleE : (typeof k.e === 'function' ? k.e : swoopE);
-    const w = ef((t - k.t) / (k.d ?? 0.45));
+    // regra: movimento profissional — duracao minima pela distancia (aceleracao <= ~22 m/s2 e <= ~26 rad/s2)
+    // duracao minima pela distancia — so com valores FIXOS (funcoes dependem de t e mudariam a duracao a cada quadro)
+    let dd = Math.max(0.7, k.d ?? 0.7);
+    const pk = keys[i - 1]; if (typeof pk.p !== 'function' && typeof k.p !== 'function' && typeof pk.l !== 'function' && typeof k.l !== 'function') {
+      const dist = pk.p.distanceTo(k.p), ang = pk.l.clone().sub(pk.p).normalize().angleTo(k.l.clone().sub(k.p).normalize()), K = k.e === 'settle' ? 9.2 : 5.8;
+      dd = Math.max(dd, Math.sqrt(K * dist / 22), Math.sqrt(K * ang / 26)); }
+    k._dd = dd;
+    const w = ef((t - k.t) / k._dd);
     P.lerp(p, w); L.lerp(l, w); F += (f - F) * w; R += (r - R) * w;
   }
   P.add(hand(t, o.hand ?? 1, o.seed ?? 1));
   return { pos: P, tgt: L, fov: F, roll: R };
 }
 /** chicote de saida: nos ultimos `d` s antes de tEnd, gira forte (acelerando) na direcao dir (+1 direita, -1 esquerda) */
-export function whipOut(t, tEnd, dir = 1, d = 0.16, amt = 1.25) { const u = cl((t - (tEnd - d)) / d); return { x: -dir * amt * u * u * u, y: 0 }; }
+export function whipOut(t, tEnd, dir = 1, d = 0.22, amt = 0.7) { const u = cl((t - (tEnd - d)) / d); return { x: -dir * amt * u * u * u, y: 0 }; }
 /** chicote de entrada: comeca girado e desacelera ate o enquadramento nos primeiros `d` s depois de tStart */
-export function whipIn(t, tStart, dir = 1, d = 0.2, amt = 1.25) { const u = cl((t - tStart) / d); const k = (1 - u) ** 3; return { x: dir * amt * k, y: 0 }; }
+export function whipIn(t, tStart, dir = 1, d = 0.28, amt = 0.7) { const u = cl((t - tStart) / d); const k = (1 - u) ** 3; return { x: dir * amt * k, y: 0 }; }
 export function whip(t, a, b, dIn, dOut, o = {}) {
   const w = { x: 0, y: 0 };
-  if (dIn) { const q = whipIn(t, a, dIn, o.inD ?? 0.2, o.amt ?? 1.25); w.x += q.x; }
-  if (dOut) { const q = whipOut(t, b, dOut, o.outD ?? 0.16, o.amt ?? 1.25); w.x += q.x; }
+  if (dIn) { const q = whipIn(t, a, dIn, o.inD ?? 0.32, Math.min(0.4, o.amt ?? 0.35)); w.x += q.x; }
+  if (dOut) { const q = whipOut(t, b, dOut, o.outD ?? 0.24, Math.min(0.4, o.amt ?? 0.35)); w.x += q.x; }
   return w;
 }
 /** tremor de impacto (decai) */

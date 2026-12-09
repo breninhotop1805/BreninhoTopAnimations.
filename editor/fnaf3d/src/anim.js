@@ -68,6 +68,7 @@ function dropAt(c, W, t) {
 // st: { walk, pos, yaw, look (Vector3 mundo), lookW, jaw, breathe, armsOut, lean, extra(c) }
 export function pose(c, t, st = {}) {
   c.reset();
+  holdInit(c);
   const W = st.walk; let walking = false, sw = 0, swingL = 0, swingR = 0, pelvisYaw = 0, sway = 0;
   // posicao/rumo da raiz
   let base, yaw;
@@ -105,6 +106,7 @@ export function pose(c, t, st = {}) {
   for (const s of ['L', 'R']) {
     const ua = nm(c, 'bip_upperarm_' + s), la = nm(c, 'bip_lowerarm_' + s), ha = 'bip_hand_' + s;
     if (!c.has(ua)) continue;
+    if (FIXED_ARM[c.name] === s) continue;                                                    // fiel ao jogo: braco do balao do BB parado pro lado
     if (!c.has(la)) { c.add(ua, qAxis(X, -((s === 'L' ? swingR : swingL) * 0.3 * sw))); continue; }   // braco inteirico (ex.: gancho do Phantom Foxy)
     const d0 = c.dirBind(ua, la); const sideX = Math.sign(d0.x);
     const out = st.armsOut ?? 0.3;
@@ -124,11 +126,12 @@ export function pose(c, t, st = {}) {
     const sd = c.name.length * 1.7, n3 = noise1(t * 0.9, sd + 11), n4 = noise1(t * 1.3, sd + 17), n5 = noise1(t * 0.6, sd + 23);
     c.add('bip_spine', qAxis(Y, 0.07 * ex * n3).multiply(qAxis(Z, 0.035 * ex * n5)));          // tronco gira/inclina
     if (c.has('bip_spine_mid')) c.add('bip_spine_mid', qAxis(X, 0.03 * ex * n4));
-    if (!walking) for (const s2 of ['L', 'R']) {                                                 // bracos vivos parados
-      const ua = nm(c, 'bip_upperarm_' + s2), la = nm(c, 'bip_lowerarm_' + s2); if (!c.has(ua)) continue;
+    const idle = ex * (W ? 1 - sw : 1);                                                          // entra/sai suave com o andar (sem estalo)
+    if (idle > 0.001) for (const s2 of ['L', 'R']) {                                             // bracos vivos parados
+      const ua = nm(c, 'bip_upperarm_' + s2), la = nm(c, 'bip_lowerarm_' + s2); if (!c.has(ua) || FIXED_ARM[c.name] === s2) continue;
       const nn = noise1(t * 0.8, sd + (s2 === 'L' ? 31 : 37)), mm = noise1(t * 1.1, sd + (s2 === 'L' ? 41 : 43));
-      c.add(ua, qAxis(X, -0.16 * ex * nn).multiply(qAxis(Z, (s2 === 'L' ? 1 : -1) * 0.05 * ex * (0.5 + 0.5 * br))));
-      if (c.has(la) && c.has('bip_hand_' + s2)) { const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, Z).normalize(); if (ax.lengthSq() > 0.1) c.add(la, qAxis(ax, 0.22 * ex * (0.5 + 0.5 * mm))); }
+      c.add(ua, qAxis(X, -0.16 * idle * nn).multiply(qAxis(Z, (s2 === 'L' ? 1 : -1) * 0.05 * idle * (0.5 + 0.5 * br))));
+      if (c.has(la) && c.has('bip_hand_' + s2)) { const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, Z).normalize(); if (ax.lengthSq() > 0.1) c.add(la, qAxis(ax, 0.22 * idle * (0.5 + 0.5 * mm))); }
     }
   }
   if (st.arms) st.arms(c, t);
@@ -178,6 +181,7 @@ export function pose(c, t, st = {}) {
   c.root.updateMatrixWorld(true);
   // REGRA RIGIDA (por ultimo, depois de tudo que mexe na cabeca): a boca nunca atravessa o corpo
   if (st.guard !== false && c.has('bip_jaw')) c.jawUsed = guardJaw(c, jaw, applyJaw, a => { const q0 = c.R['bip_head'] ? c.R['bip_head'].clone() : new THREE.Quaternion(); c.R['bip_head'] = q0.multiply(qAxis(X, -a)); c.apply('bip_head'); c.root.updateMatrixWorld(true); });
+  holdApply(c);
 }
 
 export function legIK(c, f, T, pitch = 0) {
@@ -312,3 +316,69 @@ function straightenElbow(c, ua, la, ha) {
   c.add(la, new THREE.Quaternion().setFromUnitVectors(e0, d0));
 }
 export { straightenElbow };
+
+// ---- FISICA: objetos seguros na mao (balao e placa do BB) ----
+// O pulso segura o cabo EM PE (orientacao do objeto segue o corpo, nao o giro da mao) e o objeto NUNCA atravessa
+// o corpo: esferas do objeto x esferas da cabeca/tronco/pelvis -> inclina pra fora ate ficar livre (minimo continuo).
+const HOLDS = { bb: ['Balloon_Bn', 'Sign_Bn'] };
+const FIXED_ARM = { bb: 'R' };   // BB: a mao do balao fica PARADA, esticada pro lado (como no jogo)
+function vertsByBone(c) {            // vertices (mundo, na pose de repouso) agrupados pelo osso dominante
+  const out = {}; const v = V();
+  c.root.traverse(o => { if (!o.isSkinnedMesh || !o.visible) return; const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+    for (let i = 0; i < si.count; i += 2) { let bw = 0, bi = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; bi = si.getComponent(i, k); } }
+      const bn = o.skeleton.bones[bi]; if (!bn) continue; o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); (out[bn.name] = out[bn.name] || []).push(v.clone()); } });
+  return out;
+}
+const sphereLocal = (pts, bone, top, root) => {   // caixa no espaco da RAIZ (y = pra cima) -> esfera -> guarda no espaco do osso
+  const toR = new THREE.Matrix4().copy(root.matrixWorld).invert(); const b = new THREE.Box3(); for (const p of pts) b.expandByPoint(p.clone().applyMatrix4(toR));
+  const sz = b.getSize(V()), ctr = b.getCenter(V()); let r = top ? 0.5 * Math.max(sz.x, sz.z) : 0.5 * Math.max(sz.x, sz.y, sz.z) * 0.85; if (top) ctr.y = b.max.y - r;
+  const rs = root.getWorldScale(V()).x, bs = bone.getWorldScale(V()).x; const cw = ctr.applyMatrix4(root.matrixWorld);
+  return { ctr: bone.worldToLocal(cw), r: r * rs / bs }; };
+function holdInit(c) {
+  if (c._hold !== undefined) return; c._hold = [];
+  const list = HOLDS[c.name]; if (!list) return;
+  c.root.updateMatrixWorld(true);
+  const vb = vertsByBone(c); const byName = n => Object.keys(vb).find(k => k === n || k.startsWith(n + '_') || k.startsWith(n));
+  const body = [];
+  for (const bn of ['bip_head', 'bip_spine', 'bip_pelvis']) { const b = c.bones[bn]; const k = byName(b ? b.name : bn); if (!b || !k) continue; const s = sphereLocal(vb[k], b, false, c.root); body.push({ b, ...s }); }
+  const rq = c.root.getWorldQuaternion(new THREE.Quaternion());
+  for (const pn of list) { const pb = c.bones[pn]; if (!pb) continue;
+    const pp = pb.getWorldPosition(V()); let best = null, bd = 1e9;
+    for (const h of ['bip_hand_L', 'bip_hand_R']) if (c.has(h)) { const d = c.wp(h).distanceTo(pp); if (d < bd) { bd = d; best = h; } }
+    if (!best) continue; const hb = c.bones[best];
+    const grip = hb.worldToLocal(pp.clone());
+    const qRel = rq.clone().invert().multiply(pb.getWorldQuaternion(new THREE.Quaternion()));
+    const k = Object.keys(vb).find(n => n === pb.name); const sph = k ? sphereLocal(vb[k], pb, /Balloon/.test(pn), c.root) : { ctr: V(0, 0.3, 0), r: 0.15 };
+    if (!/Balloon/.test(pn)) sph.r *= 0.5;   // placa e chata: esfera menor (a caixa inteira exagera)
+    const ps = pb.getWorldScale(V()).x;
+    const qH = hb.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(pb.getWorldQuaternion(new THREE.Quaternion()));
+    // placa: orientacao "em pe" = a que ela teria com o braco em repouso (gira o repouso T -> braco abaixado)
+    const sd = best.slice(-1), ua = 'bip_upperarm_' + sd, la = 'bip_lowerarm_' + sd; let qUp = qRel;
+    if (!/Balloon/.test(pn) && c.has(ua) && c.has(la)) {   // simula o braco em repouso de verdade (mesmo aim do pose) e le a orientacao
+      const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; c.aim(ua, d0, Z, V(sx * 0.3, -1, 0.05).normalize(), Z);
+      const e0 = c.dirBind(ua, la); c.add(la, qAxis(V().crossVectors(e0, Z).normalize(), 0.22)); c.root.updateMatrixWorld(true);
+      qUp = new THREE.Quaternion().setFromAxisAngle(Z, (window.__signRot ?? 1) * Math.PI / 2).multiply(rq.clone().invert().multiply(hb.getWorldQuaternion(new THREE.Quaternion()).multiply(qH))); c.reset(); c.root.updateMatrixWorld(true); }
+    c._hold.push({ pb, hb, grip, qRel: qUp, qH, upright: true, sph, ps }); }   // os dois ficam EM PE na mao (o pulso compensa)   // balao: cabo em pe; placa: presa na mao
+  c._body = body;
+}
+function holdApply(c) {
+  if (!c._hold || !c._hold.length) return;
+  c.root.updateMatrixWorld(true);
+  const rq = c.root.getWorldQuaternion(new THREE.Quaternion()), up = V(0, 1, 0);
+  const bodyW = (c._body || []).map(({ b, ctr, r }) => ({ p: b.localToWorld(ctr.clone()), r: r * b.getWorldScale(V()).x }));
+  const sp = c.wp('bip_spine'); c._holdBad = '';
+  for (const h of c._hold) {
+    const { pb, hb, grip, qRel, qH, upright, sph, ps } = h;
+    const g = hb.localToWorld(grip.clone());
+    const q0 = upright ? rq.clone().multiply(qRel) : hb.getWorldQuaternion(new THREE.Quaternion()).multiply(qH);
+    const outw = g.clone().sub(sp); outw.y = 0; if (outw.lengthSq() < 1e-6) outw.set(1, 0, 0); outw.normalize();
+    const ax = V().crossVectors(up, outw).normalize();          // gira o topo pra fora do corpo
+    const cOf = th => { const q = new THREE.Quaternion().setFromAxisAngle(ax, th).multiply(q0); return { q, p: g.clone().add(sph.ctr.clone().multiplyScalar(ps).applyQuaternion(q)) }; };
+    const free = th => { const { p } = cOf(th); for (const B of bodyW) if (p.distanceTo(B.p) < B.r + sph.r * ps + 0.015) return false; return true; };
+    let th = upright ? 0.12 : 0; while (th < 1.5 && !free(th)) th += 0.01;
+    if (th >= 1.5) c._holdBad += pb.name + ' ';
+    const { q } = cOf(th);   // deterministico: o minimo livre muda continuo com a pose
+    const w = new THREE.Matrix4().compose(g, q, pb.getWorldScale(V()));
+    const loc = new THREE.Matrix4().copy(pb.parent.matrixWorld).invert().multiply(w);
+    loc.decompose(pb.position, pb.quaternion, pb.scale); pb.updateMatrixWorld(true); }
+}

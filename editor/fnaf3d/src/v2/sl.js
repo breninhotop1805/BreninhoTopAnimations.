@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { clamp, mix, e_io, e_out, noise1 } from '../core.js';
 import { qAxis } from '../rig.js';
-import { pose } from '../anim.js';
+import { pose, planWalk } from '../anim.js';
 import { V, head, chest } from './common.js';
 import { seq, whip, impact } from './cam2.js';
 
@@ -99,105 +99,130 @@ export async function build(ctx) {
   const SH = [];
   const reset = () => { SC.piv.rotation.set(0, 0, 0.12); SC.lamp.emissiveIntensity = 0; bulbsOn(0, 0); gEn.off(); gBa.off(); };
 
-  // ======================= "E por fim, no Sister Location, a campea e a Circus Baby" (49,62 – 52,1) =======================
-  SH.push({ a: 49.62, b: 52.1, name: 'sl_circo', vis: ['baby'], fn: (t, lt, u) => {
-    reset();
-    const on = clamp((t - 50.66) / 0.35), spot = e_io((t - 51.95) / 0.25);
-    babyPose(t, V(0.4, 1.5, 0.6), { lookW: 0.5 + 0.5 * spot, headTilt: 0.12 * spot, lean: -0.04 });
-    bulbsOn(t, on * (Math.sin((t - 50.66) * 30) > -0.3 || t > 51.0 ? 1 : 0));
-    const fh = () => head(BA).add(V(0, 0.05, 0));
-    const r = seq(t, [
-      // chicote de entrada: baixo na entrada da galeria, sobe revelando o circo
-      { t: 49.62, p: V(2.6, 0.95, 3.0), l: V(-0.13, 1.6, -2.6), f: 56, dr: V(-0.45, 0.42, -0.35) },
-      // "a campea e a": avanca pro palco
-      { t: 51.3, d: 0.7, p: V(0.55, 1.75, 0.4), l: () => fh().add(V(0, -0.25, 0)), f: 46, dr: V(-0.05, -0.04, -0.12) },
-      // "Circus Baby": mergulho no rosto dela sob o holofote
-      { t: 52.0, d: 0.1, p: V(0.4, 1.68, 0.1), l: fh, f: 40 },
-    ], { seed: 51, hand: 1.0 });
-    r.whip = whip(t, 49.62, 52.1, 1, 0); r.ap = 0.0012;
-    r.light = () => { circus(t, 0.35 + 0.65 * on, on); const hp = fh();
-      L.spot(L.key, V(1.6, 3.6, 0.2), chest(BA).lerp(hp, 0.5), 60 * spot + 6 * on, 0xffe2b8, 0.32);
-      L.spot(L.rim, V(-1.6, 3.4, -4.0), hp, 30 * on, 0xff4fa0, 0.55); L.ac(0, V(-3.2, 0.5, 1.5), hp, 10 * on, 0x27c7d8, 0.5); };
-    return r;
-  } });
+  const fhB = () => head(BA).add(V(0, 0.05, 0));
+  const keyB = (t, I = 26, from = V(0.9, 3.4, 0.6)) => { const hp = fhB(); L.spot(L.key, from, chest(BA).lerp(hp, 0.5), I, 0xffdcb0, 0.35);
+    L.spot(L.rim, V(-1.4, 3.4, -4.1), hp, 28, 0xff4fa0, 0.55); L.ac(0, V(2.4, 0.5, -1.0), hp, 9, 0x27c7d8, 0.5); L.fill.position.set(0.4, 1.4, -1.2); L.fill.intensity = 0.5; L.fill.color.set(0xffb0a0); };
+  const cam1 = (t, a, P, Lk, f, dr, seed, hand = 0.9) => seq(t, [{ t: a, p: P, l: Lk, f, dr }], { seed, hand });
+  SC.root.visible = false;   // sem o Scooper: nada mexendo sozinho sem sentido
 
-  // ======================= "Ela te guia, te avisa dos perigos e te protege a noite inteira" (52,1 – 56,48) =======================
-  SH.push({ a: 52.1, b: 56.48, name: 'sl_guia', vis: ['baby'], fn: (t, lt, u) => {
+  // ======================= INTRO 5/5 (4,93 – 6,16): Baby no holofote abre os bracos, doce ("e voce ainda agradeceu") =======================
+  SH.push({ a: 4.93, b: 6.16, name: 'intro_baby', vis: ['baby'], fn: (t, lt, u) => {
     reset(); bulbsOn(t, 1);
-    const orb = a => V(-0.13 + Math.sin(a) * 2.35, 1.62, -2.72 + Math.cos(a) * 2.35);
-    const ang = mix(0.55, -0.45, e_io((t - 52.1) / 4.3));
-    const camP = orb(ang);
-    const guide = e_io((t - 53.4) / 0.3) * (1 - e_io((t - 54.0) / 0.25));
-    const warn = e_io((t - 54.0) / 0.25) * (1 - e_io((t - 54.95) / 0.3));
-    const prot = e_io((t - 55.15) / 0.35);
-    const lookAt = warn > 0.3 ? V(3.0, 1.9, 0.9) : camP;
-    babyPose(t, lookAt, { lookW: 1, lean: 0.06 * prot + 0.03 * guide, headTilt: 0.14 * Math.sin(t * 1.4) + 0.1 * prot, arms: gesture(Math.max(guide, warn), prot),
-      hands: { R: { point: Math.max(guide, warn), curl: mix(0.32, 0.75, Math.max(guide, warn)) * (1 - prot) + 0.12 * prot, spread: prot }, L: { curl: mix(0.32, 0.12, prot), spread: prot } } });
-    const fh = () => head(BA).add(V(0, 0.05, 0));
-    const r = seq(t, [
-      // orbita suave e "confiavel" ao redor dela
-      { t: 52.1, p: () => orb(ang), l: () => chest(BA).lerp(fh(), 0.55), f: 44 },
-      // "avisa dos perigos": ela aponta pro lado do Scooper — a camera acompanha o gesto
-      { t: 54.05, d: 0.5, p: () => orb(ang).add(V(0, 0.08, 0.25)), l: () => chest(BA).lerp(fh(), 0.4).add(V(0.35, 0, 0)), f: 48 },
-      // "te protege a noite inteira": aproxima, ela abre os bracos pra lente
-      { t: 55.2, d: 0.6, e: 'settle', p: () => orb(ang * 0.6).add(V(0, 0.1, -0.35)).lerp(fh(), 0.1), l: () => fh().add(V(0, 0.22, 0)), f: 46 },
-    ], { seed: 52, hand: 0.8 });
-    r.ap = 0.0012;
-    r.light = () => { circus(t); const hp = fh();
-      L.spot(L.key, camP.clone().add(V(0.6, 1.6, 0.4)), chest(BA).lerp(hp, 0.5), 46, 0xffdcb0, 0.35);
-      L.spot(L.rim, V(-1.4, 3.4, -4.1), hp, 40, 0xff4fa0, 0.55); L.ac(0, V(2.4, 0.5, -1.0), hp, 12, 0x27c7d8, 0.5); L.fill.position.set(0.4, 1.4, -1.2); L.fill.intensity = 0.8; L.fill.color.set(0xffb0a0); };
+    const r = cam1(t, 4.93, V(1.25, 1.75, 1.3), () => chest(BA).lerp(fhB(), 0.55), 46, V(-0.32, 0.14, -0.45), 55);
+    const op = e_io((t - 5.1) / 0.6);
+    babyPose(t, r.pos, { headTilt: 0.2 * op + 0.05 * Math.sin(t * 2), lean: 0.04 * op, arms: gesture(0, 0.75 * op), hands: { R: { curl: mix(0.32, 0.12, op), spread: op }, L: { curl: mix(0.32, 0.12, op), spread: op } } });
+    r.ap = 0.0012; r.light = () => { circus(t, 0.8); keyB(t, 30, V(1.4, 3.5, 0.4)); };
     return r;
   } });
 
-  // ======================= "Ate voce descobrir que ela so te manteve vivo" (56,48 – 58,66) =======================
-  SH.push({ a: 56.48, b: 58.66, name: 'sl_verdade', vis: ['baby'], fn: (t, lt, u) => {
+  // ======================= "E por fim, no Sister Location," (49,62 – 51,2): o circo se revela =======================
+  SH.push({ a: 49.62, b: 51.2, name: 'sl_circo', vis: ['baby'], fn: (t, lt, u) => {
+    reset();
+    const on = clamp((t - 50.66) / 0.35);
+    babyPose(t, V(0.4, 1.5, 0.6), { lookW: 0.5, lean: -0.04 });
+    bulbsOn(t, on * (Math.sin((t - 50.66) * 30) > -0.3 || t > 51.0 ? 1 : 0));
+    const r = cam1(t, 49.62, V(2.6, 0.95, 3.0), V(-0.13, 1.6, -2.6), 56, V(-0.5, 0.45, -0.4), 51, 1.0);
+    r.whip = whip(t, 49.62, 51.2, 1, 0); r.ap = 0.0012;
+    r.light = () => { circus(t, 0.35 + 0.65 * on, on); const hp = fhB();
+      L.spot(L.key, V(1.6, 3.6, 0.2), chest(BA).lerp(hp, 0.5), 6 * on, 0xffe2b8, 0.32); L.spot(L.rim, V(-1.6, 3.4, -4.0), hp, 30 * on, 0xff4fa0, 0.55); L.ac(0, V(-3.2, 0.5, 1.5), hp, 10 * on, 0x27c7d8, 0.5); };
+    return r;
+  } });
+  // ======================= "a campea e a Circus Baby" (51,2 – 52,75): contra-plongee, holofote acende nela =======================
+  SH.push({ a: 51.2, b: 52.75, name: 'sl_campea', vis: ['baby'], fn: (t, lt, u) => {
+    reset(); bulbsOn(t, 1);
+    const spot = e_io((t - 51.9) / 0.3);
+    const r = cam1(t, 51.2, V(-1.35, 1.3, -0.1), () => fhB().add(V(0, -0.25, 0)), 50, V(0.45, 0.25, 0.05), 56);
+    babyPose(t, r.pos, { lookW: 0.4 + 0.6 * spot, headTilt: 0.14 * spot, lean: -0.04, brow: 0.2 * spot });
+    r.ap = 0.0012; r.light = () => { circus(t, 0.8); keyB(t, 8 + 28 * spot, V(1.6, 3.6, 0.2)); };
+    return r;
+  } });
+  // ======================= "Ela te guia," (52,75 – 54,0): ela aponta o caminho =======================
+  SH.push({ a: 52.75, b: 54.0, name: 'sl_guia', vis: ['baby'], fn: (t, lt, u) => {
+    reset(); bulbsOn(t, 1);
+    const g = e_io((t - 53.3) / 0.35);
+    const r = cam1(t, 52.75, V(1.95, 1.95, -0.3), () => chest(BA).lerp(fhB(), 0.5), 46, V(-0.35, 0.05, 0.25), 57);
+    babyPose(t, r.pos.clone().lerp(V(2.6, 1.2, 1.6), 0.6 * g), { lookW: 1, headTilt: 0.12 * Math.sin(t * 1.4), lean: 0.03 * g, arms: gesture(g, 0), hands: { R: { point: g, curl: mix(0.32, 0.75, g) } } });
+    r.ap = 0.0012; r.light = () => { circus(t, 0.85); keyB(t); };
+    return r;
+  } });
+  // ======================= "te avisa dos perigos" (54,0 – 54,9): por cima do ombro dela, apontando a porta escura =======================
+  const DANGER = V(-4.3, 1.4, 1.6);
+  SH.push({ a: 54.0, b: 54.9, name: 'sl_avisa', vis: ['baby'], fn: (t, lt, u) => {
+    reset(); bulbsOn(t, 1);
+    const w = e_io((t - 54.0) / 0.45) * (1 - e_io((t - 54.45) / 0.4));
+    const r = cam1(t, 54.0, V(1.7, 1.75, -0.2), () => fhB().add(V(0, -0.3, 0)), 46, V(-0.1, -0.02, 0.1), 58);
+    babyPose(t, DANGER.clone().add(V(0, 0.4, 0)), { yaw: -0.35 * w, lookW: 1, lean: 0.05 * w, brow: -0.4 * w, arms: c => { const s2 = 'L'; if (!c.has('bip_lowerarm_L')) return;
+        const ua = 'bip_upperarm_L', la = 'bip_lowerarm_L'; const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; c.aim(ua, d0, V(0, 0, 1), V(sx * 0.3, -1, 0.05).normalize().lerp(V(sx * 0.95, 0.15, 0.35).normalize(), w).normalize(), V(0, 0, 1)); },
+      hands: { L: { point: w, curl: mix(0.32, 0.75, w) } } });
+    r.ap = 0.0012;
+    r.light = () => { circus(t, 0.8); keyB(t, 36); L.pt(4, DANGER.clone().add(V(0.3, 0.4, 0)), 1.4, 0xff2a20, 3); };
+    return r;
+  } });
+  // ======================= "e te protege a noite inteira" (54,9 – 56,48): abre os bracos pra lente =======================
+  SH.push({ a: 54.9, b: 56.48, name: 'sl_protege', vis: ['baby'], fn: (t, lt, u) => {
+    reset(); bulbsOn(t, 1);
+    const prot = e_io((t - 55.15) / 0.5);
+    const r = cam1(t, 54.9, V(-0.45, 1.95, 0.75), () => fhB().add(V(0, -0.25, 0)), 46, V(0.08, 0.04, -0.3), 59);
+    babyPose(t, r.pos, { lookW: 1, lean: 0.06 * prot, headTilt: 0.1 * prot + 0.06 * Math.sin(t * 1.4), arms: gesture(0, prot), hands: { R: { curl: mix(0.32, 0.12, prot), spread: prot }, L: { curl: mix(0.32, 0.12, prot), spread: prot } } });
+    r.whip = whip(t, 54.9, 56.48, 0, 1); r.ap = 0.0012; r.light = () => { circus(t, 0.85); keyB(t, 28, V(0.2, 3.4, 0.9)); };
+    return r;
+  } });
+
+  // ======================= "Ate voce descobrir" (56,48 – 57,46): a luz vira vermelha =======================
+  const camP0 = V(0.32, 1.66, -1.45);
+  const redKey = (t, cut) => { const hp = fhB(); L.spot(L.key, V(-0.13, 0.55, -1.4), hp, 30 * cut, 0xff2a20, 0.4); L.spot(L.rim, V(-1.4, 3.4, -4.1), hp, 14 + 20 * (1 - cut), 0xff3050, 0.55); L.ac(0, V(1.5, 2.8, -1.8), hp, 2.5, 0xffb0a0, 0.4); };
+  SH.push({ a: 56.48, b: 57.46, name: 'sl_verdade', vis: ['baby'], fn: (t, lt, u) => {
     reset(); bulbsOn(t, t < 56.55 ? 1 : 0);
-    const turn = e_io((t - 57.05) / 0.5);
-    const camP0 = V(0.32, 1.66, -1.45);
-    babyPose(t, camP0, { lookW: 1, headTilt: mix(0.1, 0.34, turn), lean: 0.08 * turn, crouch: 0.02 * turn, expr: 0.4 });
-    const fh = () => head(BA).add(V(0, 0.05, 0));
-    const r = seq(t, [
-      { t: 56.48, p: V(0.9, 1.6, -0.3), l: () => fh().add(V(0, 0.25, 0)), f: 44 },
-      // "descobrir": aperta forte no rosto
-      { t: 57.05, d: 0.32, e: 'settle', p: camP0.clone().add(V(0.05, 0.12, 0.3)), l: () => fh().add(V(0, 0.32, 0)), f: 38, dr: V(-0.02, 0, -0.04) },
-    ], { seed: 53, hand: 1.0 });
-    r.whip = whip(t, 56.48, 58.66, 0, 1); r.ap = 0.0013;
     const cut = clamp((t - 56.5) / 0.08);
-    r.light = () => { if (cut < 1) circus(t, 1 - cut); red(t, cut); const hp = fh();
-      L.spot(L.key, V(-0.13, 0.55, -1.4), hp, 30 * cut, 0xff2a20, 0.4);                 // de baixo, vermelho
-      L.spot(L.rim, V(-1.4, 3.4, -4.1), hp, 14 + 20 * (1 - cut), 0xff3050, 0.55); L.ac(0, V(1.5, 2.8, -1.8), hp, 2.5, 0xffb0a0, 0.4); L.hemi.intensity *= 0.35; };
+    const r = cam1(t, 56.48, V(1.25, 1.35, -0.1), () => fhB().add(V(0, 0.1, 0)), 46, V(-0.1, 0.06, -0.2), 53, 1.0);
+    babyPose(t, r.pos, { lookW: 0.6 + 0.4 * e_io((t - 56.9) / 0.4), headTilt: 0.1, expr: 0.5 });
+    r.ap = 0.0013; r.light = () => { if (cut < 1) circus(t, 1 - cut); red(t, cut); redKey(t, cut); L.hemi.intensity *= 0.35; };
     gBa.set(BA, r.pos, 0.35 * cut, 0.05);
     return r;
   } });
-
-  // ======================= "porque precisava do seu corpo pra fugir": Scooper + olhos do Ennard + flash (58,66 – 60,98) =======================
-  const enP = V(-2.4, 0.41, -1.5);
-  SH.push({ a: 58.66, b: 60.98, name: 'sl_scooper', vis: ['baby', 'ennard'], fn: (t, lt, u) => {
+  // ======================= "que ela so te manteve vivo" (57,46 – 58,66): rosto de perto, cabeca inclina devagar =======================
+  SH.push({ a: 57.46, b: 58.66, name: 'sl_vivo', vis: ['baby'], fn: (t, lt, u) => {
     reset();
-    // Scooper: arma pra tras (58,7–59,4), espera, golpeia na lente (60,05–60,36)
-    const wind = e_io((t - 58.7) / 0.6), strike = clamp((t - 60.05) / 0.31) ** 2;
-    SC.piv.rotation.set(0.0 + 0.55 * strike, 0, 0.12 + 0.45 * wind - 1.05 * strike); SC.piv.updateMatrixWorld(true);
-    SC.lamp.emissiveIntensity = 2.5 + 1.5 * Math.sin(t * 20);
+    const turn = e_io((t - 57.6) / 0.7);
+    const r = cam1(t, 57.46, camP0.clone().add(V(0.25, 0.05, 0.45)), () => fhB().add(V(0, 0.3, 0)), 38, V(-0.06, 0.02, -0.12), 60, 1.0);
+    babyPose(t, camP0, { lookW: 1, headTilt: mix(0.1, 0.34, turn), lean: 0.08 * turn, crouch: 0.02 * turn, expr: 0.4 });
+    r.whip = whip(t, 57.46, 58.66, 0, -1); r.ap = 0.0013; r.light = () => { red(t, 1); redKey(t, 1); L.hemi.intensity *= 0.35; };
+    gBa.set(BA, r.pos, 0.35, 0.05);
+    return r;
+  } });
+
+  // ======================= "porque precisava do seu corpo" (58,66 – 59,7): o Ennard sai do escuro atras dela =======================
+  // Ennard: animacoes OFICIAIS do jogo (andar ate a porta / jumpscare) tocadas por tempo (deterministico)
+  const enMix = new THREE.AnimationMixer(EN.inner.children[0]);
+  const enAct = n => { const cl = EN.clips.find(a => a.name.includes(n)); const ac = enMix.clipAction(cl); ac.setLoop(THREE.LoopOnce); ac.clampWhenFinished = true; return ac; };
+  const A_WALK = enAct('Walk_LeftDoor_SK'), A_JS = enAct('JumpScare');
+  const enPlay = (act, x, pos, yaw) => { EN.reset(); enMix.stopAllAction(); act.reset(); act.play(); enMix.setTime(Math.max(0, x));
+    EN.root.position.copy(pos); EN.root.rotation.set(0, yaw, 0); EN.root.updateMatrixWorld(true); };
+  const ENCAM = V(0.45, 1.55, 1.75);
+  const EN0 = V(-0.9, 0.41, -1.7);   // o clipe oficial anda ~2 m pra esquerda: comeca longe da parede
+  const enYaw = Math.atan2(ENCAM.x - EN0.x, ENCAM.z - EN0.z);
+  const enLight = (t, I = 1) => { red(t, 0.8); const hp = head(EN);
+    L.spot(L.key, V(-0.9, 0.5, 0.6), hp, 22 * I, 0xff3a28, 0.45); L.spot(L.rim, V(-3.6, 3.2, -3.4), hp, 30 * I, 0x8aa0ff, 0.5); L.ac(0, V(0.3, 3.2, 0.2), chest(EN), 6 * I, 0xb0c0ff, 0.5);
+    L.ac(1, V(-0.13, 0.55, -1.4), fhB(), 14, 0xff2a20, 0.4); };
+  window.__enTest = (n, x) => enPlay(enAct(n), x, EN0, enYaw);
+  SH.push({ a: 58.66, b: 59.7, name: 'sl_corpo', vis: ['baby', 'ennard'], seen: { ennard: [58.7, 59.7] }, fn: (t, lt, u) => {
+    reset();
     babyPose(t, V(0.6, 1.55, 0.9), { lookW: 1, headTilt: 0.3, lean: 0.08, expr: 0.4 });
-    pose(EN, t, { pos: enP, yaw: 0.65, look: V(1.0, 1.6, 3.4), lookW: 1, lean: 0.15, crouch: 0.1, expr: 0.6, jaw: 0.05 });
-    const sh = () => SC.head.localToWorld(V(0, 0, 0));
-    const r = seq(t, [
-      // "porque precisava": vira pro Scooper que se arma no teto
-      { t: 58.66, p: V(1.4, 1.35, 2.4), l: () => sh().lerp(V(3.15, 3.0, 0.9), 0.35), f: 46, dr: V(0.05, 0.03, -0.05) },
-      // "do seu corpo": chicote de volta pro palco: Baby no vermelho, olhos do Ennard no escuro atras
-      { t: 59.5, d: 0.3, p: V(1.0, 1.55, 3.4), l: V(-0.91, 1.7, -1.22), f: 50, dr: V(-0.02, 0, -0.1) },
-      // "pra fugir": o Scooper vem na lente
-      { t: 60.02, d: 0.25, p: V(1.45, 1.6, 1.85), l: () => sh(), f: 46 },
-    ], { seed: 54, hand: 1.2 });
+    enPlay(A_WALK, 1.2 + (t - 58.66), EN0, enYaw);
+    const r = cam1(t, 58.66, EN0.clone().add(V(Math.sin(enYaw) * 2.3 + 0.5, 1.25, Math.cos(enYaw) * 2.3 - 0.3)), () => head(EN).add(V(0, -0.2, 0)), 46, V(-0.15, 0.03, -0.2), 61, 1.0);
+    r.whip = whip(t, 58.66, 59.7, 1, 0); r.ap = 0.0012; r.light = () => enLight(t, e_io((t - 58.7) / 0.4));
+    gEn.set(EN, r.pos, clamp((t - 58.85) / 0.25) * (0.85 + 0.15 * Math.sin(t * 13)), 0.09); gBa.set(BA, r.pos, 0.3, 0.05);
+    return r;
+  } });
+  // ======================= "pra fugir." (59,7 – 60,98): ele estende a mao pra voce (seu corpo) -> flash =======================
+  SH.push({ a: 59.7, b: 60.98, name: 'sl_fugir', vis: ['ennard'], fn: (t, lt, u) => {
+    reset();
+    enPlay(A_JS, 0.1 + (t - 59.7) * 0.6, EN0, enYaw);   // jumpscare oficial termina no "fugir" (60,38)
+    const r = cam1(t, 59.7, V(0.9, 1.6, 1.5), () => head(EN).lerp(V(-1.7, 2.5, -2.1), 0.5), 46, V(0.05, 0.02, 0.1), 62, 1.2);
     const flash = t > 60.36 ? Math.exp(-(t - 60.36) * 5) : 0;
     r.fx = g => { g.uFlash.value = flash * 1.6; g.uFade.value = clamp((t - 60.62) / 0.3); };
-    r.shake = impact(t, 60.34, 0.05, 6);
-    r.whip = { x: (t > 59.36 && t < 59.5 ? -1.3 * ((t - 59.36) / 0.14) ** 3 : 0) + (t >= 59.5 ? 1.3 * (1 - clamp((t - 59.5) / 0.2)) ** 3 : 0), y: 0 };
-    r.ap = 0.0012;
-    r.light = () => { red(t); const hp = head(BA);
-      L.spot(L.key, V(-0.13, 0.55, -1.4), hp, 26, 0xff2a20, 0.4); L.spot(L.rim, V(2.6, 3.5, 2.2), sh(), 16, 0xffb8a0, 0.45);
-      L.ac(0, V(-1.0, 3.3, -1.5), head(EN), 5, 0x8aa0ff, 0.35); L.pt(5, sh().add(V(0, 0, -0.5)), 1.6, 0xff1a12, 2.2); };
-    gEn.set(EN, r.pos, clamp((t - 59.55) / 0.2) * (0.85 + 0.15 * Math.sin(t * 13)), 0.09); gBa.set(BA, r.pos, 0.3, 0.05);
+    r.shake = impact(t, 60.34, 0.04, 6); r.ap = 0.0012; r.light = () => enLight(t);
+    gEn.set(EN, r.pos, 0.9 + 0.1 * Math.sin(t * 13), 0.09);
     return r;
   } });
   ctx.checkAllow = (n, o, p) => !!(o && o.userData && o.userData.noCheck);

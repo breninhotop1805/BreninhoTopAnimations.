@@ -24,15 +24,31 @@ export async function build(ctx) {
   const at = (W, t) => W.p0.clone().addScaledVector(W.dir, W.sAt(clamp(t, W.t0, W.t1)));
   const SH = [];
 
+  // ======================= INTRO 3/5 (2,46 – 3,70): Springtrap avanca no corredor, luz falhando =======================
+  const stIntro = planWalk(ST, { p0: V(7.4, 0, -3.1), p1: V(5.9, 0, -3.1), t0: 2.46, t1: 3.7, step: 0.5, lift: 0.12 });
+  SH.push({ a: 2.46, b: 3.7, name: 'intro_springtrap', vis: ['springtrap'], fn: (t, lt, u) => {
+    const P = at(stIntro, t);
+    const r = seq(t, [
+      { t: 2.46, p: () => V(P.x - 3.3, 0.7, -3.3), l: () => P.clone().add(V(0, 1.55, 0)), f: 46, dr: V(0.3, 0.25, 0.02) },
+    ], { seed: 34, hand: 1.2 });
+    const tl = e_io((t - 2.9) / 0.45);
+    pose(ST, t, { walk: stIntro, yaw: -Math.PI / 2, look: r.pos, lookW: 0.5 + 0.5 * tl, brow: -0.7 * tl, lid: 0.2, jaw: 0.06 + 0.14 * Math.sin(Math.PI * clamp((t - 3.2) / 0.4)), headTilt: 0.18 * tl, expr: 1.0 });
+    r.ap = 0.0012;
+    r.light = () => { greenAmb(0.05); const hp = head(ST); const hl = hallLamp(t * 1.3);
+      L.pt(0, V(P.x - 0.6, 2.5, -3.1), 2.0 * hl, 0xc8ffb0, 4.5); L.spot(L.key, V(P.x - 1.6, 0.3, -2.5), hp, 28 * hl, 0xd8ffc8, 0.5);
+      L.spot(L.rim, V(P.x + 1.8, 2.6, -4.3), hp, 46, 0x76ff7a, 0.55); L.ac(0, V(P.x - 1.2, 0.3, -4.4), hp, 12, 0xff3020, 0.55); };
+    return r;
+  } });
+
   // ======================= Springtrap na janela: "No FNAF 3 e o Springtrap por W.O." (35,24 – 37,9) =======================
   const stWalk = planWalk(ST, { p0: V(0.6, 0, -3.05), p1: V(2.15, 0, -3.05), t0: 35.24, t1: 36.5, step: 0.5, lift: 0.13 });
   const stStop = V(2.15, 0, -3.05);
   const POV = V(2.3, 1.55, 1.25);
-  SH.push({ a: 35.24, b: 37.9, name: 'f3_janela', vis: ['springtrap'], fn: (t, lt, u) => {
+  SH.push({ a: 35.24, b: 37.9, name: 'f3_janela', vis: ['springtrap'], seen: { springtrap: [35.6, 37.85] }, fn: (t, lt, u) => {
     const turn = e_io((t - 36.35) / 0.5);
-    const shrug = Math.sin(Math.PI * clamp((t - 37.05) / 0.75)); const sh2 = e_out(clamp((t - 37.05) / 0.2)) * (1 - e_io((t - 37.6) / 0.3));
+    const shrug = Math.sin(Math.PI * clamp((t - 37.05) / 0.75)); const sh2 = e_io((t - 37.0) / 0.4);   // segura o dar de ombros ate o corte (soltar = pulo do balanco ocioso)
     const walking = t < 36.75;
-    pose(ST, t, { walk: walking ? stWalk : null, pos: walking ? undefined : stStop, yaw: mix(Math.PI / 2, 0.05, turn), look: t > 36.2 ? POV : at(stWalk, t + 1).add(V(0, 1.6, 0)), lookW: t > 36.2 ? 1 : 0.5,
+    pose(ST, t, { walk: walking ? stWalk : null, pos: walking ? undefined : stStop, yaw: mix(Math.PI / 2, 0.05, turn), look: at(stWalk, t + 1).add(V(0, 1.6, 0)).lerp(POV, e_io((t - 36.0) / 0.5)), lookW: mix(0.5, 1, e_io((t - 36.0) / 0.5)),
       brow: -0.3, lid: 0.25 - 0.2 * sh2, jaw: 0.05 + 0.08 * sh2, headTilt: 0.2 * shrug, expr: 0.9,
       arms: c => { if (sh2 <= 0) return; for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s, la = 'bip_lowerarm_' + s, ha = 'bip_hand_' + s; if (!c.has(la)) continue;
         const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; c.aim(ua, d0, V(0, 0, 1), V(sx * 0.55, -0.8, 0.25).normalize().lerp(V(sx * 0.3, -1, 0.05).normalize(), 1 - sh2).normalize(), V(0, 0, 1));
@@ -55,9 +71,9 @@ export async function build(ctx) {
   } });
 
   // ======================= corredor: "o unico que pode te matar" (37,9 – 39,5) =======================
-  const stHall = planWalk(ST, { p0: V(2.15, 0, -3.05), p1: V(3.75, 0, -3.1), t0: 37.95, t1: 39.15, step: 0.55, lift: 0.12 });
+  const stHall = planWalk(ST, { p0: V(2.15, 0, -3.05), p1: V(3.75, 0, -3.1), t0: 37.95, t1: 38.95, step: 0.55, lift: 0.12 });
   SH.push({ a: 37.9, b: 39.5, name: 'f3_matar', vis: ['springtrap'], fn: (t, lt, u) => {
-    const kill = e_out((t - 39.2) / 0.14);
+    const kill = e_io((t - 39.1) / 0.25);
     const P = at(stHall, t);
     const r = seq(t, [
       // camera baixa no corredor, recuando enquanto ele vem
@@ -69,7 +85,7 @@ export async function build(ctx) {
     r.shake = impact(t, 39.24, 0.03, 6); r.ap = 0.0013;
     r.light = () => { greenAmb(0.05); const hp = head(ST); const hl = hallLamp(t);
       L.pt(0, V(P.x + 0.4, 2.5, -3.1), 1.8 * hl, 0xc8ffb0, 4.5); L.spot(L.key, V(P.x + 1.6, 0.3, -2.4), hp, 26 * hl, 0xd8ffc8, 0.5);
-      L.spot(L.rim, V(P.x - 1.8, 2.6, -4.3), hp, 44, 0x76ff7a, 0.55); L.ac(0, V(P.x + 1.2, 0.3, -4.4), hp, 12 + 20 * kill, 0xff3020, 0.55); };
+      L.spot(L.rim, V(P.x - 1.8, 2.6, -4.3), hp, 44, 0x76ff7a, 0.55); L.ac(0, V(P.x + 1.2, 0.3, -4.4), hp, 12 + 8 * kill, 0xff3020, 0.55); };
     return r;
   } });
 

@@ -246,16 +246,20 @@ roomtone(0.0, 6.16, 'drone', 0.06); roomtone(6.16, 9.86, 'hum', 0.05); roomtone(
 roomtone(21.5, 35.24, 'vent', 0.05); roomtone(35.24, 41.7, 'vent', 0.06); roomtone(41.7, 49.62, 'night', 0.06)
 roomtone(49.62, 56.48, 'hum', 0.045); roomtone(56.48, 60.98, 'drone', 0.07); roomtone(60.98, 64.32, 'drone', 0.05)
 
-# ---------------- INTRO (palco) ----------------
-add(whoosh(0.7, True, (-0.5, 0.3)), 0.0, 0.5); add(sting(0.9, 48), 0.0, 0.35)
-for t0, pan in [(0.0, -0.6), (0.48, -0.3), (0.76, 0.3), (1.38, 0.6), (2.22, 0.0)]: at(t0)(0.45, pan)
-add(whoosh(0.5, False), 2.2, 0.35); add(sting(1.0, 45), 2.68, 0.4)
-add(whoosh(0.35, True, (0.6, -0.6)), 3.3, 0.35); add(servo(0.6, 260), 4.5, 0.18, 0.1)
-add(hiss(0.8) * 0.4, 4.9, 0.12); add(servo(0.35, 330), 5.44, 0.16); add(sting(1.2, 40), 5.44, 0.22)
+# ---------------- INTRO (montagem 5 x 1,23 s) ----------------
+# clique do Minecraft SO nas trocas de cena da intro (regra do usuario); resto da faixa = sons dos personagens
+CK, _c = sf.read('../sfx/corte_clique_limpo.wav'); CK = CK if CK.ndim == 2 else np.stack([CK, CK], 1)
+for t0 in (1.23, 2.46, 3.70, 4.93): add(norm(CK, 1.0), t0, 0.55, 0, 0.05)
+add(whoosh(0.5, True, (-0.5, 0.3)), 0.0, 0.3); add(sting(0.9, 48), 0.0, 0.3)
+add(servo(0.35, 260), 0.45, 0.16, -0.2)                                                     # Freddy vira a cabeca
+add(servo(0.4, 520), 1.4, 0.14, -0.3); add(thump(90, 0.25, 0.5), 1.95, 0.2, -0.3)           # BB acena (sem voz sintetica)
+steps(2.5, 3.6, 0.5, 0.3, 1.3, 0.6, 0.4, -0.2)                                              # Springtrap avancando
+add(breath(0.8, True), 3.95, 0.16, -0.3); add(servo(0.5, 200), 4.2, 0.14)                   # Nightmare Fredbear
+add(servo(0.5, 320), 5.15, 0.16); add(sting(1.0, 42), 5.6, 0.2)                             # Baby abre os bracos
 
 # ---------------- GANCHO: Foxy invade (6,16 – 9,86) ----------------
-steps(6.16, 7.12, 0.21, 0.42, 1.1, 0.7, -0.6, -0.1); add(servo(0.3, 360), 7.0, 0.25)
-steps(7.2, 8.05, 0.21, 0.5, 1.1, 0.7, -0.2, 0.3); add(whoosh(0.4, True), 7.45, 0.3)
+steps(6.16, 6.85, 0.21, 0.42, 1.1, 0.7, -0.6, -0.1); add(servo(0.3, 360), 7.0, 0.25)
+steps(7.3, 8.12, 0.21, 0.5, 1.1, 0.7, -0.2, 0.3); add(whoosh(0.4, True), 7.55, 0.3)
 add(growl(0.6, 70), 8.85, 0.35); add(servo(0.3, 300), 9.05, 0.2); add(whoosh(0.25, True), 9.15, 0.3)
 add(scream(0.5, 430), 9.32, 0.45, 0, 0.2); add(sting(0.6, 52), 9.32, 0.5)
 FL, _sr = sf.read('../sfx/flash_1.wav'); FL = FL if FL.ndim == 2 else np.stack([FL, FL], 1)
@@ -274,11 +278,11 @@ add(sting(0.9, 50), 20.8, 0.45); add(growl(0.6, 65), 20.82, 0.32)
 
 # ---------------- FNAF 2 ----------------
 add(whoosh(0.4, True, (0.6, -0.6)), 21.45, 0.35)
-for k, t0 in enumerate(np.arange(23.0, 24.6, 0.24)): add(metal_hit(700 + 90 * (k % 3), 0.18, 0.8, 3.0), t0, 0.12, -0.6, 0.4)   # BB engatinhando no duto
-add(servo(0.25, 520), 24.32, 0.2); add(thump(90, 0.3, 0.6), 25.02, 0.35, -0.5); laugh(25.1, 3, 560, 0.18, -0.4)
+for k, t0 in enumerate(np.arange(22.6, 23.3, 0.26)): add(metal_hit(700 + 90 * (k % 3), 0.18, 0.8, 3.0), t0, 0.12, -0.6, 0.4)   # BB engatinhando no duto
+add(servo(0.25, 520), 24.32, 0.2); add(thump(90, 0.3, 0.6), 25.02, 0.35, -0.5)
 add(whoosh(0.35, True), 26.1, 0.3); steps(26.3, 27.0, 0.28, 0.22, 0.6, 0.8, -0.5, 0.0)
 add(click(1.0), 27.06, 0.45); add(buzz(0.4, lambda t: (np.sin(t * 90) > 0) * np.exp(-t * 6)), 27.08, 0.12)
-laugh(27.95, 5, 540, 0.22, 0.0); laugh(28.7, 3, 500, 0.15, 0.1)
+add(thump(80, 0.2, 0.4), 28.3, 0.12, 0.0); add(servo(0.3, 380, False), 28.9, 0.1)   # sem risada sintetica
 add(whoosh(0.35, True), 29.35, 0.3)
 for t0 in (29.9, 30.35, 30.85, 31.3): add(click(0.9), t0, 0.35, 0.1)
 add(sting(1.0, 44), 30.9, 0.35); add(servo(0.4, 200), 31.1, 0.15)
@@ -309,12 +313,15 @@ add(whoosh(0.35, True), 48.02, 0.3); add(servo(0.6, 200), 48.55, 0.18); add(grow
 add(whoosh(0.45, True, (0.5, -0.4)), 49.6, 0.35)
 add(click(1.0), 50.66, 0.35); add(buzz(1.3, lambda t: 0.5 + 0.5 * (np.sin(t * 60) > -0.3)), 50.68, 0.08)
 at(51.95)(0.45, 0.0)
-add(whoosh(0.35, True), 52.06, 0.25); add(servo(0.4, 320), 53.4, 0.2); add(servo(0.35, 360), 54.0, 0.2, 0.3); add(servo(0.5, 280), 55.15, 0.22)
+add(whoosh(0.3, True), 51.18, 0.2); add(whoosh(0.3, True, (0.4, -0.4)), 52.72, 0.2)
+add(servo(0.4, 320), 53.3, 0.2); add(servo(0.35, 360), 54.0, 0.2, 0.3); add(whoosh(0.3, True, (-0.4, 0.4)), 54.88, 0.2); add(servo(0.5, 280), 55.15, 0.22)
 add(whoosh(0.35, True), 56.45, 0.35); add(sting(1.2, 40), 56.5, 0.4); alarm(56.55, 58.6, 0.5, 0.05)
-add(servo(0.5, 230), 57.05, 0.18); add(breath(0.8, True), 57.3, 0.1)
-add(servo(0.7, 150), 58.7, 0.35, 0.5); add(creak(0.6, 90), 58.8, 0.2, 0.5)
-add(whoosh(0.3, True, (0.6, -0.6)), 59.36, 0.35); add(hiss(0.9) * 0.5, 59.55, 0.18, -0.5); add(sting(0.8, 44), 59.55, 0.3)
-add(whoosh(0.32, False, (0.5, 0.0)), 60.04, 0.5); add(sting(1.0, 40), 60.34, 0.6); add(metal_hit(110, 1.4, 0.9, 1.0), 60.34, 0.45)
+add(servo(0.5, 230), 57.05, 0.18); add(breath(0.8, True), 57.5, 0.1)
+add(whoosh(0.3, True, (0.5, -0.5)), 58.62, 0.3); add(creak(0.7, 90), 58.8, 0.22, -0.4)       # Ennard sai do escuro
+for k, t0 in enumerate(np.arange(58.85, 59.65, 0.27)): add(metal_hit(240 + 40 * (k % 3), 0.35, 0.7, 2.0), t0, 0.14, -0.4, 0.4)   # arrasta cabos de metal no piso
+add(hiss(0.9) * 0.5, 59.2, 0.16, -0.3); add(sting(0.8, 44), 59.55, 0.3)
+add(whoosh(0.3, True, (0.5, 0.0)), 59.66, 0.4); add(growl(0.6, 60), 59.95, 0.3); add(metal_hit(110, 1.4, 0.9, 1.0), 60.2, 0.4)
+add(sting(1.0, 40), 60.34, 0.6); add(metal_hit(110, 1.4, 0.9, 1.0), 60.34, 0.45)
 
 # ---------------- FINAL ----------------
 for k, (t0, pan) in enumerate([(60.98, -0.6), (61.07, -0.3), (61.12, 0.3), (61.23, 0.6), (61.38, 0.0)]): at(t0)(0.32, pan)

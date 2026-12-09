@@ -7,7 +7,7 @@ try {
   const ctx = await setup(key, W, H); window.__scene = ctx.scene;
   const mod = await import(`./${key}.js`);
   const SHOTS = await mod.build(ctx);
-  window.APP.shots = SHOTS.map(s => ({ name: s.name, a: s.a, b: s.b }));
+  window.APP.shots = SHOTS.map(s => ({ name: s.name, a: s.a, b: s.b, seen: s.seen }));
   window.APP.renderAt = runner(ctx, SHOTS);
   window.APP.probe = () => (mod.probe ? mod.probe(ctx) : window.APP.shots);
   if (qs.get('check')) await (await import('../v1/checkv1.js')).install(ctx);

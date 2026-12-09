@@ -17,7 +17,20 @@ export async function install(ctx) {
   window.APP.motion = (t) => {
     window.APP.renderAt(t, true); const sh = window.APP._shot; const d = V(0, 0, -1).applyQuaternion(cam.quaternion);
     const o = { shot: sh.name, cam: cam.position.toArray(), dir: d.toArray(), ch: {} };
-    for (const [n, c] of Object.entries(C)) if (c.root.visible) o.ch[n] = ['bip_head', 'bip_hand_L', 'bip_hand_R'].filter(b => c.bones[b]).map(b => c.bones[b].getWorldPosition(V()).toArray());
+    o.vis = {};
+    const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const live = window.APP.motionVis ? solid.filter(visOK) : null;
+    for (const [n, c] of Object.entries(C)) if (c.root.visible) {
+      const hb2 = c.bones['bip_head']; const hp = hb2.getWorldPosition(V());
+      const fwd = V(0, 0, 0.35).applyQuaternion(hb2.getWorldQuaternion(new THREE.Quaternion())).add(hp);     // ponta do "nariz": giro seco da cabeca vira tranco aqui
+      o.ch[n] = [...['bip_head', 'bip_hand_L', 'bip_hand_R'].filter(b => c.bones[b]).map(b => c.bones[b].getWorldPosition(V()).toArray()), fwd.toArray()];
+      if (live) { // sujeito aparece? cabeca ou peito dentro do quadro e sem parede na frente
+        let ok = false;
+        for (const p of [hp, c.bones['bip_spine'].getWorldPosition(V())]) { if (!fr.containsPoint(p)) continue;
+          const d = p.clone().sub(cam.position); const L = d.length(); ray.set(cam.position, d.normalize()); ray.far = L - 0.25; ray.near = 0.02;
+          if (!ray.intersectObjects(live, false).filter(h => { const m = h.object.material; if (window.__hitLog) window.__hitLog.add((m && m.name) + '/' + h.object.name); return !(m && (/glass|vidro|window/i.test(m.name) || (m.transparent && m.opacity < 0.75) || m.alphaTest > 0)); }).length) { ok = true; break; } }
+        o.vis[n] = ok; }
+    }
     return o;
   };
   window.APP.check = (t) => {
@@ -30,6 +43,7 @@ export async function install(ctx) {
       const pts = samp[n].filter(([o]) => visOK(o)).map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));
       hb.setFromPoints(pts); const cand = live.filter((m, i) => boxes[i].intersectsBox(hb));
       // REGRA RIGIDA: boca nunca atravessa o proprio corpo
+      if (c._holdBad) out.probs.push(`${n} OBJETO ATRAVESSA O CORPO (${c._holdBad})`);   // REGRA: nada atravessa nada
       if (c.has('bip_jaw')) { const jo = jawOcc(c); if (jo > 2) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (${jo} px)`); }
       if (!cand.length) continue;
       let ctr = c.bones['bip_spine'].getWorldPosition(V()); let hd = c.bones['bip_head'].getWorldPosition(V());

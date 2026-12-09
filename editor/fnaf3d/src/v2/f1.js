@@ -34,46 +34,52 @@ export async function build(ctx) {
   const nearLamps = (p, n) => lampPts.slice().sort((a, b) => a.distanceToSquared(p) - b.distanceToSquared(p)).slice(0, n);
   const lamps = (p, I = 6, n = 4) => nearLamps(p, n).forEach((q, i) => L.pt(i, q, I, 0xffcf96, 8));
   const coneW = lightCone(2.6, 0.95); coneW.mesh.position.set(wDoor.x - 0.55, 2.75, wDoor.z); scene.add(coneW.mesh);
-  const coneE = lightCone(2.6, 0.95); coneE.mesh.position.set(eDoor.x + 0.6, 2.75, eDoor.z - 1.2); scene.add(coneE.mesh);
+  const coneE = lightCone(2.6, 0.95); coneE.mesh.position.set(eDoor.x + 0.55, 2.75, eDoor.z); scene.add(coneE.mesh);
   const { freddy: FR, foxy: FX, bonnie: BO, chica: CH } = C;
   const warm = (k = 0.14) => { L.hemi.intensity = k; L.hemi.color.set(0x6a6050); };
   const hall = (p, I = 1) => { warm(); lamps(p, 6 * I, 4); L.ac(0, V(p.x - 1.4, 3.2, p.z + 2.5), V(p.x - 1.8, 1.2, p.z - 1.5), 26 * I, 0xb04cff, 0.7); L.ac(1, V(p.x + 1.6, 0.4, p.z - 3), V(p.x + 1.2, 2.2, p.z + 1), 10 * I, 0x2a6bff, 0.8); };
   const office = (I = 1) => { warm(); L.pt(0, V(0.2, 2.9, 11.6), 3 * I, 0xffcf96, 7); L.pt(1, V(-0.6, 1.2, 9.8), 1.0 * I, 0x6f9bff, 3); L.pt(2, V(0.4, 1.0, 9.9), 0.8 * I, 0x58ffd0, 2.5); };
   const at = (W, t) => W.p0.clone().addScaledVector(W.dir, W.sAt(clamp(t, W.t0, W.t1)));
   const SH = [];
+  const smin = (a, b, k) => -k * Math.log(Math.exp(-a / k) + Math.exp(-b / k));   // minimo suave (sem tranco no limite)
 
   // ======================= GANCHO: Foxy invade o escritorio (6,16 – 9,86) =======================
-  const runA = planWalk(FX, { p0: V(-5.0, 0, -1.6), p1: V(-5.0, 0, 11.25), t0: 5.45, t1: 7.12, step: 1.1, lift: 0.2, run: true, ramp: 0.22 });
-  const runB = planWalk(FX, { p0: V(-5.0, 0, 11.38), p1: V(-0.35, 0, 11.3), t0: 7.2, t1: 8.05, step: 1.05, lift: 0.18, run: true, ramp: 0.25 });
-  const fxPos = t => (t < 7.16 ? at(runA, t) : at(runB, t));
-  const fxYaw = t => mix(0, Math.PI / 2, e_io((t - 7.0) / 0.24));
+  const runA = planWalk(FX, { p0: V(-5.0, 0, -1.6), p1: V(-5.0, 0, 11.41), t0: 5.45, t1: 6.85, step: 1.1, lift: 0.2, run: true, ramp: 0.3 });
+  const runB = planWalk(FX, { p0: V(-5.0, 0, 11.41), p1: V(-0.35, 0, 11.41), t0: 7.3, t1: 8.12, step: 1.05, lift: 0.18, run: true, ramp: 0.25 });
+  const fxPos = t => (t < 7.3 ? at(runA, t) : at(runB, t));
+  const fxYaw = t => mix(0, Math.PI / 2, e_io((t - 7.0) / 0.4));
   const lungeT = 9.32;
-  SH.push({ a: 6.16, b: 9.86, name: 'f1_gancho', vis: ['foxy'], fn: (t, lt, u) => {
-    const camGuess = V(1.55, 1.35, 12.55);
-    if (t < 8.05) pose(FX, t, { walk: t < 7.16 ? runA : runB, yaw: fxYaw(t), jaw: 0.16 + 0.06 * Math.sin(t * 9), brow: -0.9, lid: 0.15, ears: 1, look: t > 7.6 ? camGuess : null, lookW: 0.5 });
-    else {   // procura (olha pros lados), vira pra lente e da o bote no "canal"
-      const sweep = t < 9.2 ? V().lerpVectors(V(-1.5, 1.5, 9.2), V(1.6, 1.4, 9.4), e_io((t - 8.2) / 0.9)) : camGuess;
-      const lg = e_out((t - lungeT) / 0.2);
-      const base = V(-0.35, 0, 11.3).lerp(V(0.75, 0, 11.95), lg);
-      pose(FX, t, { pos: base, yaw: mix(Math.PI / 2, 0.95, e_io((t - 9.05) / 0.25)), look: sweep, lookW: 0.9, lean: 0.3 * lg, crouch: 0.12 * Math.sin(Math.PI * clamp((t - 8.9) / 0.4)),
-        jaw: t > lungeT ? 0.42 * e_out((t - lungeT) / 0.1) : 0.1 + 0.05 * Math.sin(t * 6), brow: -1, lid: t > lungeT ? -0.2 : 0.2, ears: 1, blinks: t < 9.1,
-        arms: (c) => { if (lg <= 0) return; for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s; if (!c.has(ua)) continue; c.add(ua, qAxis(V(1, 0, 0), -1.1 * lg)); } } });
-    }
+  const camGuess = V(1.55, 1.35, 12.55);
+  // olhar continuo (sem troca seca de alvo): lente -> procura pra esquerda -> varre pra direita -> volta pra lente
+  const fxLook = t => { const A = camGuess, Bq = V(-0.2, 1.5, 9.6);
+    if (t < 8.2) return A.clone(); if (t < 8.9) return A.clone().lerp(Bq, e_io((t - 8.2) / 0.7));
+    if (t < 8.9) return Bq.clone(); return Bq.clone().lerp(A, e_io((t - 8.9) / 0.5)); };
+  const ganchoFn = (t, lt, u) => {
+    // UMA pose continua: corrida -> parada -> procura -> bote (pesos misturados, nada de corte seco)
+    const lg = e_io((t - lungeT) / 0.3), stop = e_io((t - 7.9) / 0.3);
+    const base = V(-0.35, 0, 11.41).lerp(V(0.75, 0, 11.95), lg);
+    const o = { yaw: t < 8.5 ? fxYaw(t) : mix(Math.PI / 2, 0.95, e_io((t - 9.0) / 0.35)), look: fxLook(t), lookW: mix(0.15, 0.55, e_io((t - 7.3) / 0.5)) + 0.35 * stop,
+      jaw: mix(0.16 + 0.06 * Math.sin(t * 9), t > lungeT ? 0.42 * e_out((t - lungeT) / 0.12) : 0.1 + 0.05 * Math.sin(t * 6), stop), brow: -0.9 - 0.1 * stop, lid: 0.15 + 0.05 * stop - (t > lungeT ? 0.4 * lg : 0), ears: 1, blinks: t < 9.1,
+      lean: 0.3 * lg, crouch: 0.12 * Math.sin(Math.PI * clamp((t - 8.9) / 0.4)),
+      arms: (c) => { if (lg <= 0) return; for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s; if (!c.has(ua)) continue; c.add(ua, qAxis(V(1, 0, 0), -1.1 * lg)); } } };
+    if (t < 8.5) o.walk = t < 7.3 ? runA : runB; else o.pos = base;   // troca so depois do andar zerar (t1+0,25)
+    pose(FX, t, o);
     const fh = () => fxPos(t).add(V(0, 1.15, 0));
     const P = fxPos(t);
-    const r = seq(t, [
+    const K = [
       // corredor oeste: camera na frente, recuando enquanto ele dispara pra lente
-      { t: 6.16, p: () => V(-4.55, 1.05, Math.min(13.05, P.z + 2.9)), l: () => P.clone().add(V(-0.05, 1.05, 0)), f: 44, dr: V(0, 0.02, 0) },
-      // "invadir": ele vira na porta — a camera desliza pro lado e o acompanha atravessando a porta
-      { t: 6.95, d: 0.5, p: () => V(-4.25, 1.3, 12.7), l: fh, f: 48 },
-      { t: 7.45, d: 0.55, p: () => V(mix(-3.6, -1.95, e_io((t - 7.45) / 0.7)), 1.38, 11.55), l: fh, f: 52 },
-      // dentro do escritorio: gira pela frente dele enquanto procura
-      { t: 8.15, d: 0.6, e: 'settle', p: () => V(0.95, 1.42, 12.75), l: () => V(-0.35, 1.25, 11.3), f: 50, dr: V(0.12, 0, -0.03) },
+      { t: 6.16, p: () => V(-4.55, 1.05, smin(13.05, P.z + 2.9, 1.2)), l: () => P.clone().add(V(-0.05, 1.05, 0)), f: 44, dr: V(0, 0.02, 0) },
+      // "invadir": ele vira na porta — a camera (ainda no corredor) o acompanha de perfil
+      { t: 6.95, d: 0.7, p: () => V(-4.25, 1.3, 12.7), l: fh, f: 48 },
+      { t: 7.55, d: 0.7, p: () => V(-4.25, 1.4, 12.7), l: fh, f: 50, dr: V(0.22, 0, 0) },
+      // CORTE: dentro do escritorio, gira pela frente dele enquanto procura
+      { t: 7.75, e: 'settle', p: () => V(1.15, 1.5, 12.95), l: () => head(FX).lerp(chest(FX), 0.35), f: 46, dr: V(0.1, 0, -0.03) },
       // "canal": encara e da o bote na lente
-      { t: 9.2, d: 0.25, p: () => V(1.55, 1.35, 12.55), l: () => fxPos(t).add(V(0, 1.2, 0)).lerp(head(FX), 0.6), f: 46 },
-    ], { hand: t > lungeT ? 2.2 : 1.2, seed: 3 });
+      { t: 9.05, d: 0.45, p: () => V(1.55, 1.35, 12.55), l: () => fxPos(t).add(V(0, 1.2, 0)).lerp(head(FX), 0.6), f: 46 },
+    ];
+    const r = seq(t, t < 7.75 ? K.filter(k => k.t < 7.75) : K.filter(k => k.t >= 7.75), { hand: t > lungeT ? 2.2 : 1.2, seed: 3 });
     r.shake = impact(t, lungeT + 0.12, 0.03, 6);
-    r.whip = whip(t, 6.16, 9.86, 0, 1);
+    r.whip = t < 7.75 ? whip(t, 6.16, 7.75, 0, -1) : whip(t, 7.75, 9.86, 1, 1);
     r.ap = 0.0012;
     r.light = () => {
       const fp = fxPos(t);
@@ -81,12 +87,26 @@ export async function build(ctx) {
       else { office(1.1); L.spot(L.key, V(1.4, 3.0, 12.9), chest(FX), 30, 0xffdcb4, 0.55); L.spot(L.rim, V(-3.6, 3.0, 11.0), head(FX), 46, 0xa35cff); L.ac(0, V(-1.0, 0.5, 12.9), head(FX), 12, 0xff2a55, 0.5); L.fill.position.set(0.8, 1.0, 12.2); L.fill.intensity = 0.8; }
     };
     return r;
-  } });
+  };
+  SH.push({ a: 6.16, b: 7.75, name: 'f1_gancho', vis: ['foxy'], fn: ganchoFn });
+  SH.push({ a: 7.75, b: 9.86, name: 'f1_procura', vis: ['foxy'], fn: ganchoFn });
 
   // ======================= FNAF 1 =======================
   const stY = 0.73, pF = V(0, stY, -10.86), pB = V(-1.8, stY + 0.07, -11.0), pC = V(1.95, stY, -11.05);
   const stageLight = (I = 1) => { warm(); L.spot(L.key, V(0.4, 3.6, -7.2), V(0, 1.4, -10.9), 34 * I, 0xffe2bf, 0.62); L.spot(L.rim, V(0, 3.6, -12.9), V(0, 2.2, -10.9), 46, 0x8a63ff, 0.7); L.ac(0, V(-3.2, 0.5, -8.5), V(-1.8, 2.0, -11.0), 26, 0xff3a9a, 0.5); L.ac(1, V(3.2, 0.5, -8.5), V(1.9, 2.0, -11.0), 26, 0x3aa0ff, 0.5); L.pt(5, V(0, 0.9, -9.6), 1.4, 0xffb060, 3);
     lamps(V(0, 3, -8.5), 5); L.fill.position.set(-1.5, 1.6, -8.2); L.fill.intensity = 1.6; };
+  // ======================= INTRO 1/5 (0 – 1,23): Freddy no palco vira a cabeca pra lente =======================
+  SH.push({ a: 0, b: 1.23, name: 'intro_freddy', vis: ['freddy', 'bonnie', 'chica'], fn: (t, lt, u) => {
+    const r = seq(t, [
+      { t: 0, p: V(-1.25, 1.95, -6.9), l: V(-0.25, 1.75, -10.9), f: 42, dr: V(0.7, -0.08, -1.0) },
+    ], { seed: 31 });
+    const turn = e_io((t - 0.25) / 0.5);
+    pose(FR, t, { pos: pF, yaw: mix(0.35, 0, turn), look: V(-2.2, 1.9, -9.8).lerp(r.pos, turn), lookW: 1, brow: mix(0, -0.7, turn), lid: mix(0.1, 0.3, turn), jaw: 0.14 * Math.sin(Math.PI * clamp((t - 0.75) / 0.4)), headTilt: 0.06 * turn });
+    pose(BO, t, { pos: pB, yaw: 0.22, look: V(0, 1.9, -10.9), lookW: 0.5, headTilt: 0.06 });
+    pose(CH, t, { pos: pC, yaw: -0.22, look: V(0, 1.9, -10.9), lookW: 0.5, headTilt: -0.05 });
+    r.ap = 0.0012; r.light = () => stageLight(0.6 + 0.4 * e_out(t / 0.25));
+    return r;
+  } });
   // "No FNAF 1 o mais inteligente e o Freddy": palco; no nome a camera mergulha no Freddy
   SH.push({ a: 9.86, b: 12.32, name: 'f1_palco', vis: ['freddy', 'bonnie', 'chica'], fn: (t, lt, u) => {
     const r = seq(t, [
@@ -101,23 +121,23 @@ export async function build(ctx) {
     return r;
   } });
   // "Bonnie e Chica vem ate a sua porta": escritorio — chicote pra porta esquerda (Bonnie), chicote pra janela direita (Chica), porta desce
-  const bonP = V(wDoor.x - 0.85, 0.035, wDoor.z), chiP = V(eDoor.x + 0.95, 0, eDoor.z - 1.25);
-  SH.push({ a: 12.32, b: 14.44, name: 'f1_portas', vis: ['bonnie', 'chica'], fn: (t, lt, u) => {
+  const bonP = V(wDoor.x - 0.85, 0.035, wDoor.z), chiP = V(eDoor.x + 0.85, 0.035, eDoor.z);   // Chica NA PORTA direita (a porta fecha na cara dela)
+  SH.push({ a: 12.32, b: 14.44, name: 'f1_portas', vis: ['bonnie', 'chica'], seen: { bonnie: [12.32, 12.6], chica: [13.1, 13.85] }, fn: (t, lt, u) => {
     const slam = clamp((t - 13.92) / 0.15); const bounce = t > 14.07 ? 0.035 * Math.exp(-(t - 14.07) * 14) * Math.abs(Math.sin((t - 14.07) * 40)) : 0;
     doorOpen(doorE, dE0, (1 - slam * slam) + bounce); panelE.set(t > 13.9 ? 1 : 0, 0, t > 13.9 ? 1 : 0.25);
     const cp = V(0.0, 1.4, 12.0);
     pose(BO, t, { pos: bonP, yaw: Math.PI / 2, look: cp, lookW: 0.9, brow: -0.6, lid: 0.25, jaw: 0.05 + 0.05 * Math.sin(t * 3), headTilt: 0.08 * Math.sin(t * 1.7) });
-    pose(CH, t, { pos: chiP, yaw: -Math.PI / 2 - 0.15, look: cp, lookW: 0.9, brow: -0.4, lid: 0.2, jaw: 0.12 + 0.08 * Math.sin(t * 5), headTilt: -0.1 });
+    pose(CH, t, { pos: chiP, yaw: -Math.PI / 2, look: cp, lookW: 0.9, brow: -0.4, lid: 0.2, jaw: 0.12 + 0.08 * Math.sin(t * 5), headTilt: -0.1 });
     const r = seq(t, [
       { t: 12.32, p: V(-0.2, 1.42, 12.05), l: bonP.clone().add(V(0, 1.25, 0)), f: 52, dr: V(-0.18, 0, -0.03) },
-      { t: 12.62, d: 0.32, p: V(0.35, 1.4, 12.0), l: chiP.clone().add(V(0, 1.2, 0)), f: 50, dr: V(0.15, 0, -0.06) },
-      { t: 13.8, d: 0.3, p: V(0.7, 1.38, 11.9), l: V(eDoor.x, 1.2, eDoor.z - 0.2), f: 48 },
+      { t: 12.62, d: 0.6, p: V(0.25, 1.42, eDoor.z + 0.1), l: chiP.clone().add(V(0, 1.25, 0)), f: 50, dr: V(0.22, 0, 0) },
+      { t: 13.75, d: 0.4, e: 'settle', p: V(0.85, 1.4, eDoor.z + 0.45), l: V(eDoor.x, 1.25, eDoor.z), f: 48 },
     ], { seed: 6 });
     r.shake = impact(t, 14.07, 0.03, 7);
     r.whip = whip(t, 12.32, 14.44, 1, 1); r.ap = 0.0012;
     r.light = () => { office(); const lw = t < 12.7 ? 1 : 0.55, le = t > 12.55 && t < 14.0 ? 1 : 0;
       L.spot(L.key, V(wDoor.x - 0.6, 3.0, wDoor.z + 0.3), bonP.clone().add(V(0, 0.9, 0)), 60 * lw, 0xfff0d8, 0.55); L.spot(L.rim, V(wDoor.x - 2.5, 2.6, wDoor.z - 1.5), head(BO), 30, 0x5a7bff);
-      L.ac(0, V(eDoor.x + 0.7, 3.0, eDoor.z - 0.8), chiP.clone().add(V(0, 0.9, 0)), 55 * le, 0xfff0d8, 0.55); L.ac(1, V(eDoor.x + 2.6, 2.6, eDoor.z - 2.6), head(CH), 30, 0xb04cff, 0.6);
+      L.ac(0, V(eDoor.x + 0.55, 3.0, eDoor.z + 0.3), chiP.clone().add(V(0, 0.9, 0)), 30 * le, 0xfff0d8, 0.55); L.ac(1, V(eDoor.x + 2.6, 2.6, eDoor.z - 1.5), head(CH), 30, 0xb04cff, 0.6);
       coneW.set(0.08 * lw); coneE.set(0.08 * le); L.pt(3, V(2.3, 1.9, 10.62), t > 13.9 ? 0.8 : 0, 0xff2020, 1.2); };
     return r;
   } });

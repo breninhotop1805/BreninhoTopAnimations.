@@ -7,7 +7,7 @@ W, H, FPS = 1080, 1920, 60
 D = "/home/user/BreninhoTopAnimations./editor/fnaf3d/assets/logos/"
 SRC, OUT = sys.argv[1], sys.argv[2]
 CARDS = [(9.92, "fnaf1"), (21.56, "fnaf2"), (35.30, "fnaf3"), (41.76, "fnaf4"), (49.68, "fnafsl")]
-DUR = 1.55; EXIT = 0.38; SIZE = 600; YC = 720
+DUR = 1.55; EXIT = 0.42; SIZE = 600; YC = 960   # centralizada na tela
 FLASH = 9.86
 
 def card_sprite(name):
@@ -34,10 +34,10 @@ def state(u):
     if u < DUR - EXIT:
         p = spring(u, 520.0, 24.0); r = spring(u - 0.01, 380.0, 17.0)
         return W / 2, YC, 0.25 + 0.75 * p, -16 * (1 - r)
-    v = (u - (DUR - EXIT)) / EXIT; e = min(1, max(0, v)) ** 2.1
-    y = YC - e * (YC + SIZE * 0.9)                       # sobe e sai por cima
-    x = W / 2 + 150 * math.sin(2 * math.pi * e) * (1 - 0.3 * e)   # curva em S (direita -> esquerda)
-    ang = -10 * math.cos(2 * math.pi * e) * e            # inclina acompanhando a curva
+    v = min(1, max(0, (u - (DUR - EXIT)) / EXIT))
+    e = v ** 2.4                                      # saida fluida: parte do repouso e acelera
+    y = YC + e * (H - YC + SIZE * 0.9)                # desce reto e sai por baixo
+    x = W / 2; ang = 0.0
     return x, y, 1.0 - 0.12 * e, ang
 
 def comp(f, spr, st, a):

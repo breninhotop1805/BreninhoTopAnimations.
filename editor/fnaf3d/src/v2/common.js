@@ -75,7 +75,7 @@ export function camPose(cam, r) {
   cam.position.copy(r.pos); cam.fov = r.fov ?? 38; cam.up.set(0, 1, 0); cam.updateProjectionMatrix(); cam.lookAt(r.tgt);
   if (r.whip) { cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), r.whip.x || 0); cam.rotateX(r.whip.y || 0); }
   if (r.roll) cam.rotateZ(r.roll);
-  if (r.shake) { cam.translateX(r.shake.x); cam.translateY(r.shake.y); cam.rotateZ(r.shake.x * 1.5); }   // tremor em espaco de camera
+  if (r.shake && !window.__noShake) { cam.translateX(r.shake.x); cam.translateY(r.shake.y); cam.rotateZ(r.shake.x * 1.5); }   // tremor em espaco de camera
 }
 // executa um plano: aplica visibilidade, luz, camera (movimento desenhado no plano, sem orbita automatica) e pos
 export function runner(ctx, SHOTS) {
@@ -90,8 +90,8 @@ export function runner(ctx, SHOTS) {
     if (ctx.extraReset) ctx.extraReset();
     // camera meio quadro antes (obturador 180 graus) -> borrao; depois o quadro atual
     const tp = Math.max(sh.a, t - 1 / 120); let rp = null;
-    if (tp < t - 1e-4 && !window.__noMB) { rp = sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); camPose(cam, rp); cam.updateMatrixWorld(true); rp.vp = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse); }
-    const r = sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a));
+    if (tp < t - 1e-4 && !window.__noMB) { sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); rp = sh.fn(tp, tp - sh.a, (tp - sh.a) / (sh.b - sh.a)); /* 2x: alvos que leem ossos usam a pose DESTE instante */ camPose(cam, rp); cam.updateMatrixWorld(true); rp.vp = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse); }
+    sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a)); const r = sh.fn(t, t - sh.a, (t - sh.a) / (sh.b - sh.a));   // idem (sem atraso de 1 quadro entre camera e personagem)
     if (r.light) r.light();
     if (window.__kill) window.__kill(L);
     if (window.__camOv) { r.pos = window.__camOv.pos(); r.tgt = window.__camOv.tgt(r.tgt); r.fov = window.__camOv.fov ?? r.fov; }
@@ -99,12 +99,12 @@ export function runner(ctx, SHOTS) {
     post.mb.uniforms.uMB.value.set(0, 0); post.mb.uniforms.uZ.value = 0;
     if (rp) {   // deslocamento de tela do ponto de foco + zoom (mudanca de distancia) entre os dois instantes
       const P = r.tgt.clone(), a = P.clone().applyMatrix4(rp.vp), b = P.clone().project(cam);
-      const d = new THREE.Vector2((b.x - a.x) * 0.5, (b.y - a.y) * 0.5).multiplyScalar(r.mbk ?? 1);
-      const L = d.length(), mx = 0.16; if (L > mx) d.multiplyScalar(mx / L); if (L > 0.0015) post.mb.uniforms.uMB.value.copy(d);
+      const d = new THREE.Vector2((b.x - a.x) * 0.5, (b.y - a.y) * 0.5).multiplyScalar(0.55 * (r.mbk ?? 1));
+      const L = d.length(), mx = 0.035; if (L > mx) d.multiplyScalar(mx / L); if (L > 0.0015) post.mb.uniforms.uMB.value.copy(d);
       const z = (rp.pos.distanceTo(rp.tgt) - r.pos.distanceTo(r.tgt)) / Math.max(0.3, r.pos.distanceTo(r.tgt)) + ((rp.fov ?? 38) - (r.fov ?? 38)) / 40;
-      if (Math.abs(z) > 0.004) post.mb.uniforms.uZ.value = THREE.MathUtils.clamp(z * (r.mbk ?? 1), -0.12, 0.12);
+      if (Math.abs(z) > 0.004) post.mb.uniforms.uZ.value = THREE.MathUtils.clamp(0.5 * z * (r.mbk ?? 1), -0.03, 0.03);
     }
-    post.bokeh.enabled = true; post.bokeh.uniforms.focus.value = r.focus ?? cam.position.distanceTo(r.tgt); post.bokeh.uniforms.aperture.value = r.ap ?? 0.0014; post.bokeh.uniforms.maxblur.value = 0.008;
+    post.bokeh.enabled = true; post.bokeh.uniforms.focus.value = r.focus ?? cam.position.distanceTo(r.tgt); post.bokeh.uniforms.aperture.value = 0.5 * (r.ap ?? 0.0014); post.bokeh.uniforms.maxblur.value = 0.0028;
     if (ctx.atm) ctx.atm.update(t, r.tgt, L.key, { dust: r.dust ?? (r.ap === 0 ? 0 : 1), shaft: r.shaft ?? (r.ap === 0 ? 0 : 1), dustCol: ctx.M.dustCol });
     if (r.fx) r.fx(g);
     if (r.pre) r.pre();

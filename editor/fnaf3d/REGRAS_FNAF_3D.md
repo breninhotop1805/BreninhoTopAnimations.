@@ -256,3 +256,25 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
   3. Juntar todas as correções de um mapa numa rodada só antes de re-prever; não refazer checagem de mapa que não mudou.
   4. No máximo 4 processos pesados ao mesmo tempo (4 núcleos); mais que isso só divide a CPU.
   5. Se o usuário conectar o computador dele (Remote Control) com placa de vídeo, renderizar lá: dezenas de vezes mais rápido.
+
+## REVISÃO DO VÍDEO 2 (dez/2026) — REGRAS RÍGIDAS, valem para TODOS os vídeos
+1. INTRO = montagem rápida "um pouco de cada um" (como o vídeo 1: Foxy correndo, Puppet...), cada personagem no SEU cenário,
+   fazendo uma ação, com as câmeras novas. Tempo de tela IGUAL: duração da intro / nº de personagens (5 em 6,16 s ≈ 1,23 s cada).
+   Troca de cena na intro = som do clique do Minecraft (sfx/corte_clique_limpo.wav). SÓ NA INTRO, em nenhum outro lugar.
+2. NADA de corte seco na animação: cabeça, olhar, corpo nunca trocam de posição de um quadro pro outro. Todo alvo de olhar,
+   peso de olhar e pose é interpolado (mix/e_io). O checador de movimento (motion_v2.mjs) acusa salto de osso/câmera: TOTAL 0.
+3. Câmera: nada exagerado nem rápido demais. Chicote moderado, mergulhos de 0,5–0,8 s, sem arrancos; a câmera tem que fluir
+   (sem tranco no começo/fim de movimento). O checador acusa velocidade angular e tranco acima do limite.
+4. O personagem do plano SEMPRE aparece: nada de parede tampando. O checador testa se a cabeça/peito do sujeito está visível.
+5. Entradas e saídas SEMPRE animadas (ninguém teletransporta: o BB entra engatinhando pelo duto, etc.).
+6. FÍSICA: objetos seguram onde devem (balão na mão do BB, placa na outra mão). Nada flutua solto, nada se mexe sozinho.
+7. Toda cena precisa CONTAR algo da narração. Nada de objeto aleatório se mexendo sem sentido (ex.: Scooper solto).
+8. TROCAR DE CENA/ÂNGULO no ritmo da fala: nenhum plano parado na mesma coisa por mais de ~1,5–2 s.
+9. SFX: nada de "voz" sintetizada (risada/fala chiada). Só efeitos limpos e profissionais, sempre abaixo da voz.
+10. Logos: entram CENTRALIZADAS (meio da tela); saída PRA BAIXO, em linha RETA, fluida (sem curva em S).
+11. Pouco desfoque: borrão de movimento e profundidade de campo leves; a imagem tem que ficar nítida (Foxy correndo nítido).
+
+### Balloon Boy (regra do usuario, nao repetir)
+- A mao que segura o BALAO fica PARADA, esticada pro lado, como no jogo (`FIXED_ARM` em anim.js). So a mao da PLACA anima/acena.
+- Balao e placa seguem a mao E nunca atravessam o corpo (`holdApply` testa esferas cabeca/tronco/pelvis; o checador acusa "OBJETO ATRAVESSA O CORPO").
+- Regra geral: NADA atravessa NADA (corpo, objeto, parede).

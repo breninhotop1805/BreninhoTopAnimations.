@@ -55,50 +55,6 @@ export async function build(ctx) {
   const SH = [];
 
   // ======================= INTRO 1: "Esses sao os animatronicos mais inteligentes de cada FNAF" (0 – 3,38) =======================
-  SH.push({ a: 0, b: 3.38, name: 'lin_intro', vis: ['freddy', 'bb', 'springtrap', 'nfredbear', 'baby'], fn: (t, lt, u) => {
-    const camW = V(0, 1.8, 8.9);
-    // travelling lateral rapido acompanhando os holofotes que acendem
-    const lx = t < 2.22 ? mix(-1.75, 1.85, e_io(t / 1.75)) : mix(1.85, 0, e_io((t - 2.22) / 0.35));
-    const r = seq(t, [
-      { t: 0, p: V(-2.6, 1.25, 2.9), l: V(-1.75, 1.6, -0.55), f: 44 },
-      { t: 0.15, d: 1.55, e: 'settle', p: () => V(lx + 0.6, 1.35, 3.3), l: () => V(lx, 1.45, -0.1), f: 42 },
-      // "de cada FNAF": recua revelando os 5 em arco
-      { t: 2.22, d: 0.5, p: camW, l: V(0, 1.3, -0.2), f: 46, dr: V(0, 0, -0.35) },
-    ], { seed: 3, hand: 1.0 });
-    allPose(t, r.pos, { ex: { baby: { headTilt: 0.15 * e_io((t - 2.4) / 0.4) } } });
-    const I = {}; for (const [n, , t0] of ORDER) I[n] = ignite(t, t0);
-    r.whip = whip(t, 0, 3.38, 1, 1, { amt: 1.1 }); r.ap = 0.0012;
-    r.shake = impact(t, 2.68, 0.012, 6);
-    r.light = () => { L.hemi.intensity = 0.03; L.hemi.color.set(0x405080); spots(t, I);
-      L.spot(L.rim, V(0, 3.0, -4.5), V(0, 1.4, -0.2), 26 * clamp(t / 0.3), 0x6a50ff, 0.9); };
-    for (const [n, c, t0] of ORDER) GL[n].set(c, r.pos, clamp((t - t0) / 0.15) * 0.45, n === 'bb' ? 0.05 : 0.07);
-    return r;
-  } });
-
-  // ======================= INTRO 2: "O ultimo te enganou o jogo inteiro e voce ainda agradeceu" (3,38 – 6,16) =======================
-  SH.push({ a: 3.38, b: 6.16, name: 'lin_baby', vis: ['freddy', 'bb', 'springtrap', 'nfredbear', 'baby'], fn: (t, lt, u) => {
-    const fh = () => head(BA).add(V(0, 0.08, 0));
-    const r = seq(t, [
-      { t: 3.38, p: V(0.15, 1.5, 2.4), l: () => chest(BA).lerp(fh(), 0.55), f: 42 },
-      // empurrao lento e constante ate o rosto
-      { t: 3.5, d: 2.5, e: e => e_io(e), p: () => fh().add(V(0.15, -0.02, 1.7)), l: fh, f: 34 },
-      // "agradeceu": ultimo aperto
-      { t: 5.44, d: 0.6, e: 'settle', p: () => fh().add(V(0.1, -0.03, 1.35)), l: () => fh().add(V(0, -0.02, 0)), f: 32 },
-    ], { seed: 4, hand: 0.7 });
-    const smile = e_io((t - 5.44) / 0.4);
-    allPose(t, r.pos, { ex: { baby: { lookW: 1, headTilt: mix(0.04, 0.22, e_io((t - 4.5) / 1.2)), jaw: 0.1 * smile, lid: 0.12 * smile, brow: 0.3 * smile, lean: 0.03 } } });
-    const off = 1 - e_io((t - 3.38) / 0.25);
-    const I = { freddy: 0.12 + 0.88 * off, bb: 0.12 + 0.88 * off, springtrap: 0.12 + 0.88 * off, nfredbear: 0.12 + 0.88 * off, baby: 1 };
-    r.whip = whip(t, 3.38, 6.16, -1, 0); r.ap = 0.0013;
-    r.light = () => { L.hemi.intensity = 0.02; L.hemi.color.set(0x402040); spots(t, I); const hp = fh();
-      L.spot(L.key, V(0.9, 4.0, 1.2), hp, 34, 0xffd8c0, 0.3); L.key.penumbra = 0.6;
-      L.spot(L.rim, V(-1.2, 3.2, -3.2), hp, 26, 0xff3f8a, 0.5); L.ac(0, V(1.5, 0.4, 0.4), hp, 5, 0x2ad1c8, 0.5); };
-    GL.baby.set(BA, r.pos, 0.45 + 0.45 * e_io((t - 4.9) / 0.5), 0.05);
-    for (const n of ['freddy', 'bb', 'springtrap', 'nfredbear']) GL[n].set(C[n], r.pos, 0.3 * (1 - off) + 0.45 * off, n === 'bb' ? 0.05 : 0.07);
-    return r;
-  } });
-
-  // ======================= FINAL: "Mas e ai, faltou algum? Comenta ai e me segue pra mais misterios" (60,98 – 64,32) =======================
   SH.push({ a: 60.98, b: 64.32, name: 'lin_final', vis: ['freddy', 'bb', 'springtrap', 'nfredbear', 'baby'], fn: (t, lt, u) => {
     const r = seq(t, [
       { t: 60.98, p: V(0.2, 1.55, 2.0), l: V(0, 1.6, -0.6), f: 40 },

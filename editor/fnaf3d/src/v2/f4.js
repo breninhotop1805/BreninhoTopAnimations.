@@ -41,67 +41,90 @@ export async function build(ctx) {
   const headOnly = on => { for (const m of bodyMeshes) m.visible = !on; NF.headOnly = on; };
   const headBox = () => { const b = new THREE.Box3(); for (const m of headSet) if (m.visible) b.expandByObject(m); return b; };
   const SH = [];
-  ctx.checkAllow = (n, o, p) => n === null && ((window.APP._shot.name === 'f4_porta' && /Door/.test(o.name)) || (window.APP._shot.name === 'f4_armario' && /Clothes/.test(o.name)));
+  ctx.checkAllow = (n, o, p) => n === null && ((/f4_porta|f4_rosto|intro_nf/.test(window.APP._shot.name) && /Door/.test(o.name)) || (window.APP._shot.name === 'f4_armario' && /Clothes/.test(o.name)));
 
-  // ======================= "No FNAF 4 e o Nightmare Fredbear": porta esquerda (41,7 – 43,74) =======================
-  const hL = V(-5.05, 0, -2.62);
-  SH.push({ a: 41.7, b: 43.74, name: 'f4_porta', vis: ['nfredbear'], fn: (t, lt, u) => {
+  // ======================= INTRO 4/5 (3,70 – 4,93): lanterna acende e o Nightmare Fredbear esta na porta =======================
+  const hL = V(-5.05, 0, -2.62), hR = V(5.05, 0, -2.62);
+  SH.push({ a: 3.7, b: 4.93, name: 'intro_nfredbear', vis: ['nfredbear'], fn: (t, lt, u) => {
+    doors(1, 0);
+    const P = V(-4.45, 0, -2.62);
+    const r = seq(t, [
+      { t: 3.7, p: V(-0.8, 1.2, -3.15), l: () => head(NF).add(V(0, -0.25, 0)), f: 44, dr: V(-0.45, 0.12, 0.05) },
+    ], { seed: 46, hand: 1.1 });
+    const tn = e_io((t - 3.95) / 0.45);
+    nfPose(t, P, Math.PI / 2, r.pos, { crouch: 0.3, lean: 0.1 + 0.12 * tn, lookW: mix(0.4, 1, tn), jaw: 0.3 * Math.sin(Math.PI * clamp((t - 4.35) / 0.55)), headTilt: 0.16 * tn });
+    const fl = flash(t, 3.78);
+    r.ap = 0.0012;
+    r.light = () => { night(); moon(0.8); const hp = head(NF);
+      torch(r.pos.clone().add(V(0.15, -0.25, 0.1)), chest(NF).lerp(hp, 0.5), 36 * fl, 0.3);
+      L.spot(L.rim, V(-6.0, 2.8, -5.5), hp, 36, 0x6a5cff, 0.55); L.pt(0, V(-5.0, 2.6, -1.0), 0.8, 0xffa860, 4); L.pt(1, V(0, 2.7, -2.0), 0.6, 0x8aa0ff, 6); };
+    gE.set(NF, r.pos, (1 - fl) * 0.7, 0.07);
+    return r;
+  } });
+
+  // ======================= "No FNAF 4 e o Nightmare Fredbear": porta esquerda (41,7 – 42,7) + rosto (42,7 – 43,74) =======================
+  SH.push({ a: 41.7, b: 42.7, name: 'f4_porta', vis: ['nfredbear'], seen: { nfredbear: [42.3, 42.7] }, fn: (t, lt, u) => {
     doors(e_io((t - 41.95) / 0.55), 0);
     const r = seq(t, [
-      { t: 41.7, p: ROOM.clone().add(V(0.6, 0.05, 0.3)), l: V(-3.4, 1.3, -2.6), f: 50, dr: V(-0.3, 0, -0.03) },
-      // "Nightmare": lanterna acende no corredor e revela; mergulho pela porta
-      { t: 42.7, d: 0.45, p: V(-2.3, 1.45, -2.7), l: () => head(NF).add(V(0, -0.15, 0)), f: 44 },
-      // "Fredbear": aperta no rosto
-      { t: 43.1, d: 0.3, e: 'settle', p: V(-2.95, 1.62, -2.66), l: () => head(NF).add(V(0, -0.08, 0)), f: 36, dr: V(-0.04, 0, 0) },
+      { t: 41.7, p: ROOM.clone().add(V(0.6, 0.05, 0.3)), l: V(-3.4, 1.3, -2.6), f: 50, dr: V(-0.45, 0, -0.05) },
     ], { seed: 41, hand: 1.2 });
-    nfPose(t, hL, Math.PI / 2, r.pos, { crouch: 0.32, lean: 0.12 + 0.1 * e_io((t - 43.05) / 0.3), jaw: 0.2 * e_out((t - 43.1) / 0.12), headTilt: 0.12 * e_io((t - 43.15) / 0.3) });
-    const fl = flash(t, 42.66);
-    r.whip = whip(t, 41.7, 43.74, 1, 1); r.ap = 0.0012;
+    nfPose(t, hL, Math.PI / 2, r.pos, { crouch: 0.32, lean: 0.12, lookW: 0.8 });
+    r.whip = whip(t, 41.7, 42.7, 1, 0); r.ap = 0.0012;
+    r.light = () => { night(); moon(0.8); const hp = head(NF);
+      L.spot(L.rim, V(-6.0, 2.8, -5.5), hp, 36, 0x6a5cff, 0.55); L.pt(0, V(-5.0, 2.6, -1.0), 0.8, 0xffa860, 4); L.pt(1, V(0, 2.7, -2.0), 0.6, 0x8aa0ff, 6); };
+    gE.set(NF, r.pos, 0.7 * clamp((t - 42.2) / 0.3), 0.07);
+    return r;
+  } });
+  SH.push({ a: 42.7, b: 43.74, name: 'f4_rosto', vis: ['nfredbear'], fn: (t, lt, u) => {
+    doors(1, 0);
+    // contra-plano baixo, de dentro do quarto colado no batente: lanterna acende no rosto dele
+    const r = seq(t, [
+      { t: 42.7, p: V(-2.2, 1.0, -3.05), l: () => head(NF).add(V(0, -0.2, 0)), f: 42, dr: V(-0.15, 0.12, 0.02) },
+      { t: 43.1, d: 0.5, e: 'settle', p: V(-2.85, 1.5, -2.7), l: () => head(NF).add(V(0, -0.08, 0)), f: 36, dr: V(-0.03, 0, 0) },
+    ], { seed: 47, hand: 1.2 });
+    nfPose(t, hL, Math.PI / 2, r.pos, { crouch: 0.32, lean: 0.12 + 0.1 * e_io((t - 43.05) / 0.3), jaw: 0.2 * e_io((t - 43.1) / 0.2), headTilt: 0.12 * e_io((t - 43.15) / 0.3) });
+    const fl = flash(t, 42.72);
+    r.whip = whip(t, 42.7, 43.74, 0, 1); r.ap = 0.0012;
     r.light = () => { night(); moon(0.8); const hp = head(NF);
       torch(r.pos.clone().add(V(0.15, -0.25, 0.1)), chest(NF).lerp(hp, 0.5), 38 * fl, 0.3);
       L.spot(L.rim, V(-6.0, 2.8, -5.5), hp, 36, 0x6a5cff, 0.55); L.pt(0, V(-5.0, 2.6, -1.0), 0.8, 0xffa860, 4); L.pt(1, V(0, 2.7, -2.0), 0.6, 0x8aa0ff, 6); };
-    gE.set(NF, r.pos, (1 - fl) * 0.7 * clamp((t - 42.2) / 0.3), 0.07);
+    gE.set(NF, r.pos, (1 - fl) * 0.7, 0.07);
     return r;
   } });
 
-  // ======================= "os outros escolhem apenas um caminho": as duas portas, os dois corredores (43,74 – 45,62) =======================
-  SH.push({ a: 43.74, b: 45.62, name: 'f4_caminhos', vis: [], fn: (t, lt, u) => {
-    doors(1, e_io((t - 43.9) / 0.6));
+  // ======================= "os outros escolhem apenas um caminho": corredor esquerdo, corredor direito (43,74 – 45,62) =======================
+  const hallShot = (a, b, side, name, seed) => SH.push({ a, b, name, vis: [], fn: (t, lt, u) => {
+    doors(1, 1);
+    const x = side;
     const r = seq(t, [
-      { t: 43.74, p: V(-0.6, 1.6, -2.4), l: V(-4.5, 1.2, -2.65), f: 54, dr: V(0.15, 0, 0) },
-      // "apenas um": varre pro outro corredor
-      { t: 44.5, d: 0.75, p: V(0.6, 1.6, -2.45), l: V(4.5, 1.2, -2.65), f: 54, dr: V(0.1, 0, -0.02) },
-      // "caminho": sobe e abre: o quarto inteiro, as duas portas
-      { t: 45.15, d: 0.45, e: 'settle', p: V(0, 2.55, 0.9), l: V(0, 0.9, -3.4), f: 62 },
-    ], { seed: 42, hand: 1.0 });
-    r.whip = whip(t, 43.74, 45.62, 0, -1); r.ap = 0.001;
-    r.light = () => { night(0.06); moon(); L.pt(0, V(-5.0, 2.6, -2.6), 1.0, 0xffa860, 4); L.pt(1, V(5.0, 2.6, -2.6), 1.0, 0xffa860, 4); L.pt(2, V(0, 2.7, -2.0), 0.7, 0x8aa0ff, 6);
-      torch(r.pos.clone().add(V(0.15, -0.3, 0)), r.tgt, 22, 0.36); };
+      { t: a, p: V(1.0 * x, 1.55, -3.2), l: V(5.5 * x, 1.2, -2.6), f: 50, dr: V(0.6 * x, 0.0, 0.05) },
+    ], { seed, hand: 1.0 });
+    r.whip = whip(t, a, b, side, side); r.ap = 0.001;
+    r.light = () => { night(0.06); moon(); L.pt(0, V(5.0 * x, 2.6, -2.6), 1.2, 0xffa860, 4); L.pt(2, V(0, 2.7, -2.0), 0.7, 0x8aa0ff, 6);
+      torch(r.pos.clone().add(V(0.15, -0.3, 0)), r.tgt, 24, 0.34); };
     gE.off();
     return r;
   } });
+  hallShot(43.74, 44.68, -1, 'f4_caminhoE', 42);
+  hallShot(44.68, 45.62, 1, 'f4_caminhoD', 48);
 
-  // ======================= "ele pode vir por qualquer porta": direita, depois esquerda (45,62 – 46,78) =======================
-  const hR = V(5.05, 0, -2.62);
-  SH.push({ a: 45.62, b: 46.78, name: 'f4_qualquer', vis: ['nfredbear'], fn: (t, lt, u) => {
+  // ======================= "ele pode vir por qualquer porta": direita (45,62 – 46,2), esquerda (46,2 – 46,78) =======================
+  const anyDoor = (a, b, right, name, seed) => SH.push({ a, b, name, vis: ['nfredbear'], fn: (t, lt, u) => {
     doors(1, 1);
-    const right = t < 46.2;
-    const P = right ? hR : hL, yaw = right ? -Math.PI / 2 : Math.PI / 2;
+    const P = right ? hR : hL, yaw = right ? -Math.PI / 2 : Math.PI / 2, x = right ? 1 : -1;
     const r = seq(t, [
-      { t: 45.62, p: V(2.3, 1.5, -2.62), l: () => head(NF).add(V(0, -0.15, 0)), f: 42, dr: V(0.2, 0.02, 0) },
-      // "qualquer": chicote pro lado oposto: ele ja esta la
-      { t: 46.2, p: V(-2.4, 1.5, -2.66), l: () => head(NF).add(V(0, -0.15, 0)), f: 40, dr: V(-0.25, 0.03, 0) },
-    ], { seed: 43, hand: 1.3 });
-    nfPose(t, P, yaw, r.pos, { crouch: 0.32, lean: 0.18, jaw: right ? 0.1 : 0.22 * e_out((t - 46.35) / 0.12), headTilt: right ? -0.12 : 0.15 });
-    const fl = right ? flash(t, 45.64) : flash(t, 46.22);
-    r.whip = { x: (t > 46.06 && t < 46.2 ? 1.3 * ((t - 46.06) / 0.14) ** 3 : 0) + (t >= 46.2 ? -1.3 * (1 - clamp((t - 46.2) / 0.18)) ** 3 : 0), y: 0 };
-    r.whip.x += whip(t, 45.62, 46.78, -1, 1).x;
-    r.ap = 0.0012;
+      { t: a, p: V(2.4 * x, 1.5, -2.62), l: () => head(NF).add(V(0, -0.15, 0)), f: 42, dr: V(0.22 * x, 0.02, 0) },
+    ], { seed, hand: 1.3 });
+    nfPose(t, P, yaw, r.pos, { crouch: 0.32, lean: 0.18, jaw: right ? 0.1 : 0.22 * e_io((t - 46.3) / 0.2), headTilt: right ? -0.12 : 0.15 });
+    const fl = flash(t, a + 0.02);
+    r.whip = whip(t, a, b, x, x); r.ap = 0.0012;
     r.light = () => { night(0.07); moon(1.2); const hp = head(NF); torch(r.pos.clone().add(V(0.15, -0.25, 0.05)), chest(NF).lerp(hp, 0.5), 40 * Math.max(fl, 0.25), 0.3);
       L.spot(L.rim, P.clone().add(V(right ? 1.2 : -1.2, 2.8, -2.8)), hp, 55, 0x6a5cff, 0.55); L.pt(0, P.clone().add(V(0, 2.6, 1.5)), 0.8, 0xffa860, 4); };
     gE.set(NF, r.pos, (1 - fl) * 0.6, 0.07);
     return r;
   } });
+  anyDoor(45.62, 46.2, true, 'f4_qualquerD', 43);
+  anyDoor(46.2, 46.78, false, 'f4_qualquerE', 49);
 
   // ======================= "pelo armario": ele se ergue por tras das roupas (46,78 – 48,06) =======================
   const cP = V(0.25, 0, -7.3);
@@ -124,7 +147,7 @@ export async function build(ctx) {
   const bP = V(0.1, 0.755, -0.4);
   SH.push({ a: 48.06, b: 49.62, name: 'f4_cama', vis: ['nfredbear'], fn: (t, lt, u) => {
     doors(1, 1);
-    const lunge = e_out((t - 49.18) / 0.16);
+    const lunge = e_io((t - 49.12) / 0.24);
     const r = seq(t, [
       // vira de costas pro armario: chicote 180 pra cama
       { t: 48.06, p: V(0.45, 1.5, -3.1), l: bP.clone().add(V(0, 0.32, 0)), f: 40, dr: V(-0.04, -0.03, 0.14) },
@@ -136,7 +159,7 @@ export async function build(ctx) {
     headOnly(true); NF.root.updateMatrixWorld(true);
     { const hb = headBox(), c = hb.getCenter(V()); NF.root.position.add(V(bP.x - c.x, bP.y + 0.012 - hb.min.y + 0.22 * lunge, bP.z - c.z - 0.25 * lunge)); NF.root.updateMatrixWorld(true); }
     r.shake = impact(t, 49.22, 0.04, 6);
-    r.whip = whip(t, 48.06, 49.62, -1, 1, { amt: 2.2, inD: 0.24 }); r.ap = 0.0012;
+    r.whip = whip(t, 48.06, 49.62, -1, 1); r.ap = 0.0012;
     r.light = () => { night(); moon(0.8); const hp = head(NF); torch(r.pos.clone().add(V(0.15, -0.25, 0.05)), chest(NF).lerp(hp, 0.5), 30, 0.34);
       L.spot(L.rim, V(1.9, 2.9, 1.9), hp, 34, 0x6a5cff, 0.55); L.pt(0, V(2.06, 1.15, 1.8), 1.0, 0xffa860, 3); L.ac(1, V(-1.5, 0.3, -1.0), hp, 6, 0xff3a8a, 0.35); };
     gE.set(NF, r.pos, 0.35, 0.06);

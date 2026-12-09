@@ -34,27 +34,33 @@ export async function build(ctx) {
   const office = (I = 1) => { cold(0.05); L.pt(0, V(-0.3, 1.3, 5.2), 0.6 * I, 0x6f9bff, 3); L.pt(1, V(0.4, 3.4, 4.0), 1.6 * I, 0x9aa6c8, 6); L.pt(2, V(-2.6, 2.6, 2.8), 0.5 * I, 0xff4aa0, 4); L.pt(3, V(2.6, 2.6, 2.8), 0.9 * I, 0x7a5cff, 4); };
   const VENT = V(-3.2, 0, 4.45);
   const SH = [];
+  const smin = (a, b, k) => -k * Math.log(Math.exp(-a / k) + Math.exp(-b / k));
 
   // ======================= BB: ventilacao (21,5 – 26,14) =======================
     const bbIn = planWalk(BB, { p0: V(-2.85, 0, 4.47), p1: V(-1.95, 0, 3.8), t0: 26.2, t1: 26.95, step: 0.3, lift: 0.1 });
   const bbSpot = V(-1.95, 0, 3.8), POV = V(0.42, 1.42, 6.15);
+  // ENTRADA: vem andando agachado por dentro do duto ate a boca da ventilacao (nada de aparecer do nada)
+  const bbDuct = planWalk(BB, { p0: V(-5.6, 0, 4.55), p1: V(-4.15, 0, 4.55), t0: 22.55, t1: 23.25, step: 0.26, lift: 0.07 });
   const faceYaw = p => Math.atan2(POV.x - p.x, POV.z - p.z);
-  const wave = (k, t) => c => { if (k <= 0) return; const s = 'R'; const ua = 'bip_upperarm_' + s, la = 'bip_lowerarm_' + s, ha = 'bip_hand_' + s;
-    const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; const cur = V(sx * 0.3, -1, 0.05).normalize(); const up = V(sx * 0.55, 0.8, 0.22).normalize();
+  const wave = (k, t, s = 'L') => c => { if (k <= 0) return; /* acena com a mao da PLACA (a outra segura o balao) */ const ua = 'bip_upperarm_' + s, la = 'bip_lowerarm_' + s, ha = 'bip_hand_' + s;
+    const d0 = c.dirBind(ua, la), sx = Math.sign(d0.x) || 1; const cur = V(sx * 0.3, -1, 0.05).normalize(); const up = V(sx * 0.95, 0.25, 0.3).normalize();
     c.aim(ua, d0, V(0, 0, 1), cur.lerp(up, k).normalize(), V(0, 0, 1)); const e0 = c.dirBind(ua, la); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize();
-    c.add(la, qAxis(ax, k * (0.35 + 0.45 * Math.sin(t * 13)))); };
+    c.add(la, qAxis(ax, k * (0.2 + 0.28 * Math.sin(t * 11)))); };
   const bbPose = (t, o) => pose(BB, t, Object.assign({ brow: 0, lid: 0, expr: 1.1, breathe: 1.2 }, o));
-  SH.push({ a: 21.5, b: 26.14, name: 'f2_ventilacao', vis: ['bb'], fn: (t, lt, u) => {
+  SH.push({ a: 21.5, b: 26.14, name: 'f2_ventilacao', vis: ['bb'], seen: { bb: [23.4, 26.1] }, fn: (t, lt, u) => {
     // BB: espia (23,7), pula a soleira da ventilacao (24,66–25,02), acena no "BOST-", inclina a cabeca inocente no "matar"
     const peek = e_out((t - 23.7) / 0.3); const crouch = 0.07 * (1 - e_io((t - 24.9) / 0.5));
     const wk = e_io((t - 24.18) / 0.2) * (1 - e_io((t - 25.2) / 0.3));
     const tilt = 0.22 * e_io((t - 25.45) / 0.3);
     const hu = clamp((t - 24.66) / 0.36), hop = Math.sin(Math.PI * hu) * 0.2;
     const squat = 0.04 * Math.exp(-(((t - 24.6) / 0.05) ** 2)) + 0.045 * Math.exp(-(((t - 25.06) / 0.07) ** 2));
-    const hx = mix(-3.75 - 0.4 * (1 - peek), -2.85, e_io(hu));
-    bbPose(t, { pos: V(hx, hop, mix(4.55, 4.47, hu)), yaw: mix(Math.PI / 2, faceYaw(V(-2.85, 0, 4.47)), e_io((t - 25.05) / 0.5)), look: t > 23.85 ? POV.clone().lerp(V(-1.6, 0.9, 3.9), t > 24.9 ? 0 : 0.5) : V(0, 0.8, 4.4), lookW: 0.85,
-      crouch: crouch + squat, headTilt: tilt, arms: wave(wk, t) });
-    BB.root.visible = t > 23.55;
+    const hx = mix(-4.15 + 0.4 * peek, -2.85, e_io(hu));
+    // olhar continuo: frente do duto -> escritorio -> jogador
+    const lk = V(0, 0.8, 4.4).lerp(POV.clone().lerp(V(-1.6, 0.9, 3.9), 0.5), e_io((t - 23.75) / 0.35)).lerp(POV, e_io((t - 24.75) / 0.4));
+    const o = { yaw: mix(Math.PI / 2, faceYaw(V(-2.85, 0, 4.47)), e_io((t - 25.05) / 0.5)), look: lk, lookW: 0.85, headTilt: tilt, arms: wave(wk, t) };
+    if (t < 23.7) Object.assign(o, { walk: bbDuct }); else Object.assign(o, { pos: V(hx, hop, mix(4.55, 4.47, hu)), crouch: crouch * e_io((t - 23.7) / 0.35) + squat });
+    bbPose(t, o);
+    BB.root.visible = true;
     const bh = () => head(BB).add(V(0, 0.1, 0));
     const r = seq(t, [
       // entra pelo corredor, olhando o escritorio (mesa, ventilador, monitores)
@@ -62,11 +68,11 @@ export async function build(ctx) {
       // "por mais que pareca": desliza pra direita e vira pra ventilacao esquerda
       { t: 22.55, d: 0.8, p: V(1.7, 1.45, 3.2), l: VENT.clone().add(V(0, 0.6, 0)), f: 50, dr: V(-0.1, -0.05, 0.05) },
       // "e o": aproxima baixo da boca da ventilacao
-      { t: 23.25, d: 0.55, e: 'settle', p: V(-1.15, 0.72, 3.25), l: VENT.clone().add(V(-0.2, 0.55, 0)), f: 44, dr: V(-0.05, 0, 0.02) },
+      { t: 23.0, d: 0.7, e: 'settle', p: V(-1.05, 0.72, 4.1), l: V(-4.4, 0.55, 4.55), f: 44, dr: V(-0.08, 0, 0.0) },
       // "Balloon": ele aparece
       { t: 23.92, d: 0.3, p: V(-1.7, 0.82, 3.55), l: bh, f: 42 },
       // "BOST-": zoom comico na cara
-      { t: 24.3, d: 0.16, e: 'settle', p: () => bh().add(V(0.95, 0.0, -0.32)), l: bh, f: 32, roll: -0.07 },
+      { t: 24.3, d: 0.5, e: 'settle', p: V(-2.8, 1.12, 4.22), l: bh, f: 32, roll: -0.07 },
       // "ele nem tenta te matar": abre de novo, ele sai e encara
       { t: 24.62, d: 0.7, p: () => V(-0.85, 1.0, 2.75), l: () => chest(BB).add(V(0, 0.12, 0)), f: 46, dr: V(0.05, 0, 0.04) },
       { t: 25.5, d: 0.6, e: 'settle', p: () => V(-1.35, 0.95, 3.05), l: () => bh().add(V(0, -0.06, 0)), f: 40 },
@@ -75,6 +81,21 @@ export async function build(ctx) {
     r.light = () => { office(); const bp = chest(BB); if (t < 23.4) { L.hemi.intensity = 0.11; L.pt(4, V(0.4, 2.2, 4.3), 1.6, 0xbcd0ff, 4); L.pt(5, V(-2.4, 1.0, 4.4), 1.2, 0xff4aa0, 3); }
       L.spot(L.key, V(-0.6, 2.9, 3.0), bp, 26, 0xdfe8ff, 0.5); L.spot(L.rim, V(-3.0, 2.4, 6.2), bh(), 18, 0xff6ab8, 0.55); if (t < 23.3) L.spot(L.key, V(0.9, 3.2, 2.2), V(0.3, 0.9, 4.8), 45 * (1 - e_io((t - 22.9) / 0.4)), 0xdfe8ff, 0.7); else
       L.ac(0, V(-1.4, 0.2, 2.6), bh(), 10, 0x5a7bff, 0.6); L.fill.position.set(-1.2, 1.0, 3.4); L.fill.intensity = 0.6; L.fill.color.set(0x8a9ad0); };
+    gB.off(); gF.off();
+    return r;
+  } });
+
+  // ======================= INTRO 2/5 (1,23 – 2,46): Balloon Boy acena com o balao, inocente =======================
+  SH.push({ a: 1.23, b: 2.46, name: 'intro_bb', vis: ['bb'], fn: (t, lt, u) => {
+    const r = seq(t, [
+      { t: 1.23, p: V(-1.3, 0.62, 5.45), l: V(-1.95, 0.75, 3.8), f: 47, dr: V(0.3, 0.1, -0.22) },
+    ], { seed: 32 });
+    const wk = e_io((t - 1.35) / 0.25);
+    bbPose(t, { pos: bbSpot.clone().add(V(0, 0.05 * Math.abs(Math.sin((t - 1.23) * 7.5)) * (1 - e_io((t - 2.0) / 0.3)), 0)), yaw: faceYaw(bbSpot) - 0.15, look: r.pos, lookW: 0.95, headTilt: 0.2 * Math.sin((t - 1.3) * 3.2), crouch: 0.015 * Math.sin(t * 7), arms: wave(wk, t), expr: 1.2 });
+    const bh = () => head(BB).add(V(0, 0.08, 0));
+    r.ap = 0.0012;
+    r.light = () => { office(1.1); L.hemi.intensity = 0.1; L.spot(L.key, V(-0.6, 2.9, 3.0), chest(BB), 26, 0xdfe8ff, 0.5); L.spot(L.rim, V(-3.0, 2.4, 2.2), bh(), 22, 0xff6ab8, 0.55);
+      L.ac(0, V(-0.9, 0.3, 2.6), bh(), 10, 0x5a7bff, 0.6); L.fill.position.set(-1.0, 1.0, 3.0); L.fill.intensity = 0.6; L.fill.color.set(0x8a9ad0); };
     gB.off(); gF.off();
     return r;
   } });
@@ -130,13 +151,13 @@ export async function build(ctx) {
   } });
 
   // ======================= Withered Foxy corre e ganha (31,86 – 35,24) =======================
-  const run = planWalk(WF, { p0: fxStart, p1: V(0.3, 0, 3.15), t0: 31.86, t1: 33.3, step: 1.1, lift: 0.2, run: true, ramp: 0.3 });
+  const run = planWalk(WF, { p0: fxStart, p1: V(0.3, 0, 3.15), t0: 31.86, t1: 33.08, step: 1.1, lift: 0.2, run: true, ramp: 0.3 });
   const lungeT = 33.36;
   const fxPose = t => {
     if (t < 33.3) { pose(WF, t, { walk: run, yaw: 0, look: POV, lookW: 0.6, brow: -1, lid: 0.15, ears: 1, jaw: 0.12 + 0.06 * Math.sin(t * 9) }); return; }
-    const lg = e_out((t - lungeT) / 0.16), back = e_io((t - 33.85) / 0.4);
+    const lg = e_io((t - lungeT) / 0.3), back = e_io((t - 33.85) / 0.4);
     const hook = e_io((t - 33.9) / 0.45);
-    pose(WF, t, { pos: V(mix(0.3, 0.12, lg), 0, mix(3.15, 3.42, lg * (1 - 0.6 * back))), yaw: 0, look: hook > 0.5 ? WF.wp('bip_hand_R').lerp(POV, 0.3) : POV, lookW: 1, lean: 0.38 * lg * (1 - back), crouch: 0.05,
+    pose(WF, t, { pos: V(mix(0.3, 0.12, lg), 0, mix(3.15, 3.42, lg * (1 - 0.6 * back))), yaw: 0, look: POV.clone().lerp(WF.wp('bip_hand_R').lerp(POV, 0.3), hook), lookW: mix(0.6, 1, e_io((t - 33.3) / 0.3)), lean: 0.38 * lg * (1 - back), crouch: 0.05,
       jaw: t > lungeT ? 0.45 * e_out((t - lungeT) / 0.08) * (1 - back * 0.85) : 0.15, brow: -1, lid: t > lungeT ? -0.25 : 0.1, ears: 1, blinks: false, expr: 0.6,
       arms: c => { for (const s of ['L', 'R']) { const ua = 'bip_upperarm_' + s; if (!c.has(ua)) continue; c.add(ua, qAxis(V(1, 0, 0), -1.38 * lg * (1 - back) - (s === 'R' ? 1.35 * hook : 0))); }
         if (hook > 0) { const la = 'bip_lowerarm_R'; const e0 = c.dirBind(la, 'bip_hand_R'); const ax = V().crossVectors(e0, V(0, 0, 1)).normalize(); c.add(la, qAxis(ax, 0.9 * hook)); } } });
@@ -145,8 +166,7 @@ export async function build(ctx) {
     fxPose(t); const P = at(run, t);
     const r = seq(t, [
       // recua na frente dele, baixo, enquanto ele dispara pelo corredor
-      { t: 31.86, p: () => V(0.55, 1.0, Math.min(3.6, P.z + 2.8)), l: () => P.clone().add(V(0, 1.35, 0)), f: 50 },
-      { t: 32.4, d: 0.4, p: () => V(0.05, 1.25, Math.min(3.6, P.z + 2.2)), l: () => head(WF), f: 44 },
+      { t: 31.86, p: V(0.5, 1.05, 3.9), l: () => P.clone().add(V(0, 1.35, 0)).lerp(head(WF), e_io((t - 31.9) / 1.0)), f: 50, dr: V(-0.15, 0.12, 0.0) },
     ], { seed: 24, hand: 2.0 });
     r.whip = whip(t, 31.86, 32.95, 1, -1, { outD: 0.12 }); r.ap = 0.0012; r.shake = V(Math.sin(t * 40) * 0.006, Math.abs(Math.sin(t * 20)) * 0.008, 0);
     r.light = () => { cold(0.04); const hp = head(WF);
@@ -164,7 +184,7 @@ export async function build(ctx) {
       // "ganha": bote na lente
       { t: lungeT, d: 0.12, e: 'settle', p: POV.clone().add(V(0, -0.02, -0.25)), l: () => head(WF).add(V(0, -0.08, 0)), f: 38 },
       // "sem nem sujar a mao": desce e contorna o gancho limpinho
-      { t: 33.95, d: 0.55, e: 'settle', p: () => hk().add(V(-0.55, 0.12, 0.5)), l: () => hk(), f: 34, dr: V(0.14, 0.02, 0.0) },
+      { t: 33.95, d: 0.6, e: 'settle', p: () => hk().add(V(-0.95, 0.3, 0.8)), l: () => hk().lerp(head(WF), 0.3), f: 38, dr: V(0.1, 0.02, 0.0) },
     ], { seed: 25, hand: t < 33.9 ? 2.2 : 1.0 });
     r.shake = impact(t, lungeT + 0.05, 0.045, 5.5);
     r.whip = whip(t, 32.95, 35.24, -1, 1); r.ap = 0.0012;
