@@ -40,6 +40,7 @@ export async function build(ctx) {
   const bodyMeshes = []; NF.root.traverse(o => { if (o.isMesh && !headSet.has(o) && !o.userData.guardProxy) bodyMeshes.push(o); });
   const headOnly = on => { for (const m of bodyMeshes) m.visible = !on; NF.headOnly = on; };
   const headBox = () => { const b = new THREE.Box3(); for (const m of headSet) if (m.visible) b.expandByObject(m); return b; };
+  map.traverse(o => { if (o.isMesh && /^(Table|Lamp)_(Left|Right)/.test(o.name)) o.visible = false; });   // REGRA: sem a gaveta/mesa do corredor (NF atravessava)
   const SH = [];
   ctx.checkAllow = (n, o, p) => n === null && ((/f4_porta|f4_rosto|intro_nf/.test(window.APP._shot.name) && /Door/.test(o.name)) || (window.APP._shot.name === 'f4_armario' && /Clothes/.test(o.name)));
 

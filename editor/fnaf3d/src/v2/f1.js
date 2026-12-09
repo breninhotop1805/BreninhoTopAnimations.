@@ -97,8 +97,9 @@ export async function build(ctx) {
   // ======================= INTRO 1/5 (0 – 1,23): Freddy no palco vira a cabeca pra lente =======================
   SH.push({ a: 0, b: 1.23, name: 'intro_freddy', noMove: 1, vis: ['freddy', 'bonnie', 'chica'], fn: (t, lt, u) => {
     // REGRA: o video comeca de LONGE e aproxima no personagem (push-in continuo, desacelerando ate o rosto)
-    const x = Math.sin(Math.PI / 2 * clamp(t / 1.23)), ee = x * 0.85 + 0.15 * (t / 1.23);
-    const r = { pos: V(0.45, 2.3, -3.9).lerp(V(-0.42, 2.08, -7.45), ee), tgt: V(0, 1.95, -10.9).lerp(V(-0.04, 2.15, -10.9), ee), fov: 44 - 6 * ee };
+    // abertura AGRESSIVA: mergulho rapido de longe (expo-out em 0,8 s) e assenta colado no rosto com leve push
+    const x = clamp(t / 0.8), ee = (1 - Math.pow(1 - x, 4)) * 0.93 + 0.07 * clamp(t / 1.23);
+    const r = { pos: V(1.3, 2.9, -1.2).lerp(V(-0.38, 2.12, -7.9), ee), tgt: V(0, 1.7, -10.9).lerp(V(-0.04, 2.2, -10.9), ee), fov: 52 - 16 * ee, roll: 0.06 * (1 - ee), mbk: 1.6 };
     r.pos.add(hand(t, 1, 31));
     const turn = e_io((t - 0.35) / 0.6);
     const lk = V(r.pos.x * turn, 2.45, mix(-8.5, r.pos.z, turn));   // olha pra frente na altura da cabeca (nunca pra cima)
