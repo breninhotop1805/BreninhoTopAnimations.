@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three'; import { loadTitans, buildRobot, buildMonster } from './src/titans.js';
+const q = new URLSearchParams(location.search); const w = +q.get('w'), h = +q.get('h'); const dbg = q.get('dbg');
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(w, h); r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x8fb4d8); sc.add(new THREE.HemisphereLight(0xffffff, 0x777788, 1.7)); const dl = new THREE.DirectionalLight(0xffffff, 2.5); dl.position.set(20, 60, 50); dl.castShadow = true; sc.add(dl);
+const gr = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#7a9a5a' })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; sc.add(gr);
+await loadTitans(); const R = buildRobot(), M = buildMonster(); R.root.position.set(-26, 0, 0); M.root.position.set(26, 0, 0); sc.add(R.root, M.root);
+if (dbg) { const cols = {}; const pal = ['#e33', '#3e3', '#33e', '#ee3', '#e3e', '#3ee', '#f93', '#93f', '#9f3', '#39f', '#f39', '#999', '#fff', '#630', '#063', '#306']; let i = 0; R.root.traverse(o => { if (o.isMesh) { const k = o.name; cols[k] ||= new THREE.MeshStandardMaterial({ color: pal[i++ % pal.length] }); o.material = cols[k]; } }); }
+const cam = new THREE.PerspectiveCamera(30, w / h, 1, 2000);
+const pose = q.get('pose') || 'rest';
+function posing(t) { R.reset(); M.reset(); R.root.position.set(-30, 0, 0); M.root.position.set(30, 0, 0); const B = R.B, MB = M.B;
+  if (pose === 'walk') { const s = Math.sin(t * 6); B.thighL.rotation.x = 0.7 * s; B.thighR.rotation.x = -0.7 * s; B.shinL.rotation.x = Math.max(0, -s) * 1.0; B.shinR.rotation.x = Math.max(0, s) * 1.0; B.uarmL.rotation.x = -0.5 * s; B.uarmR.rotation.x = 0.5 * s; B.farmL.rotation.x = -0.6; B.farmR.rotation.x = -0.6;
+    MB.thighL.rotation.x = -0.7 * s; MB.thighR.rotation.x = 0.7 * s; MB.shinL.rotation.x = Math.max(0, s) * 1.0; MB.shinR.rotation.x = Math.max(0, -s) * 1.0; MB.uarmL.rotation.x = 0.5 * s; MB.uarmR.rotation.x = -0.5 * s; MB.farmL.rotation.x = -0.5; MB.farmR.rotation.x = -0.5; }
+  if (pose === 'arms') { B.uarmL.rotation.z = 2.3; B.uarmR.rotation.z = -1.6; B.farmL.rotation.z = 0.5; B.torso.rotation.y = 0.4; B.head.rotation.y = -0.4; MB.uarmL.rotation.z = 2.0; MB.uarmR.rotation.z = -1.2; MB.farmL.rotation.z = 0.5; MB.spine.rotation.x = 0.5; MB.head.rotation.x = 0.4; }
+  if (pose === 'sniff') { B.root.rotation.x = 0.6; B.thighL.rotation.x = -0.4; B.thighR.rotation.x = -0.4; MB.hips.rotation.x = 0.9; MB.spine.rotation.x = 0.4; MB.neck.rotation.x = 0.3; MB.head.rotation.x = 0.3; MB.thighL.rotation.x = -0.5; MB.thighR.rotation.x = -0.5; MB.shinL.rotation.x = 0.6; MB.shinR.rotation.x = 0.6; } }
+window.APP = { ready: true, duration: 1, renderAt(t) { posing(t); const who = t >= 10 ? 1 : 0, tt = t % 10, ang = [0, 0.8, 1.57, 3.14][Math.round(tt) % 4], d = who ? 160 : 95, cx = who ? 30 : -30; cam.position.set(cx + Math.sin(ang) * d, 24, Math.cos(ang) * d); cam.lookAt(cx, 22, 0); r.render(sc, cam); } };
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html><head><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const g = await new GLTFLoader().loadAsync('/assets/glb/robot.glb'); const out = [];
+g.scene.updateMatrixWorld(true);
+g.scene.traverse(o => { if (!o.isMesh) return; const geo = o.geometry; const P = geo.attributes.position, n = P.count; const idx = geo.index ? geo.index.array : null; const par = new Int32Array(n).map((_, i) => i);
+  const f = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+  // weld by position so UV seams do not split parts
+  const key = new Map(); const rep = new Int32Array(n); for (let i = 0; i < n; i++) { const k = `${P.getX(i).toFixed(4)},${P.getY(i).toFixed(4)},${P.getZ(i).toFixed(4)}`; if (key.has(k)) rep[i] = key.get(k); else { key.set(k, i); rep[i] = i; } }
+  const T = idx ? idx.length : n; for (let i = 0; i < T; i += 3) { const a = rep[idx ? idx[i] : i], b = rep[idx ? idx[i + 1] : i + 1], c = rep[idx ? idx[i + 2] : i + 2]; par[f(a)] = f(b); par[f(b)] = f(c); }
+  const comps = new Map(); for (let i = 0; i < n; i++) { const r = f(rep[i]); let c = comps.get(r); if (!c) comps.set(r, c = { n: 0, min: [1e9, 1e9, 1e9], max: [-1e9, -1e9, -1e9] }); c.n++; const vv = new THREE.Vector3(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); const v = [vv.x, vv.y, vv.z]; for (let k = 0; k < 3; k++) { c.min[k] = Math.min(c.min[k], v[k]); c.max[k] = Math.max(c.max[k], v[k]); } }
+  out.push({ name: o.name, verts: n, comps: [...comps.values()].sort((a, b) => b.max[1] - a.max[1]).map(c => `${c.n}|x${c.min[0].toFixed(2)}..${c.max[0].toFixed(2)}|y${c.min[1].toFixed(2)}..${c.max[1].toFixed(2)}|z${c.min[2].toFixed(2)}..${c.max[2].toFixed(2)}`) }); });
+console.log('LOG', out.map(o => o.name + ' ' + o.verts + '\\n' + o.comps.join('\\n')).join('\\n')); window.APP = { ready: true };
+</script></body></html>
