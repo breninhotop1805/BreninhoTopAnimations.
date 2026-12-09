@@ -289,3 +289,24 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - A câmera do COMEÇO é sempre a mais rápida, agressiva e bonita do vídeo (mergulho de longe, expo-out, assenta no rosto).
 - Objeto que o personagem atravessa (mesa/gaveta) é REMOVIDO de vez do cenário em todos os planos (nada aparece/some do nada).
 - Render padrão: SCALE=0.62 (rápido). Resolução cheia só se o usuário pedir.
+
+## LIÇÕES DO VÍDEO 2 (ler ANTES de começar qualquer vídeo — objetivo: acertar de PRIMEIRA)
+### Câmera (o ponto mais criticado)
+- Erro 1 (rev2): chicote pros dois lados que começava a virar e cortava seco no meio -> transição incompleta e repetitiva.
+- Erro 2 (rev3): tirei os chicotes e sobraram cortes secos com câmera quase parada (ex.: Circus Baby) -> também errado.
+- CERTO (igual às referências): a MAIORIA das passagens é movimento de câmera COMPLETO e motivado
+  (push-in, pull-out, órbita/arco, grua, travelling, follow do personagem, transição que termina antes do corte ou
+  que leva de um plano ao outro). Poucos cortes secos, só para pontuar. Nunca repetir o mesmo tipo de movimento seguido.
+- Velocidade: nem rápida demais nem lerda. O começo é a exceção: a abertura é a câmera mais rápida, agressiva e bonita.
+- Antes de renderizar: reassistir as referências de câmera e comparar a prévia plano a plano (variedade, velocidade, transição).
+### Personagens e cena
+- Personagem SEMPRE aparece no plano (nada de plano vazio de corredor/parede).
+- NADA atravessa NADA (balão, mão, mesa, gaveta, porta). Se atravessa: mover ou REMOVER o objeto de vez.
+- Nada de cabeça tremendo/olhando pra cima bugada; nada de pose que estala sem transição.
+- Só colocar personagem onde faz sentido (Ennard grudado na parede = errado; trocar pelo personagem certo).
+- Fidelidade ao jogo (ex.: mão do balão do BB parada pro lado).
+### Processo (o usuário paga por cada volta — ser econômico)
+- Fazer tudo certo na primeira entrega: checar prévias de TODOS os planos (enquadramento, câmera, atravessamento) antes do render.
+- Render padrão SCALE=0.62; re-renderizar só os planos alterados. Nunca re-renderizar o vídeo todo sem necessidade.
+- Dar estimativa de tempo honesta e cumprir prazo; não perguntar, não enrolar.
+- SFX um pouco abaixo da voz; clique do Minecraft bem audível nos cortes da intro.
