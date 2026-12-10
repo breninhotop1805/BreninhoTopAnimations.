@@ -26,7 +26,7 @@ export async function install(ctx) {
       o.ch[n] = [...['bip_head', 'bip_hand_L', 'bip_hand_R'].filter(b => c.bones[b]).map(b => c.bones[b].getWorldPosition(V()).toArray()), fwd.toArray()];
       if (live) { // sujeito aparece? cabeca ou peito dentro do quadro e sem parede na frente
         let ok = false;
-        for (const p of [hp, c.bones['bip_spine'].getWorldPosition(V())]) { if (!fr.containsPoint(p)) continue;
+        for (const p of [hp, (c.bones['bip_spine'] ? c.bones['bip_spine'].getWorldPosition(V()) : c.bones['bip_head'].getWorldPosition(V()).add(V(0, -0.45, 0)))]) { if (!fr.containsPoint(p)) continue;
           const d = p.clone().sub(cam.position); const L = d.length(); ray.set(cam.position, d.normalize()); ray.far = L - 0.25; ray.near = 0.02;
           if (!ray.intersectObjects(live, false).filter(h => { const m = h.object.material; if (window.__hitLog) window.__hitLog.add((m && m.name) + '/' + h.object.name); return !(m && (/glass|vidro|window/i.test(m.name) || (m.transparent && m.opacity < 0.75) || m.alphaTest > 0)); }).length) { ok = true; break; } }
         o.vis[n] = ok; }
@@ -46,7 +46,7 @@ export async function install(ctx) {
       if (c._holdBad) out.probs.push(`${n} OBJETO ATRAVESSA O CORPO (${c._holdBad})`);   // REGRA: nada atravessa nada
       if (c.has('bip_jaw')) { const jo = jawOcc(c); if (jo > 2) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (${jo} px)`); }
       if (!cand.length) continue;
-      let ctr = c.bones['bip_spine'].getWorldPosition(V()); let hd = c.bones['bip_head'].getWorldPosition(V());
+      let ctr = (c.bones['bip_spine'] ? c.bones['bip_spine'].getWorldPosition(V()) : c.bones['bip_head'].getWorldPosition(V()).add(V(0, -0.45, 0))); let hd = c.bones['bip_head'].getWorldPosition(V());
       if (c.headOnly) { hd = hb.getCenter(V()); ctr = hd; }   // so a cabeca visivel (corpo escondido): raios saem do centro da cabeca
       let nHit = 0, worst = 0, what = '', wp = null;
       // centro do tronco e da cabeca -> cada vertice: se cruza superficie do cenario, esta atravessando

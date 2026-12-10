@@ -137,7 +137,7 @@ export async function build(ctx) {
   const GL = glints(scene, 0xffffff), GLR = glints(scene, 0xff4a4a);
   const hud = makeHud(cam, scene);
   // endo sentado na beira: o raio do tronco ate a canela (pendurada NA FRENTE da mesa) raspa a quina do tampo — so conta se o ponto estiver DENTRO do tampo
-  ctx.checkAllow = (n, o, p) => (n === null && (window.APP._shot.name === 'tablet' || (window.APP._shot.name === 'timelapse' && p.x > 41.6))) || n === 'endo' && !(p.x > 39.25 && p.x < 40.5 && p.z > -0.68 && p.z < 1.68 && p.y > TOP - 0.1 && p.y < TOP + 0.01);
+  ctx.checkAllow = (n, o, p) => (n === null && (window.APP._shot.name === 'tablet' || (window.APP._shot.name === 'timelapse' && p.x > 41.6) || (window.APP._shot.name === 'embora' && p.x > 42.2))) || n === 'endo' && !(p.x > 39.25 && p.x < 40.5 && p.z > -0.68 && p.z < 1.68 && p.y > TOP - 0.1 && p.y < TOP + 0.01);
   ctx.extraReset = () => { SP.forEach(s => (s[0].root.visible = false)); hud.off(); GL.reset(); GLR.reset(); tab.group.visible = false; tab.glow.intensity = 0; doorOpen(doorW, dW0, 1); doorOpen(doorE, dE0, 1); panelW.set(0, 0, 0.25); panelE.set(0, 0, 0.25); coneW.set(0); coneE.set(0); RP.update(0, 0); };
   const POV = V(-0.15, 1.42, 12.35);
   const SH = [];
@@ -181,7 +181,7 @@ export async function build(ctx) {
   const bonP = V(wDoor.x - 0.85, 0.035, wDoor.z);
   SH.push({ a: 3.0, b: 4.42, name: 'bonporta', vis: ['bonnie'], noMove: 1, fn: (t) => {
     const u = e_io((t - 3.0) / 1.3);
-    const lean = e_out((t - 3.2) / 0.35);
+    const lean = e_io((t - 3.2) / 0.55);
     const pos0 = V(mix(0.35, -0.55, u), mix(2.6, 1.5, u), mix(12.95, 12.15, u)), pos = pos0.clone().add(hand(t, 1, 13));
     pose(BO, t, { pos: bonP.clone().add(V(0.25 * lean, 0, 0)), yaw: Math.PI / 2, twitch: false, look: pos0, lookW: 0.95, brow: -0.7, lid: 0.22, jaw: 0.08 + 0.22 * Math.sin(Math.PI * clamp((t - 3.3) / 0.5)), lean: 0.12 * lean, headTilt: 0.1 * lean });
     const r = { pos, tgt: V(-2.6, mix(1.0, 1.85, u), 11.4).lerp(head(BO), 0.3 * u), fov: mix(56, 46, u) };
@@ -350,7 +350,7 @@ export async function build(ctx) {
   } });
   // 12) 22,25 – 25,4  "Isso faz sentido ate voce olhar a camera do backstage": POV — tablet sobe (CAM 1A, o palco), troca pra
   //     CAM 5 no "backstage" e a camera AVANCA pra dentro da tela
-  SH.push({ a: 22.25, b: 25.4, name: 'tablet', vis: ['freddy', 'bonnie', 'chica', 'endo'], noMove: 1, fn: (t) => {
+  SH.push({ a: 22.25, b: 25.4, name: 'tablet', vis: ['freddy', 'bonnie', 'chica', 'endo'], seen: {}, noMove: 1, fn: (t) => {
     lie(t); spares(t);
     pose(FR, t, { pos: pF, yaw: 0, look: feed1A.position, lookW: 0.5 }); pose(BO, t, { pos: pB, yaw: 0.22, look: feed1A.position, lookW: 0.4 }); pose(CH, t, { pos: pC, yaw: -0.22, look: feed1A.position, lookW: 0.4 });
     const up = e_out((t - 22.3) / 0.35);
@@ -394,7 +394,7 @@ export async function build(ctx) {
   } });
   // 15) 30,85 – 33,0  "segundo o Phone Guy, eles deveriam cacar": TRAVELLING baixo pela mesa do escritorio — o fone fora do gancho
   //     "falando"; ao fundo, na porta leste, o Freddy observa (olhos acendem no "cacar")
-  SH.push({ a: 30.85, b: 33.0, name: 'fonefala', vis: ['freddy'], noMove: 1, fn: (t) => {
+  SH.push({ a: 30.85, b: 33.0, name: 'fonefala', vis: [], noMove: 1, fn: (t) => {
     PH.set(talk(t));
     const u = (t - 30.85) / 2.15, k = 0.8 * u + 0.2 * smooth(u);
     const pos = V(mix(-0.75, 0.9, k), 1.42, mix(11.05, 11.15, k)).add(hand(t, 0.6, 25));
@@ -466,7 +466,7 @@ export async function build(ctx) {
   SH.push({ a: 39.7, b: 41.4, name: 'embora', vis: ['bonnie'], noMove: 1, fn: (t) => {
     lie(t); spares(t);
     const tr = e_io((t - 39.75) / 0.5);
-    const o = { look: V(43.5, 1.7, 1.2).lerp(V(44.5, 1.8, DZ), tr), lookW: 0.7, brow: -0.3, lid: 0.2, armsOut: 0.3 - 0.2 * smooth((t - 40.3) / 0.4) };
+    const o = { twitch: false, look: V(43.5, 1.7, 1.2).lerp(V(44.5, 1.8, DZ), tr), lookW: 0.7 - 0.45 * smooth((t - 40.1) / 0.5), brow: -0.3, lid: 0.2, armsOut: 0.3 - 0.2 * smooth((t - 40.3) / 0.4) };
     if (t < 40.25) { o.pos = boStand2; o.yaw = wrapYaw(0, wOut.yaw, tr); } else o.walk = wOut;
     pose(BO, t, o);
     const bp = BO.root.position.clone();
@@ -508,12 +508,12 @@ export async function build(ctx) {
   // 24) 47,05 – 48,9  "mas eles nunca encostaram nele": CAM 5 acelerada (x8, relogio correndo) — o Bonnie entra, fica ao lado
   //     e vai embora; o endoesqueleto nunca sai do lugar
   const wFfIn = planWalk(BO, { p0: V(43.6, 0, DZ), p1: boStand.clone(), t0: 47.05, t1: 47.65, step: 0.62, lift: 0.11 });
-  const wFfOut = planWalk(BO, { p0: boStand.clone(), p1: V(43.6, 0, DZ), t0: 48.3, t1: 48.95, step: 0.62, lift: 0.11 });
+  const wFfOut = planWalk(BO, { p0: boStand.clone(), p1: V(43.6, 0, DZ), t0: 48.45, t1: 49.0, step: 0.62, lift: 0.11 });
   SH.push({ a: 47.05, b: 48.9, name: 'timelapse', vis: ['bonnie', 'endo'], noMove: 1, fn: (t) => {
     lie(t); spares(t);
-    const tb = e_io((t - 48.0) / 0.28);
-    const o = { look: V(43.5, 1.7, 1.2), lookW: 0.6 };
-    if (t < 47.85) o.walk = wFfIn; else if (t < 48.3) { o.pos = boStand; o.yaw = wrapYaw(wFfIn.yaw, wFfOut.yaw, tb); } else o.walk = wFfOut;
+    const tb = e_io((t - 47.95) / 0.45);
+    const o = { twitch: false, look: V(43.5, 1.7, 1.2), lookW: 0.6 * (1 - Math.sin(Math.PI * clamp((t - 47.8) / 0.75))) };
+    if (t < 47.85) o.walk = wFfIn; else if (t < 48.45) { o.pos = boStand; o.yaw = wrapYaw(wFfIn.yaw, wFfOut.yaw, tb); } else o.walk = wFfOut;
     pose(BO, t, o);
     const r = { pos: feed5.position.clone().add(hand(t, 0.15, 33)), tgt: f5T.clone(), fov: 78 };
     const hr = 1 + Math.floor(clamp((t - 47.05) / 1.85) * 4.99);
@@ -546,7 +546,7 @@ export async function build(ctx) {
   } });
   // 27) 53,4 – 56,2  "um adulto sozinho de noite dentro da pizzaria": PULL-OUT do telefone ate o escritorio inteiro, visto do alto;
   //     Bonnie na porta esquerda e Chica na direita — e ninguem na cadeira: voce
-  SH.push({ a: 53.4, b: 56.2, name: 'adulto', vis: ['bonnie'], noMove: 1, fn: (t) => {
+  SH.push({ a: 53.4, b: 56.2, name: 'adulto', vis: ['bonnie'], seen: { bonnie: [55.6, 56.2] }, noMove: 1, fn: (t) => {
     const u = e_io((t - 53.4) / 2.8);
     const r = { pos: phP.clone().add(V(0.25, 0.4, 0.8)).lerp(V(1.25, 2.55, 13.6), u).add(hand(t, 0.6, 36)), tgt: phP.clone().lerp(V(-1.75, 1.25, 11.35), u), fov: mix(44, 58, u) };
     pose(BO, t, { pos: bonP, yaw: Math.PI / 2, look: V(-0.15, 1.3, 12.2), lookW: 0.8, brow: -0.6, lid: 0.25, breathe: 0.6 });
