@@ -33,7 +33,7 @@
   const FCARS = [[0, -4.5, 47.0, 0.3], [2, 10.5, 49.0, -0.5], [3, -1.0, 56.0, 1.4], [4, 7.5, 58.0, 2.2]];
   at(34.19, 'carros', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 46)); const car = carTied(x, s); car.position.y = 0.12 + 0.06 * Math.sin(T_ * 7); car.rotation.z = 0.03 * Math.sin(T_ * 5);
     FCARS.forEach(([i, cx, cz, ry], j) => { const c = P.cars[i]; s.add(c); const h = 1.6 + 1.1 * j + 1.8 * (x.L + 0.5); c.position.set(cx, h, cz); c.rotation.set(0.25 * Math.sin(T_ * 0.7 + j), ry + 0.25 * (x.L + 1.4), 0.3 * Math.sin(T_ * 0.5 + j * 2)); });
-    camAt(x, V(1.0, 2.6, 26.0).lerp(V(1.6, 3.0, 28.0), eio(x.u)), V(2.5, 6.0, 50).lerp(V(2.5, 7.2, 50), eio(x.u)), 54); need(x, () => P.cars[0].position.clone(), 'carro0', { noOcc: true }); x.noLens = true; return s; });
+    camAt(x, V(1.0, 2.6, 26.0).lerp(V(1.6, 3.0, 28.0), eio(x.u)), V(2.5, 6.0, 50).lerp(V(2.5, 7.2, 50), eio(x.u)), 54); need(x, () => P.cars[3].position.clone(), 'carro3', { noOcc: true }); x.noLens = true; return s; });
   // 35.07 "os bancos da praça," — empty benches on the west side lift off and tumble slowly
   const FBENCH = [5, 6, 7];
   const floatBenches = (T_, k) => FBENCH.forEach((i, j) => { const B = bench(i); B.g.position.set(B.x, k * (2.2 + 1.2 * j) + 0.2 * Math.sin(T_ * 1.5 + j), B.z); B.g.rotation.set(0.35 * k * Math.sin(T_ * 0.7 + j), B.ry + 0.4 * k * j, 0.3 * k * Math.sin(T_ * 0.9 + j * 2)); });

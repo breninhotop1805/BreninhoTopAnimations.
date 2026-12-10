@@ -115,7 +115,7 @@ function renderAt(t) { let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].t > t)
   if (window.NORENDER) return; { const VL = s.userData._vest ||= (() => { const a = []; s.traverse(o => { if (o.userData.vest) a.push(o); }); return a; })(); const cd = camera.getWorldDirection(new THREE.Vector3()), wp = new THREE.Vector3();
     for (const l of VL) { l.getWorldPosition(wp); const d = wp.sub(camera.position); const dist = d.length(); l.visible = dist < 24 && d.dot(cd) > -3; } }
   rp.scene = s; gtao.scene = s; bokeh.scene = s; bokeh.uniforms.focus.value = x.focus || 10; ui.clearRect(0, 0, W, H); drawSubs(ui, W, H, WORDS, t); uiTex.needsUpdate = true; composer.render(); }
-window.APP = { ready: true, duration: DUR, renderAt, shots: SHOTS.map(s => [s.t, s.name]), qa: () => qaCount };
+window.APP = { S, P, ready: true, duration: DUR, renderAt, shots: SHOTS.map(s => [s.t, s.name]), qa: () => qaCount };
 window.ZSP = n => (S[n].userData.zspots || []).map(z => [z.p.toArray().map(v => +v.toFixed(2)), z.n.toArray().map(v => +v.toFixed(2)), z.lab, +z.area.toFixed(2)]);
 window.PP = { gtao, bokeh, bloom, composer, renderer, v2: THREE.Vector2 };
 // debug: top-down map of the world (node render.mjs view out/map.jpg <zoom>) — grid every 50 units, north (sea, -z) at the top

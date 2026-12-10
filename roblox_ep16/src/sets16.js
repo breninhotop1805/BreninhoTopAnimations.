@@ -221,12 +221,12 @@ function island16(s) { const U = s.userData; const I = WD.island; const g = new 
   wallP(d, h, w / 2, h / 2, 0, Math.PI / 2);
   // left wall with a side door (gap z 14..19.4, h 8.4) — the hero comes in here; leaf hinged at z 19.4, opens inward (+x)
   { const z0 = 14, z1 = 19.4, dh = 8.4; wallP(z0 + d / 2, h, -w / 2, h / 2, (z0 - d / 2) / 2, Math.PI / 2); wallP(d / 2 - z1, h, -w / 2, h / 2, (z1 + d / 2) / 2, Math.PI / 2); wallP(z1 - z0, h - dh, -w / 2, dh + (h - dh) / 2, (z0 + z1) / 2, Math.PI / 2);
-    for (const zz of [z0, z1]) sg(b, 1.2, dh + 0.4, 0.5, '#f4f0e8', -w / 2, (dh + 0.4) / 2, zz + (zz === z0 ? -0.25 : 0.25)); sg(b, 1.2, 0.5, z1 - z0 + 1.0, '#f4f0e8', -w / 2, dh + 0.45, (z0 + z1) / 2);
+    for (const zz of [z0, z1]) sg(b, 1.2, dh + 0.4, 0.5, '#f4f0e8', -w / 2, (dh + 0.4) / 2, zz + (zz === z0 ? -0.2 : 0.2)); sg(b, 1.2, 0.5, z1 - z0 + 1.0, '#f4f0e8', -w / 2, dh + 0.45, (z0 + z1) / 2);
     const hg = new THREE.Group(); hg.position.set(-w / 2 + 0.45, 0, z1 - 0.1); b.add(hg); const lf = new THREE.Mesh(new THREE.BoxGeometry(0.3, dh - 0.1, z1 - z0 - 0.2), red); lf.position.set(0, dh / 2, -(z1 - z0 - 0.2) / 2); lf.castShadow = true; hg.add(lf); hg.rotation.y = -1.6; U.sideDoor = hg; U.sideD = { x: -w / 2, z: (z0 + z1) / 2 }; } wallP(w, h, 0, h / 2, -d / 2, 0);
   const side = (w - doorW) / 2; wallP(side, h, -(doorW / 2 + side / 2), h / 2, d / 2, 0); wallP(side, h, doorW / 2 + side / 2, h / 2, d / 2, 0); wallP(doorW, h - doorH, 0, doorH + (h - doorH) / 2, d / 2, 0);
   // gable ends + roof
   const gab = new THREE.Shape(); gab.moveTo(-w / 2, 0); gab.lineTo(w / 2, 0); gab.lineTo(0, 11); gab.closePath(); for (const sz of [-1, 1]) { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(gab, { depth: 0.8, bevelEnabled: false }), red); m.position.set(0, h, sz * d / 2 - 0.4); m.castShadow = true; b.add(m); }
-  const rl = Math.hypot(w / 2, 11) + 1.6; for (const sx of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(rl, 0.7, d + 3), new THREE.MeshStandardMaterial({ map: TEX.roof('#3a3a48', [6, 8]) })); r.position.set(sx * w / 4, h + 5.5, 0); r.rotation.z = -sx * Math.atan2(11, w / 2); r.castShadow = true; b.add(r); }
+  const rl = Math.hypot(w / 2, 11) + 1.6; for (const sx of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(rl, 0.7, d + 3 + (sx > 0 ? 0.12 : 0)), new THREE.MeshStandardMaterial({ map: TEX.roof('#3a3a48', [6, 8]) })); r.position.set(sx * w / 4, h + 5.5, 0); r.rotation.z = -sx * Math.atan2(11, w / 2); r.castShadow = true; b.add(r); }
   // white trim: corners, X braces on the door leaves
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) sg(b, 1.0, h, 1.0, '#f4f0e8', sx * w / 2, h / 2, sz * d / 2);
   sg(b, doorW + 1.2, 0.9, 1.2, '#f4f0e8', 0, doorH + 0.38, d / 2);
