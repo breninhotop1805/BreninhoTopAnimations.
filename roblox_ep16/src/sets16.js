@@ -291,7 +291,7 @@ function barnInside(s, b) { const U = s.userData; const { w, d, h } = GW; const 
   for (let i = 0; i < 34; i++) { const bl = balloonD(C_()); const x = (r() - 0.5) * (w - 12), z = -24 + r() * 44; const zz = Math.round(z / 8) * 8; const z2 = Math.abs(z - zz) < 1.3 ? zz + Math.sign(z - zz || 1) * 1.3 : z; bl.position.set(x, h + 11 - 0.55 * Math.abs(x) - 1.5 - 5.15, z2); bl.rotation.y = r() * 6; bl.scale.setScalar(1.5); b.add(bl); }
   for (let i = 0; i < 8; i++) { const k = kite(); k.position.set((r() - 0.5) * (w - 10), h - 4.2, -22 + i * 6); k.rotation.y = r() * 0.8 - 0.4; k.scale.setScalar(1.2); b.add(k); }
   // left: shelf with small tagged boxes (Wilson's box goes at BI.box by the shot code)
-  const sh = new THREE.Group(); sh.position.copy(BI.shelf); b.add(sh); bx(sh, 2.6, 0.25, 9, '#6a3a1a', 0, 3.1, 0, { r: 0.04 }); bx(sh, 2.6, 0.25, 9, '#6a3a1a', 0, 6.3, 0, { r: 0.04 }); for (const sz of [-1, 1]) bx(sh, 2.6, 7.2, 0.3, '#5a2a12', 0, 3.6, sz * 4.4, { r: 0.04 }); bx(sh, 0.3, 7.2, 9, '#5a2a12', -1.15, 3.6, 0, { r: 0.04 });
+  const sh = new THREE.Group(); sh.position.copy(BI.shelf); b.add(sh); bx(sh, 2.5, 0.25, 8.5, '#6a3a1a', 0, 3.1, 0, { r: 0.04 }); bx(sh, 2.5, 0.25, 8.5, '#6a3a1a', 0, 6.3, 0, { r: 0.04 }); for (const sz of [-1, 1]) bx(sh, 2.6, 7.2, 0.3, '#5a2a12', 0, 3.6, sz * 4.4, { r: 0.04 }); bx(sh, 0.3, 7.2, 9, '#5a2a12', -1.15, 3.6, 0, { r: 0.04 });
   for (const [y, zs] of [[3.22, [-3.2, -1.4, 0.6]], [6.42, [-3.0, -1.2, 0.6, 2.6]]]) for (const zz of zs) { const tb = new THREE.Group(); tb.position.set(0.2, y, zz); sh.add(tb); bx(tb, 1.3, 0.72, 1.0, cols[Math.floor(r() * 8)], 0, 0.36, 0, { r: 0.04 }); const tg = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.32), mat('#f6ecc8')); tg.position.set(0.66, 0.3, 0); tg.rotation.y = Math.PI / 2; tb.add(tg); }
   obst(s, sh, 'estante'); }
 // ------------------------------------------------------------------ the mayor's house: a living room CRAMMED with lost things; the GRAVITY lever panel on the back wall
@@ -309,7 +309,7 @@ function casa() { const s = new THREE.Scene(); s.name = 'casa'; s.background = n
   for (let i = 0; i < 22; i++) { const bl = balloonD(C_()); bl.position.set((rr() - 0.5) * 26, 7.2, (rr() - 0.5) * 20); bl.scale.setScalar(1.3); s.add(bl); }
   for (const [x, z, ry] of [[-14.6, -4, Math.PI / 2], [-14.6, 4, Math.PI / 2], [14.6, 3, -Math.PI / 2]]) { const k = kite(); k.position.set(x, 7.5, z); k.rotation.y = ry; k.scale.setScalar(1.4); s.add(k); }
   const bk = bicycle('#2ad0c0'); put(bk, 9, 0, -9.5, 0.4); const bk2 = bicycle('#ff5ab0'); put(bk2, -8.5, 0, 0.5, 1.2);
-  const tro = new THREE.Group(); s.add(tro); tro.position.set(-6, 0, -11.2); bx(tro, 4, 5, 1.4, '#5a2a12', 0, 2.5, 0, { r: 0.05 }); for (let k = 0; k < 3; k++) bx(tro, 3.6, 0.2, 1.3, '#8a5a2a', 0, 1.2 + k * 1.4, 0.05, { r: 0 }); obst(s, tro, 'estante');
+  const tro = new THREE.Group(); s.add(tro); tro.position.set(-6, 0, -11.2); bx(tro, 4, 5, 1.4, '#5a2a12', 0, 2.5, 0, { r: 0.05 }); for (let k = 0; k < 3; k++) bx(tro, 3.6, 0.2, 1.3, '#8a5a2a', 0, 1.2 + k * 1.4, 0.1, { r: 0 }); obst(s, tro, 'estante');
   for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) put(cap(C_()), -7.1 + j * 1.1, 0.28 + k * 1.4, -11.0, 0, 0.6);
   const lev = leverPanel(); lev.position.copy(CS.lever); s.add(lev); U.lever = lev; U.reset = () => lev.userData.set(0);
   return s; }
