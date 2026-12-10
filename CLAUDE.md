@@ -725,3 +725,16 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
   Texto em calendário/placa: auto-encolher pra caber na largura.
 - Processo do remake que funcionou: storyboard fala→cena; folhas em 3 momentos (3%/50%/92%) por parte; `check` por parte até
   zero; `chk.sh` no vídeo inteiro; `colorqa`; só então render.
+
+## Lições do EP16 "Gravidade" (aplicar sempre)
+- **`lookTo` vira a cabeça 180°** se o alvo estiver atrás do personagem (rosto some, aparece a nuca). Alvo sempre à frente; se o
+  objeto está atrás, o personagem fica de frente pra câmera e o objeto aparece atrás dele no quadro (ex.: placa acima da cabeça).
+- **Mão tapando o rosto** é o erro mais comum nos stills (apontar pra câmera, segurar coleira/prop, levar algo à boca, susto com
+  braços): alvo do IK baixo e pra fora (torso-local x ≥ 1,5, y ≤ 2,3) e câmera de lado ao braço que gesticula. Conferir em todo plano.
+- Personagem de pele escura contra o sol (contraluz) fica preto: posicionar fora da sombra de prédios/torres e, se a câmera tem que
+  ficar contra o sol, uma luz de fonte plausível (poste/letreiro) à frente do rosto.
+- Câmera nunca entre o personagem e uma parede/caixa a < 2 un. (vira "tela laranja" lisa): conferir os stills de cômodos cheios.
+- Bancos em volta de chafariz limitam a distância da câmera: usar ângulo lateral + fov maior em vez de afastar pra dentro do banco.
+- Figurantes em pé lado a lado: ≥ 4,5–5 un. entre centros (os braços R15 com `alive` encostam a 4).
+- Peças de estante/prateleira dentro de caixas: profundidades diferentes (≥ 0,05) senão cintila (`CINTILACAO_VISIVEL`).
+- Necessidade abaixo da legenda (cachorro no chão): `need(..., { box: [-0.86, 0.86, -0.75, 0.9] })` — só quando conferido a olho.
