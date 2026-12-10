@@ -281,13 +281,13 @@ roomtone(51.65, 62.6, 'night', 0.06); roomtone(62.6, 67.6, 'hum', 0.045)
 # clique do Minecraft SO nas trocas de cena da intro
 CK, _c = sf.read('../sfx/corte_clique_limpo.wav'); CK = CK if CK.ndim == 2 else np.stack([CK, CK], 1)
 for t0 in (1.62, 3.0, 4.42, 6.95, 8.45): add(norm(CK, 1.0), t0, 1.15, 0, 0.05)
-add(whoosh(0.9, True, (-0.5, 0.2)), 0.0, 0.32); add(sting(0.9, 48), 1.3, 0.22)                 # mergulho ate o telefone
+add(whoosh(0.75, True, (-0.5, 0.2)), 0.0, 0.32); glitch(0.1, 0.1, 0.18); add(sting(0.9, 48), 0.78, 0.22)   # mergulho ate o telefone (chega em ~0,8 s)
 for k, t0 in enumerate((1.85, 2.05, 2.25)): add(servo(0.35, 260 + 40 * k), t0, 0.15, -0.4 + 0.4 * k)   # cabecas viram em cascata
 add(click(1.0), 3.14, 0.4, -0.3)                                                               # botao da luz da porta
 add(buzz(1.25, lambda t: 0.35 + 0.65 * ((t > 0.06) & ((t < 0.12) | (t > 0.2)))), 3.15, 0.12, -0.3)
 add(sting(1.0, 46), 3.3, 0.35); add(growl(0.5, 62) * 0.5, 3.4, 0.16, -0.3)
-add(beep(1400, 0.06), 4.44, 0.18); add(static(0.25), 4.46, 0.22); add(static(0.6, 0.3), 4.7, 0.05)   # CAM 5
-add(whoosh(0.4, True), 4.95, 0.25); add(servo(0.45, 230), 6.2, 0.2)
+add(beep(1400, 0.06), 4.44, 0.18); add(static(0.12, 0.6), 4.55, 0.12); add(static(0.22, 1.0), 4.66, 0.26)   # CAM 5: imagem rompe em estatica
+add(whoosh(0.7, True), 4.45, 0.27); add(servo(0.45, 230), 6.2, 0.2)
 # gancho: o Freddy corre pelo corredor e invade o escritorio
 steps(6.75, 7.95, 0.19, 0.5, 1.2, 0.7, -0.5, -0.1); add(whoosh(0.4, True, (-0.4, 0.3)), 7.75, 0.3)
 steps(8.15, 8.95, 0.22, 0.48, 1.2, 0.7, -0.2, 0.2)
@@ -328,7 +328,7 @@ add(servo(0.35, 320), 50.6, 0.1)
 # ---------------- SALAO / FINAL ----------------
 add(whoosh(0.35, True), 51.65, 0.22); steps(51.7, 53.3, 0.55, 0.18, 0.9, 0.5, -0.5, 0.5)
 add(buzz(2.6, lambda t: 0.8 + 0.2 * np.sin(t * 37) * np.sin(t * 13)), 53.5, 0.07)             # luz piscando no escritorio
-add(sting(1.2, 40), 56.25, 0.3); add(sting(0.9, 44), 57.95, 0.42); add(metal_hit(120, 1.2, 0.85, 1.0), 57.97, 0.2)
+add(buzz(2.7) * 0.5, 56.2, 0.05, 0.2); add(sting(1.2, 40), 56.25, 0.3); add(sting(0.9, 44), 57.95, 0.42); add(metal_hit(120, 1.2, 0.85, 1.0), 57.97, 0.2)
 steps(58.8, 61.0, 0.46, 0.32, 1.2, 0.7, 0.4, -0.1)                                             # Freddy passa pelo endo
 add(servo(0.5, 230), 61.6, 0.22); add(sting(0.9, 45), 62.0, 0.32); add(growl(0.5, 58) * 0.6, 62.05, 0.18)
 add(plastic(0.6), 63.9, 0.25); add(plastic(1.0), 64.78, 0.42); add(click(0.6), 64.82, 0.25)    # desliga

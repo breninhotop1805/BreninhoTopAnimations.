@@ -12,7 +12,7 @@ import { seq, impact, hand } from '../v2/cam2.js';
 import { doorPanel, camTablet, lightCone } from '../v2/props2.js';
 import { headOnly, phone, ringPose, dropPose, rulesPoster } from './props3.js';
 
-const X = V(1, 0, 0);
+const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 function glints(scene, col) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
   const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -43,7 +43,7 @@ const wrapYaw = (a, b, k) => a + ((((b - a) % (2 * Math.PI)) + 3 * Math.PI) % (2
 
 export async function build(ctx) {
   const { C, L, map, scene, renderer, cam } = ctx; renderer.localClippingEnabled = true;
-  const { freddy: FR, bonnie: BO, chica: CH, endo: EN, mike: MK } = C;
+  const { freddy: FR, bonnie: BO, chica: CH, endo: EN, afton: AF } = C;
   // ======================= PIZZARIA (mesmo acabamento do video 2) =======================
   const lampPts = []; let doorW = null, doorE = null;
   map.traverse(o => {
@@ -132,8 +132,29 @@ export async function build(ctx) {
   const feed1A = new THREE.PerspectiveCamera(66, 10 / 16, 0.05, 40); feed1A.position.set(0.0, 3.0, -5.2); feed1A.lookAt(0, 1.2, -10.9);
   const tab = camTablet(renderer, scene, [{ id: '1A', name: 'Show Stage', cam: feed1A, x: 0.5, y: 0.12 }, { id: '5', name: 'Backstage', cam: feed5, x: 0.1, y: 0.3 }, { id: '2B', name: 'W. Hall Corner', cam: feed1A, x: 0.38, y: 0.78 }, { id: '4B', name: 'E. Hall Corner', cam: feed1A, x: 0.62, y: 0.78 }], { portrait: true });
   tab.group.visible = false; scene.add(tab.group);
-  // ======================= PURPLE GUY (silhueta roxa, como nos minigames) =======================
-  MK.root.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshStandardMaterial({ color: 0x140822, roughness: 0.95, emissive: new THREE.Color(0x2a0e4a), emissiveIntensity: 0.55 }); } });
+  // ======================= WILLIAM AFTON (modelo do usuario): maos pra tras + sorriso maligno =======================
+  AF.root.traverse(o => { if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { m.envMapIntensity = 0.35; if (!/Gold/.test(m.name)) { m.normalMap = null; m.needsUpdate = true; }   // mapas normais do modelo vieram corrompidos (faixas escuras)
+      if (/WhiteSuit/.test(m.name)) m.color.setScalar(0.62); if (m.metalness > 0.5 && !/Gold|Metal/.test(m.name)) m.metalness = 0.1; }); } });
+  const AFP = { ua: [0.28, -1, -0.42], la: [-0.9, -0.15, -0.55], uat: 0, lat: 0, hand: 0.3, smile: 5 };
+  const aftonPose = (t, o = {}) => {
+    const P = Object.assign({}, AFP, window.__af || {});
+    if (P.hide) AF.root.traverse(o => { if (o.isMesh) o.visible = !P.hide.includes(o.name); });
+    if (P.sh !== undefined) AF.root.traverse(o => { if (o.isMesh) { o.castShadow = !!(P.sh & 1); o.receiveShadow = !!(P.sh & 2); } });
+    pose(AF, t, Object.assign({ expr: 0, breathe: 0.5, twitch: false, blinks: false, arms: (c) => {
+      for (const s of ['L', 'R']) { const sg = s === 'L' ? 1 : -1, sx = Math.sign(c.dirBind('bip_upperarm_' + s, 'bip_lowerarm_' + s).x) || sg;
+        const ua = 'bip_upperarm_' + s, la = 'bip_lowerarm_' + s, ha = 'bip_hand_' + s;
+        const d0 = c.dirBind(ua, la), d1 = V(sx * P.ua[0], P.ua[1], P.ua[2]).normalize();
+        const qu = new THREE.Quaternion().setFromUnitVectors(d0, d1); c.aim(ua, d0, Z, d1, Z.clone().applyQuaternion(qu).applyAxisAngle(d1, sx * P.uat));
+        const e0 = c.dirBind(la, ha), e1 = V(sx * P.la[0], P.la[1], P.la[2]).normalize();
+        const ql = new THREE.Quaternion().setFromUnitVectors(e0, e1); c.aim(la, e0, Z, e1, Z.clone().applyQuaternion(ql).applyAxisAngle(e1, sx * P.lat));
+        c.add(ha, qAxis(Y, sx * P.hand)); } } }, o));
+  };
+  // sorriso maligno: cantos da boca pra cima/fora, bochechas sobem, labio de cima sobe (dentes), sobrancelha de dentro desce
+  const aftonFace = (k) => { const P = Object.assign({}, AFP, window.__af || {}), m = P.smile * k;
+    for (const s of ['L', 'R']) { const sx = s === 'L' ? 1 : -1;
+      AF.offset('bip_lip_' + s, V(sx * 0.006 * m, 0.008 * m, -0.002 * m)); AF.offset('bip_cheek_' + s, V(sx * 0.002 * m, 0.005 * m, 0));
+      AF.offset('bip_eyebrow_0_' + s, V(0, -0.004 * m, 0.001 * m)); AF.offset('bip_eyebrow_2_' + s, V(0, 0.002 * m, 0)); AF.offset('bip_lowereyelid_' + s, V(0, 0.0025 * m, 0)); }
+    AF.offset('bip_upperlip', V(0, 0.002 * m, 0)); AF.offset('bip_lowerlip', V(0, -0.0015 * m, 0)); };
   const GL = glints(scene, 0xffffff), GLR = glints(scene, 0xff4a4a);
   const hud = makeHud(cam, scene);
   // endo sentado na beira: o raio do tronco ate a canela (pendurada NA FRENTE da mesa) raspa a quina do tampo — so conta se o ponto estiver DENTRO do tampo
@@ -145,22 +166,23 @@ export async function build(ctx) {
 
   // 1) 0 – 1,62  "O Phone Guy mentiu pra voce": ABERTURA — mergulho de longe (salao) pelo corredor oeste, curva na
   //    porta do escritorio e assenta no telefone tocando. A mais rapida e agressiva do video.
-  const path = new THREE.CatmullRomCurve3([V(-5.0, 2.4, 5.5), V(-5.15, 1.85, 8.2), V(-5.1, 1.8, 9.6), V(-4.69, 1.7, 10.99), V(-3.7, 1.62, 11.42), V(-2.78, 1.6, 11.42), V(-1.25, 1.62, 11.3), V(-0.1, 1.62, 11.05)], false, 'centripetal');
+  // rev2: percurso mais curto e mais rapido (comeca no meio do corredor) — chega no telefone em ~0,8 s e o telefone fica
+  //       na tela, grande e nitido, pelo menos 0,8 s (aproximacao lenta ate o fim do plano)
+  const path = new THREE.CatmullRomCurve3([V(-5.05, 2.15, 7.4), V(-5.1, 1.8, 9.6), V(-4.69, 1.7, 10.99), V(-3.7, 1.62, 11.42), V(-2.78, 1.6, 11.42), V(-1.25, 1.62, 11.3), V(-0.1, 1.62, 11.05)], false, 'centripetal');
   const ABR = (() => { const L = path.getLength(); let best = 1e9, bi = 0; for (let i = 0; i <= 400; i++) { const d = path.getPointAt(i / 400).distanceTo(V(-5.1, 1.8, 9.6)); if (d < best) { best = d; bi = i; } } return { L, DA: bi / 400 * L }; })();
+  // velocidade (m/s) por chaves lineares: dispara no corredor, contorna a porta a ~6 m/s, e desacelera ate parar no fim
+  const ABV = [[0, 12], [0.3, 5.4], [0.64, 4.8], [1.62, 0]];
+  const abDist = (t) => { let d = 0; for (let i = 0; i < ABV.length - 1; i++) { const [t0, v0] = ABV[i], [t1, v1] = ABV[i + 1]; if (t <= t0) break; const te = Math.min(t, t1), k = (v1 - v0) / (t1 - t0); d += v0 * (te - t0) + 0.5 * k * (te - t0) ** 2; } return d; };
   SH.push({ a: 0, b: 1.62, name: 'abre', vis: [], noMove: 1, fn: (t) => {
     PH.set(ringPose(t + 0.3));
-    // perfil de velocidade pelo comprimento real: ~15 m/s no corredor, chega na curva da porta a 7 m/s (raio ~1,4 m, sem chicote),
-    // e desliza ate parar no telefone
-    const TA = 0.5, VC = 6.3, aA = (ABR.DA - VC * TA) * 3 / TA, DB = 1.62 - TA, RB = ABR.L - ABR.DA, pB = RB / (VC * DB - RB);
-    const tA = Math.min(t, TA), tB = clamp(t - TA, 0, DB);
-    const dd = VC * tA + aA * TA / 3 * (1 - Math.pow(1 - tA / TA, 3)) + (t > TA ? VC * (tB - Math.pow(tB, pB + 1) / ((pB + 1) * Math.pow(DB, pB))) : 0);
+    const dd = abDist(t), DA = ABR.DA;
     const s = Math.min(1, dd / ABR.L);
     const P = path.getPointAt(s);
     const ahead = path.getPointAt(Math.min(1, s + 1.8 / ABR.L)).add(V(0, -0.12, 0));
-    const w = smooth((dd - (ABR.DA - 1.5)) / (ABR.L - ABR.DA + 1.0));
-    const r = { pos: P.add(hand(t, 0.8, 11)), tgt: ahead.lerp(phP, w), fov: mix(58, 40, smooth((dd - ABR.DA) / RB)), roll: 0.12 * Math.sin(Math.PI * clamp((dd - ABR.DA + 0.5) / 3.2)), mbk: 1.4 };
+    const w = smooth((t - 0.02) / 0.78);   // vira pro telefone ao longo da curva da porta (giro suave), travado a partir de ~0,7 s
+    const r = { pos: P.add(hand(t, 0.8, 11)), tgt: ahead.lerp(phP, w), fov: mix(58, 27, smooth((dd - DA) / 3.6)), roll: 0.08 * Math.sin(Math.PI * clamp((dd - DA + 0.5) / 3.0)), mbk: 1.4 };
     r.ap = 0.0012;
-    r.fx = g => { g.uStatic.value = 0.55 * Math.exp(-(((t - 0.8) / 0.05) ** 2)); };
+    r.fx = g => { g.uStatic.value = 0.55 * Math.exp(-(((t - 0.12) / 0.05) ** 2)); };
     r.light = () => { hall(V(-5, 3, 6), 0.9); office(1.1); phLight(1.2); L.pt(4, V(-5, 2.6, 10.5), 2.2, 0xffcf96, 6); };
     return r;
   } });
@@ -196,13 +218,15 @@ export async function build(ctx) {
   const boStand = V(41.0, 0, DZ + 0.1);
   SH.push({ a: 4.42, b: 6.95, name: 'cam5', vis: ['bonnie', 'endo'], seen: { bonnie: [4.42, 6.95] }, noMove: 1, fn: (t) => {
     lie(t); spares(t);
-    const u = e_io((t - 5.05) / 1.75);
-    const pos = feed5.position.clone().lerp(V(41.2, 1.88, 0.75), u).add(hand(t, 0.4 + 0.8 * u, 14));
+    // rev2: sem ficar parado na imagem da camera do jogo — a camera ja entra MERGULHANDO (velocidade maxima no 1o quadro,
+    //       desacelerando ate o Bonnie); a imagem de CCTV dura so ~0,3 s e se rompe num glitch de estatica
+    const p = clamp((t - 4.42) / 2.45), u = 1 - Math.pow(1 - p, 2.4);
+    const pos = feed5.position.clone().lerp(V(41.25, 1.82, 1.4), u).add(hand(t, 0.4 + 0.8 * u, 14));
     pose(BO, t, { pos: boStand, yaw: 0.25, twitch: false, look: V(pos.x, Math.max(pos.y, 1.7), pos.z), lookW: 0.75, brow: -0.55, lid: 0.25, headTilt: 0.03 + 0.04 * e_io((t - 6.2) / 0.4), breathe: 0.5 });
-    const r = { pos, tgt: f5T.clone().lerp(head(BO).add(V(0, -0.12, 0)), u), fov: mix(78, 44, u) };
-    const cc = 1 - smooth((t - 5.0) / 0.55);
+    const r = { pos, tgt: f5T.clone().lerp(head(BO).add(V(0, -0.45, 0)), u), fov: mix(78, 50, u) };
+    const cc = 1 - smooth((t - 4.66) / 0.2);
     r.ap = 0.0012; r.light = () => bsLight(1);
-    r.fx = g => { g.uCCTV.value = cc; g.uStatic.value = 0.6 * Math.exp(-(((t - 5.02) / 0.06) ** 2)); };
+    r.fx = g => { g.uCCTV.value = cc; g.uStatic.value = 0.85 * Math.exp(-(((t - 4.74) / 0.07) ** 2)) + 0.25 * Math.exp(-(((t - 4.58) / 0.03) ** 2)); };
     r.pre = () => { if (cc > 0.02) hud.draw((g, W, H) => { g.globalAlpha = cc; camUI(g, W, H, t, '5', 'Backstage', '3 AM'); }); GL.set(BO, r.pos, 0.5 * u, 0.045); };
     return r;
   } });
@@ -556,18 +580,28 @@ export async function build(ctx) {
     r.pre = () => { GL.set(BO, r.pos, 0.5, 0.05); GL.set(CH, r.pos, 0.5, 0.05); };
     return r;
   } });
-  // 28) 56,2 – 58,95  "do mesmo jeito que estava o homem que matou eles": a silhueta roxa no meio do salao; os tres no palco
-  //     ao fundo olham pra ele; PUSH-IN lento pelo corredor entre as mesas, clarao vermelho no "matou"
-  SH.push({ a: 56.2, b: 58.95, name: 'homem', vis: ['mike', 'freddy', 'bonnie', 'chica'], noMove: 1, fn: (t) => {
-    const u = e_io((t - 56.2) / 2.75);
-    const r = { pos: V(mix(0.25, 0.05, u), mix(1.25, 1.55, u), mix(1.6, -0.9, u)).add(hand(t, 0.6, 37)), tgt: V(0, mix(1.4, 1.65, u), -3.7), fov: mix(52, 44, u) };
-    pose(MK, t, { pos: V(0, 0, -3.7), yaw: 0, look: r.pos, lookW: 0.6, breathe: 0.5, twitch: false });
-    const mk = V(0, 1.7, -3.7);
-    pose(FR, t, { pos: pF, yaw: 0, look: mk, lookW: 0.8, brow: -0.8 }); pose(BO, t, { pos: pB, yaw: 0.22, look: mk, lookW: 0.8, brow: -0.8 }); pose(CH, t, { pos: pC, yaw: -0.22, look: mk, lookW: 0.8, brow: -0.8 });
+  // 28) 56,2 – 58,95  "do mesmo jeito que estava o homem que matou eles": SO o William Afton, sozinho na COZINHA (sala que
+  //     o jogo nunca mostra; nenhuma outra cena do video passa por ela), maos pra tras, sorriso maligno crescendo; PUSH-IN
+  //     lento de baixo (corpo inteiro -> joelhos pra cima), luz fria de cima, rim roxo; clarao vermelho no "matou"
+  SH.push({ a: 56.2, b: 58.95, name: 'homem', vis: ['afton'], noMove: 1, fn: (t) => {
+    const K = Object.assign({ p: [12.7, 0, 4.55], yaw: 0, c0: [12.45, 1.0, 7.65], c1: [12.6, 1.25, 7.1] }, (window.__af || {}).K || {});
+    const afP = V(...K.p), u = e_io((t - 56.2) / 2.75);
+    const pos = V(...K.c0).lerp(V(...K.c1), u).add(hand(t, 0.5, 37));
+    const sm = smooth((t - 56.75) / 1.0);
+    aftonPose(t, { pos: afP, yaw: K.yaw, look: pos.clone().add(V(0, -0.3, 0)), lookW: 0.85, headTilt: 0.05 + 0.05 * sm, jaw: 0.02 * sm, breathe: 0.4 });
+    aftonFace(sm);
+    const r = { pos, tgt: V(afP.x, mix(1.0, 1.3, u), afP.z), fov: mix(52, 43, u) };
     const red = smooth((t - 57.95) / 0.12) * (1 - 0.6 * smooth((t - 58.3) / 0.5));
-    r.ap = 0.0012; r.light = () => { stageLight(0.25); warm(0.05); L.spot(L.key, V(0, 3.5, -1.5), V(0, 1.0, -3.7), 22, 0xb070ff, 0.5); L.spot(L.rim, V(0, 3.0, -8.5), V(0, 1.6, -3.7), 30, 0x8a63ff, 0.7); L.ac(0, V(0, 3.4, -1.5), V(0, 0, -5.5), 28 * red, 0xff1020, 0.8); };
+    const fl = 0.85 + 0.15 * Math.sin(t * 41) * Math.sin(t * 17);   // lampada fluorescente tremendo
+    const bk = afP.clone().add(V(0, 0, 1.6).applyAxisAngle(Y, K.yaw)), fr = afP.clone().add(V(0, 0, -1.2).applyAxisAngle(Y, K.yaw));
+    r.ap = 0.0012;
+    r.light = () => { warm(0.05); L.hemi.color.set(0x5a6578);
+      L.spot(L.key, afP.clone().add(V(0.3, 2.7, 0)).lerp(fr.clone().setY(2.7), 0.7), afP.clone().setY(1.55), 16 * fl, 0xe6ecff, 0.5); L.key.penumbra = 0.7;
+      L.spot(L.rim, bk.clone().setY(2.6).add(V(-0.5, 0, 0)), afP.clone().setY(1.5), 16, 0x8a4dff, 0.6);
+      L.pt(0, afP.clone().add(V(0, 2.9, 0)), 2.2 * fl, 0xcfe0ff, 6); L.pt(1, bk.clone().setY(1.0), 1.2, 0x4a5cff, 4);
+      L.fill.position.copy(fr.clone().setY(1.5)); L.fill.intensity = 0.45;
+      L.ac(0, fr.clone().setY(2.6), afP.clone().setY(1.0), 30 * red, 0xff1020, 0.8); };
     r.fx = g => { g.uTint.value.set(1 + 0.18 * red, 1 - 0.22 * red, 1 - 0.2 * red); };
-    r.pre = () => { GL.set(MK, r.pos, 0.9, 0.035); GL.set(FR, r.pos, 0.5, 0.035); GL.set(BO, r.pos, 0.5, 0.035); GL.set(CH, r.pos, 0.5, 0.035); };
     return r;
   } });
   // 29) 58,95 – 60,95  "Eles nunca quiseram o endoesqueleto": backstage — o Freddy passa ao lado da mesa sem nem olhar;

@@ -310,3 +310,20 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - Render padrão SCALE=0.62; re-renderizar só os planos alterados. Nunca re-renderizar o vídeo todo sem necessidade.
 - Dar estimativa de tempo honesta e cumprir prazo; não perguntar, não enrolar.
 - SFX um pouco abaixo da voz; clique do Minecraft bem audível nos cortes da intro.
+
+## REVISÃO DO VÍDEO 3 (dez/2026) — REGRAS RÍGIDAS, valem para TODOS os vídeos
+### 1. Abertura: o ASSUNTO tem que ficar na tela
+- A câmera de abertura continua rápida e bonita, mas o percurso é CURTO: chega no assunto (ex.: o telefone = Phone Guy)
+  em no máximo ~0,8 s e o assunto fica na tela, grande e nítido, por PELO MENOS 0,8 s (aproximação lenta até o corte).
+- Nunca gastar a abertura inteira viajando e mostrar o assunto só no último instante.
+### 3. Voz: NUNCA estourada
+- As gravações do usuário chegam MUITO quentes (≈ -4 LUFS, pico +3 dBFS, onda cortada em ~1,5). Antes de tudo:
+  `audio/declip.py` (reconstrói os picos cortados) e só depois o tratamento (`audio/voz_vid3.sh` é o modelo):
+  passa-alta 75 Hz, EQ suave (sem realçar 3 kHz demais), de-esser, compressor suave e ganho até ≈ -14,5 LUFS (estéreo)
+  com limitador com folga (true peak ≤ -1,5 dB, limitador quase sem trabalhar). Conferir que nada passa de 0 dBFS.
+- Voz um pouco mais alta que antes (≈ -14,5 LUFS); músicas MAIS BAIXAS (≈ 16,5 dB abaixo da voz) e efeitos ≈ 13 dB abaixo.
+### Outras do vídeo 3
+- Transição para "câmera do jogo" (CCTV): nada de ficar parado na imagem da câmera; a câmera já entra se movendo e a
+  imagem rompe em estática em ~0,3 s.
+- Personagem humano (William Afton): modelo do usuário (`afton.glb`), sozinho, numa sala DIFERENTE das outras cenas
+  (não repetir cenário), pose firme (mãos pra trás sem atravessar), rosto legível (sorriso maligno).

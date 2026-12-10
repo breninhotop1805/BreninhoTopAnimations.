@@ -76,6 +76,7 @@ export const FACE = {
   baby: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   ennard: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   mike: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  afton: { lids: [], brows: [], eyes: [] },
   endo: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
 };
 // ---- elenco do video 2: renomeia ossos para bip_* (nome curto sanitizado, sem sufixo numerico) ----
@@ -105,7 +106,7 @@ function remap(g, M) {
   g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
   for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
 }
-export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0 };
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
@@ -128,12 +129,14 @@ export async function loadChar(n, base = '/assets/') {
       [/R_Thigh/, 'bip_hip_R'], [/R_Calf/, 'bip_knee_R'], [/R_Foot/, 'bip_foot_R'], [/L_Thigh/, 'bip_hip_L'], [/L_Calf/, 'bip_knee_L'], [/L_Foot/, 'bip_foot_L'],
       [/^Control_Jaw/, 'bip_jaw'], [/^EyeLidR_/, 'bip_eyelid_R'], [/^EyeLidL_/, 'bip_eyelid_L'], [/^EyeR_/, 'bip_eye_R'], [/^EyeL_/, 'bip_eye_L'], [/^EarR_/, 'bip_ear_R'], [/^EarL_/, 'bip_ear_L'], [/^Control_EyePatch/, 'bip_eyepatch']]);
   }
+  if (n === 'afton') renameBones(g.scene, [[/^bip_spine_1_105$/, 'bip_spine']]);   // William Afton (SFM): coluna do meio = bip_spine
   if (RN[n]) remap(g, RN[n]);
   const opt = { name: n, height: HEIGHT[n] };
-  if (n === 'nmarionne') opt.forward = V(0, 0, 1);
+  if (n === 'nmarionne' || n === 'afton') opt.forward = V(0, 0, 1);
   if (n === 'baby' || n === 'nfredbear') opt.rigid = true;
   if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || (/^Cube\d*_0$/.test(o.name) && o.material.name === 'Blue'))) o.visible = false; });   // pinos roxos soltos nas juntas
   const c = new Char(g, opt);
+  if (n === 'afton') c.props.forEach(o => (o.visible = true));   // mechas de cabelo presas no osso da cabeca
   c.face = FACE[n] || { lids: [], brows: [], eyes: [] };
   c.clips = (g.animations || []).map(a => { a.tracks = a.tracks.filter(tr => !/^(Transform_Bn|C_World_jnt|Plane_Bn|EyePlane|_rootJoint|Root_Bn)/.test(tr.name));
     if (n === 'ennard') for (const tr of a.tracks) if (tr.name === 'bip_pelvis.position') {      // posicao do mundo do jogo -> relativa ao repouso
