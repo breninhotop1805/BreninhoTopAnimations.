@@ -508,7 +508,7 @@ export async function build(ctx) {
   // 24) 47,05 – 48,9  "mas eles nunca encostaram nele": CAM 5 acelerada (x8, relogio correndo) — o Bonnie entra, fica ao lado
   //     e vai embora; o endoesqueleto nunca sai do lugar
   const wFfIn = planWalk(BO, { p0: V(43.6, 0, DZ), p1: boStand.clone(), t0: 47.05, t1: 47.65, step: 0.62, lift: 0.11 });
-  const wFfOut = planWalk(BO, { p0: boStand.clone(), p1: V(43.6, 0, DZ), t0: 48.45, t1: 49.0, step: 0.62, lift: 0.11 });
+  const wFfOut = planWalk(BO, { p0: boStand.clone(), p1: V(42.35, 0, DZ), t0: 48.45, t1: 49.05, step: 0.62, lift: 0.11 });
   SH.push({ a: 47.05, b: 48.9, name: 'timelapse', vis: ['bonnie', 'endo'], noMove: 1, fn: (t) => {
     lie(t); spares(t);
     const tb = e_io((t - 47.95) / 0.45);
@@ -583,7 +583,7 @@ export async function build(ctx) {
     return r;
   } });
   // 30) 60,95 – 62,6  "mas sim voce": o Freddy para e vira a cabeca pra lente no "voce" — PUSH-IN no rosto
-  SH.push({ a: 60.95, b: 62.6, name: 'simvoce', vis: ['freddy', 'endo'], noMove: 1, fn: (t) => {
+  SH.push({ a: 60.95, b: 62.6, name: 'simvoce', vis: ['freddy'], noMove: 1, fn: (t) => {
     lie(t);
     const lk = e_io((t - 61.6) / 0.5), m = e_io((t - 60.95) / 1.65);
     const pos = V(mix(40.6, 40.75, m), mix(1.75, 1.8, lk), mix(-2.75, -2.4, m)).add(hand(t, 0.6, 39));
@@ -606,9 +606,9 @@ export async function build(ctx) {
     return r;
   } });
   // 32) 65,4 – 67,6  "Comenta ai e me segue pra mais misterios": os tres no palco, luzes acendem — GRUA subindo e recuando
-  SH.push({ a: 65.4, b: 67.6, name: 'final', vis: ['freddy', 'bonnie', 'chica'], noMove: 1, fn: (t) => {
+  SH.push({ a: 65.4, b: 67.6, name: 'final', vis: ['freddy', 'bonnie', 'chica'], seen: { freddy: [65.4, 67.6], bonnie: [66.95, 67.6], chica: [67.0, 67.6] }, noMove: 1, fn: (t) => {
     const u = e_io((t - 65.4) / 2.2);
-    const r = { pos: V(mix(0.3, 0.6, u), mix(2.05, 3.1, u), mix(-7.8, -4.4, u)).add(hand(t, 0.6, 41)), tgt: V(0, mix(2.0, 1.75, u), -10.95), fov: mix(42, 54, u) };
+    const r = { pos: V(mix(0.3, 0.15, u), mix(2.05, 3.1, u), mix(-7.8, -4.4, u)).add(hand(t, 0.6, 41)), tgt: V(mix(0, 0.08, u), mix(2.0, 1.7, u), -10.95), fov: mix(42, 62, u) };
     pose(BO, t, { pos: pB, yaw: 0.22, look: r.pos, lookW: 0.75, headTilt: 0.06, brow: -0.3 });
     pose(FR, t, { pos: pF, yaw: 0, look: r.pos, lookW: 0.85, headTilt: 0.05 * Math.sin(t * 0.8), brow: -0.4, jaw: 0.1 * Math.sin(Math.PI * clamp((t - 66.2) / 0.4)) });
     pose(CH, t, { pos: pC, yaw: -0.22, look: r.pos, lookW: 0.75, headTilt: -0.05, brow: -0.3 });
