@@ -15,6 +15,8 @@ export const MAPS = {
   f2: { file: 'fnaf2_map.glb', s: 0.2, chars: ['bb', 'wfoxy', 'mike'], bg: 0x010204, fog: [0x04060b, 0.07], env: 0.05, dark: 0.55, grade: { sh: [0.0, 0.01, 0.045], hi: [0.02, 0.0, 0.03], vib: 0.4, sat: 1.08 } },
   f3: { file: 'fnaf3_map.glb', s: 0.38, chars: ['springtrap', 'pfreddy', 'pfoxy'], dy: -0.031, bg: 0x010301, fog: [0x030a04, 0.05], grade: { sh: [0.0, 0.03, 0.012], hi: [0.035, 0.02, -0.01], vib: 0.35, sat: 1.06 } },
   f4: { file: 'fnaf4_map.glb', s: 1.0, chars: ['nfredbear'], bg: 0x010104, fog: [0x03040c, 0.06], env: 0.04, dark: 0.6, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.45, sat: 1.1 } },
+  pz: { file: 'fnaf_pizzeria.glb', s: 1.3, chars: ['freddy', 'bonnie', 'chica', 'endo', 'mike'], cs: 1.05, bg: 0x020203, fog: [0x07080c, 0.04], grade: { sh: [0.012, 0.0, 0.035], hi: [0.045, 0.018, -0.012], vib: 0.45, sat: 1.1 } },
+  casa: { file: 'fnaf4_map.glb', s: 1.0, chars: ['freddy'], bg: 0x010104, fog: [0x03040c, 0.06], env: 0.04, dark: 0.6, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.45, sat: 1.1 } },
   sl: { file: 'ballora_gallery.glb', s: 1.0, chars: ['baby'], bg: 0x020103, fog: [0x0a0206, 0.05], env: 0.06, grade: { sh: [0.02, 0.0, 0.03], hi: [0.05, 0.01, 0.0], vib: 0.45, sat: 1.1 } },
 };
 
@@ -76,7 +78,7 @@ const ORDER = 'intro_freddy intro_bb intro_springtrap intro_nfredbear intro_baby
 const STY = ['push', 'arcR', 'craneUp', 'push', 'arcL', 'craneDown', 'pull'];
 export function addMove(sh, t, r) {
   if (sh.noMove || /jumpscare|matar/.test(sh.name)) return;
-  const i = ORDER.indexOf(sh.name); const st = sh.move || (sh.name.startsWith('intro_') ? 'push' : STY[(i < 0 ? 0 : i) % STY.length]);
+  const i = ORDER.indexOf(sh.name); if (i < 0 && !sh.move) return;   // video 3+: camera desenhada plano a plano const st = sh.move || (sh.name.startsWith('intro_') ? 'push' : STY[(i < 0 ? 0 : i) % STY.length]);
   const x = Math.max(0, Math.min(1, (t - sh.a) / (sh.b - sh.a))); const sm = x * x * (3 - 2 * x); const u = 0.65 * x + 0.35 * sm - 0.5;   // -0,5..0,5 quase constante
   r.pos = r.pos.clone(); r.tgt = r.tgt.clone(); const dv = r.tgt.clone().sub(r.pos); const d = dv.length(); dv.normalize();
   const k = sh.name.startsWith('intro_') ? 1.6 : 1;

@@ -37,7 +37,7 @@ export async function install(ctx) {
     window.APP.renderAt(t, true);
     const sh = window.APP._shot; const out = { t, shot: sh.name, probs: [] };
     scene.updateMatrixWorld(true);
-    const live = solid.filter(visOK); const boxes = live.map(o => bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).clone());
+    const live = solid.filter(visOK); const boxes = live.map(o => bb.copy(o.geometry.boundingBox || (o.geometry.computeBoundingBox(), o.geometry.boundingBox)).applyMatrix4(o.matrixWorld).clone());
     for (const [n, c] of Object.entries(C)) {
       if (!c.root.visible) continue;
       const pts = samp[n].filter(([o]) => visOK(o)).map(([o, i]) => (o.isSkinnedMesh ? o.getVertexPosition(i, V()) : V().fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld));

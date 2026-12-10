@@ -76,6 +76,7 @@ export const FACE = {
   baby: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   ennard: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   mike: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  endo: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
 };
 // ---- elenco do video 2: renomeia ossos para bip_* (nome curto sanitizado, sem sufixo numerico) ----
 const RN = {
@@ -104,7 +105,7 @@ function remap(g, M) {
   g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
   for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
 }
-export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78 };
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
@@ -118,6 +119,10 @@ export async function loadChar(n, base = '/assets/') {
       [/^bip_upperarm_l_087$/, 'bip_upperarm_L'], [/^bip_lowerarm_l_093$/, 'bip_lowerarm_L'], [/^bip_hand_l_0100$/, 'bip_hand_L'],
       [/^bip_hip_r_02$/, 'bip_hip_R'], [/^bip_knee_r_09$/, 'bip_knee_R'], [/^bip_foot_r_020$/, 'bip_foot_R'],
       [/^bip_hip_l_026$/, 'bip_hip_L'], [/^bip_knee_l_035$/, 'bip_knee_L'], [/^bip_foot_l_046$/, 'bip_foot_L']]);
+    if (n === 'endo') { const E = { pelvis: 'bip_pelvis', spine_0: 'bip_spine', neck: 'bip_neck', head: 'bip_head', eye_L: 'bip_eye_L', eye_R: 'bip_eye_R', eyelid_1_L: 'bip_eyelid_L', eyelid_1_R: 'bip_eyelid_R', lowerEndoJaw: 'bip_jaw',
+        upperArm_L: 'bip_upperarm_L', lowerArm_L: 'bip_lowerarm_L', hand_L: 'bip_hand_L', upperArm_R: 'bip_upperarm_R', lowerArm_R: 'bip_lowerarm_R', hand_R: 'bip_hand_R',
+        hip_L: 'bip_hip_L', knee_L: 'bip_knee_L', foot_L: 'bip_foot_L', hip_R: 'bip_hip_R', knee_R: 'bip_knee_R', foot_R: 'bip_foot_R' };
+      g.scene.traverse(o => { const m = o.name.match(/^bip_(.+?)_endo01/); if (m) o.name = E[m[1]] || ('bip_' + m[1]); }); } g.scene.traverse(o => { if (o.isLight) o.intensity = 0; });
     if (n === 'pfoxy') renameBones(g.scene, [[/Pelvis_Phantom/, 'bip_pelvis'], [/Bip01_Spine_/, 'bip_spine'], [/Bip01_Neck_/, 'bip_neck'], [/Bip01_Head_/, 'bip_head'],
       [/R_UpperArm/, 'bip_upperarm_R'], [/L_UpperArm/, 'bip_upperarm_L'], [/L_ForeArm/, 'bip_lowerarm_L'], [/L_Hand_/, 'bip_hand_L'],
       [/R_Thigh/, 'bip_hip_R'], [/R_Calf/, 'bip_knee_R'], [/R_Foot/, 'bip_foot_R'], [/L_Thigh/, 'bip_hip_L'], [/L_Calf/, 'bip_knee_L'], [/L_Foot/, 'bip_foot_L'],
