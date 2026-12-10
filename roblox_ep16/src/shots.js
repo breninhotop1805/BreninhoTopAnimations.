@@ -1,0 +1,338 @@
+// EP16 "A gravidade desliga" — shots. Each shot illustrates its phrase literally; cut ~1 frame before the word onset.
+import * as THREE from 'three';
+import { walkPath, alive, gestW, eio, eo, sm, seg, mix, cl, startle, talk, sit15, reach, springE, wave } from './act.js';
+import { pose15, POSE15 } from './poses15.js';
+import { SC } from './kit.js';
+import { WD, PZ, GW, BI, CS } from './sets16.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+POSE15.waveR = { arms: c => [[c.armR, c.torso, V(-1.8, 2.7, 0.75)]], head: [0, 0, 0.1], face: { eyes: 'happy', mouth: 'grin' } };
+POSE15.wave = { arms: c => [[c.armL, c.torso, V(1.8, 2.7, 0.75)]], head: [0, 0, -0.1], face: { eyes: 'happy', mouth: 'grin' } };
+POSE15.pointAt = { arms: c => [[c.armR, c.torso, V(-0.6, 1.6, 2.0)]], head: [0, 0, 0] };
+POSE15.pointL = { arms: c => [[c.armL, c.torso, V(0.6, 1.6, 2.0)]], head: [0, 0, 0] };
+POSE15.promise = { arms: c => [[c.armR, c.torso, V(-0.15, 1.2, 0.66)], [c.armL, c.torso, V(1.6, 2.35, 0.75)]], head: [-0.06, 0, 0.08], face: { eyes: 'closed', mouth: 'smile' } };
+POSE15.dismiss = { arms: c => [[c.armR, c.torso, V(-1.0, 1.9, 1.1)]], head: [0, 0, -0.15], face: { eyes: 'closed', mouth: 'smile' } };
+POSE15.holdUp = { arms: c => [[c.armR, c.torso, V(-0.55, 1.35, 1.5)], [c.armL, c.torso, V(0.55, 1.35, 1.5)]], head: [0.08, 0, 0] };
+POSE15.heart = { arms: c => [[c.armR, c.torso, V(-0.2, 1.15, 0.66)]], head: [0.06, 0, 0.1] };
+POSE15.stretch = { arms: c => [[c.armR, c.torso, V(-1.65, 3.0, 0.45)], [c.armL, c.torso, V(1.65, 3.0, 0.45)]], head: [-0.2, 0, 0], torso: [-0.06, 0, 0], face: { eyes: 'happy', mouth: 'grin' } };
+POSE15.offer = { arms: c => [[c.armR, c.torso, V(-0.35, 0.75, 1.55)], [c.armL, c.torso, V(0.35, 0.75, 1.55)]], torso: [0.12, 0, 0] };
+POSE15.carryPlate = { arms: c => [[c.armR, c.torso, V(-0.45, 1.05, 1.3)], [c.armL, c.torso, V(0.45, 1.05, 1.3)]], torso: [0.05, 0, 0] };
+POSE15.phoneFront = { arms: c => [[c.armR, c.torso, V(-0.4, 1.2, 1.35)]], head: [0.26, 0, 0] };
+POSE15.knock = { arms: c => [[c.armR, c.torso, V(-0.25, 2.1, 1.75)]], head: [0, 0, 0] };
+POSE15.push2 = { arms: c => [[c.armR, c.torso, V(-0.5, 1.7, 1.75)], [c.armL, c.torso, V(0.5, 1.7, 1.75)]], torso: [0.22, 0, 0], face: { eyes: 'squeeze', mouth: 'grimace', sweat: 1 } };
+POSE15.inviteIn = { arms: c => [[c.armL, c.torso, V(1.35, 1.35, 1.0)]], head: [0, 0, -0.1], face: { eyes: 'happy', mouth: 'smile' } };
+POSE15.armsOpen = { arms: c => [[c.armR, c.torso, V(-1.35, 1.6, 0.9)], [c.armL, c.torso, V(1.35, 1.6, 0.9)]], head: [-0.1, 0, 0] };
+POSE15.throwB = { arms: c => [[c.armR, c.torso, V(-0.6, 3.0, 0.9)]], torso: [-0.08, 0, 0], head: [-0.15, 0, 0] };
+export function makeShots(ctx) { const { C, S, P, T, EYES, FX, camera, grade, bloom, bokeh, sparkTex } = ctx; const SHOTS_ = []; let NI = 0; const at = (t, name, fn, o = {}) => SHOTS_.push({ t, name, fn, i: NI++, ...o });
+  // ---------- helpers ----------
+  const put = (x, s, c, px, pz, ry = 0, y = 0) => { x.scene = s; s.add(c.root); c.root.position.set(px, y, pz); c.root.rotation.y = ry; x.live.push(c); return c; };
+  const headP = (c, dy = 0) => { c.root.updateMatrixWorld(true); return c.head.localToWorld(V(0, 0.66 + dy, 0.3)); };
+  const bodyP = (c, y = 2.6) => V(c.root.position.x, y * c.root.scale.y, c.root.position.z);
+  // LIVE camera: push-in (default 12%/s), orbit (rad/s around the target), drift, rise, punch-in
+  function shot(x, target, dir, dist, fov = 40, o = {}) { const k = eio(x.u), kl = x.L; const d = dist * (1 - (o.push ?? 0.12) * x.d * k); const ang = (o.orb ?? 0) * (kl - x.d / 2);
+    const dn = dir.clone().normalize().applyAxisAngle(V(0, 1, 0), ang); const P_ = target.clone().add(dn.multiplyScalar(d)); if (o.drift) P_.add(V(o.drift * (k - 0.5), 0, 0).applyAxisAngle(V(0, 1, 0), Math.atan2(dir.x, dir.z)));
+    if (o.rise) P_.y += o.rise * (k - 0.5); const tg = target.clone(); if (o.tilt) tg.y += o.tilt * (k - 0.5); camera.position.copy(P_); camera.lookAt(tg); camera.fov = fov; if (o.punch != null) camera.fov *= 1 - (o.pk ?? 0.3) * eo(seg(x.L, o.punch, o.punch + 0.25)); x.focus = d; }
+  const camAt = (x, pos, look, fov = 42) => { camera.position.copy(pos); camera.lookAt(look); camera.fov = fov; x.focus = pos.distanceTo(look); };
+  const camPath = (x, p0, p1, l0, l1, fov = 42, o = {}) => { const k = o.lin ? x.u : eio(x.u); camAt(x, p0.clone().lerp(p1, k), l0.clone().lerp(l1, k), fov); if (o.punch != null) camera.fov *= 1 - (o.pk ?? 0.3) * eo(seg(x.L, o.punch, o.punch + 0.25)); };
+  const lap = (c, w = 1, f = 0.62) => { c.root.updateMatrixWorld(true); for (const [A_, Lg] of [[c.armR, c.legR], [c.armL, c.legL]]) { const a = Lg.piv.getWorldPosition(V(0, 0, 0)), k = Lg.knee.getWorldPosition(V(0, 0, 0)); reach(c, A_, a.lerp(k, f).add(V(0, 0.42 * c.root.scale.y, 0)), w); } };
+  const palm = (c, side = 'R') => { c.root.updateMatrixWorld(true); return new THREE.Box3().setFromObject(c['arm' + side].handMesh).getCenter(V(0, 0, 0)); };
+  const lookTo = (c, p, w = 1) => { c.root.updateMatrixWorld(true); const hp = c.head.getWorldPosition(V(0, 0, 0)).add(V(0, 0.66 * c.root.scale.y, 0)); const d = p.clone().sub(hp); let yaw = Math.atan2(d.x, d.z) - c.root.rotation.y; yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+    c.head.rotation.y += cl(yaw, -1.0, 1.0) * w; c.torso.rotation.y += (cl(yaw - 1.0, 0, 0.4) + cl(yaw + 1.0, -0.4, 0)) * w; c.head.rotation.x += cl(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.45, 0.45) * w; };
+  const crouch = (c, w) => { c.hip.position.y -= 0.75 * w; for (const L of [c.legR, c.legL]) { L.piv.rotation.x -= 0.85 * w; if (L.knee) L.knee.rotation.x += 1.5 * w; } c.torso.rotation.x += 0.35 * w; };
+  const sparks = (x, s, p, o = {}) => { const g = FX.sparks; s.add(g); g.position.copy(p); for (const h of g.children) { const ph = (h.userData.ph + x.t * (o.speed || 0.35)) % 1; const r = (o.r || 1.6) * h.userData.r * (0.4 + ph * 0.6); h.position.set(Math.cos(h.userData.a + ph * 2) * r, (o.up ?? 2.2) * ph - 0.6, Math.sin(h.userData.a + ph * 2) * r);
+      h.scale.setScalar((o.size || 0.3) * (1 - ph * 0.6)); h.material.opacity = (o.amt ?? 1) * Math.sin(ph * Math.PI); h.material.color.set(o.col || '#ffe08a'); } };
+  const puff = (x, s, p, k, size = 1, o = {}) => { const g = FX.puff; s.add(g); g.position.copy(p); for (const h of g.children) { const a = h.userData.a, r = size * (0.3 + 1.1 * eo(k)) * (0.6 + h.userData.ph * 0.6); const dir = o.dir || V(0, 0, 0);
+      h.position.set(Math.cos(a) * r + dir.x * k * size * 2, Math.abs(Math.sin(a * 1.3)) * r * 0.6 + dir.y * k * size * 2, Math.sin(a) * r * (o.flat ? 0.3 : 1) + dir.z * k * size * 2); h.scale.setScalar(size * (0.5 + 0.9 * k)); h.material.opacity = (o.amt ?? 0.85) * Math.sin(Math.min(1, k) * Math.PI) ; h.material.color.set(o.col || '#ffffff'); } };
+  const bubble = (x, s, spr, p, a, sz = 1.3) => { if (x.L < a) return; s.add(spr); spr.position.copy(p); const k = springE(seg(x.L, a, a + 0.35)); spr.scale.setScalar(sz * k); spr.position.y += 0.15 * Math.sin(x.t * 3); };
+  const hearts = (x, s, p, amt = 1, r = 1.2) => { const g = FX.hearts; s.add(g); g.position.copy(p); g.children.forEach((h, i) => { const ph = (h.userData.ph + x.t * 0.45) % 1; h.position.set(Math.cos(h.userData.a) * r * (0.4 + ph), ph * 2.6, Math.sin(h.userData.a) * r * 0.4); h.scale.setScalar(0.5 * (1 - ph * 0.4)); h.material.opacity = amt * Math.sin(ph * Math.PI); }); };
+  const tint = (r, g, b) => grade.tint.value.set(r, g, b);
+  const flashback = () => { tint(1.1, 0.96, 0.78); grade.vig.value = 0.95; grade.sat.value = 1.45; };
+  const sitAt = (x, s, c, st, w = 1) => { put(x, s, c, st.x, st.z, st.ry, 0); sit15(c, SC.seat, w); c.allowObst = new Set(['cadeira', 'mesa', 'sofá']); lap(c, w); return c; };
+  const front = (c, off = 0, y = 0.1) => V(Math.sin(c.root.rotation.y + off), y, Math.cos(c.root.rotation.y + off));
+  const nod = (c, t, amp = 1, hz = 0.75) => { c.head.rotation.x += 0.1 * amp * (0.5 + 0.5 * Math.sin(t * hz * Math.PI * 2)); c.head.rotation.z += 0.03 * amp * Math.sin(t * hz * Math.PI); };
+  const breathe = (c, t, hz = 0.25, amt = 1) => { const b = Math.sin(t * hz * Math.PI * 2); const m = c.torsoMesh; m.userData.s0 ||= m.scale.clone(); m.scale.set(m.userData.s0.x * (1 + 0.035 * b * amt), m.userData.s0.y, m.userData.s0.z * (1 + 0.07 * b * amt)); return b; };
+  const steam = (x, s, p, amt = 1, size = 0.8) => { const g = FX.steam; s.add(g); g.position.copy(p); g.children.forEach((h, i) => { const ph = (h.userData.ph + x.t * 0.7) % 1; h.position.set(Math.sin(ph * 6 + i) * 0.3 + ph * 0.6, ph * 3.0, 0); h.scale.setScalar(size * (0.4 + 1.2 * ph)); h.material.opacity = 0.75 * amt * Math.sin(ph * Math.PI); h.material.color.set('#ffffff'); }); };
+  const flash = (x, a, amt = 0.6, d = 0.25) => { grade.flash.value = Math.max(grade.flash.value, amt * (1 - seg(x.L, a, a + d)) * (x.L >= a ? 1 : 0)); };
+  const mouthP = c => { c.root.updateMatrixWorld(true); return c.head.localToWorld(V(0, 0.45, 0.68)); };
+  const handTo = (c, side, p, w = 1, o) => reach(c, c['arm' + side], p, w, o);
+  // real-size cone gripped at mid-height in the fist (never above it); auto-checked vs every head/body (only the holder's hands/forearms allowed)
+  const CONE_SC = 0.5; const holdCone = (x, cn, c, side = 'R', hold) => { cn.scale.setScalar(CONE_SC); c.root.updateMatrixWorld(true); cn.position.copy(palm(c, side)).add(V(0, -0.55 * CONE_SC, 0)); if (!x.blobs.some(b => b.obj === cn)) x.blobs.push({ obj: cn, center: () => cn.localToWorld(V(0, 1.25, 0)), r: 0.7 * CONE_SC, hold: hold || { [c.name]: side }, allowObst: new Set(['carrinho', 'sorvete', 'cart']) }); };
+  const carry = (obj, c, side = 'R', off = V(0, 0, 0)) => { c.root.updateMatrixWorld(true); obj.position.copy(palm(c, side)).add(off); };
+  const warm = (k = 1) => { tint(1 + 0.06 * k, 1 + 0.01 * k, 1 - 0.08 * k); };
+  const cool = (k = 1) => { tint(1 - 0.06 * k, 1 - 0.01 * k, 1 + 0.07 * k); };
+  const facing = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
+  const teleport = (x, s, c, k, inv = false) => { const e = inv ? 1 - k : k; const sc0 = c.baseScale || 1; const sq = eio(cl(e)); c.root.scale.set(sc0 * (1 - 0.95 * sq), sc0 * (1 + 0.6 * sq), sc0 * (1 - 0.95 * sq)); c.root.rotation.y += (inv ? -1 : 1) * 14 * e * e;
+    if (e > 0.98) c.root.visible = false; const col = FX.column; s.add(col); col.position.copy(c.root.position); col.cyl.material.opacity = 0.45 * Math.sin(Math.PI * cl(k)); col.cyl.scale.set(1 - 0.6 * e, 1, 1 - 0.6 * e);
+    sparks(x, s, c.root.position.clone().add(V(0, 2.4, 0)), { r: 1.6, size: 0.35, col: '#8ae0ff', amt: Math.sin(Math.PI * cl(k)), up: 5, speed: 0.8 }); };
+  const Zzz = (x, s, p, amt = 1) => { const g = FX.zzz; s.add(g); g.position.copy(p); g.children.forEach((z, i) => { const ph = (z.userData.ph + x.t * 0.4) % 1; z.position.set(0.5 * ph + 0.2 * Math.sin(ph * 6), ph * 1.6, 0); z.scale.setScalar((0.35 + 0.35 * ph)); z.material.opacity = amt * Math.sin(ph * Math.PI); }); };
+  const ringFx = (x, s, p, k, rmax = 6, face = V(0, 0, 1)) => { const r = P.ring; s.add(r); r.position.copy(p); r.lookAt(p.clone().add(face)); r.scale.setScalar(Math.max(0.01, 0.5 + rmax * eo(k))); r.material.opacity = (1 - k) * (k > 0 ? 1 : 0); };
+  const stream = (x, s, A, B, amt = 1, o = {}) => { const g = FX.gold; s.add(g); g.position.set(0, 0, 0); const mid = A.clone().lerp(B, 0.5).add(V(0, o.arc ?? 1.2, 0)); g.children.forEach(h => { const ph = (h.userData.ph + x.t * (o.speed || 0.7)) % 1;
+      const p = A.clone().multiplyScalar((1 - ph) * (1 - ph)).add(mid.clone().multiplyScalar(2 * ph * (1 - ph))).add(B.clone().multiplyScalar(ph * ph)); const r = 0.35 * h.userData.r * Math.sin(ph * Math.PI); p.x += Math.cos(h.userData.a + x.t * 3) * r; p.y += Math.sin(h.userData.a + x.t * 3) * r; p.z += Math.sin(h.userData.a * 1.7 + x.t * 2) * r;
+      h.position.copy(p); h.scale.setScalar(0.2 * (0.5 + 0.6 * Math.sin(ph * Math.PI))); h.material.opacity = amt * Math.sin(ph * Math.PI); }); };
+  const glowAt = (x, s, p, amt = 1, sz = 2.4, col = '#ffd860') => { const g = FX.glow; s.add(g); g.position.copy(p); g.scale.setScalar(sz * (0.9 + 0.1 * Math.sin(x.t * 9))); g.material.opacity = amt; g.material.color.set(col); };
+  const headShake = (c, T, amt = 1) => { c.head.rotation.y += 0.32 * amt * Math.sin(T * 8.5); };
+  const bow = (c, w) => { c.torso.rotation.x += 0.62 * w; c.head.rotation.x += 0.22 * w; c.hip.position.y -= 0.05 * w; };
+  // ======================= EP16 helpers =======================
+  const W_ = S.world, WU = W_.userData, CASA = S.casa, AULA = S.aula;
+  const N = C.N, MAY = C.MAYOR, BAK = C.BAKER, A1 = C.A1, A2 = C.A2, WIL = C.WIL, K = C.kids;
+  const sunAt = (p, k = 0) => { WU.sun.target.position.copy(p); WU.mood(k); };
+  const wput = (x, c, px, pz, ry = 0, y = 0) => put(x, W_, c, px, pz, ry, y);
+  const shake = (x, a, hz = 38) => { camera.position.x += a * Math.sin(x.t * hz) * 0.9; camera.position.y += a * Math.sin(x.t * hz * 1.3 + 1) * 0.9; };
+  const confetti = (x, s, p, amt = 1, sz = 6, h = 8) => { const g = FX.conf; s.add(g); g.position.copy(p); g.children.forEach(l => { const ph = (l.userData.ph + x.t * 0.35) % 1; const r = sz * (0.2 + 0.8 * ((l.userData.a * 0.37) % 1)); l.position.set(Math.cos(l.userData.a) * r, h * (1 - ph), Math.sin(l.userData.a) * r); l.rotation.set(x.t * 3 + l.userData.a, x.t * 2, 0); l.scale.setScalar(amt > 0 ? 1.4 : 0.001); l.visible = amt > 0.01; }); };
+  const dust = (x, s, p, k, size = 4, amt = 0.8) => puff(x, s, p, k, size, { amt, col: '#d8cfc0', flat: true });
+  const splash = (x, s, p, k, sz = 6) => { const g = FX.water; s.add(g); g.position.copy(p); g.children.forEach(d => { const ph = Math.min(1, k * 1.0 + 0.0), r = sz * (0.2 + d.userData.r) * ph * 1.2; const hh = sz * 1.6 * Math.sin(ph * Math.PI) * (0.4 + d.userData.r); d.position.set(Math.cos(d.userData.a) * r, hh, Math.sin(d.userData.a) * r); const sc = sz * 0.22 * (0.5 + d.userData.r) * Math.min(1, 0.2 + k / 0.25) * (1 - 0.5 * ph); d.scale.set(sc, sc * 1.5, sc); d.material.opacity = 0.75 * (1 - ph * 0.7) * Math.min(1, k / 0.2); d.visible = k > 0.03 && k < 1.4; }); };
+  const turnTo = (c, p, w = 1) => { const t = Math.atan2(p.x - c.root.position.x, p.z - c.root.position.z); c.root.rotation.y = mix(c.root.rotation.y, t, w); };
+  const shotH = (x, c, dist, ang = 0, up = 0.05, fov = 42, o = {}) => faceShot(x, c, dist, ang, up, fov, o);
+  const hand = (c, side = 'R') => palm(c, side);
+  const ex = (x, s, c, a, sz = 1.4) => bubble(x, s, FX.ex, headP(c, 1.2), a, sz);
+  const qq = (x, s, c, a, sz = 1.4) => bubble(x, s, FX.q, headP(c, 1.2), a, sz);
+  const faceShot = (x, c, dist, ang = 0, up = 0.05, fov = 42, o = {}) => shot(x, headP(c, -0.3), front(c, ang, up), dist, fov, o);
+  const need = (x, p, name, o = {}) => { (x.need ||= []).push({ p, name, ...o }); };
+  const needH = (x, c, o = {}) => need(x, () => headP(c, -0.25), c.name, { own: c.root, ...o });
+  const hDance = (c, t, amt = 1, ph = 0) => { const b = t * 6.4 + ph, s = Math.sin(b); c.hip.position.y += 0.14 * Math.abs(Math.sin(b)) * amt; c.torso.rotation.z += 0.09 * s * amt; c.torso.rotation.y += 0.12 * Math.sin(b * 0.5) * amt; c.head.rotation.z += 0.12 * Math.sin(b + 0.7) * amt;
+    c.root.updateMatrixWorld(true); reach(c, c.armR, c.torso.localToWorld(V(-1.85, 1.7 + 1.05 * s, 0.6)), amt); reach(c, c.armL, c.torso.localToWorld(V(1.85, 1.7 - 1.05 * s, 0.6)), amt); for (const L of [c.legR, c.legL]) if (L.knee) L.knee.rotation.x += 0.18 * Math.abs(Math.sin(b)) * amt; };
+
+  const needP = (x, obj, name, dy = 0, o = {}) => need(x, () => { obj.updateMatrixWorld(true); return obj.getWorldPosition(V(0, 0, 0)).add(V(0, dy, 0)); }, name, { noOcc: true, ...o });
+  const I0 = V(0, 196, -40); const BW = p => I0.clone().add(p);                         // barn-local -> world (barn sits at the island origin)
+  const bob = (t, ph = 0, a = 1) => a * (0.35 * Math.sin(t * 1.7 + ph) + 0.15 * Math.sin(t * 2.9 + ph * 1.7));
+  // floating person: weightless body (legs relaxed and a bit bent, arms drifting up/out), slow tumble; amt 0..1
+  const weightless = (c, t, amt = 1, ph = 0) => { if (amt <= 0) return; c.root.updateMatrixWorld(true); const s1 = Math.sin(t * 2.2 + ph), s2 = Math.sin(t * 1.6 + ph + 1);
+    reach(c, c.armR, c.torso.localToWorld(V(-1.7 - 0.2 * s1, 2.9 + 0.35 * s1, 0.5)), amt); reach(c, c.armL, c.torso.localToWorld(V(1.7 + 0.2 * s2, 2.9 + 0.35 * s2, 0.5)), amt);
+    c.legR.piv.rotation.x += (0.25 + 0.2 * s1) * amt; c.legL.piv.rotation.x += (-0.15 - 0.2 * s1) * amt; if (c.legR.knee) c.legR.knee.rotation.x += (0.5 + 0.2 * s2) * amt; if (c.legL.knee) c.legL.knee.rotation.x += (0.35 - 0.2 * s2) * amt;
+    c.head.rotation.x += -0.1 * amt; c.torso.rotation.z += 0.05 * s2 * amt; };
+  // superhero-ish happy flight: one arm forward-up, the other back, legs together and back
+  const flyPose = (c, t, amt = 1) => { if (amt <= 0) return; c.root.updateMatrixWorld(true); reach(c, c.armR, c.torso.localToWorld(V(-1.2, 3.4 + 0.15 * Math.sin(t * 3), 1.4)), amt); reach(c, c.armL, c.torso.localToWorld(V(1.8, 2.6 + 0.2 * Math.sin(t * 3 + 1), 0.4)), amt);
+    c.legR.piv.rotation.x += (0.35 + 0.18 * Math.sin(t * 4)) * amt; c.legL.piv.rotation.x += (0.2 - 0.18 * Math.sin(t * 4)) * amt; if (c.legR.knee) c.legR.knee.rotation.x += 0.45 * amt; if (c.legL.knee) c.legL.knee.rotation.x += 0.3 * amt; };
+  // dog: placed in scene, facing angle ry (dog looks along local +x => yaw = ry - PI/2 so ry is the heading like characters)
+  const DOG_SC = 0.8; const dogAt = (x, s, p, ry = 0, sc = DOG_SC) => { const d = P.dog; s.add(d); d.position.copy(p); d.rotation.set(0, ry - Math.PI / 2, 0); d.scale.setScalar(sc); return d; };
+  const dogWag = (t, a = 1) => { const D = P.dog.userData; D.tail.rotation.x = 0.7 * a * Math.sin(t * 16); D.tail.rotation.z = 0.15 * a; };
+  const dogPaddle = (t, a = 1) => { const D = P.dog.userData; D.legs.forEach((l, i) => { l.rotation.z = a * 0.75 * Math.sin(t * 11 + (i % 2) * Math.PI + (i > 1 ? 0.6 : 0)); }); };
+  const dogBark = (t, a = 1) => { const D = P.dog.userData; const b = Math.max(0, Math.sin(t * 9)); D.hd.rotation.z = a * (0.25 * b - 0.05); };
+  const dogHead = () => { P.dog.updateMatrixWorld(true); return P.dog.userData.hd.getWorldPosition(V(0, 0, 0)); };
+  const dogCollar = () => { P.dog.updateMatrixWorld(true); return P.dog.userData.collar.getWorldPosition(V(0, 0, 0)); };
+  // leash from a hand to the collar (on the dog) or to the loose collar (after it slipped)
+  const leashOn = (x, s, c, side = 'L', to = null, sag = 0.5) => { const L = P.leash; s.add(L); L.position.set(0, 0, 0); L.userData.collar.visible = false; const a = palm(c, side); L.userData.set(a, to || dogCollar(), sag); return L; };
+  // seat belt over a seated lap (between the thighs' midpoints, just above them); opened by k
+  const beltOn = (x, s, c, b, k = 0) => { c.root.updateMatrixWorld(true); const m = V(0, 0, 0); for (const L of [c.legR, c.legL]) { const a = L.piv.getWorldPosition(V(0, 0, 0)), kn = L.knee.getWorldPosition(V(0, 0, 0)); m.add(a.lerp(kn, 0.42)); } m.multiplyScalar(0.5).add(V(0, 0.52 * c.root.scale.y, 0));
+    s.add(b); b.position.copy(m); b.rotation.set(0, c.root.rotation.y, 0); b.scale.setScalar(c.root.scale.y); b.userData.open(k); return b; };
+  const led = (top, big, col) => WU.led(top, big, col);
+  const towerLed = (k = 0) => V(0, 8.4, 12 - 2.4 - 0.4);           // LED board on the tower's -z face (toward the fountain)
+  const flight = (x, c, p0, p1, t0 = 0, t1 = 1) => { const k = eio(seg(x.u, t0, t1)); c.root.position.copy(p0.clone().lerp(p1, k)); };
+  const dogWalk = (x, s, L, t0, t1, a, b, sc = DOG_SC) => { const u = seg(L, t0, t1); const k = cl(u); const p = V(a[0] + (b[0] - a[0]) * k, 0, a[1] + (b[1] - a[1]) * k); const ry = Math.atan2(b[0] - a[0], b[1] - a[1]); const d = dogAt(x, s, p, ry, sc); const mv = (L > t0 && L < t1) ? 1 : 0; dogPaddle(L * 1.1, 0.45 * mv); d.userData.body.position.y = 0.05 * Math.abs(Math.sin(L * 11)) * mv; return d; };
+  const bench = i => PZ.benches[i];
+  // seat a character on plaza bench i at offset `off` along the bench (local x); faces where the bench faces
+  const onBench = (x, c, i, off = 0, w = 1) => { const B = bench(i); const p = V(off, 0, 0.12).applyAxisAngle(V(0, 1, 0), B.ry).add(V(B.x, 0, B.z)); put(x, W_, c, p.x, p.z, B.ry, 0); sit15(c, SC.seat, w); c.allowObst = new Set(['banco']); lap(c, w); return c; };
+  const benchFront = (i, d = 1, y = 0) => { const B = bench(i); return V(Math.sin(B.ry) * d, y, Math.cos(B.ry) * d); };
+  const benchP = (i, off = 0, y = 0) => { const B = bench(i); return V(off, y, 0).applyAxisAngle(V(0, 1, 0), B.ry).add(V(B.x, 0, B.z)); };
+  // ======================= PART 1 (0 – 29.32 s) =======================
+  // 0.00 "Neste mundo," — HIM walks toward us across the plaza with Pipoca on the leash; clock tower + LED behind; open hand at "mundo"
+  at(0.0, 'abertura', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 4)); wput(x, N, 1.0, 7.4, Math.PI); walkPath(N, x.L, 0, 2.2, [1.0, 7.4], [1.0, 2.8]); alive(N, T_);
+    const g = gestW(x.L, 0.3, 9, 0.35); pose15(N, 'wave', g, T_); N.setFace(g > 0.3 ? { eyes: 'happy', mouth: 'grin' } : { eyes: 'normal', mouth: 'smile' }); lookTo(N, camera.position, 0.5);
+    const d = dogWalk(x, s, x.L, 0, 2.2, [3.3, 7.0], [3.3, 2.4]); dogWag(T_); d.userData.hd.rotation.z = 0.12; leashOn(x, s, N, 'R', null, 0.7);
+    shot(x, headP(N, -1.6).lerp(dogHead(), 0.3), V(-0.12, 0.05, -1), 12.5, 44, { push: 0.12, orb: 0.06, punch: 0.3, pk: 0.06 }); needH(x, N); need(x, () => dogHead(), 'pipoca', { noOcc: true }); return s; });
+  // 0.90 "uma vez por ano" — calendar on the tower: the page flips from 9 to 10 DEZEMBRO, circled "SEM GRAVIDADE"
+  at(0.90, 'umavez', x => { const s = W_; sunAt(V(0, 0, 12)); const cal = P.cal; s.add(cal); cal.position.set(2.55, 5.4, 12); cal.rotation.y = Math.PI / 2; cal.scale.setScalar(0.62);
+    cal.set({ top: 'DEZEMBRO', big: '9', col: '#1a1a2a' }, { top: 'DEZEMBRO', big: '10', sub: 'SEM GRAVIDADE', circle: true }, eio(seg(x.L, 0.12, 0.45)));
+    shot(x, V(2.6, 5.1, 12), V(1, 0.06, 0.3), 9, 42, { push: 0.3, orb: -0.05 }); need(x, () => V(2.6, 5.2, 12), 'calendario', { noOcc: true }); return s; });
+  // 2.10 "a gravidade desliga" — dark room, a big panel GRAVIDADE ON/OFF: a suited hand pulls the lever down at "desliga" (who? we find out later)
+  at(2.10, 'alavanca', x => { const s = CASA; const T_ = x.t; const lv = s.userData.lever; const k = eio(seg(x.L, 0.42, 0.62)); lv.userData.set(k); put(x, s, MAY, 6.6, -7.8, -2.88); alive(MAY, T_); MAY.noFrame = true; MAY.setFace({ eyes: 'angry', mouth: 'grin' });
+    lv.updateMatrixWorld(true); reach(MAY, MAY.armR, lv.userData.knobW().add(V(0.25, 0.05, 0.25)), sm(seg(x.L, 0.0, 0.3))); tint(0.82, 0.78, 1.0); grade.vig.value = 0.75; flash(x, 0.6, 0.35, 0.2); if (x.L > 0.6) { tint(1.0, 0.7, 0.75); }
+    camAt(x, V(4.5, 6.2, -5.0).lerp(V(4.7, 5.9, -5.8), eio(x.u)), V(6.0, 3.9, -11.2), 50); camera.fov *= 1 - 0.14 * eo(seg(x.L, 0.58, 0.85)); need(x, () => CS.lever.clone().add(V(0, 0.6, 0.6)), 'alavanca', { noOcc: true }); return s; });
+  // 3.37 "por 10 minutos" — low angle on the tower LED: "10:00"
+  at(3.37, 'dezmin', x => { const s = W_; sunAt(V(0, 0, 8)); led('SEM GRAVIDADE', '10:00', '#ffb020'); const tp = towerLed(); shot(x, tp, V(0.28, -0.42, -1), 9.5, 44, { push: 0.2, punch: 0.47, pk: 0.07 }); need(x, () => tp.clone(), 'led', { noOcc: true }); return s; });
+  // 4.54 "E tudo que passa" — a girl's balloon slips out of her hand and rises; the camera tilts up after it
+  at(4.54, 'balao', x => { const s = W_; const T_ = x.t; sunAt(V(-5, 0, 46)); const k0 = K[0]; wput(x, k0, -5, 46, Math.PI - 0.4); alive(k0, T_);
+    const up = seg(x.L, 0.18, 1.7); k0.setFace(x.L < 0.25 ? { eyes: 'happy', mouth: 'smile' } : { eyes: 'wide', mouth: 'o', browUp: 1 }); reach(k0, k0.armR, k0.torso.localToWorld(V(-0.9, 3.1 + 0.4 * sm(seg(x.L, 0.2, 0.5)), 1.0)), 1); lookTo(k0, V(-5, 5 + 14 * up, 46.5), sm(seg(x.L, 0.15, 0.5)));
+    const b = P.balloons[0]; s.add(b); const bp0 = palm(k0, 'R'); b.position.copy(bp0).add(V(0.3 * up, -0.3 + 22 * up * up + 3 * up, 0.2 * up)); b.rotation.z = 0.2 * Math.sin(T_ * 2); b.scale.setScalar(1.1);
+    const bt = b.position.clone().add(V(0, 2.8, 0)); camAt(x, V(-2.6, 3.4, 37.0), headP(k0, -0.4).lerp(bt, eo(seg(x.L, 0.12, 0.7))), 48); need(x, () => b.position.clone().add(V(0, 2.8, 0)), 'balao', { noOcc: true }); if (x.L < 0.2) needH(x, k0); else k0.noFrame = true; x.noBg = x.L > 0.9; return s; });
+  // 6.18 "nunca mais volta" — from under the cloud layer: the balloon rises and is swallowed by the clouds
+  at(6.18, 'nuvens1', x => { const s = W_; const T_ = x.t; const b = P.balloons[0]; s.add(b); b.scale.setScalar(2.2); const k = seg(x.L, 0, 1.5); b.position.set(146, 128 + 22 * k, 52); b.rotation.z = 0.15 * Math.sin(T_ * 2);
+    if (x.L > 1.0) puff(x, s, V(146, 148, 52), seg(x.L, 1.0, 1.58), 5, { amt: 0.7 });
+    camAt(x, V(158, 121, 70).lerp(V(157, 123, 68), eio(x.u)), V(147, 140, 51), 50); if (x.L < 1.0) need(x, () => b.position.clone().add(V(0, 6, 0)), 'balao', { noOcc: true }); x.noBg = true; return s; });
+  // 7.76 "Hoje, o meu cachorro" — HIM kneels petting Pipoca; Pipoca wags and barks happily at "cachorro"
+  at(7.76, 'cachorro', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 4)); wput(x, N, 0.6, 7.2, Math.PI - 0.35); crouch(N, 1); alive(N, T_); dogAt(x, s, V(-1.4, 0, 5.0), 0.45); dogWag(T_, 1.2); dogBark(T_, x.L > 0.95 ? 1 : 0);
+    const hd = dogHead(); reach(N, N.armL, hd.clone().add(V(0.1, 0.55 + 0.08 * Math.sin(T_ * 5), 0)), 1); lookTo(N, hd, 0.8); N.setFace({ eyes: 'happy', mouth: 'grin', blush: 1 }); if (x.L > 0.95) hearts(x, s, hd.clone().add(V(0, 0.8, 0)), 0.9, 1.0);
+    shot(x, hd.clone().lerp(headP(N, -0.4), 0.5), V(0.2, 0.12, -1), 7.0, 44, { push: 0.14, orb: 0.06, punch: 0.98, pk: 0.08 }); needH(x, N); need(x, () => dogHead(), 'pipoca', { noOcc: true }); return s; });
+  // 9.14 "passou das nuvens" — Pipoca paddling in the air, rising into the cloud layer
+  at(9.14, 'passou', x => { const s = W_; const T_ = x.t; const k = seg(x.L, 0, 1.3); const d = dogAt(x, s, V(150, 136 + 15 * k, 60), 0.6, 1.0); dogPaddle(T_, 1); dogBark(T_, 1); dogWag(T_, 0.6); d.rotation.z = 0.25 * Math.sin(T_ * 2.5); d.userData.body.rotation.x = 0.2 * Math.sin(T_ * 3);
+    if (x.L > 0.8) puff(x, s, V(150, 149, 60), seg(x.L, 0.8, 1.12), 4, { amt: 0.7 }); camAt(x, V(157, 132, 69).lerp(V(156, 135, 67), eio(x.u)), dogHead().add(V(0, -0.5, 0)), 44); if (x.L < 0.85) need(x, () => dogHead(), 'pipoca', { noOcc: true }); x.noBg = true; return s; });
+  // 10.26 "Aqui, todo mundo se prepara para esse dia" — the avenue: a man straps his car down, a woman carries a rope coil (travelling)
+  const CARP = V(3.5, 0, 46);
+  const carTied = (x, s) => { const car = P.cars[1]; s.add(car); car.position.copy(CARP); car.rotation.y = 0; const st = P.straps; s.add(st); st.position.copy(CARP); st.rotation.y = 0; return car; };
+  at(10.26, 'prepara', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 44)); carTied(x, s);
+    wput(x, A2, 1.6, 50.2, Math.PI); alive(A2, T_); A2.setFace({ eyes: 'squeeze', mouth: 'grimace', sweat: 1 }); A2.allowObst = new Set(['carro', 'cintas']); const pull = 0.5 + 0.5 * Math.sin(T_ * 5); reach(A2, A2.armR, V(1.75, 2.9 - 0.4 * pull, 48.6), 1); reach(A2, A2.armL, V(1.45, 2.3 - 0.4 * pull, 48.8), 1); lookTo(A2, camera.position, 0.5); A2.torso.rotation.x += 0.12 * pull; A2.hip.position.y -= 0.1 * pull;
+    wput(x, A1, -8, 54, 0.5); walkPath(A1, x.L, -0.5, 3.0, [-9, 52], [-4.5, 60]); alive(A1, T_); A1.setFace({ eyes: 'normal', mouth: 'smile' }); const rp = P.rope; s.add(rp); A1.root.updateMatrixWorld(true); reach(A1, A1.armL, A1.torso.localToWorld(V(0.7, 1.4, 1.0)), 1); rp.position.copy(palm(A1, 'L')); rp.rotation.set(0, A1.root.rotation.y + Math.PI / 2, 0); A1.noFrame = true;
+    camPath(x, V(5.6, 6.4, 38.6), V(4.8, 6.1, 40.0), V(2.2, 3.4, 48.6), V(2.0, 3.6, 48.8), 46); needH(x, A2); need(x, () => V(2.6, 3.7, 46.8), 'carro', { noOcc: true }); return s; });
+  // 11.78 "se prepara" — close: he yanks the strap tight (grunt), the car is tied down; satisfied nod
+  at(11.78, 'prepara2', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 44)); carTied(x, s);
+    wput(x, A2, 1.6, 50.2, Math.PI); alive(A2, T_); A2.allowObst = new Set(['carro', 'cintas']); const yank = springE(seg(x.L, 0.15, 0.5)); reach(A2, A2.armR, V(1.75, 3.1 - 0.7 * yank, 48.6), 1); reach(A2, A2.armL, V(1.45, 2.5 - 0.7 * yank, 48.8), 1); lookTo(A2, camera.position, 0.6); A2.torso.rotation.x += 0.2 * yank; A2.hip.position.y -= 0.18 * yank;
+    A2.setFace(x.L < 0.5 ? { eyes: 'squeeze', mouth: 'grimace', sweat: 1 } : { eyes: 'happy', mouth: 'grin' }); if (x.L > 0.7) { const g = gestW(x.L, 0.75, 9, 0.3); A2.torso.rotation.x -= 0.15 * g; }
+    faceShot(x, A2, 7.0, 0.35, 0.55, 42, { push: 0.15, orb: 0.06 }); needH(x, A2); return s; });
+  // 13.06 "O padeiro amarra cada pão num barbante" — the baker ties a string bow on a loaf; the other loaves are already tied to the rail
+  const LOAF_Z = [-2.0, -1.2, -0.4, 0.4, 1.2, 2.0]; const BT = V(-23.8, 2.5, 37.6);
+  const breads = (x, s, T_, lift = 0) => { const rl = P.rail; s.add(rl); rl.position.copy(BT); P.loaves.forEach((lf, i) => { s.add(lf); const z = BT.z + LOAF_Z[i]; const fl = lift * (1.1 + 0.2 * Math.sin(T_ * 2 + i)); lf.position.set(BT.x + 0.25, BT.y + 0.22 + fl, z); lf.rotation.set(0, Math.PI / 2 + 0.1 * Math.sin(i * 2.3), 0.05 * Math.sin(T_ * 2 + i) * lift); lf.scale.setScalar(0.85);
+      const st = P.strings[i]; s.add(st); const a = lf.position.clone().add(V(0, 0.32, 0)), b = V(BT.x, BT.y + 1.65, z); const L_ = a.distanceTo(b); st.position.copy(a.clone().lerp(b, 0.5)); st.scale.set(1, L_, 1); st.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); }); };
+  at(13.06, 'padeiro', x => { const s = W_; const T_ = x.t; sunAt(V(-24, 0, 38)); breads(x, s, T_, 0); wput(x, BAK, -26.5, 37.0, Math.PI / 2); alive(BAK, T_); BAK.allowObst = new Set(['mesa-padaria']);
+    const tie = Math.sin(T_ * 9) * (x.L < 0.7 ? 1 : 0); reach(BAK, BAK.armR, V(BT.x + 0.1, BT.y + 0.75 + 0.12 * tie, BT.z - 1.25), 1); reach(BAK, BAK.armL, V(BT.x + 0.1, BT.y + 0.75 - 0.12 * tie, BT.z - 0.15), 1); const pull = springE(seg(x.L, 0.6, 0.85)); BAK.torso.rotation.x += 0.12 - 0.05 * pull; lookTo(BAK, V(BT.x, BT.y + 1.2, BT.z - 0.7), 0.6);
+    BAK.setFace(x.L < 0.6 ? { eyes: 'normal', mouth: 'flat', brow: 0.3 } : { eyes: 'happy', mouth: 'grin' }); if (x.L > 0.62) sparks(x, s, V(BT.x + 0.2, BT.y + 0.9, BT.z - 0.7), { r: 0.5, size: 0.18, amt: 1 - seg(x.L, 0.8, 1.2), up: 0.8 });
+    shot(x, V(-25.2, 4.6, 37.0), V(1, -0.05, -0.55), 8.4, 44, { push: 0.15, orb: 0.06 }); needH(x, BAK); return s; });
+  at(14.27, 'cadapao', x => { const s = W_; const T_ = x.t; sunAt(V(-24, 0, 38)); breads(x, s, T_, 0); wput(x, BAK, -26.5, 37.0, Math.PI / 2); alive(BAK, T_); BAK.allowObst = new Set(['mesa-padaria']); BAK.noFrame = true; BAK.setFace({ eyes: 'happy', mouth: 'smile' });
+    camPath(x, V(-17.4, 4.8, 31.4), V(-18.1, 4.6, 32.4), V(-24.4, 3.3, 37.0), V(-24.4, 3.3, 37.8), 42); for (const i of [1, 3]) need(x, () => P.loaves[i].position.clone(), 'pao' + i, { noOcc: true }); return s; });
+  // 15.46 "A escola tem cinto de segurança nas cadeiras" — the class seated, each kid belted to the chair (side view under the desks)
+  const AS = () => AULA.userData.seats;
+  const deskAt = i => { const st = AS()[i]; const o = (AULA.userData.obst || []).find(o => o.name === 'carteira' && Math.abs(o.obj.position.x - st.x) < 0.1 && Math.abs(o.obj.position.z - st.dz) < 0.1); return o && o.obj; };
+  { const r0 = AULA.userData.reset; AULA.userData.reset = () => { r0 && r0(); for (const o of AULA.userData.obst || []) if (o.name === 'carteira') o.obj.visible = true; }; }
+  const classSeat = (x, s, c, i, w = 1) => { const st = AS()[i]; put(x, s, c, st.x, st.z, Math.PI, 0); sit15(c, SC.seat, w); c.allowObst = new Set(['cadeira', 'mesa', 'carteira']); lap(c, w); return c; };
+  const ROW = [[K[0], 4], [K[1], 5], [K[2], 6], [K[3], 7], [K[4], 0], [K[5], 1], [K[6], 2], [K[7], 3]];
+  at(15.46, 'escola', x => { const s = AULA; const T_ = x.t; ROW.forEach(([c, i], j) => { classSeat(x, s, c, i); alive(c, T_, 1, j); c.setFace({ eyes: 'normal', mouth: 'smile' }); beltOn(x, s, c, P.belts[j], 0); c.noFrame = true; });
+    lookTo(K[1], camera.position, 0.4); K[1].setFace({ eyes: 'happy', mouth: 'grin' }); K[1].noFrame = false; camPath(x, V(-0.3, 8.2, -4.4), V(-0.4, 7.8, -3.4), headP(K[1], -1.3), headP(K[1], -1.3), 44); needH(x, K[1]); return s; });
+  // 16.18 "cinto de segurança" — close on a lap: two hands bring the buckle ends together: CLICK
+  at(16.18, 'cinto', x => { const s = AULA; const T_ = x.t; const c = K[1]; classSeat(x, s, c, 2); alive(c, T_); const k = 1 - eio(seg(x.L, 0.15, 0.45)); const dk = deskAt(2); if (dk) dk.visible = false; const b = beltOn(x, s, c, P.belts[1], k); b.scale.multiplyScalar(1.45); b.position.y += 0.08; c.setFace({ eyes: 'happy', mouth: 'smile' });
+    reach(c, c.armR, b.localToWorld(V(-0.95, -0.2, 0.2)), 1); reach(c, c.armL, b.localToWorld(V(0.35 + 0.65 * k, -0.2 + 0.12 * k, 0.2)), 1); if (x.L > 0.45) sparks(x, s, b.position.clone().add(V(0, 0.3, 0)), { r: 0.4, size: 0.16, amt: 1 - seg(x.L, 0.6, 1.0), up: 0.6, col: '#ffffff' });
+    c.noFrame = true; const bp = b.position.clone(); camAt(x, bp.clone().add(V(-0.5, 3.6, -2.6)).lerp(bp.clone().add(V(-0.35, 3.0, -2.1)), eio(x.u)), bp.clone().add(V(0, 0.2, 0.15)), 50); x.noLens = true; need(x, () => P.belts[1].position.clone(), 'cinto', { noOcc: true }); return s; });
+  at(17.32, 'cadeiras', x => { const s = AULA; const T_ = x.t; ROW.forEach(([c, i], j) => { classSeat(x, s, c, i); alive(c, T_, 1, j); c.setFace({ eyes: 'normal', mouth: 'smile' }); c.noFrame = true; });
+    [8, 9, 10, 11].forEach((i, j) => { const st = AS()[i]; const b = P.belts[j]; s.add(b); b.position.set(st.x, SC.seat + 0.3, st.z - 0.1); b.rotation.set(0, Math.PI, 0); b.scale.setScalar(1.1); b.userData.open(0); });
+    camPath(x, V(-9.0, 7.5, 10.4), V(-7.6, 7.0, 10.9), V(-3.5, 1.4, 13.7), V(0.0, 1.4, 13.7), 46); need(x, () => P.belts[1].position.clone(), 'cinto', { noOcc: true }); return s; });
+  // 18.18 "E o seu Wilson" — Seu Wilson on a plaza bench, arms crossed, the grumpiest face in town
+  const WB = 4; // his bench (south side, faces the fountain and the sun)
+  at(18.18, 'wilson', x => { const s = W_; const T_ = x.t; sunAt(V(-4, 0, -2)); onBench(x, WIL, WB, 0.0); alive(WIL, T_); pose15(WIL, 'crossArms', 1, T_); WIL.setFace({ eyes: 'angry', mouth: 'frown', browW: 1 }); WIL.head.rotation.y += 0.25 * sm(seg(x.L, 0.2, 0.6));
+    faceShot(x, WIL, 8.0, 0.35, 0.02, 42, { push: 0.14, orb: -0.06 }); needH(x, WIL); return s; });
+  // 18.98 "perdeu a dentadura" — warm flashback: he laughs, the dentures pop out of his mouth and float away
+  at(18.98, 'perdeu', x => { const s = W_; const T_ = x.t; flashback(); sunAt(V(-4, 0, -2)); onBench(x, WIL, WB, 0.0); alive(WIL, T_); const out = x.L > 0.6; pose15(WIL, 'laugh', out ? 1 - sm(seg(x.L, 0.6, 0.9)) : 1, T_); WIL.setFace(out ? { eyes: 'circle', mouth: 'o' } : { eyes: 'happy', mouth: 'laugh' });
+    if (out) startle(WIL, x.L, 0.62, 0.6); const d = P.dent; s.add(d); const k = seg(x.L, 0.6, 1.2); const mp = mouthP(WIL); d.position.copy(mp).add(front(WIL, 0, 0).multiplyScalar(0.4 + 1.2 * eo(k))).add(V(0, 2.2 * k * k + 0.5 * k, 0)); d.rotation.set(0.6 * k, WIL.root.rotation.y + 2 * k, 0.4 * Math.sin(T_ * 4) * k); d.visible = out; if (out) reach(WIL, WIL.armL, d.position.clone().add(V(0, -0.5, 0)), 0.8 * sm(seg(x.L, 0.75, 1.0)));
+    if (out) need(x, () => P.dent.position.clone(), 'dentadura', { noOcc: true }); shot(x, headP(WIL, -0.3).lerp(d.position, out ? 0.45 * eo(seg(x.L, 0.6, 1.0)) : 0), front(WIL, 0.3, 0.12), 8.2, 44, { push: 0.1, punch: 0.62, pk: 0.1 }); needH(x, WIL); return s; });
+  // 20.17 "em 1998" — the dentures drift up past the clock tower whose LED reads 1998
+  at(20.17, 'ano1998', x => { const s = W_; flashback(); sunAt(V(0, 0, 9)); led('ANO', '1998', '#ffb020'); const d = P.dent; s.add(d); const k = seg(x.L, 0, 1.04); d.position.set(1.6, 7.0 + 3.6 * k, 7.0); d.rotation.set(0.4 + 1.5 * k, 2.4 * k, 0.3); d.scale.setScalar(1.25);
+    camAt(x, V(4.0, 5.6, -0.5).lerp(V(4.2, 8.0, 0.4), eio(x.u)), V(1.0, 7.8, 8.8).lerp(V(1.2, 9.6, 8.8), eio(x.u)), 38); need(x, () => P.dent.position.clone(), 'dentadura', { noOcc: true }); need(x, () => towerLed(), 'led', { noOcc: true }); return s; });
+  // 21.21 "e nunca mais sorriu" — a boy pulls a funny face for him; nothing. Then a close-up: the frown, head shaking at "sorriu"
+  at(21.21, 'naosorri', x => { const s = W_; const T_ = x.t; sunAt(V(-4, 0, -2)); onBench(x, WIL, WB, 0.0); alive(WIL, T_); pose15(WIL, 'crossArms', 1, T_); WIL.setFace({ eyes: 'tired', mouth: 'frown' }); const kp = benchP(WB, 3.7).add(benchFront(WB, 1.9)); const k3 = K[3];
+    wput(x, k3, kp.x, kp.z, bench(WB).ry - 0.8); alive(k3, T_); pose15(k3, 'handsHead', gestW(x.L, 0.15, 9, 0.3), T_); k3.setFace({ eyes: 'squeeze', mouth: 'grin', tongue: 1 }); k3.hip.position.y += 0.15 * Math.abs(Math.sin(T_ * 7)); lookTo(WIL, headP(k3), 0.5);
+    shot(x, headP(WIL, -0.8).lerp(headP(k3, -0.8), 0.55), benchFront(WB, 1).add(V(0, 0.06, 0)).applyAxisAngle(V(0, 1, 0), 0.25), 10.5, 42, { push: 0.1, orb: 0.05 }); needH(x, WIL); needH(x, k3); return s; });
+  at(22.54, 'nuncamais', x => { const s = W_; const T_ = x.t; sunAt(V(-4, 0, -2)); onBench(x, WIL, WB, 0.0); alive(WIL, T_); pose15(WIL, 'crossArms', 1, T_); WIL.setFace({ eyes: 'tired', mouth: 'frown', browW: 0.6 }); if (x.L > 0.32) headShake(WIL, x.L, 0.7 * (1 - seg(x.L, 0.8, 1.0)));
+    faceShot(x, WIL, 4.6, 0.12, 0.04, 40, { push: 0.18 }); needH(x, WIL); return s; });
+  // 23.54 "Na escola, me chamam de" — the class points and laughs at him standing at the board
+  at(23.54, 'zoam', x => { const s = AULA; const T_ = x.t; [[K[2], 1, 'R'], [K[7], 2, 'L'], [K[1], 5, 'R'], [K[0], 6, 'L']].forEach(([c, i, sd], j) => { classSeat(x, s, c, i); alive(c, T_, 1, j); const g = gestW(x.L, 0.08 + 0.1 * j, 9, 0.3); c.root.updateMatrixWorld(true); reach(c, c['arm' + sd], c.torso.localToWorld(V(sd === 'R' ? -0.6 : 0.6, 1.5, 3.0)), g); c.setFace({ eyes: 'happy', mouth: 'laugh' }); c.head.rotation.z += 0.1 * Math.sin(T_ * 7 + j); c.torso.rotation.z += 0.05 * Math.sin(T_ * 7 + j); if (j > 1) c.noFrame = true; });
+    camPath(x, V(0.2, 4.6, -9.6), V(0.1, 4.4, -8.4), V(0.0, 3.0, 3.0), V(0.0, 3.0, 3.0), 50); needH(x, K[2]); needH(x, K[7]); return s; });
+  // 24.76 "Pena." — close: a white feather drifts down and lands on his top hat; he rolls his eyes up to it
+  at(24.76, 'pena', x => { const s = AULA; const T_ = x.t; put(x, s, N, 0.5, -5.2, 0); alive(N, T_); N.setFace(x.L < 0.4 ? { eyes: 'normal', mouth: 'flat' } : { eyes: 'tired', mouth: 'frown' }); N.head.rotation.x += -0.12 * sm(seg(x.L, 0.3, 0.6));
+    const f = P.feather; s.add(f); const k = seg(x.L, 0, 0.42); const top = headP(N, 0.98); f.position.copy(top).add(V(0.9 * (1 - k) * Math.cos(k * 9), 1.5 * (1 - k), 0.3 * (1 - k))); f.rotation.set(-1.45 + 0.3 * Math.sin(k * 8) * (1 - k), 0.5, 0.25 * Math.sin(k * 10) * (1 - k)); f.scale.setScalar(1.6);
+    shot(x, headP(N, 0.5), front(N, 0.2, 0.12), 6.6, 44, { push: 0.15, punch: 0.42, pk: 0.1 }); needH(x, N); need(x, () => P.feather.position.clone(), 'pena', { noOcc: true }); return s; });
+  // 25.40 "Eu sou o mais leve da turma" — he steps onto a bathroom scale in front of the class; the needle barely moves
+  at(25.40, 'balanca', x => { const s = AULA; const T_ = x.t; const sc = P.scale; s.add(sc); sc.position.set(0.5, 0, -4.6); const on = sm(seg(x.L, 0.15, 0.55)); put(x, s, N, 0.5, -6.3, 0); walkPath(N, x.L, 0, 0.55, [0.5, -6.3], [0.5, -4.6]); alive(N, T_); N.root.position.y = 0.3 * on; N.allowObst = new Set(['balanca']);
+    sc.userData.set(0.02 + 0.01 * Math.sin(T_ * 9) * on); N.setFace({ eyes: 'normal', mouth: 'smallo' }); N.head.rotation.x += 0.35 * on; [[K[1], 5], [K[2], 6]].forEach(([c, i], j) => { classSeat(x, s, c, i); alive(c, T_, 1, j); c.setFace({ eyes: 'happy', mouth: 'grin' }); c.noFrame = true; });
+    shot(x, headP(N, -1.6), V(0.5, 0.18, 1), 9.0, 44, { push: 0.12, orb: 0.05 }); needH(x, N); return s; });
+  at(26.09, 'ponteiro', x => { const s = AULA; const T_ = x.t; const sc = P.scale; s.add(sc); sc.position.set(0.5, 0, -4.6); put(x, s, N, 0.5, -4.6, 0, 0.3); alive(N, T_); N.noFrame = true; sc.userData.set(0.02 + 0.012 * Math.sin(T_ * 7));
+    const dp = sc.userData.dial(); camAt(x, dp.clone().add(V(0.15, 2.0, 1.25)).lerp(dp.clone().add(V(0.05, 1.5, 0.9)), eio(x.u)), dp, 40); need(x, () => sc.userData.dial(), 'balanca', { noOcc: true, box: [-0.86, 0.86, -0.6, 0.9] }); x.noLens = true; return s; });
+  // 27.02 "No futebol," — the school pitch: he dribbles the ball, happy
+  const FC = V(0, 0, 262);
+  at(27.02, 'futebol', x => { const s = W_; const T_ = x.t; sunAt(FC); wput(x, N, -6, FC.z + 6, 0.9); walkPath(N, x.L, 0, 2.0, [-6, FC.z + 6], [2, FC.z + 9.4], { run: 1 }); alive(N, T_); N.setFace({ eyes: 'happy', mouth: 'grin' });
+    const b = P.ball; s.add(b); b.scale.setScalar(0.55); N.root.updateMatrixWorld(true); const fp = N.root.position.clone().add(front(N, 0, 0).multiplyScalar(1.3)); b.position.set(fp.x, 0.55 + 0.25 * Math.abs(Math.sin(T_ * 6)), fp.z); b.rotation.x = T_ * 8;
+    const k1 = K[1]; wput(x, k1, 8, FC.z + 6, -1.6); walkPath(k1, x.L, 0, 2.0, [8, FC.z + 6], [4.5, FC.z + 9], { run: 1 }); alive(k1, T_); k1.setFace({ eyes: 'angry', mouth: 'grin' }); k1.noFrame = true;
+    shot(x, headP(N, -1.6), V(0.25, 0.12, 1), 12, 46, { push: 0.1 }); needH(x, N); return s; });
+  // 27.87 "qualquer empurrão" — the big kid taps him with a shoulder...
+  at(27.87, 'empurrao', x => { const s = W_; const T_ = x.t; sunAt(FC); const P0 = V(0.5, 0, FC.z + 8); wput(x, N, P0.x, P0.z, 1.3); alive(N, T_); N.setFace(x.L < 0.45 ? { eyes: 'happy', mouth: 'smile' } : { eyes: 'circle', mouth: 'o' });
+    const k1 = K[1]; const hit = sm(seg(x.L, 0.2, 0.45)); wput(x, k1, P0.x + 3.6 - 1.15 * hit, P0.z - 0.4, -1.45); alive(k1, T_); k1.setFace({ eyes: 'normal', mouth: 'smirk' }); k1.torso.rotation.z += -0.2 * hit; k1.noCollide = new Set([N.name]); N.noCollide = new Set([k1.name]);
+    const push = eo(seg(x.L, 0.42, 0.82)); N.root.position.x -= 1.8 * push; N.root.rotation.z = 0.35 * push; N.torso.rotation.x -= 0.3 * push; pose15(N, 'scared', push, T_);
+    shot(x, V(P0.x + 1.0 - 1.6 * push, 3.2, P0.z - 0.2), V(0.12, 0.08, 1), 16.5, 44, { push: 0.12 }); needH(x, N); needH(x, k1); return s; });
+  // 28.69 "me derruba." — ...and he flies 6 m backwards, tumbling, and lands flat on the grass (dust)
+  at(28.69, 'derruba', x => { const s = W_; const T_ = x.t; sunAt(FC); const P0 = V(-1.3, 0, FC.z + 8); const k = seg(x.L, 0, 0.5); const land = x.L > 0.5;
+    wput(x, N, P0.x - 7 * eo(k), P0.z, 1.3); N.root.position.y = land ? 0.55 : 0.55 + 3.2 * Math.sin(Math.PI * k); N.root.rotation.set(-1.45 * eio(k), 1.3, 0, 'YXZ'); pose15(N, 'scared', 1, T_); N.setFace(land ? { eyes: 'closed', mouth: 'wavy' } : { eyes: 'circle', mouth: 'scream' }); N.noCollide = new Set(); N.allowObst = new Set(['campo']);
+    if (land) { dust(x, s, V(P0.x - 7, 0.2, P0.z), seg(x.L, 0.5, 0.62), 3.5); shake(x, 0.18 * (1 - seg(x.L, 0.5, 0.62))); }
+    const lk = N.root.position.clone().add(V(-2.0 * eio(k), 1.2, 0)); camAt(x, V(P0.x - 4.2, 3.0, P0.z + 11.5), lk, 50); need(x, () => N.root.position.clone().add(V(-2.0 * eio(seg(x.L, 0, 0.5)), 1.2, 0)), 'heroi', { noOcc: true }); return s; });
+  // ======================= PART 2 (29.32 – 54.0 s): gravity switches off; Pipoca floats away =======================
+  { const r0 = WU.reset; WU.reset = () => { r0 && r0(); PZ.benches.forEach(B => { B.g.position.set(B.x, 0, B.z); B.g.rotation.set(0, B.ry, 0); }); }; }
+  const HB = 3, HOFF = -1.0;                                  // his bench (south side, sunlit) and seat offset; Pipoca floats on his left (+x side)
+  const f3 = benchFront(HB, 1);                               // where bench 3 faces
+  const s3 = V(1, 0, 0).applyAxisAngle(V(0, 1, 0), bench(HB).ry);  // bench 3 local +x (his left)
+  // him seated + belted; returns the belt
+  const heroSeat = (x, T_, beltK = 0, belt = true) => { onBench(x, N, HB, HOFF); alive(N, T_); return belt ? beltOn(x, W_, N, P.belts[0], beltK) : null; };
+  // Pipoca floating beside him at height h (above the seat) — wriggle amount w
+  const dogFloat = (x, T_, h, w = 0.5, extra = V(0, 0, 0)) => { const p = benchP(HB, HOFF + 2.2, SC.seat + h).add(f3.clone().multiplyScalar(0.9)).add(V(0, 0.25 * Math.sin(T_ * 1.8), 0)).add(extra); const d = dogAt(x, W_, p, bench(HB).ry + 0.5 + w * 0.5 * Math.sin(T_ * 6), 1.0 * DOG_SC);
+    d.rotation.z = 0.15 * Math.sin(T_ * 2.1) + w * 0.35 * Math.sin(T_ * 7.5); d.rotation.x = w * 0.3 * Math.sin(T_ * 5.3); dogPaddle(T_, 0.5 + 0.5 * w); dogWag(T_, 0.4 + w); return d; };
+  // his left hand holding the leash toward the dog (collar on the dog)
+  const holdLeash = (x, T_, w = 1, toDog = true) => { N.root.updateMatrixWorld(true); const c = dogCollar(); const hp = N.torso.localToWorld(V(1.8, 0.6, 1.0)); reach(N, N.armL, hp.lerp(c, 0.08), w); return leashOn(x, W_, N, 'L', toDog ? null : undefined, 0.25); };
+  // the townspeople belted on benches 4 and 2, slightly lifted, arms drifting
+  const townSeat = (x, T_, lift = 0, list = [[WIL, 4, -1.9], [A1, 4, 1.9], [BAK, 2, 0]]) => list.forEach(([c, i, off], j) => { onBench(x, c, i, off); alive(c, T_, 1, j); beltOn(x, W_, c, P.belts[j + 2], 0); c.hip.position.y += 0.12 * lift * (1 + Math.sin(T_ * 2 + j)); weightless(c, T_, 0.3 * lift, j); c.noFrame = true; });
+  // loose things drifting up over the plaza (caps + balloons), k = time since gravity went off
+  const looseUp = (x, s, T_, k, c0 = V(0, 0, -14), sp = 12) => { P.caps.forEach((cp, i) => { s.add(cp); const a = i * 2.1; cp.position.set(c0.x + Math.cos(a) * sp * (0.3 + (i % 3) * 0.25), 0.3 + k * (1.2 + 0.35 * i) + 0.3 * Math.sin(T_ + i), c0.z + Math.sin(a) * sp * (0.3 + (i % 3) * 0.25)); cp.rotation.set(T_ * 0.6 + i, T_ * 0.4 + i, 0.3 * i); cp.scale.setScalar(1.0); }); };
+  const ledShot = (x, n, dir, dist, o = {}) => { led('MINUTO', String(n), '#ffb020'); const tp = towerLed(); shot(x, tp, dir, dist, 44, o); need(x, () => tp.clone(), 'led', { noOcc: true }); return tp; };
+
+  // 29.32 "Ao meio-dia" — the tower clock face: the minute hand clicks onto 12:00 at "dia"
+  at(29.32, 'meiodia', x => { const s = W_; sunAt(V(0, 0, 10)); const m = 58 + 2 * springE(seg(x.L, 0.68, 0.95)); WU.setClock(11, Math.min(60, m)); const cp = V(0, 17.2, 12 - 2.4);
+    shot(x, cp, V(0.32, -0.28, -1), 8.5, 40, { push: 0.22, orb: 0.05, punch: 0.82, pk: 0.08 }); need(x, () => cp.clone(), 'relogio', { noOcc: true }); return s; });
+  // 30.74 "a sirene tocou" — the siren on top of the tower: red beacon flashing, the horns shaking the frame
+  at(30.74, 'sirene', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 10)); WU.setClock(12, 0); WU.sirenOn(sm(seg(x.L, 0.0, 0.15)), T_); const sp = V(0, 27.2, 12);
+    camAt(x, V(7.5, 21.5, 1.5).lerp(V(6.2, 22.6, 3.2), eio(x.u)), sp, 46); shake(x, 0.05 * sm(seg(x.L, 0.3, 0.5))); tint(1.0, 0.9, 0.9); need(x, () => sp.clone(), 'sirene', { noOcc: true }); x.noBg = true; return s; });
+  // 31.87 "Minuto 1." — the LED board flips to MINUTO 1, red siren light washing over it
+  at(31.87, 'minuto1', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 10)); WU.setClock(12, 0); WU.sirenOn(1, T_); ledShot(x, 1, V(-0.4, -0.15, -1), 8.5, { push: 0.25, punch: 0.37, pk: 0.06 }); return s; });
+  // 32.63 "Tudo começou a flutuar." — on his bench (belted), Pipoca's paws leave the ground, caps rise off the pavement; he looks around, amazed
+  at(32.63, 'flutuar', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); WU.setClock(12, 1); const lift = sm(seg(x.L, 0.25, 1.2)); heroSeat(x, T_); weightless(N, T_, 0.35 * lift);
+    const d = dogFloat(x, T_, -SC.seat + 0.02 + 2.4 * lift, 0.2 + 0.5 * lift); holdLeash(x, T_, 1); N.setFace(lift < 0.4 ? { eyes: 'normal', mouth: 'smile' } : { eyes: 'wide', mouth: 'o', browUp: 1 }); lookTo(N, dogHead(), 0.4 + 0.4 * lift);
+    looseUp(x, s, T_, lift * 1.5, benchP(HB, 0, 0).add(f3.clone().multiplyScalar(-4)), 6); townSeat(x, T_, lift);
+    shot(x, headP(N, -1.2).lerp(dogHead(), 0.45), f3.clone().add(s3.clone().multiplyScalar(0.35)).add(V(0, 0.18, 0)), 11.5, 44, { push: 0.14, orb: 0.06 }); needH(x, N); need(x, () => dogHead(), 'pipoca', { noOcc: true }); return s; });
+  // 34.19 "Os carros," — the avenue: cars drift up and turn slowly; the tied one strains against its straps
+  const FCARS = [[0, -4.5, 47.0, 0.3], [2, 10.5, 49.0, -0.5], [3, -1.0, 56.0, 1.4], [4, 7.5, 58.0, 2.2]];
+  at(34.19, 'carros', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 46)); const car = carTied(x, s); car.position.y = 0.12 + 0.06 * Math.sin(T_ * 7); car.rotation.z = 0.03 * Math.sin(T_ * 5);
+    FCARS.forEach(([i, cx, cz, ry], j) => { const c = P.cars[i]; s.add(c); const h = 1.6 + 1.1 * j + 1.8 * (x.L + 0.5); c.position.set(cx, h, cz); c.rotation.set(0.25 * Math.sin(T_ * 0.7 + j), ry + 0.25 * (x.L + 1.4), 0.3 * Math.sin(T_ * 0.5 + j * 2)); });
+    camAt(x, V(1.0, 2.6, 26.0).lerp(V(1.6, 3.0, 28.0), eio(x.u)), V(2.5, 6.0, 50).lerp(V(2.5, 7.2, 50), eio(x.u)), 54); need(x, () => P.cars[0].position.clone(), 'carro0', { noOcc: true }); x.noLens = true; return s; });
+  // 35.07 "os bancos da praça," — empty benches on the west side lift off and tumble slowly
+  const FBENCH = [5, 6, 7];
+  const floatBenches = (T_, k) => FBENCH.forEach((i, j) => { const B = bench(i); B.g.position.set(B.x, k * (2.2 + 1.2 * j) + 0.2 * Math.sin(T_ * 1.5 + j), B.z); B.g.rotation.set(0.35 * k * Math.sin(T_ * 0.7 + j), B.ry + 0.4 * k * j, 0.3 * k * Math.sin(T_ * 0.9 + j * 2)); });
+  at(35.07, 'bancos', x => { const s = W_; const T_ = x.t; sunAt(V(-8, 0, -12)); floatBenches(T_, 0.4 + 0.6 * sm(seg(x.L, 0, 1.2))); looseUp(x, s, T_, 2 + x.L, V(-8, 0, -12), 6);
+    camAt(x, V(-1.5, 2.2, -21.0).lerp(V(-2.6, 2.6, -20.0), eio(x.u)), V(-8.5, 3.6, -11).lerp(V(-8.5, 4.6, -11), eio(x.u)), 50); need(x, () => bench(6).g.position.clone().add(V(0, 0.8, 0)), 'banco6', { noOcc: true }); return s; });
+  // 36.30 "a água do chafariz" — the fountain: the water peels off the basin in wobbling blobs, the jet breaks into drops
+  const bubblesAt = (T_, k, n = 9) => P.bubbles.slice(0, n).forEach((b, i) => { W_.add(b); const a = i * 2.39; const r = 1.2 + (i % 3) * 1.1; const up = Math.max(0, k - i * 0.06); b.position.set(Math.cos(a) * r * (1 + 0.3 * up), 1.0 + up * (2.0 + (i % 4) * 1.4) + 0.2 * Math.sin(T_ * 2 + i), WD.fountain.z + Math.sin(a) * r * (1 + 0.3 * up)); const sc = (0.35 + 0.55 * Math.min(1, up * 1.6)) * (1 + 0.08 * Math.sin(T_ * 6 + i)); b.scale.set(sc * (1 + 0.06 * Math.sin(T_ * 5 + i)), sc * (1 - 0.06 * Math.sin(T_ * 5 + i)), sc); b.visible = up > 0.01; });
+  at(36.30, 'agua', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -12)); const k = sm(seg(x.L, 0.0, 1.06)); WU.fJet.visible = false; WU.fWater.visible = k < 0.5; bubblesAt(T_, 0.2 + 1.2 * k);
+    camAt(x, V(7.2, 4.6, -5.6).lerp(V(6.2, 5.2, -6.6), eio(x.u)), V(0, 2.6, -12).lerp(V(0, 3.6, -12), eio(x.u)), 48); need(x, () => P.bubbles[0].position.clone(), 'bolha', { noOcc: true }); return s; });
+  // 37.36 "em bolhas gigantes." — a giant water bubble drifts in front of him; he pokes it: it wobbles (Pipoca paddles beside)
+  at(37.36, 'bolhas', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); heroSeat(x, T_); weightless(N, T_, 0.35); const d = dogFloat(x, T_, 2.4, 0.4); holdLeash(x, T_, 1);
+    const b = P.bubbles[0]; s.add(b); const hp = headP(N, -0.5); const drift = eo(seg(x.L, 0, 0.5)); b.position.copy(hp).add(f3.clone().multiplyScalar(1.9)).add(s3.clone().multiplyScalar(-1.6 * (1 - drift) - 0.5)).add(V(0, 0.2 * Math.sin(T_ * 2), 0)); const poke = seg(x.L, 0.55, 1.5); const wob = poke > 0 ? Math.exp(-3 * poke) * Math.sin(poke * 30) : 0; b.scale.set(1.0 + 0.18 * wob, 1.0 - 0.18 * wob, 1.0 + 0.1 * wob); b.visible = true;
+    N.root.updateMatrixWorld(true); reach(N, N.armR, b.position.clone().add(f3.clone().multiplyScalar(-1.0)).add(V(0, -0.1, 0)), sm(seg(x.L, 0.35, 0.6))); N.setFace(x.L < 0.6 ? { eyes: 'wide', mouth: 'smallo' } : { eyes: 'happy', mouth: 'laugh' }); lookTo(N, b.position, 0.7);
+    shot(x, hp.clone().lerp(b.position, 0.4), f3.clone().add(s3.clone().multiplyScalar(0.6)).add(V(0, 0.1, 0)), 7.6, 44, { push: 0.15, orb: -0.05 }); needH(x, N); if (x.L > 0.35) need(x, () => b.position.clone(), 'bolha', { noOcc: true }); x.blobs.push({ obj: b, center: () => b.position.clone(), r: 0.9, hold: { [N.name]: 'R' } }); return s; });
+  // 38.86 "Minuto 3." — LED: MINUTO 3, caps and balloons drifting past the board
+  at(38.86, 'minuto3', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 10)); WU.setClock(12, 3); const tp = ledShot(x, 3, V(0.42, 0.12, -1), 9.5, { push: 0.22, punch: 0.06, pk: 0.06 });
+    P.balloons.slice(1, 4).forEach((b, i) => { s.add(b); b.position.set(-4.5 + i * 4.0, 4.0 + 1.6 * (x.L + i) + 0.3 * Math.sin(T_ + i), 4.5 - i * 0.8); b.rotation.z = 0.2 * Math.sin(T_ * 2 + i); b.scale.setScalar(1.0); }); return s; });
+  // 39.92 "O Pipoca se mexeu tanto" — Pipoca twisting and kicking at the end of the leash; he holds on with both hands
+  at(39.92, 'pipoca', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); heroSeat(x, T_); weightless(N, T_, 0.25); const d = dogFloat(x, T_, 3.0, 1.0); dogBark(T_, 0.8); const L = holdLeash(x, T_, 1);
+    N.setFace({ eyes: 'wide', mouth: 'grimace', sweat: 1 }); lookTo(N, dogHead(), 0.8); N.torso.rotation.z += 0.08 * Math.sin(T_ * 7.5);
+    shot(x, headP(N, -0.6).lerp(dogHead(), 0.5), f3.clone().add(s3.clone().multiplyScalar(0.5)).add(V(0, -0.15, 0)), 9.0, 46, { push: 0.15, orb: 0.07 }); needH(x, N); need(x, () => dogHead(), 'pipoca', { noOcc: true }); return s; });
+  // 41.61 "que a coleira escorregou." — close on Pipoca's neck: the collar slides forward over the head and pops off at "escorregou"
+  at(41.61, 'coleira', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); heroSeat(x, T_); const d = dogFloat(x, T_, 3.0, 0.8); dogBark(T_, 0.4); N.noFrame = true;
+    const D = d.userData; D.collar.visible = false; d.updateMatrixWorld(true); const fw = V(1, 0, 0).applyQuaternion(d.getWorldQuaternion(new THREE.Quaternion())).normalize(); const c0 = dogCollar(), hd = dogHead(); const k = eo(seg(x.L, 0.48, 0.72));
+    const cp = c0.clone().lerp(hd.clone().add(fw.clone().multiplyScalar(0.9)), k).add(V(0, -0.9 * seg(x.L, 0.72, 1.3) ** 2, 0)); N.root.updateMatrixWorld(true); reach(N, N.armL, N.torso.localToWorld(V(1.8, 0.6, 1.0)).lerp(c0, 0.08), 1); const L = P.leash; s.add(L); L.position.set(0, 0, 0); L.userData.set(palm(N, 'L'), cp, 0.25 + 0.6 * k);
+    const cl_ = L.userData.collar; cl_.visible = true; cl_.position.copy(cp); cl_.quaternion.setFromUnitVectors(V(0, 0, 1), fw); cl_.scale.setScalar(0.62);
+    camAt(x, hd.clone().add(fw.clone().multiplyScalar(2.6)).add(f3.clone().multiplyScalar(1.8)).add(V(0, 0.5, 0)).lerp(hd.clone().add(fw.clone().multiplyScalar(2.1)).add(f3.clone().multiplyScalar(1.4)).add(V(0, 0.4, 0)), eio(x.u)), c0.clone().lerp(hd, 0.4), 44); need(x, () => cp.clone(), 'coleira', { noOcc: true }); x.noBg = true; return s; });
+  // 42.80 "E ele começou a subir," — Pipoca drifts up out of reach; he strains up against the belt, empty collar dangling from the leash
+  const emptyLeash = (x, s, len = 0.9) => { const L = P.leash; s.add(L); L.position.set(0, 0, 0); const a = palm(N, 'L'); const b = a.clone().add(V(0.05, -len, 0.05)); L.userData.set(a, b, 0.0); const cl_ = L.userData.collar; cl_.visible = true; cl_.position.copy(b).add(V(0, -0.35, 0)); cl_.rotation.set(0, 0, 0); cl_.scale.setScalar(0.62); return L; };
+  at(42.80, 'subir', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); heroSeat(x, T_); const up = eio(seg(x.L, 0, 1.6)); const d = dogFloat(x, T_, 3.3 + 2.6 * up, 0.9, f3.clone().multiplyScalar(1.0 * up)); P.dog.userData.collar.visible = false; dogBark(T_, 0.6);
+    N.root.updateMatrixWorld(true); reach(N, N.armR, headP(N, 1.4).add(s3.clone().multiplyScalar(-1.1)).add(f3.clone().multiplyScalar(0.9)), sm(seg(x.L, 0.05, 0.35))); reach(N, N.armL, N.torso.localToWorld(V(1.6, 0.9, 1.0)), 1); emptyLeash(x, s); N.torso.rotation.x -= 0.18 * sm(seg(x.L, 0.05, 0.35)); N.setFace({ eyes: 'circle', mouth: 'scream', browUp: 1 }); lookTo(N, dogHead(), 0.9);
+    shot(x, headP(N, 0).lerp(dogHead(), 0.3), f3.clone().multiplyScalar(0.6).add(s3.clone().multiplyScalar(0.8)).add(V(0, -0.1, 0)), 11.5, 56, { push: 0.06 }); needH(x, N); need(x, () => dogHead(), 'pipoca', { noOcc: true }); return s; });
+  // 44.29 "latindo," — level with Pipoca high over the plaza: barking down at us, ears flapping
+  const DOGSKY = V(3.5, 16, -17);
+  at(44.29, 'latindo', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -14)); const d = dogAt(x, s, DOGSKY.clone().add(V(0, 0.8 * x.L, 0)), Math.PI + 0.3, 1.0 * DOG_SC); P.dog.userData.collar.visible = false; dogBark(T_, 1.2); dogPaddle(T_, 1); dogWag(T_, 1); d.rotation.z = 0.12 * Math.sin(T_ * 3);
+    const hd = dogHead(); camAt(x, hd.clone().add(V(-0.8, 0.9, -4.6)).lerp(hd.clone().add(V(-0.6, 0.7, -3.4)), eio(x.u)), hd.clone().add(V(0, -0.3, 0)), 44); need(x, () => dogHead(), 'pipoca', { noOcc: true }); return s; });
+  // 45.10 "mexendo as patinhas no ar." — from right below: four little paws paddling against the sky, the clock tower top in the corner
+  at(45.10, 'patinhas', x => { const s = W_; const T_ = x.t; const d = dogAt(x, s, DOGSKY.clone().add(V(0, 1.0 + 1.2 * x.L, 0)), Math.PI + 0.3 + 0.25 * x.L, 1.0 * DOG_SC); P.dog.userData.collar.visible = false; dogPaddle(T_ * 1.2, 1.2); dogBark(T_, 0.5); dogWag(T_, 1); d.rotation.x = 0.2 * Math.sin(T_ * 2);
+    const hd = dogHead(); const dc = d.position.clone(); camAt(x, dc.clone().add(V(2.4, -4.6, -2.2)).lerp(dc.clone().add(V(1.9, -3.6, -1.6)), eio(x.u)), dc.clone().add(V(0, 0.6, 0)), 54); need(x, () => dc.clone().add(V(0, 0.4, 0)), 'pipoca', { noOcc: true }); x.noBg = true; return s; });
+  // 46.74 "Minuto 5." — LED: MINUTO 5 low in the frame; Pipoca, tiny, high above the tower
+  at(46.74, 'minuto5', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 10)); WU.setClock(12, 5); led('MINUTO', '5', '#ffb020'); const d = dogAt(x, s, V(3.0, 16 + 2 * x.L, 6), Math.PI, 1.0 * DOG_SC); P.dog.userData.collar.visible = false; dogPaddle(T_, 1);
+    camAt(x, V(4.0, 3.0, -7.0).lerp(V(3.8, 3.4, -5.6), eio(x.u)), V(1.8, 11.0, 9).lerp(V(2.0, 12.0, 9), eio(x.u)), 56); need(x, () => towerLed(), 'led', { noOcc: true }); need(x, () => P.dog.position.clone(), 'pipoca', { noOcc: true }); return s; });
+  // 47.69 "Ele passou das nuvens." — above the cloud sea: Pipoca pops up through the clouds in a puff (the floating island far behind)
+  at(47.69, 'nuvens2', x => { const s = W_; const T_ = x.t; const k = seg(x.L, 0, 1.0); const y = 141 + 17 * eo(k); const d = dogAt(x, s, V(150, y, 60), 0.76, 1.6); P.dog.userData.collar.visible = false; dogPaddle(T_, 1); dogBark(T_, 0.6); d.rotation.z = 0.1 * Math.sin(T_ * 2);
+    puff(x, s, V(150, 151, 60), seg(x.L, 0.55, 1.4), 6, { amt: 0.8 }); camAt(x, V(166, 160, 77).lerp(V(163, 158.5, 74), eio(x.u)), V(150, 153.5, 60).lerp(V(150, 155, 60), eio(x.u)), 48); if (x.L > 0.75) need(x, () => dogHead(), 'pipoca', { noOcc: true }); x.noBg = true; return s; });
+  // 49.30 "Todo mundo olhou" — the belted neighbours turn their heads to him, sad
+  at(49.30, 'olharam', x => { const s = W_; const T_ = x.t; sunAt(V(-4, 0, -18)); heroSeat(x, T_); emptyLeash(x, s); N.noFrame = true; townSeat(x, T_, 0.5); [WIL, A1].forEach((c, j) => { c.noFrame = false; const w = sm(seg(x.L, 0.1 + 0.15 * j, 0.6 + 0.15 * j)); lookTo(c, headP(N, 0), w * 0.9); c.setFace(w > 0.5 ? { eyes: 'sad', mouth: 'frown', browUp: 1 } : { eyes: 'normal', mouth: 'flat' }); });
+    const m = headP(WIL, -0.6).lerp(headP(A1, -0.6), 0.5); camAt(x, m.clone().add(V(10.6, 1.3, 4.6)).lerp(m.clone().add(V(9.6, 1.1, 4.4)), eio(x.u)), m.clone().add(V(0, -0.4, 0)), 58); needH(x, WIL); needH(x, A1); return s; });
+  // 50.37 "para mim com pena." — him alone: he looks down at the empty collar in his hand, eyes welling up
+  at(50.37, 'pena2', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); heroSeat(x, T_); N.root.updateMatrixWorld(true); reach(N, N.armL, N.torso.localToWorld(V(0.6, 1.0, 1.7)), 1); emptyLeash(x, s, 0.5); lookTo(N, palm(N, 'L').add(V(0, -0.6, 0)), 0.7);
+    N.setFace(x.L < 0.45 ? { eyes: 'sad', mouth: 'frown' } : { eyes: 'sad', mouth: 'wavy', tears: 1, browUp: 1 }); N.head.rotation.x += 0.05 * Math.sin(T_ * 9) * seg(x.L, 0.5, 0.8);
+    faceShot(x, N, 6.4, -0.15, 0.25, 44, { push: 0.18, punch: 0.45, pk: 0.08 }); needH(x, N); return s; });
+  // 51.52 "Eu soltei o cinto." — close on his lap: the buckle snaps open at "soltei", his body lifts off the seat
+  at(51.52, 'soltei', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -18)); const k = eo(seg(x.L, 0.1, 0.28)); const b = heroSeat(x, T_, k); const bp = b.position.clone(); b.scale.multiplyScalar(1.35);
+    N.root.updateMatrixWorld(true); reach(N, N.armR, b.localToWorld(V(-0.4, -0.1, 0.25)), 1 - sm(seg(x.L, 0.5, 0.9))); reach(N, N.armL, b.localToWorld(V(0.3 + 0.7 * k, -0.1 + 0.2 * k, 0.25)), 1 - sm(seg(x.L, 0.5, 0.9))); const lift = sm(seg(x.L, 0.35, 1.25)); N.root.position.y += 1.1 * lift; weightless(N, T_, lift); N.setFace(x.L < 0.4 ? { eyes: 'angry', mouth: 'flat', browW: 1 } : { eyes: 'wide', mouth: 'smallo' });
+    if (x.L > 0.12) sparks(x, s, b.localToWorld(V(0.3, 0.1, 0)), { r: 0.4, size: 0.16, amt: 1 - seg(x.L, 0.2, 0.6), up: 0.6, col: '#ffffff' }); N.noFrame = true;
+    camAt(x, bp.clone().add(f3.clone().multiplyScalar(3.4)).add(s3.clone().multiplyScalar(0.6)).add(V(0, 3.6, 0)).lerp(bp.clone().add(f3.clone().multiplyScalar(4.6)).add(s3.clone().multiplyScalar(0.5)).add(V(0, 4.0, 0)), eio(x.u)), bp.clone().add(V(0, 0.3 + 1.0 * lift, 0)), 50); need(x, () => bp.clone(), 'cinto', { noOcc: true }); return s; });
+  // 52.76 "Minuto 6." — he floats up off the bench and turns in the air toward us; the LED (MINUTO 6) far behind him
+  at(52.76, 'minuto6', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, -24)); WU.setClock(12, 6); led('MINUTO', '6', '#ffb020'); heroSeat(x, T_, 1, false); const up = eio(seg(x.L, 0, 1.3)); N.root.position.y += 1.1 + 4.2 * up; N.root.rotation.y += Math.PI * up; N.root.position.add(f3.clone().multiplyScalar(-1.5 * up));
+    weightless(N, T_, 1); N.setFace(x.L < 0.6 ? { eyes: 'wide', mouth: 'o' } : { eyes: 'angry', mouth: 'smile', browW: 1 }); const L = emptyLeash(x, s);
+    const h = headP(N, -0.5); camAt(x, benchP(HB, HOFF, 3.4).add(f3.clone().multiplyScalar(-12)).lerp(benchP(HB, HOFF, 5.4).add(f3.clone().multiplyScalar(-11)), eio(x.u)), h.clone().add(V(0, -1.2, 0)).lerp(towerLed(), 0.12), 50); needH(x, N); need(x, () => towerLed(), 'led', { noOcc: true }); return s; });
+  const DUR = 133.19; return { SHOTS: SHOTS_, DUR }; }
