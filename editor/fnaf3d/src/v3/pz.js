@@ -507,7 +507,7 @@ export async function build(ctx) {
   } });
   // 24) 47,05 – 48,9  "mas eles nunca encostaram nele": CAM 5 acelerada (x8, relogio correndo) — o Bonnie entra, fica ao lado
   //     e vai embora; o endoesqueleto nunca sai do lugar
-  const wFfIn = planWalk(BO, { p0: V(43.6, 0, DZ), p1: boStand.clone(), t0: 47.05, t1: 47.65, step: 0.62, lift: 0.11 });
+  const wFfIn = planWalk(BO, { p0: V(42.35, 0, DZ), p1: boStand.clone(), t0: 47.05, t1: 47.75, step: 0.62, lift: 0.11 });
   const wFfOut = planWalk(BO, { p0: boStand.clone(), p1: V(42.35, 0, DZ), t0: 48.45, t1: 49.05, step: 0.62, lift: 0.11 });
   SH.push({ a: 47.05, b: 48.9, name: 'timelapse', vis: ['bonnie', 'endo'], noMove: 1, fn: (t) => {
     lie(t); spares(t);
