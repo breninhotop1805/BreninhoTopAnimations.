@@ -111,8 +111,8 @@ export function framePurple(t) {
 }
 // plano 37,05–39,41: a Puppet passeia pelo Main Hall rumo ao Prize Corner; o Freddy atras
 export function framePuppet(t) {
-  const u = (t - 37.05) / 2.36; const d0 = 150 + 70 * u;
-  const [fx, fy, ff] = along(d0), [qx, qy, qf] = along(d0 + 30);
+  const u = (t - 37.05) / 2.36; const d0 = 220 + 70 * u;   // depois do desvio ate a sala do corpo (d 130..216 vai e volta)
+  const [fx, fy, ff] = along(d0), [qx, qy, qf] = along(d0 + 40);
   const ents = { sprites: [{ s: 'pup', x: qx, y: qy + Math.sin(t * 5) * 1.2, flip: qf }, { s: Math.floor(t * 6) % 2 ? 'fred1' : 'fred0', x: fx, y: fy, flip: ff }], bodies: [] };
   return { ents, cam: { cx: lerp(fx, qx, 0.6), cy: lerp(fy, qy, 0.6) - 8, px: 5.5 } };
 }
