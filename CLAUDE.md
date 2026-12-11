@@ -738,3 +738,18 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
 - Figurantes em pé lado a lado: ≥ 4,5–5 un. entre centros (os braços R15 com `alive` encostam a 4).
 - Peças de estante/prateleira dentro de caixas: profundidades diferentes (≥ 0,05) senão cintila (`CINTILACAO_VISIVEL`).
 - Necessidade abaixo da legenda (cachorro no chão): `need(..., { box: [-0.86, 0.86, -0.75, 0.9] })` — só quando conferido a olho.
+
+## Lições do EP17 "As fotos se mexem" (fotos vivas)
+- **Foto viva** (roblox_ep17): a cena dentro do quadro é um cenário 3D próprio renderizado num RenderTarget (4:3 ou 3:4) com câmera
+  própria (`PHOTO` em sets17.js) e aplicado no plano da foto (`photoFrame`). Toda cena que mostra um quadro vivo declara `livePhoto(x, key, cena)`;
+  planos "dentro da foto" usam o mesmo cenário direto (`famPhoto(x, estado, { direct: true })`, com QA). Elenco da foto = segunda instância
+  de cada personagem (`C.PH`). Fotos estáticas da galeria = `BAKES` renderizados uma vez no load.
+- Foto em close "lava" o quadro inteiro (área clara grande + bloom): brilho da foto cai com a distância da câmera (`photoGlow` no main.js).
+- Silhueta escura de personagem = `dark(k)` (lerp das cores do material pra quase preto); revelação = `lit` 0→1 com brilho dourado.
+- Rostos novos em rbx.js: olhos `roll` (revirando) e `wink` (piscadela).
+- Mão de um personagem no ombro de alguém de cabelo longo some atrás do cabelo — preferir gesto do próprio personagem (mão no peito) ou
+  câmera de cima; conferir em close.
+- Porta do lado direito do `room()`: conferir pra onde a folha abre de verdade (o `inward` estava invertido nesse lado) e ninguém começa
+  a andar dentro da varredura da folha.
+- Prateleira do kit (`shelf`): livros 0,02 acima da tábua (antes 0,005 → cintilação).
+- Render: 0,87 s/quadro por processo (2 processos) → 1:40 de vídeo em ~25 min.
