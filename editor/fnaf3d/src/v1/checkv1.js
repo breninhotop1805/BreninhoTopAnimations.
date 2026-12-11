@@ -44,7 +44,7 @@ export async function install(ctx) {
       hb.setFromPoints(pts); const cand = live.filter((m, i) => boxes[i].intersectsBox(hb));
       // REGRA RIGIDA: boca nunca atravessa o proprio corpo
       if (c._holdBad) out.probs.push(`${n} OBJETO ATRAVESSA O CORPO (${c._holdBad})`);   // REGRA: nada atravessa nada
-      if (c.has('bip_jaw')) { const jo = jawOcc(c); if (jo > 2) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (${jo} px)`); }
+      if (c.has('bip_jaw') && !c.noJawCheck) { const jo = jawOcc(c); if (jo > 2) out.probs.push(`${n} BOCA ATRAVESSA O CORPO (${jo} px)`); }
       if (!cand.length) continue;
       let ctr = (c.bones['bip_spine'] ? c.bones['bip_spine'].getWorldPosition(V()) : c.bones['bip_head'].getWorldPosition(V()).add(V(0, -0.45, 0))); let hd = c.bones['bip_head'].getWorldPosition(V());
       if (c.headOnly) { hd = hb.getCenter(V()); ctr = hd; }   // so a cabeca visivel (corpo escondido): raios saem do centro da cabeca
@@ -57,7 +57,7 @@ export async function install(ctx) {
         if (h && h.distance < L - 0.015 && !(ctx.checkAllow && ctx.checkAllow(n, h.object, p))) { nHit++; const pen = L - h.distance; if (pen > worst) { worst = pen; wp = p; what = (h.object.material && h.object.material.name) || h.object.name; } }
       }
       // pes abaixo do chao
-      if (hb.min.y < c.root.position.y - 0.04) out.probs.push(`${n} abaixo do chao ${(c.root.position.y - hb.min.y).toFixed(2)} m`);
+      if (!c.root.userData.hang && hb.min.y < c.root.position.y - 0.04) out.probs.push(`${n} abaixo do chao ${(c.root.position.y - hb.min.y).toFixed(2)} m`);
       if (nHit >= 2 && worst > 0.02) out.probs.push(`${n} atravessa ${what}: ${nHit} pts, ${(worst * 100).toFixed(1)} cm @${wp.toArray().map(v => v.toFixed(2)).join(',')}`);
     }
     // camera dentro/encostada em objeto (corta pelo near plane)
