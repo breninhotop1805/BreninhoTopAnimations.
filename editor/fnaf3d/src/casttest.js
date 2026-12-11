@@ -11,7 +11,9 @@ try {
   scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 0.6)); const dl = new THREE.DirectionalLight(0xfff0e0, 2.2); dl.position.set(1.5, 3, 4); scene.add(dl);
   const rim = new THREE.DirectionalLight(0x8a63ff, 2); rim.position.set(-2, 3, -3); scene.add(rim);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x555555 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const c = await loadChar(qs.get('char')); scene.add(c.root);
+  const c = await loadChar(qs.get('char')); scene.add(c.root); window.APP.c = c;
+  if (qs.get('hide')) { const H = qs.get('hide').split(','); c.root.traverse(o => { if (o.isMesh && (H.includes(o.name) || H.includes(o.material.name))) o.visible = false; }); }
+  if (qs.get('mat')) { const [mn, col] = qs.get('mat').split(':'); c.root.traverse(o => { if (o.isMesh && o.material.name === mn) { o.material = o.material.clone(); o.material.map = null; o.material.color.set('#' + col); } }); }
   const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50);
   const post = makeComposer(r, scene, cam, W, H);
   const P = { neutro: {}, pisca: { lid: 1, blinks: false }, boca: { jaw: 0.35 }, susto: { lid: -0.3, brow: 1, jaw: 0.2 }, raiva: { lid: 0.35, brow: -1, ears: 1 } };

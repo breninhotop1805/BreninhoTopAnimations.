@@ -16,6 +16,8 @@ export const MAPS = {
   f3: { file: 'fnaf3_map.glb', s: 0.38, chars: ['springtrap', 'pfreddy', 'pfoxy'], dy: -0.031, bg: 0x010301, fog: [0x030a04, 0.05], grade: { sh: [0.0, 0.03, 0.012], hi: [0.035, 0.02, -0.01], vib: 0.35, sat: 1.06 } },
   f4: { file: 'fnaf4_map.glb', s: 1.0, chars: ['nfredbear'], bg: 0x010104, fog: [0x03040c, 0.06], env: 0.04, dark: 0.6, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.45, sat: 1.1 } },
   pz: { file: 'fnaf_pizzeria.glb', s: 1.3, chars: ['freddy', 'bonnie', 'chica', 'endo', 'afton'], cs: 1.05, bg: 0x020203, fog: [0x07080c, 0.04], grade: { sh: [0.012, 0.0, 0.035], hi: [0.045, 0.018, -0.012], vib: 0.45, sat: 1.1 } },
+  toys: { file: 'fnaf2_map.glb', s: 0.2, chars: ['tfreddy', 'tbonnie', 'tchica', 'mangle', 'puppet'], bg: 0x010204, fog: [0x04060b, 0.06], env: 0.05, dark: 0.55, grade: { sh: [0.0, 0.01, 0.045], hi: [0.02, 0.0, 0.03], vib: 0.42, sat: 1.1 } },
+  o1: { file: 'fnaf_pizzeria.glb', s: 1.3, chars: ['freddy', 'bonnie', 'chica', 'foxy'], cs: 1.05, bg: 0x020203, fog: [0x07080c, 0.04], grade: { sh: [0.012, 0.0, 0.035], hi: [0.045, 0.018, -0.012], vib: 0.45, sat: 1.1 } },
   casa: { file: 'fnaf4_map.glb', s: 1.0, chars: ['freddy'], bg: 0x010104, fog: [0x03040c, 0.06], env: 0.04, dark: 0.6, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.45, sat: 1.1 } },
   sl: { file: 'ballora_gallery.glb', s: 1.0, chars: ['baby'], bg: 0x020103, fog: [0x0a0206, 0.05], env: 0.06, grade: { sh: [0.02, 0.0, 0.03], hi: [0.05, 0.01, 0.0], vib: 0.45, sat: 1.1 } },
 };

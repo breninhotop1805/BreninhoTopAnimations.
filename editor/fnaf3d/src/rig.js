@@ -6,7 +6,7 @@ const Q = () => new THREE.Quaternion();
 export const qAxis = (ax, a) => new THREE.Quaternion().setFromAxisAngle(ax.clone().normalize(), a);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 
-export function shortName(n) { return n.replace(/_(freddy|bonnie|chica|foxy)(\.)?qc_skeleton(_\d+)?$/i, '').replace(/_\d+$/, ''); }
+export function shortName(n) { return n.replace(/_(toy)?(freddy|bonnie|chica|foxy)(\.)?qc_skeleton(_\d+)?$/i, '').replace(/_\d+$/, ''); }
 
 // rotacao que leva o referencial (d0, p0) ao (d1, p1): d = direcao principal, p = direcao secundaria (sem twist arbitrario)
 export function qFrame(d0, p0, d1, p1) {
