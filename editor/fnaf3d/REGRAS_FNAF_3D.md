@@ -331,3 +331,14 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - ANTES de montar o storyboard: pesquisar o jogo (ligações do Phone Guy, minijogos, comportamento de cada animatrônico,
   mapa) e anotar em `videos/<video>/PESQUISA.md`. O usuário autoriza liberar sites de referência no ambiente.
 - Cada cena reproduz o que acontece NO JOGO (rotas, poses, objetos, HUD, minijogos 8-bit com o visual original).
+
+## 13. Correções do vídeo 4 (feedback do dono) — REGRAS FIXAS
+- **Minigames/telas de fliperama:** a tela aparece SEMPRE INTEIRA. Nada de tela afundada no gabinete nem de câmera tão
+  perto que corte metade. A câmera para de frente com a tela toda no quadro (com moldura) e a imagem 8-bit cresce do
+  retângulo da tela até ocupar o quadro todo. Conferir os quadros da transição antes de renderizar.
+- **Todo personagem que se desloca TEM animação de andar** (ou rastejar), com os pés/patas trocando de passo no ritmo do
+  avanço. NUNCA só deslizar pra frente. Sem clipe oficial de andar, faz andada procedural por cima do idle
+  (fases de voo/apoio, pé plantado no apoio, corpo com impulso por passo). Nada atravessa chão/teto/parede.
+- **HUD que marca o rosto (scan, MATCH, mira):** centrado no ROSTO de verdade (entre olhos e focinho), não no osso da cabeça.
+- **FÍSICA sempre:** objeto que um personagem empurra/abre reage. Caixa abre a tampa (dobradiça, empurrão, gravidade,
+  quique e repouso estável), nada atravessa tampa/porta/objeto fechado. SFX sincronizados com cada impacto.
