@@ -327,3 +327,7 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
   imagem rompe em estática em ~0,3 s.
 - Personagem humano (William Afton): modelo do usuário (`afton.glb`), sozinho, numa sala DIFERENTE das outras cenas
   (não repetir cenário), pose firme (mãos pra trás sem atravessar), rosto legível (sorriso maligno).
+### Fidelidade ao jogo (pedido fixo do usuário)
+- ANTES de montar o storyboard: pesquisar o jogo (ligações do Phone Guy, minijogos, comportamento de cada animatrônico,
+  mapa) e anotar em `videos/<video>/PESQUISA.md`. O usuário autoriza liberar sites de referência no ambiente.
+- Cada cena reproduz o que acontece NO JOGO (rotas, poses, objetos, HUD, minijogos 8-bit com o visual original).
