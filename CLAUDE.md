@@ -753,3 +753,7 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
   a andar dentro da varredura da folha.
 - Prateleira do kit (`shelf`): livros 0,02 acima da tábua (antes 0,005 → cintilação).
 - Render: 0,87 s/quadro por processo (2 processos) → 1:40 de vídeo em ~25 min.
+- **Áudio (decisão dele no EP17): NÃO cortar respirações da narração.** O corte das respiradas ficou ruim ("ficou uma bosta") e ainda
+  sobrou uma respirada no começo → usar SEMPRE o áudio original inteiro como ele mandou (só a cadeia de volume da voz). Se um vídeo foi
+  sincronizado num áudio cortado, remapear os tempos (cortes, legendas, efeitos) pro original com um mapa corte→original
+  (`roblox_ep17/assets/timemap.json` + `g()` em `src/parts/99_tail.js` e `sfx.py`) em vez de reescrever as cenas.

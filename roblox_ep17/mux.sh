@@ -1,6 +1,6 @@
 #!/bin/bash
 # EP17 audio mix + mux. voice (already processed: voz_final.wav, mean ~-14 dB) + music (-5 dB, fades) + SFX bus (limiter 0.32, volume 0.85)
-set -e; cd "$(dirname "$0")"; D=100.74
+set -e; cd "$(dirname "$0")"; D=106.76
 ffmpeg -y -v error -i assets/voz_final.wav -af "pan=stereo|c0=c0|c1=c0,apad=whole_dur=$D" -t $D out/voz_st.wav
 ffmpeg -y -v error -i out/voz_st.wav -stream_loop -1 -i assets/musica.wav -i out/sfx.wav -filter_complex \
  "[1:a]atrim=0:$D,asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=stereo,volume=-5dB,afade=t=in:d=0.3,afade=t=out:st=$(python3 -c "print($D-2.5)"):d=2.5[m];\

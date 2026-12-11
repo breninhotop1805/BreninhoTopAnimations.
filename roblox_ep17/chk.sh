@@ -1,6 +1,6 @@
 #!/bin/bash
 # full-video QA (NORENDER) in 3 processes -> out/chk_all.txt ; summary per shot
-cd "$(dirname "$0")"; D=${DUR:-100.74}; pids=()
+cd "$(dirname "$0")"; D=${DUR:-106.76}; pids=()
 for i in 0 1 2; do a=$(python3 -c "print(round($D*$i/3*30)/30)"); b=$(python3 -c "print(round($D*($i+1)/3*30)/30)"); node render.mjs check $a $b > out/chk_$i.log 2>&1 & pids+=($!); done
 for p in "${pids[@]}"; do wait $p; done; cat out/chk_0.log out/chk_1.log out/chk_2.log | grep -v "LOG \(fem\|masc\|bloco\) " > out/chk_all.txt
 python3 - <<'PY'

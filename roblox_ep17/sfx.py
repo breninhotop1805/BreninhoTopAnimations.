@@ -143,12 +143,22 @@ def flashpop(): t = tt(0.4); y = bp(noise(0.4), 3000, 9000)[:len(t)] * np.exp(-t
 def waves(d=4.0):
     t = tt(d); y = lp(noise(d), 900)[:len(t)] * (0.35 + 0.65 * (0.5 - 0.5 * np.cos(2 * np.pi * t / 3.2)) ** 2) + 0.3 * bp(noise(d), 2000, 6000)[:len(t)] * (0.5 - 0.5 * np.cos(2 * np.pi * t / 3.2)) ** 4
     return norm(fade(y, 0.3, 0.4), 0.5)
-D = 100.74; T = Timeline(D); A = T.add
+import json as _j
+_M = _j.load(open('assets/timemap.json')); _S, _P = _M['segs'], _M['P']
+def g(c):  # cut-audio time -> original-audio time (EP17 back on the original narration)
+    for k in range(len(_S)):
+        L = _S[k][1] - _S[k][0]
+        if c < _P[k]: return 0.0 if k == 0 else max(_S[k - 1][1], _S[k][0] - (_P[k] - c))
+        if c <= _P[k] + L: return _S[k][0] + (c - _P[k])
+    return _M['orig']
+def G(l): return [(g(a) if a > 0 else 0.0, g(b) if b < 100.7 else 106.76) for a, b in l]
+D = 106.76; T = Timeline(D); A0 = T.add
+def A(snd, t, gain): return A0(snd, g(t) if t > 0 else 0.0, gain)
 # ambience: square (breeze+birds), beach inside the photo (waves), rooms (room tone)
-for a, b in [(0, 2.42), (6.69, 8.89), (17.12, 20.54), (48.40, 49.92), (94.89, 95.68)]: A(breeze(b - a + 0.3), a, 0.018); A(birds(b - a, int(a) % 7), a, 0.010)
-for a, b in [(5.50, 6.69), (22.53, 28.02), (30.36, 31.93), (34.21, 35.34), (35.91, 37.91), (43.56, 44.88), (47.21, 48.40), (59.68, 63.86), (70.17, 70.17), (72.31, 74.05), (76.58, 80.84), (83.65, 90.70), (99.06, 100.74)]:
-    if b - a > 0.2: A(waves(b - a + 0.3), a, 0.022)
-for a, b in [(2.42, 5.50), (8.89, 17.12), (20.54, 22.53), (28.02, 30.36), (31.93, 34.21), (35.34, 35.91), (37.91, 43.56), (44.88, 47.21), (49.92, 59.68), (63.86, 72.31), (74.05, 76.58), (80.84, 83.65), (90.70, 94.89), (95.68, 99.06)]: A(room_tone(max(1.2, b - a + 0.3), 120, 800), a, 0.016)
+for a, b in G([(0, 2.42), (6.69, 8.89), (17.12, 20.54), (48.40, 49.92), (94.89, 95.68)]): A0(breeze(b - a + 0.3), a, 0.018); A0(birds(b - a, int(a) % 7), a, 0.010)
+for a, b in G([(5.50, 6.69), (22.53, 28.02), (30.36, 31.93), (34.21, 35.34), (35.91, 37.91), (43.56, 44.88), (47.21, 48.40), (59.68, 63.86), (70.17, 70.17), (72.31, 74.05), (76.58, 80.84), (83.65, 90.70), (99.06, 100.74)]):
+    if b - a > 0.2: A0(waves(b - a + 0.3), a, 0.022)
+for a, b in G([(2.42, 5.50), (8.89, 17.12), (20.54, 22.53), (28.02, 30.36), (31.93, 34.21), (35.34, 35.91), (37.91, 43.56), (44.88, 47.21), (49.92, 59.68), (63.86, 72.31), (74.05, 76.58), (80.84, 83.65), (90.70, 94.89), (95.68, 99.06)]): A0(room_tone(max(1.2, b - a + 0.3), 120, 800), a, 0.016)
 # 0–2.4 strong start: whoosh, camera click + flash, steps on stone, a little magic as the portrait moves
 A(whoosh(0.6), 0.0, 0.10); A(shutter(), 0.05, 0.07); A(flashpop(), 0.12, 0.03); A(run_steps(3, 0.34, 'stone', 1), 0.25, 0.03); A(magic_rise(1.0), 0.86, 0.03); A(sparkle(0.7, 1568, 5, seed=1), 1.2, 0.012)
 A(door_open(0.9), 2.42, 0.03); A(run_steps(3, 0.33, 'wood', 2), 2.6, 0.025); A(swish(), 3.51, 0.03); A(pop(420, 900, 0.09), 4.79, 0.03); A(hum(1.0, 52), 5.5, 0.02)

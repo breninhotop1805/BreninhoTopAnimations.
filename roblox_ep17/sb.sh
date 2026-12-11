@@ -2,6 +2,6 @@
 # storyboard stills: frame at FRAC of each shot. usage: FRAC=0.5 bash sb.sh outdir [scale]
 cd "$(dirname "$0")"; OUTD=${1:-out/sb}; SC=${2:-0.3}; FRAC=${FRAC:-0.55}
 TS=$(node -e "
-const s=require('fs').readFileSync('src/shots.js','utf8'); const re=/at\((\d+\.\d+), '([a-z_0-9]+)'/g; let m, a=[]; while((m=re.exec(s))) a.push(+m[1]); a.push(100.74);
+const s=require('fs').readFileSync('src/shots.js','utf8'); const re=/at\((\d+\.\d+), '([a-z_0-9]+)'/g; let m, a=[]; while((m=re.exec(s))) a.push(+m[1]); a.push(106.76);
 const F=+process.env.FROM||0, T_=+process.env.TO||999; console.log(a.slice(0,-1).map((t,i)=>[t,(t+(a[i+1]-t)*$FRAC)]).filter(([t])=>t>=F&&t<=T_).map(([t,v])=>v.toFixed(2)).join(','))")
 node render.mjs stills $TS $OUTD $SC
