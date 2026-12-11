@@ -61,6 +61,37 @@ export async function build(ctx) {
   const mgPlay = (name, time, flip = false, pos = V(), yaw = 0) => { mgMix.stopAllAction(); const cl = MG.clips.find(a => a.name === 'Mangle--' + name); const a = mgMix.clipAction(cl); a.reset(); a.play(); mgMix.setTime(time);
     MG.root.position.copy(pos); MG.root.rotation.set(0, yaw, flip ? Math.PI : 0); MG.root.userData.hang = flip; MG.root.updateMatrixWorld(true); };
   MG.root.scale.multiplyScalar(1.25);
+  // ANDADA da Mangle no teto (nao ha clipe oficial de andar): por cima do Idle oficial, marcha em DIAGONAL (pata dianteira
+  // esquerda + traseira direita juntas, depois o outro par), bracos defasados 1/4 de ciclo. Cada membro: fase de voo (35%)
+  // levanta e leva o pe pra frente; fase de apoio (65%) o pe fica "plantado" e gira pra tras na mesma velocidade do corpo.
+  // O corpo avanca com impulso a cada apoio, balanca (bob 2x por ciclo) e rola de leve.
+  const mgB = {}; MG.inner.traverse(o => { if (!o.isBone) return; for (const k of ['L_Front_Leg_01', 'R_Front_Leg_01', 'L_Rear_Leg_01', 'R_Rear_Leg_01', 'L_Front_Leg_02', 'R_Front_Leg_02', 'L_Rear_Leg_02', 'R_Rear_Leg_02', 'L_Front_Leg_03', 'R_Front_Leg_03', 'L_Rear_Leg_03', 'R_Rear_Leg_03', 'L_Arm_01', 'R_Arm_01', 'L_Arm_02', 'R_Arm_02', 'L_Arm_03', 'R_Arm_03']) if (o.name.startsWith(k) && !mgB[k]) mgB[k] = o; });
+  const _pq = new THREE.Quaternion(), _wq = new THREE.Quaternion(), _wp = V();
+  const rotW = (b, axis, ang) => { if (!b || !ang) return; b.parent.getWorldQuaternion(_pq); _wq.setFromAxisAngle(axis, ang); b.quaternion.premultiply(_pq.clone().invert().multiply(_wq).multiply(_pq)); b.updateMatrixWorld(true); };
+  const GAIT = [['L_Front_Leg', 0.0, 0.6], ['R_Rear_Leg', 0.0, 0.6], ['R_Front_Leg', 0.5, 0.6], ['L_Rear_Leg', 0.5, 0.6], ['L_Arm', 0.25, 0.4], ['R_Arm', 0.75, 0.4]];
+  const side0 = k => (k[0] === 'L' ? 1 : -1);
+  const mgCrawl = (t, clipT, p0, t0, v, f = 2.1) => {
+    const s = Math.max(0, t - t0);
+    // velocidade media v com surto a cada apoio (2 por ciclo): x(s) = v·s − A·sin(4πfs)/(4πf), sempre pra frente (A < v)
+    const A = 0.35 * v, z = p0.z + v * s - A * Math.sin(4 * Math.PI * f * s) / (4 * Math.PI * f);
+    const bob = -0.012 - 0.0125 * (1 - Math.cos(4 * Math.PI * f * s)), roll = 0.03 * Math.sin(2 * Math.PI * f * s);   // bob so PRA BAIXO (o corpo nunca sobe no teto)
+    mgPlay('Idle', clipT + s, true, V(p0.x, p0.y + bob, z), 0.0);
+    MG.root.rotation.z = Math.PI + roll; MG.root.updateMatrixWorld(true);
+    const Y = V(0, 1, 0);
+    for (const [k, ph, amp] of GAIT) {
+      const b1 = mgB[k + '_01'], b2 = mgB[k + '_02']; if (!b1) continue;
+      const c = ((f * s + ph) % 1 + 1) % 1; let sw, lift;
+      if (c < 0.35) { const q = c / 0.35, e = q * q * (3 - 2 * q); sw = mix(-amp, amp, e); lift = Math.sin(Math.PI * q); }   // voo
+      else { const q = (c - 0.35) / 0.65; sw = mix(amp, -amp, q); lift = 0; }                                                // apoio
+      // balanco em torno do eixo VERTICAL (marcha de inseto: o pe vai pra frente/tras sem mudar de altura, nunca entra no teto);
+      // no voo o membro gira pra baixo (eixo horizontal perpendicular a ele, sinal medido: sempre AFASTA a ponta do teto)
+      const b3 = mgB[k + '_03'] || b2;
+      rotW(b1, Y, side0(k) * sw);
+      if (lift > 0.001 && b3) { const hp = b1.getWorldPosition(V()), tp = b3.getWorldPosition(V()); const dir = tp.clone().sub(hp); dir.y = 0;
+        if (dir.lengthSq() > 1e-6) { const ax = dir.normalize().cross(Y).normalize(); rotW(b1, ax, 0.04); const down = b3.getWorldPosition(V()).y < tp.y; rotW(b1, ax, -0.04);
+          rotW(b1, ax, (down ? 1 : -1) * 0.32 * lift); } }
+    }
+  };
   // a cabeca da Mangle e um emaranhado de pecas (endo + mascara) animado pelos clipes OFICIAIS: o teste de boca (feito para a nossa
   // mandibula posada) nao se aplica; conferido a olho quadro a quadro
   MG.noJawCheck = true;
@@ -84,9 +115,61 @@ export async function build(ctx) {
     add(new THREE.CylinderGeometry(0.012, 0.012, 0.09), new THREE.MeshStandardMaterial({ color: 0x111111 }), -0.15, 1.12, 0.26);
     add(new THREE.SphereGeometry(0.03), new THREE.MeshStandardMaterial({ color: 0xc41e2a, roughness: 0.3 }), -0.15, 1.17, 0.26);
     for (const [x, c] of [[0.08, 0xffd21e], [0.18, 0x2ad1ff]]) add(new THREE.CylinderGeometry(0.025, 0.025, 0.02), new THREE.MeshStandardMaterial({ color: c, roughness: 0.3 }), x, 1.1, 0.27, -0.35);
-    const scr = add(new THREE.PlaneGeometry(0.6, 0.48), new THREE.MeshBasicMaterial({ map: stTex, toneMapped: false }), 0, 1.47, 0.172, -0.12); scr.userData.noCheck = true; ARC.userData.scr = scr; }
+    // tela INTEIRA na frente do gabinete (antes a metade de cima, inclinada, afundava dentro da caixa): moldura preta + tela
+    add(new THREE.PlaneGeometry(0.68, 0.56), new THREE.MeshStandardMaterial({ color: 0x050407, roughness: 0.4 }), 0, 1.47, 0.205, -0.12);
+    const scr = add(new THREE.PlaneGeometry(0.6, 0.48), new THREE.MeshBasicMaterial({ map: stTex, toneMapped: false }), 0, 1.47, 0.212, -0.12); scr.userData.noCheck = true; ARC.userData.scr = scr; }
   const arcGlow = new THREE.PointLight(0x8a7bff, 0, 3.5, 2); arcGlow.position.set(25.9, 1.5, -10.1); scene.add(arcGlow);
-  const drawST = (g, W, H, t, sel) => { const f = sel(t); ST.drawWorld(g, W, H, f.cam, f.ents); };
+  // o mundo 8-bit e desenhado com px pensado pra HUD de 540 px de largura; k reescala pra outra largura (tela do fliperama)
+  const drawST = (g, W, H, t, sel, k = 1) => { const f = sel(t); ST.drawWorld(g, W, H, k === 1 ? f.cam : Object.assign({}, f.cam, { px: f.cam.px * k }), f.ents); };
+  // CAIXA DE PRESENTE DA PUPPET (Object_5): a malha original e corpo (0 – 0,96 m) + laje da tampa (0,96 – 1,00 m), tudo fechado.
+  // Separa a TAMPA numa malha propria com dobradica na borda de tras (encostada na parede) e abre o topo do corpo:
+  // a Puppet empurra a tampa por baixo, ela vira, bate na parede, quica e assenta (simulacao com gravidade + quique).
+  const LID = (() => {
+    scene.updateMatrixWorld(true);
+    const bx = scene.getObjectByName('Object_5'); const g0 = bx.geometry.index ? bx.geometry.toNonIndexed() : bx.geometry;
+    const P = g0.attributes.position, N = g0.attributes.normal, UV = g0.attributes.uv; const M = bx.matrixWorld, NM = new THREE.Matrix3().getNormalMatrix(M);
+    const body = { p: [], n: [], uv: [] }, lid = { p: [], n: [], uv: [] }; const a = V(), nn = V(); const bb = new THREE.Box3();
+    for (let i = 0; i < P.count; i += 3) {
+      const ys = [], ws = []; for (let k = 0; k < 3; k++) { a.fromBufferAttribute(P, i + k).applyMatrix4(M); ws.push(a.clone()); ys.push(a.y); bb.expandByPoint(a); }
+      const e1 = ws[1].clone().sub(ws[0]), e2 = ws[2].clone().sub(ws[0]); const fn = e1.cross(e2).normalize();
+      const lo = Math.min(...ys), hi = Math.max(...ys);
+      let dst = body;
+      if (lo > 0.95 && hi < 0.97) dst = fn.y < 0 ? lid : null;        // faces horizontais em 0,96: topo do corpo (sai) / fundo da tampa (vai na tampa)
+      else if (lo > 0.95) dst = lid;                                   // laje da tampa (topo e laterais)
+      if (!dst) continue;
+      for (let k = 0; k < 3; k++) { dst.p.push(ws[k].x, ws[k].y, ws[k].z); nn.fromBufferAttribute(N, i + k).applyMatrix3(NM).normalize(); dst.n.push(nn.x, nn.y, nn.z); if (UV) dst.uv.push(UV.getX(i + k), UV.getY(i + k)); }
+    }
+    const mk = (d, off) => { const g = new THREE.BufferGeometry(); const p = new Float32Array(d.p); for (let i = 0; i < p.length; i += 3) { p[i] -= off.x; p[i + 1] -= off.y; p[i + 2] -= off.z; }
+      g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(d.n, 3)); if (d.uv.length) g.setAttribute('uv', new THREE.Float32BufferAttribute(d.uv, 2)); g.computeBoundingSphere(); return g; };
+    const hinge = V(bb.max.x, bb.max.y, (bb.min.z + bb.max.z) / 2);   // dobradica na borda DIREITA do topo (lado livre da sala)
+    const mat = bx.material.clone(); mat.side = THREE.DoubleSide;
+    const bodyM = new THREE.Mesh(mk(body, V()), mat); bodyM.name = 'Object_5'; bodyM.castShadow = bodyM.receiveShadow = true; scene.add(bodyM);
+    const piv = new THREE.Group(); piv.position.copy(hinge); scene.add(piv);
+    const lidM = new THREE.Mesh(mk(lid, hinge), mat); lidM.name = 'Object_5_lid'; lidM.castShadow = lidM.receiveShadow = true; piv.add(lidM);
+    // fundo escuro do interior (a luz do Prize Corner nao entra na caixa)
+    const inner = new THREE.Mesh(new THREE.PlaneGeometry(bb.max.x - bb.min.x - 0.06, bb.max.z - bb.min.z - 0.06), new THREE.MeshStandardMaterial({ color: 0x07050c, roughness: 0.9 }));
+    inner.rotation.x = -Math.PI / 2; inner.position.set(hinge.x, 0.05, (bb.min.z + bb.max.z) / 2); scene.add(inner);
+    const on = v => { bx.visible = !v; bodyM.visible = lidM.visible = inner.visible = v; }; on(false);
+    // tampa = placa rigida presa na dobradica (I = mL²/3 -> alfa = -3g/(2L)·cos θ). A cabeca da Puppet empurra por baixo
+    // (restricao: a tampa nunca fica abaixo da cabeca; no choque, placa leve x corpo pesado quase elastico -> sai com ~1,9x
+    // a velocidade); no embalo passa da vertical, tomba pro lado de fora, bate no CHAO (θw: ponta no piso), quica
+    // (restituicao 0,25) e assenta apoiada — posicao estavel
+    const Lz = bb.max.x - bb.min.x, dHead = hinge.x - (bb.min.x + bb.max.x) / 2;
+    const thW = Math.PI + Math.asin(Math.min(1, (hinge.y - 0.02) / Lz));
+    const memo = new Map();
+    const sim = (t, headTop, kick = 1.9) => { const key = t.toFixed(4); if (memo.has(key)) return memo.get(key);
+      const T0 = 39.3, dt = 1 / 1200; let th = 0, w = 0, prevP = 0;
+      for (let s = T0; s < t; s += dt) {
+        const h = headTop(s), push = h > hinge.y - 0.02 ? Math.atan((h - hinge.y + 0.02) / dHead) : 0;   // ponto da tampa acima do centro da cabeca
+        if (push > th) { w = Math.max(w, kick * (push - prevP) / dt); th = push; }
+        prevP = push;
+        w += -3 * 9.81 / (2 * Lz) * Math.cos(th) * dt; th += w * dt;
+        if (th > thW) { th = thW; w = -0.25 * w; }
+        if (th < 0) { th = 0; w = 0; }
+      }
+      memo.set(key, th); return th; };
+    return { on, piv, lidM, bodyM, sim, hinge, thW, open: th => { piv.rotation.set(0, 0, -th); piv.updateMatrixWorld(true); } };
+  })();
   // monitor do escritorio (Object_4 = tela crua): tela propria com o banco de dados da policia
   const dbCv = document.createElement('canvas'); dbCv.width = 480; dbCv.height = 340; const dbG = dbCv.getContext('2d');
   const dbTex = new THREE.CanvasTexture(dbCv); dbTex.colorSpace = THREE.SRGBColorSpace;
@@ -122,13 +205,14 @@ export async function build(ctx) {
   const POV = V(0.42, 1.42, 6.15);   // guarda sentado atras da mesa
 
   ctx.extraReset = () => { hud.off(); GL.reset(); tab.group.visible = false; tab.glow.intensity = 0; beak(true); for (const n of Object.keys(EYE)) blackEyes(C[n], false);
-    puPlane.constant = 100; arcGlow.intensity = 0; dbScr.visible = false; map.visible = true; ARC.visible = true; };
+    puPlane.constant = 100; LID.on(false); LID.open(0); arcGlow.intensity = 0; dbScr.visible = false; map.visible = true; ARC.visible = true; };
   // checador: (1) objetos marcados noCheck; (2) planos de TELA (tablet/CCTV): o sujeito e visto pela tela, nao direto;
   // (3) Puppet DENTRO da caixa de presente: a parte abaixo da tampa esta recortada (plano de corte) e nao aparece
   ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true; const sh = window.APP._shot;
     if (n === null && sh && sh.feed) return true;
     if (puPlane.constant < 50 && o && o.name === 'Object_5') return true;
     if (n === 'puppet' && puPlane.constant < 50 && p && p.y < 1.03) return true;
+    if (n === null && puPlane.constant < 50 && p && p.y < 1.03) return true;   // cabeca ainda DENTRO da caixa (antes de sair): escondida de verdade
     return false; };
   const SH = [];
 
@@ -319,6 +403,9 @@ export async function build(ctx) {
   // 14) 19,22 – 20,50 "criminoso, e por isso eles": Toy Freddy na entrada do escritorio, olhos pretos; o HUD do sistema
   //     trava em VERMELHO ("MATCH") — orbita curta
   const EF = V(0.25, 0, 0.6);
+  // centro do ROSTO do Toy Freddy (entre os olhos e o focinho): o osso bip_head fica na base da cabeca, perto da boca
+  const faceTF = () => { const hb = TF.bones.bip_head; hb.updateWorldMatrix(true, false); return V(0, 0, 0).applyMatrix4(hb.matrixWorld).add(FACE_OFF.clone().applyQuaternion(TF.root.getWorldQuaternion(new THREE.Quaternion()))); };
+  const FACE_OFF = V(0, 0.17, 0.12);
   SH.push({ a: 19.22, b: 20.50, name: 'criminoso', vis: ['tfreddy'], noMove: 1, fn: (t) => {
     blackEyes(TF, true);
     const u = rl(t, 19.22, 20.50); const ang = mix(0.35, 0.08, u), R = 3.2;
@@ -326,7 +413,7 @@ export async function build(ctx) {
     pose(TF, t, { pos: EF, yaw: 0.05, look: pos, lookW: 1, headTilt: 0.12 * e_io((t - 19.4) / 0.4), lean: 0.06 });
     const r = { pos, tgt: chest(TF).add(V(0, 0.28, 0)), fov: 46 };
     r.ap = 0.0012; r.light = () => { office(0.8); torch(V(0.5, 1.5, 4.4), chest(TF), 60, 0.3); L.spot(L.rim, V(-1.2, 2.7, -2.0), head(TF), 26, 0xff3a3a, 0.6); };
-    r.pre = () => { GL.set(TF, r.pos, 0.95, 0.032, 0.04); const q = head(TF).add(V(0, -0.05, 0)).project(cam); const cx = (q.x + 1) / 2, cy = (1 - q.y) / 2;
+    r.pre = () => { GL.set(TF, r.pos, 0.95, 0.032, 0.04); const q = faceTF().project(cam); const cx = (q.x + 1) / 2, cy = (1 - q.y) / 2;
       hud.draw((g, W, H) => { const k = e_out((t - 19.3) / 0.3), sz = mix(420, 230, k), x = cx * W, y = cy * H; g.globalAlpha = k; g.strokeStyle = '#ff2a2a'; g.lineWidth = 5;
         g.strokeRect(x - sz / 2, y - sz / 2, sz, sz); g.beginPath(); g.moveTo(x - sz / 2 - 24, y); g.lineTo(x - sz / 2 + 18, y); g.moveTo(x + sz / 2 - 18, y); g.lineTo(x + sz / 2 + 24, y); g.stroke();
         if (Math.floor(t * 6) % 2 || t > 19.9) { g.fillStyle = '#ff2a2a'; g.fillRect(x - sz / 2, y + sz / 2 + 8, 150, 38); g.fillStyle = '#fff'; g.font = 'bold 28px Consolas, monospace'; g.fillText('MATCH', x - sz / 2 + 12, y + sz / 2 + 37); }
@@ -390,15 +477,24 @@ export async function build(ctx) {
   } });
   // 19) 26,76 – 29,02 "escondida no minigame SAVE THEM": mergulho na tela do fliperama; no "SAVE" (28,20) a tela 8-bit ocupa tudo
   SH.push({ a: 26.76, b: 29.02, name: 'minigame', vis: ['tfreddy'], seen: { tfreddy: [26.76, 27.3] }, noMove: 1, fn: (t) => {
-    drawST(stG, 320, 256, t, ST.frame); ST.crt(stG, 320, 256, 0.8); stTex.needsUpdate = true;
+    drawST(stG, 320, 256, t, ST.frame, 320 / 540); ST.crt(stG, 320, 256, 0.8); stTex.needsUpdate = true;
     pose(TF, t, { pos: GF, yaw: 0.6, look: V(25.9, 1.45, -10.4), lookW: 0.8, headTilt: 0.04 });
-    const scr = ARC.userData.scr; const sc = scr.getWorldPosition(V()); const nrm = V(0, Math.sin(0.12), Math.cos(0.12));
-    const u = e_io((t - 26.76) / 1.5); const p0 = V(26.0, 1.8, -7.4), p1 = sc.clone().addScaledVector(nrm, 0.42);
+    // a camera para de FRENTE pra tela, com a tela INTEIRA no quadro (largura ~80% com moldura); depois a imagem 8-bit
+    // cresce do retangulo da tela ate ocupar o quadro todo (sem cortar nada no caminho)
+    const scr = ARC.userData.scr; scr.updateMatrixWorld(true); const sc = scr.getWorldPosition(V()); const nrm = V(0, 0, 1).applyQuaternion(scr.getWorldQuaternion(new THREE.Quaternion()));
+    const fov1 = 36, D = 0.37 / (Math.tan(fov1 * Math.PI / 360) * (9 / 16));
+    const u = e_io((t - 26.76) / 1.3); const p0 = V(26.0, 1.8, -7.4), p1 = sc.clone().addScaledVector(nrm, D);
     const pos = p0.clone().lerp(p1, u).add(hand(t, 1 - u, 59));
-    const full = smooth((t - 28.15) / 0.25);
-    const r = { pos, tgt: V(25.1, 1.4, -10.4).lerp(sc, e_io((t - 26.9) / 1.0)), fov: mix(48, 40, u) };
+    const grow = e_io((t - 27.95) / 0.32);
+    const r = { pos, tgt: V(25.1, 1.4, -10.4).lerp(sc, e_io((t - 26.9) / 1.0)), fov: mix(48, fov1, u) };
     r.ap = 0; r.light = () => { cold(0.04); arcGlow.intensity = 2.2; L.spot(L.key, V(24.3, 3.6, -7.6), V(25.3, 1.0, -10.6), 22, 0xc8d4f0, 0.55); L.spot(L.rim, V(27.8, 3.0, -12.8), head(TF), 24, 0x8a63ff, 0.6); };
-    r.pre = () => { if (full > 0.001) hud.draw((g, W, H) => { g.globalAlpha = full; drawST(g, W, H, t, ST.frame); ST.crt(g, W, H, 1); }); };
+    r.pre = () => { if (grow <= 0.001) return;
+      // retangulo da tela projetado na HUD (540x960) -> interpola ate o quadro inteiro
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [cx, cy] of [[-0.3, -0.24], [0.3, -0.24], [-0.3, 0.24], [0.3, 0.24]]) {
+        const q = V(cx, cy, 0).applyMatrix4(scr.matrixWorld).project(cam); const X = (q.x + 1) / 2 * 540, Y = (1 - q.y) / 2 * 960; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const rx = mix(x0, 0, grow), ry = mix(y0, 0, grow), rw = mix(x1 - x0, 540, grow), rh = mix(y1 - y0, 960, grow);
+      hud.draw(g => { g.globalAlpha = 1; g.save(); g.beginPath(); g.rect(rx, ry, rw, rh); g.clip(); g.translate(rx, ry);
+        drawST(g, rw, rh, t, ST.frame, rw / 540); ST.crt(g, rw, rh, 1); g.restore(); }); };
     return r;
   } });
 
@@ -421,14 +517,18 @@ export async function build(ctx) {
   // ======================= A PUPPET (39,41 – 46,89) =======================
   // 26) 39,41 – 40,99 "Puppet. Nos sabemos que ela": a Puppet SOBE da caixa de presente do Prize Corner — grua subindo
   const BOX = V(29.96, 0, -12.64);
-  const puppetBox = (t, rise, o = {}) => { puPlane.constant = -1.0;
+  // a caixa agora e ABERTA: as paredes dela escondem o corpo de verdade; o plano de corte so tira o que fica abaixo do piso
+  const PU_TOP = 2.35;                                                      // topo da cabeca acima da raiz (medido)
+  const riseAt = s => e_out(clamp((s - 39.62) / 0.85, 0, 1));             // sai como jack-in-the-box: arranque forte, desacelera
+  const headTop = s => mix(-1.75, -0.62, riseAt(s)) + PU_TOP;
+  const puppetBox = (t, rise, o = {}, lidTh = LID.thW) => { puPlane.constant = -0.03; LID.on(true); LID.open(lidTh);
     pose(PU, t, Object.assign({ pos: V(BOX.x, mix(-1.75, -0.62, rise), BOX.z), yaw: yawTo(BOX, V(29.2, 0, -16.0)), breathe: 0.6, twitch: false,
       arms: c => { for (const s of ['L', 'R']) { c.add('bip_upperarm_' + s, qAxis(Z, (s === 'L' ? -1 : 1) * 0.12 * rise)); c.add('bip_lowerarm_' + s, qAxis(X, -0.15 * rise)); } } }, o)); };
   SH.push({ a: 39.41, b: 40.99, name: 'puppet', vis: ['puppet'], noMove: 1, fn: (t) => {
-    const rise = e_io((t - 39.41) / 0.95);
+    const rise = riseAt(t);
     const u = rl(t, 39.41, 40.99);
     const pos = V(mix(28.9, 29.2, u), mix(1.0, 1.7, u), mix(-15.9, -15.5, u)).add(hand(t, 0.6, 60));
-    puppetBox(t, rise, { look: pos, lookW: 0.7 * rise, headTilt: 0.12 * rise });
+    puppetBox(t, rise, { look: pos, lookW: 0.7 * rise, headTilt: 0.12 * rise }, LID.sim(t, headTop));
     const r = { pos, tgt: V(BOX.x, mix(1.0, 1.75, rise), BOX.z), fov: 46 };
     r.ap = 0.0012; r.light = () => prize(1);
     return r;
@@ -488,7 +588,7 @@ export async function build(ctx) {
   // 33) 49,59 – 51,15 "Mangle subindo pelo teto": a camera sobe e revela a Mangle grudada no teto do corredor
   const MH = V(0.1, 3.84, -10.5);
   SH.push({ a: 49.59, b: 51.15, name: 'mangle2', vis: ['mangle'], noMove: 1, fn: (t) => {
-    mgPlay('Idle', 9.0 + (t - 49.59), true, V(MH.x, MH.y, mix(-12.2, -10.4, rl(t, 49.59, 51.15))), 0.0);
+    mgCrawl(t, 9.0, V(MH.x, MH.y, -12.2), 49.4, 0.62);
     const u = rl(t, 49.59, 51.15);
     const pos = V(0.5, mix(1.0, 1.7, u), mix(-6.6, -7.2, u)).add(hand(t, 0.8, 65));
     const r = { pos, tgt: V(0.2, mix(1.6, 3.0, e_io((t - 49.6) / 1.2)), -10.6), fov: 52 };

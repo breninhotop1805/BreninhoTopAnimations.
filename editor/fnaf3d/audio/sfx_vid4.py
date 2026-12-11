@@ -338,7 +338,10 @@ add(chip(500, 0.3, 0.25, 0.4), 37.07, 0.12)                                     
 add(static(0.6, 1.0), 38.85, 0.2)
 
 # ---------------- A PUPPET (39,41 – 46,89) ----------------
-add(creak(0.8, 100), 39.45, 0.22, 0.2); add(whoosh(0.9, True, (0.2, 0.0)), 39.5, 0.2); add(sting(1.1, 44), 40.1, 0.28)   # sobe da caixa
+add(creak(0.5, 100), 39.5, 0.14, 0.2)                                                                  # algo se mexe dentro da caixa
+add(thump(150, 0.25, 0.7), 39.73, 0.3, 0.0); add(creak(0.45, 190), 39.74, 0.2, -0.1)                   # a cabeca estoura a tampa
+add(whoosh(0.6, True, (0.0, -0.5)), 39.8, 0.2); add(sting(1.1, 44), 40.0, 0.28)                        # tampa girando / Puppet sobe
+add(thump(85, 0.4, 0.6), 40.59, 0.34, -0.45); add(wood_slam(), 40.59, 0.1, -0.45)                      # tampa bate no chao (fisica: 40,59 s)
 for k, (t0, pan) in enumerate([(41.05, -0.5), (41.15, 0.0), (41.25, 0.5)]): at(t0)(0.28, pan)             # holofotes do FNaF 1
 for k, t0 in enumerate((41.35, 41.8, 42.25)): add(servo(0.4, 240 + 30 * k), t0, 0.15, -0.5 + 0.5 * k)      # acordam
 add(servo(0.5, 220), 44.35, 0.15, -0.2); add(sting(1.0, 46), 44.95, 0.3); add(buzz(0.5) * 0.4, 44.95, 0.05)   # olhos dos Toys acendem
