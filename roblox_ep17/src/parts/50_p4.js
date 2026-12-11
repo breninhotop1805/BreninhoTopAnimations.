@@ -1,0 +1,43 @@
+  // ======================= PART 4 (82.5 – 100.74 s) =======================
+  // 82.48 "No sábado de manhã," — calendar SÁBADO 13; morning sun
+  at(82.48, 'sabado', calShot(['SEXTA', '12'], ['SÁBADO', '13'], { sun: true, band: '#f48a1a', st: 'fri' }));
+  // 83.65 "a figura tinha se virado para frente." — inside: the figure (now in the middle) slowly TURNS to face us, still dark
+  at(83.65, 'virado', x => { const s = PRAIA; const T_ = x.t; photoLook(); const tu = eio(seg(x.L, 0.15, 1.45)); const G = famPhoto(x, 'sat', { direct: true, turn: tu, lit: 0 }); for (const c of [PH.DAD, PH.MOM, PH.N, PH.SIS]) c.noFrame = true; G.noFrame = tu < 0.5;
+    shot(x, headP(G, -0.8), V(0.05, 0.06, 1), 7.4, 40, { push: 0.14 }); grade.vig.value = 0.7; need(x, () => headP(G, -0.3), 'figura', { noOcc: true }); return s; });
+  // 85.35 "Era o meu avô." — the darkness melts off in a golden shimmer: it's GRANDPA — crooked cap, round glasses, smile
+  at(85.35, 'eravo', x => { const s = PRAIA; const T_ = x.t; photoLook(); const lit = eio(seg(x.L, 0.25, 0.75)); const G = famPhoto(x, 'sat', { direct: true, turn: 1, lit }); for (const c of [PH.DAD, PH.MOM, PH.N, PH.SIS]) c.noFrame = true;
+    const hp = headP(G, -0.6); sparks(x, s, hp.clone().add(V(0, -1.2, 0)), { r: 1.8, size: 0.32, amt: Math.sin(Math.PI * cl(lit)) + 0.2, up: 4, speed: 0.5 }); glowAt(x, s, hp.clone().add(V(0, -0.6, 0.6)), 0.5 * Math.sin(Math.PI * lit), 5, '#ffd890'); flash(x, 0.62, 0.22, 0.3);
+    faceShot(x, G, 5.0, 0, 0.06, 40, { push: 0.12, punch: 0.62, pk: 0.12 }); warm(1.3); needH(x, G); return s; });
+  // 86.72 "Bem no meio de todo mundo." — wide: grandpa in the middle, arms around mom and dad, kids in front; everyone beaming; hearts
+  at(86.72, 'meio', x => { const s = PRAIA; const T_ = x.t; photoLook(); const hg = sm(seg(x.L, 0.05, 0.7)); const G = famPhoto(x, 'sat', { direct: true, turn: 1, lit: 1, hug: hg }); for (const c of [PH.DAD, PH.MOM]) { c.noCollide = new Set([G.name]); } G.noCollide = new Set([PH.DAD.name, PH.MOM.name]);
+    hearts(x, s, headP(G, 0.8), sm(seg(x.L, 0.5, 1.0)), 2.4); const k = eio(x.u); camAt(x, V(0.6, 7.6, 19.5).lerp(V(0.3, 5.6, 17.0), k), V(0, 3.9, 0), 50); warm(1); for (const c of [G, PH.DAD, PH.MOM, PH.N, PH.SIS]) needH(x, c); return s; });
+  // 88.43 "Com o boné torto" — close on his crooked cap; he gives the head a little proud tilt
+  at(88.43, 'bone', x => { const s = PRAIA; const T_ = x.t; photoLook(); const G = famPhoto(x, 'sat', { direct: true, turn: 1, lit: 1, hug: 1 }); for (const c of [PH.DAD, PH.MOM, PH.N, PH.SIS]) c.noFrame = true; for (const c of [PH.DAD, PH.MOM]) c.noCollide = new Set([G.name]); G.noCollide = new Set([PH.DAD.name, PH.MOM.name]);
+    G.head.rotation.z += 0.14 * gestW(x.L, 0.3, 9, 0.35); shot(x, headP(G, 0.2), V(0.35, 0.08, 1), 4.0, 38, { push: 0.12, orb: -0.12 }); warm(1); need(x, () => headP(G, 0.6), 'bone', { noOcc: true }); return s; });
+  // 89.52 "e o sorriso de sempre." — the famous smile: huge grin, eyes squeezed happy, hearts
+  at(89.52, 'sorriso', x => { const s = PRAIA; const T_ = x.t; photoLook(); const G = famPhoto(x, 'sat', { direct: true, turn: 1, lit: 1, hug: 1 }); for (const c of [PH.DAD, PH.MOM, PH.N, PH.SIS]) c.noFrame = true; for (const c of [PH.DAD, PH.MOM]) c.noCollide = new Set([G.name]); G.noCollide = new Set([PH.DAD.name, PH.MOM.name]);
+    G.setFace({ eyes: 'happy', mouth: 'mega', grin: sm(seg(x.L, 0.1, 0.6)), blush: 0.6 }); hearts(x, s, headP(G, 0.7), 1, 1.2); faceShot(x, G, 4.0, -0.15, 0.05, 40, { push: 0.16 }); warm(1.2); needH(x, G); return s; });
+  // 90.70 "A minha mãe tirou a foto da sala" — mom on the sofa lifts the frame off the wall (both hands on its sides)
+  const holdFrame = (x, s, c, fp, side, ry) => { const f = P.frameMove; s.add(f); f.position.copy(fp); f.rotation.set(0, ry ?? c.root.rotation.y + Math.PI, 0); c.root.updateMatrixWorld(true); f.updateMatrixWorld(true); const hw = f.userData.OW / 2 - 0.1;
+    reach(c, c.armR, f.localToWorld(V(-hw * side, -0.2, 0.25)), 1, { out: 1.2 }); reach(c, c.armL, f.localToWorld(V(hw * side, -0.2, 0.25)), 1, { out: 1.2 }); x.blobs.push({ obj: f, center: () => f.position.clone(), r: 0.5, allow: new Set([c.name]) }); return f; };
+  at(90.70, 'tirou', x => { const s = SALA; const T_ = x.t; s.userData.photo.visible = false; put(x, s, MOM, 0.2, -10.1, Math.PI / 2 + 0.5, SOFA_Y); MOM.allowObst = new Set(['sofá']); alive(MOM, T_); MOM.setFace({ eyes: 'happy', mouth: 'smile', cry: 0.4 });
+    const k = eio(seg(x.L, 0.2, 1.2)); const fp = RM.photo.clone().add(V(0, -0.15 * k + 0.25 * Math.sin(Math.PI * k), 0.25 + 0.5 * k)); holdFrame(x, s, MOM, fp, -1, 1.07 * k); MOM.head.rotation.x -= 0.15; lookTo(MOM, P.frameMove.position.clone().lerp(camera.position, 0.6 * sm(seg(x.L, 1.0, 1.5))), 0.6);
+    livePhoto(x, 'beach', PRAIA); famPhoto(x, 'sat', { turn: 1, lit: 1, hug: 1 }); camPath(x, V(7.4, 6.2, -7.8), V(6.8, 6.4, -8.6), V(0.6, 6.4, -11.0), V(0.6, 6.6, -11.2), 46); needH(x, MOM, { noOcc: true }); need(x, () => P.frameMove.position.clone(), 'foto', { noOcc: true }); return s; });
+  // 92.36 "e pendurou no lugar mais alto da casa." — the stairwell: up on the landing she hangs it under the round window; golden light; camera cranes up from below
+  at(92.36, 'alto', x => { const s = CORR; const T_ = x.t; put(x, s, MOM, 0, -15.1, Math.PI, HL.landY); MOM.allowObst = new Set(['patamar']); alive(MOM, T_); const k = eio(seg(x.L, 0.1, 1.2)); const fp = V(0, 16.7 + 0.7 * k, -16.3 - 0.75 * k); holdFrame(x, s, MOM, fp, -1); MOM.setFace({ eyes: 'happy', mouth: 'smile' });
+    const tb = sm(seg(x.L, 1.6, 2.2)); MOM.head.rotation.y += 0.9 * tb; MOM.torso.rotation.y += 0.25 * tb; livePhoto(x, 'beach', PRAIA); famPhoto(x, 'sat', { turn: 1, lit: 1, hug: 1 }); sparks(x, s, V(0, 19.5, -16), { r: 2.4, size: 0.2, amt: 0.6, up: 2.5, speed: 0.15 });
+    const kc = eio(x.u); camAt(x, V(-5.6, 15.8, -15.4).lerp(V(-5.2, 16.2, -15.9), kc), V(0.6, 16.4, -16.2).lerp(V(0.6, 16.8, -16.4), kc), 52); warm(1); needH(x, MOM, { noOcc: true }); need(x, () => P.frameMove.position.clone(), 'foto', { noOcc: true }); return s; });
+  // 94.89 "Nesta cidade," — sunset over the square: the four of them walk together, the sister skipping
+  at(94.89, 'fim1', x => { const s = W_; const T_ = x.t; sunAt(V(0, 0, 30), 0.85); const Z0 = 30;
+    for (const [c, px, sp, dz] of [[DAD, -4.4, 0, -3.6], [N, -1.7, 0.2, 0], [SIS, 1.7, 0.4, 0], [MOM, 4.4, 0.1, -3.6]]) { wput(x, c, px, Z0 - 2 + dz, 0); walkPath(c, x.L, 0, 2.0, [px, Z0 - 3.2 + dz], [px, Z0 + 0.6 + dz]); alive(c, T_ + sp); c.setFace({ eyes: 'happy', mouth: 'grin' }); }
+    SIS.hip.position.y += 0.2 * Math.abs(Math.sin(T_ * 6)); camPath(x, V(1.0, 5.4, Z0 + 15.5), V(0.8, 4.8, Z0 + 13.4), V(0, 4.2, Z0 - 1.0), V(0, 4.0, Z0 - 0.4), 58); for (const c of [N, SIS]) needH(x, c); return s; });
+  // 95.68 "as fotos se mexem." — the photo up in its high place: the five of them waving
+  at(95.68, 'fim2', x => { const s = CORR; const f = s.userData; const fp = HL.top.clone(); const fr = P.frameMove; s.add(fr); fr.position.copy(fp); fr.rotation.set(0, 0, 0); livePhoto(x, 'beach', PRAIA); famPhoto(x, 'sat', { turn: 1, lit: 1, hug: 1, final: true });
+    sparks(x, s, fp.clone().add(V(0, 1.5, 0.5)), { r: 2.6, size: 0.2, amt: 0.6, up: 2, speed: 0.15 }); camPath(x, V(1.2, 15.6, -7.6), V(0.6, 16.4, -10.2), fp.clone().add(V(0, -0.4, 0)), fp.clone(), 44); warm(1); need(x, () => fp.clone(), 'foto', { noOcc: true }); return s; });
+  // 97.42 "A nossa só estava esperando…" — HIM at the foot of the stairs, looking up at it: happy tears, hand on heart
+  at(97.42, 'nossa', x => { const s = CORR; const T_ = x.t; const fr = P.frameMove; s.add(fr); fr.position.copy(HL.top); fr.rotation.set(0, 0, 0); livePhoto(x, 'beach', PRAIA); famPhoto(x, 'sat', { turn: 1, lit: 1, hug: 1, final: true });
+    put(x, s, N, -2.0, -5.2, Math.PI + 0.2); alive(N, T_); N.head.rotation.x -= 0.45; N.setFace({ eyes: 'happy', mouth: 'smile', cry: 0.6, drops: x.t * 0.4, blush: 0.6 });
+    shot(x, headP(N, -0.9), V(0.3, -0.15, -1), 5.8, 44, { push: 0.12, orb: 0.06 }); warm(1); needH(x, N); return s; });
+  // 99.06 "…ficar completa." — inside the photo, complete at last: all five wave at us; grandpa tips his crooked cap; golden sparkles
+  at(99.06, 'completa', x => { const s = PRAIA; const T_ = x.t; photoLook(); const G = famPhoto(x, 'sat', { direct: true, turn: 1, lit: 1, hug: 1, final: true }); for (const c of [PH.DAD, PH.MOM]) c.noCollide = new Set([G.name]); G.noCollide = new Set([PH.DAD.name, PH.MOM.name]);
+    sparks(x, s, V(0, 4, 0), { r: 5.5, size: 0.3, amt: 0.8, up: 5, speed: 0.3 }); const k = eio(x.u); camAt(x, V(0, 5.2, 19.5).lerp(V(0, 4.8, 17.0), k), V(0, 4.0, 0), 50); warm(1); for (const c of [G, PH.N, PH.SIS]) needH(x, c); return s; });
