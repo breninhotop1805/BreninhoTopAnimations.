@@ -11,5 +11,5 @@ try {
   window.APP.renderAt = runner(ctx, SHOTS);
   window.APP.probe = () => (mod.probe ? mod.probe(ctx) : window.APP.shots);
   if (qs.get('check')) await (await import('../v1/checkv1.js')).install(ctx);
-  window.APP.ctx = ctx; window.APP.ready = true;
+  window.APP.ctx = ctx; window.__V3 = ctx.cam.position.constructor; window.APP.ready = true;
 } catch (e) { window.APP.error = String(e) + e.stack; }

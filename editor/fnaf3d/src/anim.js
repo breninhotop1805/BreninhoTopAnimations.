@@ -109,7 +109,7 @@ export function pose(c, t, st = {}) {
     if (FIXED_ARM[c.name] === s) continue;                                                    // fiel ao jogo: braco do balao do BB parado pro lado
     if (!c.has(la)) { c.add(ua, qAxis(X, -((s === 'L' ? swingR : swingL) * 0.3 * sw))); continue; }   // braco inteirico (ex.: gancho do Phantom Foxy)
     const d0 = c.dirBind(ua, la); const sideX = Math.sign(d0.x);
-    const out = st.armsOut ?? 0.3;
+    const out = st.armsOut ?? (c.name === 'charlie' ? 0.1 : 0.3);
     const swing = (s === 'L' ? swingR : swingL) * (W && W.run ? 0.75 : 0.34) * sw + 0.03 * br;      // braço oposto a perna
     let dir = V(sideX * out, -1, 0.05).normalize().applyQuaternion(qAxis(X, -swing));
     c.aim(ua, d0, Z, dir, Z.clone().applyQuaternion(qAxis(X, -swing)));

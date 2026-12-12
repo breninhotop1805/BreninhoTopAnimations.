@@ -82,6 +82,9 @@ export const FACE = {
   tchica: { lids: [], brows: ['bip_eyebrow_L', 'bip_eyebrow_R'], eyes: ['bip_eye_L', 'bip_eye_R'] },
   mangle: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   endo: { lids: [['bip_eyelid_L', 1], ['bip_eyelid_R', 1]], lidAng: 0.9, brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  fredbear: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  sbonnie: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  charlie: { lids: [], brows: [], eyes: [] },
 };
 // ---- elenco do video 2: renomeia ossos para bip_* (nome curto sanitizado, sem sufixo numerico) ----
 const RN = {
@@ -112,14 +115,28 @@ const RN = {
   // Mangle (Help Wanted): renomeia tambem as trilhas das animacoes oficiais
   mangle: { Hip_Bn_03: 'bip_pelvis', Spine_Bn_026: 'bip_spine', Neck_01_Bn_041: 'bip_neck', Head_Bn_045: 'bip_head', Jaw_Bn_051: 'bip_jaw', L_Eye_Bn_058: 'bip_eye_L', R_Eye_Bn_061: 'bip_eye_R',
     Endo_Head_Bn_066: 'bip_endohead', Endo_Jaw_Bn_073: 'bip_endojaw' },
+  // video 5: Fredbear (pecas rigidas em Bone.NNN; frente +Z; esquerda = +X)
+  fredbear: { Bone: 'bip_pelvis', Bone002: 'bip_spine', Bone004: 'bip_neck', Bone006: 'bip_head', Bone008: 'bip_jaw', Bone010: 'bip_hat', Bone011: 'bip_ear_L', Bone012: 'bip_ear_R',
+    Bone041: 'bip_eye_L', Bone043: 'bip_eye_R', Bone019: 'bip_upperarm_L', Bone020: 'bip_lowerarm_L', Bone040: 'bip_hand_L', Bone021: 'bip_upperarm_R', Bone030: 'bip_lowerarm_R', Bone039: 'bip_hand_R',
+    Bone003: 'bip_hip_L', Bone013: 'bip_knee_L', Bone014: 'bip_foot_L', Bone015: 'bip_hip_R', Bone016: 'bip_knee_R', Bone017: 'bip_foot_R' },
+  // Spring Bonnie (rig IK: maos/pes eram filhos da raiz -> religados na cadeia antes do bind)
+  sbonnie: { Bone035: 'bip_pelvis', Bone015: 'bip_spine', Bone: 'bip_neck', Bone001: 'bip_head', Bone002: 'bip_jaw', Bone004: 'bip_ear_L', Bone008: 'bip_ear_R', L_eye: 'bip_eye_L', R_eye: 'bip_eye_R',
+    Bone043: 'bip_upperarm_L', L_hand_cl: 'bip_lowerarm_L', L_hand: 'bip_hand_L', Bone018: 'bip_upperarm_R', R_hand_cl: 'bip_lowerarm_R', R_hand: 'bip_hand_R',
+    Bone037: 'bip_hip_L', L_foot_cl: 'bip_knee_L', L_foot: 'bip_foot_L', Bone038: 'bip_hip_R', R_foot_cl: 'bip_knee_R', R_foot: 'bip_foot_R' },
+  // Charlie Emily (pele deformavel, frente +X)
+  charlie: { hip: 'bip_pelvis', chest: 'bip_spine', neck: 'bip_neck', head: 'bip_head', leftUpperArm: 'bip_upperarm_L', leftForearm: 'bip_lowerarm_L', leftHand: 'bip_hand_L',
+    rightUpperArm: 'bip_upperarm_R', rightForearm: 'bip_lowerarm_R', rightHand: 'bip_hand_R', leftThigh: 'bip_hip_L', leftCalf: 'bip_knee_L', leftFoot: 'bip_foot_L',
+    rightThigh: 'bip_hip_R', rightCalf: 'bip_knee_R', rightFoot: 'bip_foot_R' },
 };
+// religa um no sob outro mantendo a pose de mundo (para riggings com IK solto)
+function reparent(sc, child, parent) { const c = sc.getObjectByName(child), p = sc.getObjectByName(parent); if (!c || !p) { console.warn('reparent falhou', child, parent); return; } sc.updateMatrixWorld(true); p.attach(c); }
 // renomeia ossos e as trilhas das animacoes oficiais (para o AnimationMixer continuar achando os ossos)
 function remap(g, M) {
   const ren = {};
   g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
   for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
 }
-export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25 };
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25, fredbear: 2.2, sbonnie: 2.2, charlie: 1.3 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
@@ -143,10 +160,16 @@ export async function loadChar(n, base = '/assets/') {
       [/^Control_Jaw/, 'bip_jaw'], [/^EyeLidR_/, 'bip_eyelid_R'], [/^EyeLidL_/, 'bip_eyelid_L'], [/^EyeR_/, 'bip_eye_R'], [/^EyeL_/, 'bip_eye_L'], [/^EarR_/, 'bip_ear_R'], [/^EarL_/, 'bip_ear_L'], [/^Control_EyePatch/, 'bip_eyepatch']]);
   }
   if (n === 'afton') renameBones(g.scene, [[/^bip_spine_1_105$/, 'bip_spine']]);   // William Afton (SFM): coluna do meio = bip_spine
+  if (n === 'sbonnie') { const sc = g.scene; reparent(sc, 'R_hand_032', 'R_hand_cl_04'); reparent(sc, 'L_hand_056', 'L_hand_cl_025'); reparent(sc, 'R_foot_050', 'R_foot_cl_027'); reparent(sc, 'L_foot_053', 'L_foot_cl_030');
+    const nk = sc.getObjectByName('Bone_06'), hd = sc.getObjectByName('Bone001_08'); sc.updateMatrixWorld(true); [...nk.children].forEach(o => { if (o !== hd) hd.attach(o); }); }   // olhos/palpebras/mandibula presos na cabeca
+  if (n === 'fredbear') { g.scene.traverse(o => { if (o.isMesh && /mic/i.test(o.name + (o.material.name || ''))) o.visible = false; });   // microfone removido (pedido do usuario)
+    reparent(g.scene, 'Bone052_052', 'Bone014_048'); reparent(g.scene, 'Bone053_054', 'Bone017_051'); }   // pes (pecas no osso de IK) seguem a perna
+  if (n === 'charlie') g.scene.traverse(o => { if (!o.isMesh) return; const b = o.material; o.material = new THREE.MeshStandardMaterial({ name: b.name, map: b.map, color: b.color, transparent: b.transparent, opacity: b.opacity, alphaTest: b.alphaTest, side: b.side, roughness: /hair|cabel/i.test(b.name) ? 0.55 : 0.8 }); });
   if (RN[n]) remap(g, RN[n]);
   const opt = { name: n, height: HEIGHT[n] };
   if (n === 'nmarionne' || n === 'afton') opt.forward = V(0, 0, 1);
-  if (n === 'baby' || n === 'nfredbear' || n === 'tfreddy') opt.rigid = true;
+  if (n === 'baby' || n === 'nfredbear' || n === 'tfreddy' || n === 'fredbear' || n === 'sbonnie') opt.rigid = true;
+  if (n === 'charlie') opt.forward = V(1, 0, 0);
   if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || (/^Cube\d*_0$/.test(o.name) && o.material.name === 'Blue'))) o.visible = false; });   // pinos roxos soltos nas juntas
   const c = new Char(g, opt);
   if (n === 'afton') c.props.forEach(o => (o.visible = true));   // mechas de cabelo presas no osso da cabeca

@@ -12,6 +12,7 @@ try {
   scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
   const g = await new Promise((res, rej) => new GLTFLoader().load('/assets/' + qs.get('map'), res, undefined, rej));
   const m = g.scene; const s = +(qs.get('s') || 1); m.scale.setScalar(s); scene.add(m); m.updateMatrixWorld(true);
+  if (qs.get('hide')) { const H = qs.get('hide').split(','); m.traverse(o => { if (o.isMesh && H.includes(o.name)) o.visible = false; }); }
   const box = new THREE.Box3().setFromObject(m);
   const clipY = qs.get('clip') ? +qs.get('clip') : null;
   if (clipY !== null) { const pl = new THREE.Plane(new THREE.Vector3(0, -1, 0), clipY); m.traverse(o => { if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(mm => { mm.clippingPlanes = [pl]; mm.side = THREE.DoubleSide; }); } }); }
@@ -38,5 +39,7 @@ try {
     const lights = []; m.traverse(o => { if (o.isLight) lights.push([o.type, o.name, o.getWorldPosition(new THREE.Vector3()).toArray().map(x => +x.toFixed(2))]); });
     return { box: [box.min.toArray(), box.max.toArray()].map(a => a.map(x => +x.toFixed(2))), lights, mats };
   };
+  window.APP.m = m; window.APP.THREE = THREE;
+  window.APP.ray = (o, d) => { const rc = new THREE.Raycaster(new THREE.Vector3(...o), new THREE.Vector3(...d).normalize()); const h = rc.intersectObject(m, true)[0]; return h ? [h.object.name, h.object.material.name, ...h.point.toArray().map(x => +x.toFixed(3))] : null; };
   window.APP.ready = true;
 } catch (e) { window.APP.error = String(e) + e.stack; }
