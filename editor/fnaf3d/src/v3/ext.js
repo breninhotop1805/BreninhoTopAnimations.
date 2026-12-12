@@ -149,14 +149,7 @@ export function makeSparks(scene, list) {   // list: [{tb, o: Vector3, v: Vector
     alive(t) { return list.some(s => t >= s.tb && t <= s.tb + s.life); } };
 }
 
-export async function build(ctx) {
-  const { scene, C, L } = ctx;
-  const E = await buildEnv(ctx);
-  const CH = C.charlie, PU = C.puppet, AF = C.afton;
-  const SH = [];
-  const DZ = DOOR.z;
-  // personagens molhados (brilho de agua)
-  for (const c of [PU]) c.root.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.roughness = Math.min(o.material.roughness ?? 0.6, 0.36); o.material.envMapIntensity = 0.9; } });
+export function makePuppetEyes(PU, scene) {
   // olhos da Puppet (brilho) presos na cabeca
   PU.reset(); PU.root.position.set(0, 0, 0); PU.root.rotation.set(0, 0, 0); PU.root.updateMatrixWorld(true);
   // furo do olho = media dos vertices da mascara (Object_9) mais proximos do osso do olho, deformados a cada quadro
@@ -174,6 +167,18 @@ export async function build(ctx) {
   const eyesPlace = (cp) => { if (eyeK <= 0.01) return; PU.root.updateMatrixWorld(true);
     eyeG.forEach((s, i) => { const a = MB.localToWorld(eyeL[i].clone()), b = MB.localToWorld(eyeFL[i].clone()); s.position.copy(a).lerp(b, 0.5);
       const f = smooth((b.clone().sub(a).normalize().dot(cp.clone().sub(a).normalize()) - 0.15) / 0.35); s.material.opacity = Math.min(0.95, eyeK) * f; s.visible = f > 0.01; }); };
+  return { eyes, place: eyesPlace };
+}
+
+export async function build(ctx) {
+  const { scene, C, L } = ctx;
+  const E = await buildEnv(ctx);
+  const CH = C.charlie, PU = C.puppet, AF = C.afton;
+  const SH = [];
+  const DZ = DOOR.z;
+  // personagens molhados (brilho de agua)
+  for (const c of [PU]) c.root.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.roughness = Math.min(o.material.roughness ?? 0.6, 0.36); o.material.envMapIntensity = 0.9; } });
+  const PE = makePuppetEyes(PU, scene); const eyes = PE.eyes, eyesPlace = PE.place;
   // alma: orbe + rastro + luz
   const orb = glowSprite(0xd6c8ff, 0.5); scene.add(orb); const orb2 = glowSprite(0x9a7cff, 1.4); scene.add(orb2);
   const trail = []; for (let i = 0; i < 14; i++) { const s = glowSprite(0xc8b8ff, 0.12); scene.add(s); trail.push(s); }
