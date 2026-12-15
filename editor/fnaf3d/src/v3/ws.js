@@ -90,7 +90,7 @@ export async function build(ctx) {
   // ===== 3) 7,40 – 11,36 "Ela era filha do Henry, o genio que construiu os primeiros animatronicos."
   // do branco: a lampada; TILT DESCENDO ate a planta assinada "H. Emily" (Henry 8,38); TRAVELLING lateral + subida revela
   // Fredbear e Spring Bonnie (animatronicos 10,34) com a Charlie olhando pra eles; chicote sai
-  const CHA = V(0.55, 0, 0.05);
+  const CHA = V(0.74, 0, 0.05);
   SH.push({ a: 7.40, b: 11.36, name: 'oficina', vis: ['fredbear', 'sbonnie', 'charlie'], seen: { fredbear: [9.9, 11.2], sbonnie: [9.9, 11.2] }, noMove: 1, fn: (t) => {
     BP.material.map = texFred;
     statue(FB, t, FBP, 0.12, 0.05); statue(SB, t, SBP, -0.14, -0.06);

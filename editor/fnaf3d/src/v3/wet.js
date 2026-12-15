@@ -14,7 +14,9 @@ export function makeCut() {
       sh.vertexShader = 'varying vec3 vCutW;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vCutW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = 'varying vec3 vCutW; uniform vec3 uHMin, uHMax; uniform vec4 uCut;\n' + sh.fragmentShader.replace('void main() {',
         'void main() {\n  if (all(greaterThan(vCutW, uHMin)) && all(lessThan(vCutW, uHMax))) discard;\n  if (dot(vCutW, uCut.xyz) + uCut.w < 0.0) discard;'); };
-    m.customProgramCacheKey = () => 'cut' + (prev ? 'p' : ''); m.needsUpdate = true; };
+    m.customProgramCacheKey = () => 'cut' + (prev ? 'p' : ''); m.needsUpdate = true;
+    // o checador de colisao usa isto: ponto descartado pelo recorte = superficie invisivel (nao conta)
+    const pc = m.userData.cutTest; m.userData.cutTest = q => (pc && pc(q)) || (q.x > U.uHMin.value.x && q.y > U.uHMin.value.y && q.z > U.uHMin.value.z && q.x < U.uHMax.value.x && q.y < U.uHMax.value.y && q.z < U.uHMax.value.z) || (q.x * U.uCut.value.x + q.y * U.uCut.value.y + q.z * U.uCut.value.z + U.uCut.value.w < 0); };
   return { U, apply, hole(a, b) { U.uHMin.value.copy(a); U.uHMax.value.copy(b); }, plane(n, w) { U.uCut.value.set(n.x, n.y, n.z, w); } };
 }
 

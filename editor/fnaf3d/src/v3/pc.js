@@ -172,7 +172,7 @@ export async function build(ctx) {
     const scr = ARC.userData.scr; scr.updateMatrixWorld(true); const sc = scr.getWorldPosition(V()); const nrm = V(0, 0, 1).applyQuaternion(scr.getWorldQuaternion(new THREE.Quaternion()));
     const fov1 = 36, D = 0.37 / (Math.tan(fov1 * Math.PI / 360) * (9 / 16));
     const K = [
-      { t: 45.30, p: V(28.4, 1.85, -6.6), l: V(26.3, 1.35, -10.4), f: 50 },
+      { t: 45.30, p: V(26.85, 1.95, -6.2), l: V(26.3, 1.35, -10.4), f: 50 },
       { t: 45.75, p: V(27.0, 1.6, -8.0), l: () => sc.clone().add(V(0.15, -0.05, 0)), f: 44 },
       { t: 46.05, p: () => sc.clone().addScaledVector(nrm, D), l: () => sc, f: fov1 },
       { t: 48.72, p: () => sc.clone().addScaledVector(nrm, D * 0.98), l: () => sc, f: fov1 }];

@@ -57,7 +57,7 @@ export async function buildEnv(ctx) {
   const lk = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 20).rotateZ(Math.PI / 2), alu); lockG.add(lk);
   const lkT = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.065, 0.016), dark); lkT.position.x = -0.02; lockG.add(lkT);
   const jamb = new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: 0.6, metalness: 0.5 });
-  for (const [sx, sy, sz, x, y, z] of [[0.8, DH + 0.06, 0.06, 40.3, DH / 2, DOOR.z - DW / 2 - 0.03], [0.8, DH + 0.06, 0.06, 40.3, DH / 2, DOOR.z + DW / 2 + 0.03], [0.8, 0.07, DW + 0.12, 40.3, DH + 0.03, DOOR.z], [0.8, 0.02, DW, 40.3, 0.01, DOOR.z]]) {
+  for (const [sx, sy, sz, x, y, z] of [[0.8, DH + 0.06, 0.06, 40.3, DH / 2, DOOR.z - DW / 2 - 0.03], [0.8, DH + 0.06, 0.06, 40.3, DH / 2, DOOR.z + DW / 2 + 0.03], [0.8, 0.07, DW + 0.12, 40.3, DH + 0.03, DOOR.z], [0.36, 0.02, DW, 40.3, 0.01, DOOR.z]]) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), jamb); b.position.set(x, y, z); scene.add(b); }
   const doorOpen = (a, b) => { LA.rotation.y = a; LB.rotation.y = -b; };
   // ---------- chao: asfalto com pocas (recorte) + espelho por baixo ----------
@@ -190,7 +190,7 @@ export async function build(ctx) {
     pose(CH, t, { pos: ext.CHP, yaw: -Math.PI / 2, look: V(ext.AFP.x, 1.72, ext.AFP.z), lookW: 0.85, breathe: 1.4, lean: 0.05 });
     const f = mode === 'pound' ? 3.4 : 2.3;
     for (const s of mode === 'pound' ? ['R', 'L'] : ['R']) { const ph = t * f * Math.PI * 2 + (s === 'L' ? Math.PI : 0); const hit = 0.5 + 0.5 * Math.sin(ph);
-      const T = V(DOOR.x + 0.07 + 0.1 * (1 - hit), (mode === 'pound' ? 1.12 : 1.02) + 0.04 * hit, ext.CHP.z + (s === 'R' ? -0.15 : 0.15));
+      const T = V(DOOR.x + 0.13 + 0.1 * (1 - hit), (mode === 'pound' ? 1.12 : 1.02) + 0.04 * hit, ext.CHP.z + (s === 'R' ? -0.15 : 0.15));
       knockArm(CH, s, T, k0, V(s === 'L' ? 0.6 : -0.6, -1, 0).normalize()); } };
   const aftonAt = (t, o = {}) => pose(AF, t, Object.assign({ pos: ext.AFP, yaw: Math.PI / 2, look: V(ext.CHP.x, 1.05, ext.CHP.z), lookW: 0.8, breathe: 0.5, expr: 0.5 }, o));
   const base = (t, r, o = {}) => { r.ap = 0; r.dust = 0; r.shaft = 0; const ol = r.light; r.light = () => { E.night(t, o); if (ol) ol(); }; const op = r.pre; r.pre = () => { E.rainAt(r.pos, o.focus ?? r.tgt); if (op) op(); eyesPlace(r.pos); }; return r; };
@@ -253,15 +253,17 @@ export async function build(ctx) {
   // ===== 8) 27,44 – 31,90 "Quando a Puppet percebeu que a Charlotte estava la fora, ela saiu no meio da chuva."
   // vestibulo: o rosto da Puppet (olhos acesos) vira pra porta (27,8); a camera contorna por tras do ombro e SEGUE:
   // ela empurra as portas (abrem com inercia, 30,05) e sai na chuva; o poste passa rente a lente (cortina)
-  const PW = planWalk(PU, { p0: V(38.0, 0, -23.45), p1: V(43.4, 0, -24.3), t0: 28.5, t1: 31.75, step: 0.72 });
+  // ate a porta (para e empurra) e, com as folhas abrindo (30,03), atravessa o vao e sai na chuva
+  const PW1 = planWalk(PU, { p0: V(38.0, 0, -23.45), p1: V(39.35, 0, -23.5), t0: 28.5, t1: 29.62, step: 0.68 });
+  const PW = planWalk(PU, { p0: V(39.35, 0, -23.5), p1: V(42.7, 0, -24.15), t0: 30.0, t1: 31.9, step: 0.8 });
   const DOORS = (() => { const sim = (t0, w0) => { const T = []; let th = 0, w = 0, tt = t0; for (let i = 0; i <= 600; i++) { T.push(th); if (i * 0.01 + 27 >= t0) { if (w === 0 && th === 0) w = w0; w -= w * 1.6 * 0.01; th += w * 0.01; if (th > 1.78) { th = 1.78; w = -0.28 * w; } } } return T; };
     const A = sim(30.03, 7.8), B = sim(30.07, 7.1); const at = (T, t) => { const i = clamp(Math.floor((t - 27) * 100), 0, 599), f = (t - 27) * 100 - i; return t < 27 ? 0 : mix(T[i], T[i + 1], clamp(f)); };
     return t => [at(A, t), at(B, t)]; })();
   const puExit = (t) => {
-    const yaw0 = Math.PI, yw = PW.yaw; const tw = smooth(rl(t, 28.15, 28.7));
+    const yaw0 = Math.PI, yw = PW1.yaw; const tw = smooth(rl(t, 28.15, 28.7));
     const ang = (yaw0 + (((yw - yaw0) + Math.PI * 3) % (Math.PI * 2) - Math.PI) * tw);
-    pose(PU, t, { walk: PW, yaw: t < 28.8 ? ang : undefined, look: t < 30.4 ? V(41.5, 1.2, DZ) : V(42.5, 1.0, -30), lookW: smooth(rl(t, 27.75, 27.95)) * 0.95, breathe: 0.4, twitch: false });
-    const push = smooth(rl(t, 29.65, 30.0)) * (1 - smooth(rl(t, 30.25, 30.7)));
+    pose(PU, t, { walk: t < 29.8 ? PW1 : PW, yaw: t < 28.8 ? ang : undefined, look: t < 30.4 ? V(41.5, 1.2, DZ) : V(42.5, 1.0, -30), lookW: smooth(rl(t, 27.75, 27.95)) * 0.95, breathe: 0.4, twitch: false });
+    const push = smooth(rl(t, 29.4, 29.85)) * (1 - smooth(rl(t, 30.1, 30.5)));
     for (const s of ['L', 'R']) knockArm(PU, s, V(DOOR.x + 0.05, 1.28, DZ + (s === 'L' ? -0.42 : 0.42)), push, V(s === 'L' ? 0.5 : -0.5, -1, 0).normalize());
     eyes(0.75);
   };
@@ -273,11 +275,11 @@ export async function build(ctx) {
       { t: 29.4, p: V(37.2, 2.0, -23.5), l: V(40.4, 1.5, -23.5), f: 50 },
       { t: 30.5, p: V(38.7, 1.95, -23.8), l: V(42.2, 1.6, -24.0), f: 52 },
       { t: 30.98, p: V(40.35, 1.88, -23.75), l: V(43.0, 1.6, -24.2), f: 52 },
-      { t: 31.45, p: V(41.25, 1.82, -25.45), l: V(43.2, 1.6, -24.4), f: 52 },
-      { t: 31.90, p: V(42.25, 1.72, -26.05), l: V(43.4, 1.6, -24.3), f: 52 }];
+      { t: 31.45, p: V(41.0, 1.82, -25.45), l: V(42.4, 1.6, -24.2), f: 52 },
+      { t: 31.90, p: V(41.75, 1.72, -26.05), l: V(42.7, 1.6, -24.15), f: 52 }];
     const r = path(t, K, { v1: true });
     { const hp = head(PU).add(V(0, -0.45, 0)); r.tgt.lerp(hp, 0.55 * smooth(rl(t, 28.3, 29.2))); }
-    return base(t, r, { lobby: 3.4, focus: V(mix(39.5, 43.6, rl(t, 29.5, 31.9)), 0, -24.4) });
+    return base(t, r, { lobby: 3.4, focus: V(mix(39.5, 42.9, rl(t, 29.5, 31.9)), 0, -24.3) });
   } });
 
   // ===== 9–10) 31,90 – 41,24 beco: curto-circuito, queda abracada, alma, possessao

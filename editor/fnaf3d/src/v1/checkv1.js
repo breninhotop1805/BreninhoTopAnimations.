@@ -8,6 +8,8 @@ export async function install(ctx) {
   THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
   const charRoots = Object.values(C).map(c => c.root);
   const inChar = o => { for (let p = o; p; p = p.parent) if (charRoots.includes(p)) return true; return false; };
+  const cutOff = h => [h.object.material].flat().some(m => m && m.userData && m.userData.cutTest && m.userData.cutTest(h.point));
+  const firstHit = hs => hs.find(h => !cutOff(h));
   const solid = []; scene.traverse(o => { if (o.isMesh && !inChar(o) && !o.userData.noCheck && o.geometry && o.geometry.attributes.position) { o.geometry.computeBoundsTree(); o.geometry.computeBoundingBox(); solid.push(o); } });
   const visOK = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
   const ray = new THREE.Raycaster(); ray.firstHitOnly = true;
@@ -53,7 +55,7 @@ export async function install(ctx) {
       for (const p of pts) {
         const o = p.distanceTo(ctr) < p.distanceTo(hd) ? ctr : hd;
         const d = p.clone().sub(o); const L = d.length(); if (L < 1e-4) continue; ray.set(o, d.normalize()); ray.far = L;
-        const h = ray.intersectObjects(cand, false)[0];
+        const h = firstHit(ray.intersectObjects(cand, false));
         if (h && h.distance < L - 0.015 && !(ctx.checkAllow && ctx.checkAllow(n, h.object, p))) { nHit++; const pen = L - h.distance; if (pen > worst) { worst = pen; wp = p; what = (h.object.material && h.object.material.name) || h.object.name; } }
       }
       // pes abaixo do chao
@@ -62,13 +64,13 @@ export async function install(ctx) {
     }
     // camera dentro/encostada em objeto (corta pelo near plane)
     for (const d of [V(1, 0, 0), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(0, 0, -1)]) {
-      ray.set(cam.position, d); ray.far = 0.06; const h = ray.intersectObjects(live, false)[0];
+      ray.set(cam.position, d); ray.far = 0.06; const h = firstHit(ray.intersectObjects(live, false));
       if (h) { out.probs.push(`camera encostada em ${(h.object.material && h.object.material.name) || h.object.name} (${h.distance.toFixed(3)} m)`); break; }
     }
     // camera bloqueada: algo entre a camera e a cabeca do personagem principal
     const main = sh.vis.map(n => C[n]).find(c => c.root.visible);
     if (main) { const tg = main.bones['bip_head'].getWorldPosition(V()); const d = tg.clone().sub(cam.position); const L = d.length();
-      ray.set(cam.position, d.normalize()); ray.far = L - 0.35; const h = ray.intersectObjects(live, false)[0];
+      ray.set(cam.position, d.normalize()); ray.far = L - 0.35; const h = firstHit(ray.intersectObjects(live, false));
       if (h && !h.object.userData.see && !(ctx.checkAllow && ctx.checkAllow(null, h.object, tg)) && !(h.object.material && (h.object.material.transparent && h.object.material.opacity < 0.7 || /glass|vidro|puerta_de_seguridad/i.test(h.object.material.name)))) out.probs.push(`camera bloqueada por ${(h.object.material && h.object.material.name) || h.object.name} a ${h.distance.toFixed(2)} m`); }
     return out;
   };

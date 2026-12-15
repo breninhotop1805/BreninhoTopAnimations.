@@ -73,12 +73,12 @@ export async function build(ctx) {
   SH.push({ a: 48.72, b: 52.30, name: 'palco', vis: ['freddy', 'bonnie', 'chica'], seen: { freddy: [48.72, 52.3], bonnie: [50.6, 52.3], chica: [50.6, 52.3] }, noMove: 1, fn: (t) => {
     const K = [
       { t: 48.72, p: () => head(FR).add(V(0.0, 0.26, 1.0)), l: () => head(FR).add(V(0, 0.2, 0)), f: 38 },
-      { t: 49.6, p: V(0.25, 2.55, -8.6), l: () => head(FR).add(V(0, 0.05, 0)), f: 44 },
+      { t: 49.25, p: V(0.2, 2.25, -8.4), l: () => head(FR).add(V(0, -0.35, 0)), f: 46 },
       { t: 50.6, p: V(0.4, 2.3, -6.0), l: V(0.05, 1.8, -10.9), f: 54 },
       { t: 52.30, p: V(0.3, 2.05, -4.9), l: V(0.05, 1.75, -10.9), f: 62 }];
     const r = path(t, K, { v1: true });
     const wake = (t0) => e_io(clamp((t - t0) / 0.45));
-    const lk = (c, t0) => ({ look: V(c.x, 1.6, -6.0).lerp(r.pos, wake(t0)), lookW: mix(0.2, 0.95, wake(t0)), brow: mix(0, -0.45, wake(t0)), lid: mix(0.35, 0.18, wake(t0)), headTilt: mix(-0.12, 0.04, wake(t0)) });
+    const lk = (c, t0) => ({ look: V(c.x, 2.4, -6.0).lerp(r.pos.clone().setY(Math.max(r.pos.y, 2.6)), wake(t0)), lookW: mix(0.2, 0.85, wake(t0)), brow: mix(0, -0.45, wake(t0)), lid: mix(0.35, 0.18, wake(t0)), headTilt: mix(-0.12, 0.04, wake(t0)) });
     pose(FR, t, Object.assign({ pos: pF, yaw: 0 }, lk(pF, 48.72)));
     pose(BO, t, Object.assign({ pos: pB, yaw: 0.22 }, lk(pB, 49.5)));
     pose(CH, t, Object.assign({ pos: pC, yaw: -0.22 }, lk(pC, 49.9)));
