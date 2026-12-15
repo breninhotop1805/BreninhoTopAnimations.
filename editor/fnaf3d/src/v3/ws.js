@@ -109,44 +109,5 @@ export async function build(ctx) {
     return r;
   } });
 
-  // ===== 7) 20,96 – 27,44 "O que poucos lembram e que a marionete original era um robo de seguranca, programado pelo pai dela
-  // justamente pra protege-la." do branco do raio: o papel da planta da Puppet; GRUA SUBINDO + tilt revela a Puppet desligada;
-  // varredura de HUD no "seguranca" (23,86); olhos ligam no "programado" (24,52); a Charlie entra ao lado ("protege-la" 26,68);
-  // ORBITA e push final nos olhos (match-cut com a Puppet saindo na chuva)
-  const CW = planWalk(CH, { p0: V(1.05, 0, -1.0), p1: V(-1.05, 0, -0.78), t0: 25.3, t1: 26.85, step: 0.42 });
-  SH.push({ a: 20.96, b: 27.44, name: 'robo', vis: ['puppet', 'fredbear', 'sbonnie', 'charlie'], seen: { puppet: [21.8, 27.44], charlie: [26.6, 27.0] }, noMove: 1, fn: (t) => {
-    BP.material.map = texPup;
-    statue(FB, t, FBP, 0.12, 0.05); statue(SB, t, SBP, -0.14, -0.06);
-    const boot = smooth(rl(t, 24.52, 24.85)), wake = smooth(rl(t, 24.6, 25.4));
-    pose(PU, t, { pos: PUP, yaw: 0.35, breathe: 0.25 * wake, twitch: false, expr: 0, headTilt: 0.18 * (1 - wake),
-      look: t > 26.2 ? head(CH) : undefined, lookW: 0.8 * smooth(rl(t, 26.2, 26.9)),
-      arms: c => { for (const s of ['L', 'R']) c.add('bip_upperarm_' + s, qAxis(V(0, 0, 1), (s === 'L' ? -1 : 1) * 0.08)); } });
-    pose(CH, t, { walk: CW, look: head(PU), lookW: 0.9 * smooth(rl(t, 26.3, 26.85)), breathe: 0.7, expr: 0.6 });
-    const PF = V(Math.sin(0.35), 0, Math.cos(0.35)), pe = () => PU.wp('bip_eye_L').lerp(PU.wp('bip_eye_R'), 0.5).lerp(PU.wp('bip_mask'), 0.3);
-    const K = [
-      { t: 20.96, p: V(-0.12, 1.6, 0.6), l: V(-0.12, 1.16, 0.5), f: 50 },
-      { t: 22.2, p: V(0.6, 1.8, 1.5), l: () => chest(PU).add(V(0, 0.2, 0)), f: 48 },
-      { t: 23.9, p: V(0.75, 1.95, 1.0), l: () => chest(PU).add(V(0, 0.35, 0)), f: 44 },
-      { t: 25.6, p: V(0.55, 1.6, 0.05), l: () => chest(PU).add(V(0.2, 0.25, 0)), f: 46 },
-      { t: 26.8, p: V(-0.98, 1.3, 1.1), l: () => head(PU).lerp(head(CH), 0.5), f: 50 },
-      { t: 27.44, p: () => pe().addScaledVector(PF, 0.75).add(V(0, 0.04, 0)), l: pe, f: 34 }];
-    const r = path(t, K, { v1: true });
-    r.ap = 0.0014; r.dust = 0.8; r.shaft = 0.4;
-    r.light = () => warm(1);
-    r.fx = g => { g.uFlash.value = 0.95 * (1 - smooth((t - 20.96) / 0.3)); };
-    const scan = rl(t, 23.86, 24.5);
-    r.pre = () => { PE.eyes(t < 24.52 ? 0 : (t < 24.7 ? (Math.sin(t * 90) > 0 ? 0.9 : 0.1) : 0.8) * boot); PE.place(r.pos);
-      if (t > 23.86 && t < 25.2) hud.draw((g, W, H) => {
-        g.globalAlpha = 1 - smooth((t - 24.9) / 0.3);
-        const p = chest(PU).add(V(0, 0.2, 0)).project(cam); const cx = (p.x + 1) / 2 * W;
-        const hp = head(PU).add(V(0, 0.25, 0)).project(cam), fp = PU.wp('bip_foot_L').project(cam); const y0 = (1 - hp.y) / 2 * H, y1 = (1 - fp.y) / 2 * H;
-        const yl = mix(y0, y1, e_io(clamp(scan))); g.strokeStyle = '#7dffb0'; g.lineWidth = 3; g.shadowColor = '#7dffb0'; g.shadowBlur = 12;
-        g.beginPath(); g.moveTo(cx - 150, yl); g.lineTo(cx + 150, yl); g.stroke();
-        g.lineWidth = 2; const bw = 170; g.strokeRect(cx - bw / 2, y0, bw, y1 - y0);
-        g.shadowBlur = 0; g.fillStyle = '#7dffb0'; g.font = 'bold 26px monospace'; g.fillText('SECURITY UNIT', cx - bw / 2, y0 - 34);
-        g.font = '20px monospace'; g.fillText(t > 24.52 ? 'STATUS: ONLINE' : 'STATUS: OFFLINE', cx - bw / 2, y0 - 10); });
-      else hud.off(); };
-    return r;
-  } });
   return SH;
 }

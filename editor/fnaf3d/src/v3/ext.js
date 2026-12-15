@@ -6,9 +6,9 @@
 import * as THREE from 'three';
 import { clamp, mix, e_io, e_out, smooth, noise1 } from '../core.js';
 import { qAxis } from '../rig.js';
-import { planWalk, pose } from '../anim.js';
+import { planWalk, pose, legIK } from '../anim.js';
 import { loadGLB } from '../cast.js';
-import { V, head, chest } from '../v2/common.js';
+import { V, head, chest, shake } from '../v2/common.js';
 import { seq, impact, hand } from '../v2/cam2.js';
 import { lightCone } from '../v2/props2.js';
 import { path, whip5, limbIK, toLocal, rl, yawTo } from './cam5.js';
@@ -290,69 +290,87 @@ export async function build(ctx) {
     return base(t, r, { lobby: 3.4, focus: V(mix(39.5, 42.9, rl(t, 29.5, 31.9)), 0, -23.8) });
   } });
 
-  // ===== 9–10) 31,90 – 41,24 beco: curto-circuito, queda abracada, alma, possessao
-  const CHL = V(35.5, 0, -45.05);                                    // Charlie deitada (cabeca pra -x, rosto pra camera +z)
-  const LIE = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(-1, 0, 0), V(0, 0, 1)));
+  // ===== 9–10) 31,90 – 41,24 beco: curto-circuito, queda abracada, alma, possessao (rev2: Charlie DEITADA DE COSTAS no chao,
+  // queda em etapas, cameras baixas e niveladas — nada de camera de cima)
+  // Charlie deitada ao longo de z (pes em -45,7, cabeca em -44,4), rosto pra cima virado pro lado -x; a Puppet vem andando
+  // pelo beco (-x), cambaleia com as faiscas, os joelhos cedem (ajoelha com canelas no chao), o tronco tomba sobre a Charlie
+  // e os bracos a envolvem. Na alma: o orbe sobe do peito dela e entra na mascara; olhos acendem; a cabeca levanta (40,54)
+  const CHL = V(35.3, 0, -45.7);
+  const LIE = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(-1, 0, 0), V(0, 0, 1), V(0, 1, 0)));
   const charlieLie = (t) => {
-    pose(CH, t, { pos: V(0, 0, 0), yaw: 0, blinks: false, breathe: 0, expr: 0, armsOut: 0.15 });
-    CH.add('bip_hip_L', qAxis(X, -0.55)); CH.add('bip_hip_R', qAxis(X, -0.4)); CH.add('bip_knee_L', qAxis(X, 0.8)); CH.add('bip_knee_R', qAxis(X, 0.6));
-    CH.add('bip_spine', qAxis(X, 0.18)); CH.add('bip_head', qAxis(X, 0.12).multiply(qAxis(Z, 0.15)));
-    CH.add('bip_upperarm_R', qAxis(X, -0.9)); CH.add('bip_upperarm_L', qAxis(X, -0.5));
-    CH.root.quaternion.copy(LIE); CH.root.position.set(CHL.x + 0.62, 0, CHL.z); CH.root.updateMatrixWorld(true);
-    const b = CH.skinBox(CH.root); CH.root.position.y -= b.min.y - 0.012; CH.root.updateMatrixWorld(true);
+    pose(CH, t, { pos: V(0, 0, 0), yaw: 0, blinks: false, lid: 1, breathe: 0, expr: 0, armsOut: 0.16, twitch: false });
+    CH.add('bip_hip_R', qAxis(X, -0.38)); CH.add('bip_knee_R', qAxis(X, 0.75)); CH.add('bip_hip_L', qAxis(X, -0.06)); CH.add('bip_knee_L', qAxis(X, 0.1));
+    CH.add('bip_head', qAxis(Y, 0.55).multiply(qAxis(X, -0.1)));
+    CH.root.quaternion.copy(LIE); CH.root.position.copy(CHL); CH.root.updateMatrixWorld(true);
+    const b = CH.skinBox(CH.root); CH.root.position.y -= b.min.y - 0.004; CH.root.updateMatrixWorld(true);
   };
-  const BW = planWalk(PU, { p0: V(39.4, 0, -45.6), p1: V(35.75, 0, -45.6), t0: 31.9, t1: 33.95, step: 0.62 });
-  const FALL = t => { const u = rl(t, 33.88, 34.62); return u < 1 ? u * u * (3 - 2 * u) : 1 + 0.03 * Math.sin((t - 34.62) * 18) * Math.exp(-(t - 34.62) * 7); };
+  const BW = planWalk(PU, { p0: V(39.4, 0, -44.9), p1: V(36.15, 0, -44.9), t0: 31.9, t1: 33.6, step: 0.6 });
+  // pernas ajoelhadas: quadril na altura H (mundo), joelho no chao, canela deitada pra tras (IK com o polo pra frente)
+  const PL = { hip: PU.cp('bip_hip_L').y, l1: PU.cp('bip_hip_L').distanceTo(PU.cp('bip_knee_L')), l2: PU.cp('bip_knee_L').distanceTo(PU.cp('bip_foot_L')), ank: PU.cp('bip_foot_L').y };
+  const kneelLegs = (k, H) => {   // k 0..1 (em pe -> ajoelhado); H altura final do quadril
+    const r0 = PU.root.position.y, hipY = mix(PL.hip + r0, H, k); const ry = hipY - PL.hip, drop = -ry; PU.root.position.y = ry; PU.root.updateMatrixWorld(true);
+    const kneeY = 0.075, zk = Math.sqrt(Math.max(0, PL.l1 * PL.l1 - (H - kneeY) ** 2)), za = zk - Math.sqrt(Math.max(0, PL.l2 * PL.l2 - (0.1 - kneeY) ** 2));
+    for (const f of ['L', 'R']) { const hp = PU.cur('bip_hip_' + f); const bind = PU.cp('bip_foot_' + f);
+      const stand = V(bind.x, bind.y + drop, bind.z), kn = V(hp.x, 0.15 + drop, hp.z + za);
+      legIK(PU, f, stand.lerp(kn, smooth(k)).add(V(0, 0.1 * Math.sin(Math.PI * k), 0)), -1.1 * smooth(k)); }
+  };
+  const STG = t => (t > 32.75 && t < 34.6 ? Math.sin(t * 23) * Math.sin(t * 9.1) * smooth(rl(t, 32.75, 32.95)) * (1 - smooth(rl(t, 34.3, 34.6))) : 0);   // tranco eletrico
   const puFall = (t) => {
-    const k = clamp(FALL(t), 0, 1.03);
-    pose(PU, t, t < 33.95 ? { walk: BW, look: V(35, 0.2, -45), lookW: 0.6 * smooth(rl(t, 32.6, 33.3)), breathe: 0.2, twitch: false } : { pos: BW.p1, yaw: BW.yaw + (0 - BW.yaw) * smooth(rl(t, 33.9, 34.45)), look: V(35, 0.2, -45), lookW: 0.6 * (1 - smooth(rl(t, 33.95, 34.45))), breathe: 0.05, twitch: false });
-    const sh = t > 32.75 && t < 34.0 ? 0.05 * Math.sin(t * 40) * Math.sin(t * 17) * smooth(rl(t, 32.75, 32.9)) * (1 - smooth(rl(t, 33.85, 34.0))) : 0;          // tranco eletrico
-    PU.add('bip_head', qAxis(Z, sh * 2).multiply(qAxis(X, 0.25 * smooth(rl(t, 33.3, 33.9)))));
-    if (t >= 33.88) {
-      // joelhos dobram (canelas pra tras), tronco tomba pra frente por cima da Charlie, bracos abracam
-      PU.add('bip_hip_L', qAxis(X, -0.15 * k)); PU.add('bip_hip_R', qAxis(X, -0.15 * k));
-      PU.add('bip_knee_L', qAxis(X, 1.85 * k)); PU.add('bip_knee_R', qAxis(X, 1.85 * k));
-      PU.add('bip_spine', qAxis(X, 1.2 * k)); PU.add('bip_neck', qAxis(X, 0.2 * k)); PU.add('bip_head', qAxis(Y, 0.5 * k).multiply(qAxis(X, 0.25 * k)));
-      for (const s of ['L', 'R']) { PU.add('bip_upperarm_' + s, qAxis(X, -1.15 * k).multiply(qAxis(Y, (s === 'L' ? -0.5 : 0.5) * k))); PU.add('bip_lowerarm_' + s, qAxis(Y, (s === 'L' ? -1.0 : 1.0) * k)); }
-      PU.root.updateMatrixWorld(true); const low = Math.min(PU.wp('bip_knee_L').y, PU.wp('bip_knee_R').y, PU.wp('bip_foot_L').y, PU.wp('bip_foot_R').y) - 0.06;
-      if (t > 40.3) { const u2 = smooth(rl(t, 40.35, 40.95)); PU.add('bip_spine', qAxis(X, -0.55 * u2)); PU.add('bip_head', qAxis(X, -0.75 * u2).multiply(qAxis(Y, -0.5 * u2))); }
-      PU.root.position.y -= low * clamp(k, 0, 1); PU.root.updateMatrixWorld(true);
+    const kn = smooth(rl(t, 33.85, 34.25)), fold = clamp(e_io(rl(t, 34.15, 34.7)) + 0.07 * Math.sin(Math.PI * clamp((t - 34.62) / 0.3)), 0, 1.1),
+      hug = smooth(rl(t, 34.3, 34.85)), lift = smooth(rl(t, 40.35, 40.95)), j = STG(t);
+    const look = V(35.3, 0.3, -44.9);
+    const st = { breathe: 0.1, twitch: false, expr: 0, look, lookW: 0.6 * smooth(rl(t, 32.4, 33.0)) * (1 - kn), headTilt: 0.18 * j };
+    if (t < 33.85) pose(PU, t, Object.assign({ walk: BW }, st)); else pose(PU, t, Object.assign({ pos: BW.p1, yaw: BW.yaw }, st));
+    PU.add('bip_spine', qAxis(Z, 0.09 * j).multiply(qAxis(X, 0.1 * j * j)));
+    for (const s of ['L', 'R']) PU.add('bip_upperarm_' + s, qAxis(Z, (s === 'L' ? -1 : 1) * 0.2 * j * j));
+    if (t >= 33.85) {
+      const F = 1.12 * fold - 0.55 * lift;
+      PU.add('bip_pelvis', qAxis(X, 0.25 * kn + F)); PU.add('bip_spine', qAxis(X, 0.35 * fold - 0.3 * lift)); PU.add('bip_neck', qAxis(X, 0.3 * fold - 0.25 * lift));
+      PU.add('bip_head', qAxis(X, 0.2 * fold - 0.75 * lift).multiply(qAxis(Y, 0.7 * fold * (1 - lift))));
+      PU.root.updateMatrixWorld(true); kneelLegs(kn, mix(0.5, 0.32, fold));
+      // abraco: maos no chao dos dois lados do peito da Charlie
+      const cc = CH.wp('bip_spine');
+      const TL = cc.clone().add(V(-0.1, 0.06, 0.32)), TR = cc.clone().add(V(-0.1, 0.06, -0.32));
+      if (hug > 0.001) { PU.root.updateMatrixWorld(true);
+        for (const [s, T, pl] of [['L', TL, V(1, 0.3, 0)], ['R', TR, V(-1, 0.3, 0)]]) { const tg = PU.wp('bip_hand_' + s).lerp(T, hug * (1 - 0.35 * lift));
+          limbIK(PU, 'bip_upperarm_' + s, 'bip_lowerarm_' + s, 'bip_hand_' + s, toLocal(PU, tg), pl); } }
+      PU.root.updateMatrixWorld(true);
     }
   };
   // faiscas: surtos no pescoco/ombros durante a caminhada e na queda
   const spl = []; { let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    const burst = (tb, n, hgt) => { for (let i = 0; i < n; i++) { const tt = tb + R() * 0.12; const s = Math.max(0, Math.min(BW.D, BW.sAt(Math.min(tt, 33.95))));
-      const o = BW.p0.clone().addScaledVector(BW.dir, s).add(V((R() - 0.5) * 0.5, hgt + (R() - 0.5) * 0.25, (R() - 0.5) * 0.3));
+    const burst = (tb, n, hgt) => { for (let i = 0; i < n; i++) { const tt = tb + R() * 0.12; const s = Math.max(0, Math.min(BW.D, BW.sAt(Math.min(tt, 33.85))));
+      const o = BW.p0.clone().addScaledVector(BW.dir, s).add(V((R() - 0.5) * 0.4, hgt + (R() - 0.5) * 0.25, (R() - 0.5) * 0.3));
       spl.push({ tb: tt, o, v: V((R() - 0.5) * 3.2, 0.6 + R() * 2.6, (R() - 0.5) * 3.2), life: 0.28 + R() * 0.4 }); } };
-    burst(32.78, 26, 1.95); burst(33.12, 14, 1.75); burst(33.42, 22, 1.95); burst(33.9, 30, 1.4); burst(34.35, 12, 0.6); burst(35.1, 6, 0.6); }
+    burst(32.78, 26, 1.95); burst(33.12, 14, 1.75); burst(33.42, 22, 1.95); burst(33.86, 30, 1.6); burst(34.3, 16, 0.9); burst(35.0, 8, 0.7); burst(36.1, 5, 0.6); }
   const SP = makeSparks(scene, spl);
-  SH.push({ a: 31.90, b: 41.24, name: 'beco', vis: ['puppet', 'charlie'], seen: { puppet: [31.9, 41.24], charlie: [35.8, 39.3] }, noMove: 1,   // 34,2-35,6: a Charlie fica sob o abraco da Puppet
- fn: (t) => {
-    puFall(t); charlieLie(t);
+  SH.push({ a: 31.90, b: 41.24, name: 'beco', vis: ['puppet', 'charlie'], seen: { puppet: [31.9, 41.24], charlie: [31.9, 33.0] }, noMove: 1, fn: (t) => {
+    charlieLie(t); puFall(t);
     const pos0 = () => BW.p0.clone().addScaledVector(BW.dir, BW.sAt(clamp(t, BW.t0, BW.t1)));
-    const pc = V(35.85, 0.5, -45.4);                         // centro do abraco
+    const pc = V(35.65, 0.3, -44.9);                         // centro do abraco
+    const u = rl(t, 38.55, 39.92); const on = t > 38.45 && t < 40.15;
+    const a = CH.wp('bip_spine').add(V(0, 0.08, 0)), b = PU.wp('bip_mask');
+    const sp = a.clone().lerp(b, e_io(u)).add(V(0, 0.35 * Math.sin(Math.PI * u), 0));
     const K = [
-      { t: 31.90, p: V(41.6, 1.2, -43.75), l: V(39.2, 1.3, -45.4), f: 50 },
-      { t: 32.7, p: V(39.7, 1.05, -43.8), l: () => pos0().add(V(-0.3, 1.25, 0)), f: 46 },
-      { t: 33.9, p: V(37.6, 0.85, -43.75), l: () => pos0().add(V(-0.3, 0.9, 0)), f: 44 },
-      { t: 35.0, p: V(36.6, 1.4, -43.65), l: pc, f: 44 },
-      { t: 36.9, p: V(35.95, 6.2, -44.9), l: pc.clone().add(V(-0.02, 0, -0.1)), f: 46 },
-      { t: 38.2, p: V(34.6, 4.1, -44.2), l: pc.clone().add(V(0, 0.1, 0)), f: 44 },
-      { t: 39.6, p: V(35.3, 1.9, -43.85), l: () => head(PU).add(V(0, -0.05, 0)), f: 42 },
-      { t: 41.24, p: V(35.65, 1.05, -43.95), l: () => head(PU), f: 38 }];
+      { t: 31.90, p: V(33.75, 0.36, -44.05), l: () => pos0().add(V(0, 0.95, 0)).lerp(V(35.3, 0.15, -44.4), 0.3), f: 48 },
+      { t: 33.0, p: V(33.95, 0.46, -44.25), l: () => pos0().add(V(0, 0.95, 0)).lerp(V(35.3, 0.15, -44.4), 0.25), f: 47 },
+      { t: 33.85, p: V(34.2, 0.85, -46.3), l: () => pos0().add(V(-0.1, 0.95, 0)), f: 48 },
+      { t: 34.75, p: V(34.4, 0.7, -46.35), l: () => pc.clone().add(V(0.15, 0.1, 0)), f: 46 },
+      { t: 36.5, p: V(34.0, 0.9, -43.85), l: pc.clone().add(V(-0.2, 0, 0.2)), f: 44 },
+      { t: 38.3, p: V(34.5, 0.62, -44.2), l: () => CH.wp('bip_spine').add(V(0, 0.05, 0)), f: 42 },
+      { t: 39.4, p: V(34.55, 0.82, -44.9), l: () => sp, f: 42 },
+      { t: 40.1, p: V(34.5, 0.78, -44.95), l: () => PU.wp('bip_mask'), f: 40 },
+      { t: 41.24, p: V(34.75, 0.98, -44.92), l: () => head(PU), f: 34 }];
     const r = path(t, K, { v1: true });
     r.whip = whip5(t, 31.90, 41.24, 0, 1, 0.3, 0.22);
-    // levanta a cabeca na "Puppet" (40,54)
-    // alma: sobe do peito da Charlie e entra na Puppet
-    const u = rl(t, 38.55, 39.92); const on = t > 38.45 && t < 40.15;
-    const a = CH.wp('bip_spine').add(V(0, 0.08, 0.05)), b = PU.wp('bip_spine').lerp(head(PU), 0.4);
-    const sp = a.clone().lerp(b, e_io(u)).add(V(0, 0.55 * Math.sin(Math.PI * u), 0));
+    r.shake = shake(t, 0.035 * Math.exp(-Math.max(0, t - 34.68) * 6) * (t > 34.66 ? 1 : 0) + 0.012 * Math.exp(-Math.max(0, t - 34.25) * 8) * (t > 34.22 ? 1 : 0), 4);
     orb.visible = orb2.visible = on; orb.position.copy(sp); orb2.position.copy(sp); const pul = 0.85 + 0.15 * Math.sin(t * 22);
-    orb.scale.setScalar(0.32 * pul * (1 - 0.6 * smooth(rl(t, 39.85, 40.1)))); orb2.scale.setScalar(0.65 * pul * (1 - smooth(rl(t, 39.9, 40.15)))); orb.material.opacity = 0.95; orb2.material.opacity = 0.55;
-    trail.forEach((s, i) => { const uu = clamp(u - i * 0.025); const pp = a.clone().lerp(b, e_io(uu)).add(V(0, 0.55 * Math.sin(Math.PI * uu), 0)); s.visible = on && u > i * 0.025; s.position.copy(pp); s.material.opacity = 0.5 * (1 - i / 14); });
-    const ign = smooth(rl(t, 39.92, 40.12)); eyes(t < 33.9 ? 0.75 * (1 - 0.8 * smooth(rl(t, 33.2, 33.9))) * (t > 32.75 && t < 33.9 ? (Math.sin(t * 47) > 0 ? 1 : 0.2) : 1) : 0.15 + 1.15 * ign);
-    r.light = () => { if (on) L.pt(5, sp, 4.5 * pul, 0xb9a4ff, 4.5); if (ign > 0) L.pt(6, head(PU).add(V(0, -0.05, 0.6)), 0.45 * ign * (1 - 0.5 * smooth(rl(t, 40.3, 41.2))), 0xe8e4ff, 3.5);
-      if (SP.alive(t)) L.pt(7, BW.p0.clone().addScaledVector(BW.dir, BW.sAt(clamp(t, BW.t0, BW.t1))).add(V(0, 1.8, 0)), 3.5 * (0.5 + 0.5 * Math.sin(t * 90)), 0xffc070, 4); };
+    orb.scale.setScalar(0.3 * pul * (1 - 0.6 * smooth(rl(t, 39.85, 40.1)))); orb2.scale.setScalar(0.6 * pul * (1 - smooth(rl(t, 39.9, 40.15)))); orb.material.opacity = 0.95; orb2.material.opacity = 0.55;
+    trail.forEach((s, i) => { const uu = clamp(u - i * 0.025); const pp = a.clone().lerp(b, e_io(uu)).add(V(0, 0.35 * Math.sin(Math.PI * uu), 0)); s.visible = on && u > i * 0.025; s.position.copy(pp); s.material.opacity = 0.5 * (1 - i / 14); });
+    const ign = smooth(rl(t, 39.92, 40.12)); eyes(t < 33.9 ? 0.75 * (1 - 0.8 * smooth(rl(t, 33.2, 33.9))) * (t > 32.75 && t < 33.9 ? (Math.sin(t * 47) > 0 ? 1 : 0.2) : 1) : 0.15 + 1.05 * ign);
+    r.light = () => { L.spot(L.key, V(33.3, 2.5, -43.35), pc, 16, 0xc8ffd8, 0.65); L.key.penumbra = 0.7;
+      if (on) L.pt(5, sp, 4.5 * pul, 0xb9a4ff, 4.5); if (ign > 0) L.pt(6, head(PU).add(V(-0.5, 0.0, 0)), 0.45 * ign * (1 - 0.5 * smooth(rl(t, 40.3, 41.2))), 0xe8e4ff, 3.5);
+      if (SP.alive(t)) L.pt(7, pos0().add(V(0, 1.5, 0)), 3.5 * (0.5 + 0.5 * Math.sin(t * 90)), 0xffc070, 4); };
     r.pre = () => { SP.ls.visible = true; SP.update(t); };
     r.fx = g => { g.uFlash.value = 0.55 * Math.exp(-Math.max(0, t - 39.95) * 9) * (t > 39.95 ? 1 : 0); };
     return base(t, r, { alley: 2.8, focus: t < 34 ? pos0() : pc });

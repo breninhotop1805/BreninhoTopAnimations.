@@ -24,6 +24,7 @@ for (const s of shots) {
   }
   // sujeito escondido: algum personagem do plano invisivel (fora do quadro/atras de parede) em mais de 45% dos quadros
   const hid = {}; F.forEach((f, i) => { const tt = s.a + (i + 1) / 60; for (const [n, v] of Object.entries(f.vis || {})) { const w = s.seen && s.seen[n]; if (s.seen && !w) continue; if (w && (tt < w[0] || tt > w[1])) continue; hid[n] = hid[n] || [0, 0]; hid[n][1]++; if (!v) hid[n][0]++; } });
+  if (process.env.HIDT) { const L = {}; F.forEach((f, i) => { const tt = s.a + (i + 1) / 60; for (const [n, v] of Object.entries(f.vis || {})) if (!v) (L[n] = L[n] || []).push(tt.toFixed(2)); }); for (const n in L) console.log('  escondido', n, L[n].filter((x, i, A) => i === 0 || i === A.length - 1 || +A[i - 1] < +x - 0.02 || +A[i + 1] > +x + 0.02).join(' ')); }
   const hide = Object.entries(hid).filter(([n, [h, T]]) => h / T > (s.seen ? 0.12 : 0.45)).map(([n, [h, T]]) => `${n} ESCONDIDO ${Math.round(100 * h / T)}%`).join(' ');
   const bad = cm > 60 || dm > 30 || hm > 260 || wv > 6 || hide;
   console.log(`${bad ? 'XX' : 'ok'} ${s.name.padEnd(20)} cam ${cm.toFixed(1).padStart(6)} m/s2 @${tc}  olhar ${dm.toFixed(1).padStart(6)} @${td}  giro ${wv.toFixed(1)} rad/s @${tw}  corpo ${hm.toFixed(0).padStart(5)} ${hw} ${hide}`);

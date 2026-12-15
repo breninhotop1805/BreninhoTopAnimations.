@@ -365,19 +365,21 @@ for a, b in ((11.36, 20.96), (27.44, 41.24)):           # chuva forte no exterio
 R = rain(6.6, 0.7); add(lp(R.T, 700, 4).T, 20.96, 0.16, 0, 0.0)   # chuva abafada atras da parede da oficina
 
 # ---------------- 1) INTRO, Prize Corner (0 – 4,56) ----------------
-add(whoosh(0.7, True, (-0.4, 0.3)), 0.0, 0.3); add(sting(0.9, 50), 0.6, 0.2)       # mergulho ate a caixa
-add(creak(0.45, 120), 1.2, 0.16, 0.1); add(thump(140, 0.2, 0.6), 1.45, 0.18)         # algo se mexe la dentro
-add(thump(150, 0.25, 0.7), 1.86, 0.32); add(creak(0.45, 190), 1.87, 0.2, -0.1)       # a tampa estoura
-add(whoosh(0.6, True, (0.0, -0.5)), 1.92, 0.2); add(sting(1.1, 44), 2.05, 0.28)      # Puppet sobe
-add(thump(85, 0.4, 0.6), 2.55, 0.28, -0.45); add(wood_slam(), 2.55, 0.08, -0.45)     # tampa no chao
-add(servo(0.5, 230), 3.1, 0.12)                                                     # cabeca encara a lente
+add(whoosh(0.5, True, (-0.4, 0.3)), 0.0, 0.3)                                       # push rapido ate a caixa
+add(thump(140, 0.2, 0.6), 0.17, 0.2); add(creak(0.3, 150), 0.18, 0.12, 0.1)           # 1o tranco na tampa
+add(thump(130, 0.22, 0.7), 0.35, 0.24); add(creak(0.3, 170), 0.36, 0.14, -0.1)        # 2o tranco
+add(thump(150, 0.3, 0.8), 0.45, 0.36); add(creak(0.45, 190), 0.46, 0.2, -0.1)         # a tampa ESTOURA
+add(whoosh(0.6, True, (0.0, -0.5)), 0.47, 0.24); add(sting(1.1, 44), 0.5, 0.3)        # Puppet sobe de uma vez
+add(thump(85, 0.4, 0.6), 1.05, 0.26, 0.45); add(wood_slam(), 1.05, 0.08, 0.45)       # tampa bate no chao
+add(servo(0.5, 230), 1.62, 0.14); add(static(0.14, 0.8), 1.86, 0.12); add(buzz(0.3) * 0.6, 1.88, 0.08)   # cabeca levanta, olhos acendem
+add(servo(0.6, 180), 1.95, 0.12, -0.2); add(servo(0.6, 190), 1.97, 0.12, 0.2)        # bracos se abrem
+add(whoosh(0.8, True, (0.4, -0.3)), 2.0, 0.16); add(whoosh(1.0, True, (-0.3, 0.2)), 3.35, 0.14)   # arco / push no rosto
 FL, _sr = sf.read('../sfx/flash_1.wav'); FL = FL if FL.ndim == 2 else np.stack([FL, FL], 1)
 add(norm(FL, 1.0), 4.56 - 0.07, 0.8, 0, 0.2)                                        # FLASH no fim da intro
 
 # ---------------- 2) ALMA (4,56 – 7,40) e 3) OFICINA (7,40 – 11,36) ----------------
-add(buzz(2.8) * 0.5, 4.6, 0.05)                                                    # lampada unica
-add(soul(1.6), 4.7, 0.12)
-for t0 in (6.6, 6.82): add(kid_step(), t0, 0.12)                                    # Charlie vira
+add(soul(1.8), 4.62, 0.14)                                                          # a alma no peito da Puppet
+for t0 in (6.55, 6.78): add(kid_step(), t0, 0.12)                                   # Charlie vira
 add(whoosh(0.55, True, (0.0, 0.3)), 7.05, 0.2)                                      # sobe pra lampada -> oficina
 add(buzz(0.4), 7.42, 0.06); add(flip(), 8.1, 0.18, 0.2)                             # luminaria / planta
 add(metal_hit(160, 1.4, 0.8, 1.0), 9.32, 0.2, -0.2); add(sting(1.0, 48), 9.3, 0.2)  # "construiu": Fredbear e Spring Bonnie
@@ -399,8 +401,12 @@ add(whoosh(0.4, False), 20.96, 0.18)
 for t0 in np.arange(23.86, 25.2, 0.18): add(beep(1700, 0.03), t0, 0.06, 0.1)         # varredura do HUD
 add(beep(1200, 0.09), 23.86, 0.16); add(beep(1600, 0.12), 24.5, 0.16)
 add(buzz(1.0) * 0.6, 24.52, 0.06); add(servo(0.6, 200), 24.52, 0.16); add(sting(0.9, 52), 24.55, 0.16)   # olhos ligam
-for t0 in np.arange(25.3, 26.75, 0.21): add(kid_step(), t0, 0.1, -0.2)                # Charlie passa
-add(servo(0.5, 240), 26.4, 0.12); add(whoosh(0.6, True), 26.9, 0.2)                  # Puppet olha / mergulho no rosto
+steps(21.2, 25.3, 0.55, 0.12, 0.5, 0.45, 0.3, -0.2, 0.25)                           # Puppet patrulha o salao
+add(beep(2100, 0.06), 24.9, 0.12); add(beep(2400, 0.08), 24.98, 0.12)                 # mira trava na Charlie
+for t0 in (25.05, 25.3): add(kid_step(), t0, 0.1, -0.2)                              # Charlie vira pra Puppet
+add(creak(0.6, 150), 25.78, 0.12); add(servo(0.7, 170), 25.8, 0.12)                  # Puppet agacha
+add(plastic(0.5), 26.5, 0.16, -0.1); add(flutter(0.4), 26.75, 0.08)                  # Charlie pega o presente
+add(servo(0.5, 240), 26.9, 0.12); add(whoosh(0.6, True), 26.95, 0.2)                  # Puppet olha / mergulho no rosto
 
 # ---------------- 8) SAIU NA CHUVA (27,44 – 31,90) ----------------
 add(servo(0.45, 230), 27.78, 0.16)
@@ -409,12 +415,11 @@ add(doors_burst(), 30.03, 0.5); add(whoosh(0.4, True), 30.0, 0.16)
 for t0 in np.arange(30.3, 31.85, 0.36): add(splash(), t0 + 0.01 * rng.standard_normal(), 0.2, 0.2, 0.2)
 
 # ---------------- 9–10) BECO (31,90 – 41,24) ----------------
-for t0 in np.arange(31.95, 33.9, 0.31): add(splash(), t0, 0.2, 0.0, 0.2)
-for t0, d in ((32.78, 0.3), (33.12, 0.2), (33.42, 0.35), (33.9, 0.45)): add(spark(d), t0, 0.32, rng.uniform(-0.2, 0.2), 0.2)
-add(sting(1.0, 40), 32.8, 0.2)
-add(thump(70, 0.6, 0.5), 33.92, 0.34); add(splash(1.0), 33.95, 0.3); add(metal_hit(200, 0.8, 0.6, 1.5), 33.96, 0.12)
-add(thump(60, 0.6, 0.5), 34.55, 0.26); add(splash(0.8), 34.58, 0.22)                 # cai abracada
-add(spark(0.2), 34.35, 0.18)
+for t0 in np.arange(31.95, 33.65, 0.33): add(splash(), t0, 0.2, 0.0, 0.2)
+for t0, d in ((32.78, 0.3), (33.12, 0.2), (33.42, 0.35), (33.86, 0.45), (34.3, 0.25), (35.0, 0.2), (36.1, 0.15)): add(spark(d), t0, 0.32 if t0 < 34 else 0.2, rng.uniform(-0.2, 0.2), 0.2)
+add(sting(1.0, 40), 32.8, 0.2); add(servo(0.4, 120), 33.3, 0.1)
+add(thump(70, 0.6, 0.5), 34.2, 0.34); add(splash(1.0), 34.22, 0.3); add(metal_hit(200, 0.8, 0.6, 1.5), 34.23, 0.12)   # joelhos no chao
+add(thump(60, 0.6, 0.5), 34.68, 0.28); add(splash(0.8), 34.7, 0.22)                 # tomba abracada
 add(soul(1.8), 38.5, 0.3); add(whoosh(0.9, True, (0.3, -0.2)), 39.2, 0.16)          # alma entra
 add(sting(1.2, 44), 40.1, 0.3); add(servo(0.5, 220), 40.5, 0.16)                    # possui / levanta a cabeca
 add(whoosh(0.4, True, (-0.5, 0.6)), 41.0, 0.26)

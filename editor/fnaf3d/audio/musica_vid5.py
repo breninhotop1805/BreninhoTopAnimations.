@@ -5,7 +5,7 @@ from scipy.signal import resample_poly
 SR = 48000; DUR = 56.4; N = int(DUR * SR); M = "/tmp/claude-0/-home-user-BreninhoTopAnimations-/160acac5-b307-5059-8cfe-e8b2ecad7162/scratchpad/png/musn/"
 FLASH = -1
 TR = [("Pokemon_Fire_Red_and_Leaf_Green_-_Lavender_Town_music(480P).wav", 0.0, 4.56, -3.0), ("Fallen_Down_(Reprise)(480P).wav", 4.56, 20.96, -1.5),
-      ("Stream___Immaterial(360P).wav", 20.96, 41.24, 0.0), ("010._Ghost_Fight_(UNDERTALE_Soundtrack)_-_Toby_Fox(1080P_HD).wav", 41.24, DUR, 0.0)]
+      ("Stream___Immaterial(360P).wav", 20.96, 41.24, 0.0), ("010._Ghost_Fight_(UNDERTALE_Soundtrack)_-_Toby_Fox(1080P_HD).wav", 41.24, DUR, 3.0)]
 XF = 0.35; TARGET = -20.0
 def lufs(x):
     f = tempfile.mktemp(suffix='.wav'); sf.write(f, x.astype(np.float32), SR)

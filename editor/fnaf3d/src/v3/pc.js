@@ -4,11 +4,11 @@
 import * as THREE from 'three';
 import { clamp, mix, e_io, e_out, smooth } from '../core.js';
 import { qAxis } from '../rig.js';
-import { pose } from '../anim.js';
-import { V, head, chest } from '../v2/common.js';
+import { pose, planWalk } from '../anim.js';
+import { V, head, chest, shake } from '../v2/common.js';
 import { hand } from '../v2/cam2.js';
-import { path, whip5 } from './cam5.js';
-import { makePuppetEyes } from './ext.js';
+import { path, whip5, limbIK, toLocal } from './cam5.js';
+import { makePuppetEyes, glowSprite } from './ext.js';
 import * as GG from './gifts.js';
 import * as ST from './savethem.js';
 
@@ -40,10 +40,11 @@ function makeHud(cam, scene) {
 const rl = (t, a, b) => clamp((t - a) / (b - a));
 export async function build(ctx) {
   const { C, L, map, scene, renderer, cam } = ctx; renderer.localClippingEnabled = true;
-  const PU = C.puppet;
+  const PU = C.puppet, CH = C.charlie;
   const puPlane = new THREE.Plane(V(0, 1, 0), 100);
   PU.root.traverse(o => { if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { m.clippingPlanes = [puPlane]; }); } });
   const hud = makeHud(cam, scene);
+  const soul = glowSprite(0xc8b0ff, 0.4); soul.visible = false; scene.add(soul);
   const PE = makePuppetEyes(PU, scene);
   const stCv = document.createElement('canvas'); stCv.width = 320; stCv.height = 256; const stG = stCv.getContext('2d');
   const stTex = new THREE.CanvasTexture(stCv); stTex.colorSpace = THREE.SRGBColorSpace; stTex.magFilter = THREE.NearestFilter;
@@ -115,7 +116,7 @@ export async function build(ctx) {
   const cold = (I = 0.05) => { L.hemi.intensity = I; L.hemi.color.set(0x4a5a86); L.hemi.groundColor.set(0x05060a); };
   const prize = (I = 1) => { cold(0.05); L.pt(0, V(29.96, 2.5, -14.2), 2.0 * I, 0xffd9b0, 5); L.spot(L.key, V(29.0, 2.6, -15.8), V(29.96, 1.5, -12.6), 30 * I, 0xe8eeff, 0.5); L.key.penumbra = 0.6; L.spot(L.rim, V(32.2, 2.7, -12.3), V(29.96, 1.8, -12.6), 30 * I, 0x8a63ff, 0.6); L.ac(0, V(27.8, 0.5, -14.4), V(29.96, 2.0, -12.6), 14 * I, 0x3aa0ff, 0.6); L.pt(1, V(29.96, 1.15, -13.6), 0.9 * I, 0xff4aa0, 3); };
   const SH = []; const envSave = scene.environment;
-  ctx.extraReset = () => { scene.environment = envSave; hud.off(); PE.eyes(0); puPlane.constant = 100; LID.on(false); LID.open(0); arcGlow.intensity = 0; map.visible = true; ARC.visible = true; };
+  ctx.extraReset = () => { GIFT.visible = false; soul.visible = false; scene.environment = envSave; hud.off(); PE.eyes(0); puPlane.constant = 100; LID.on(false); LID.open(0); arcGlow.intensity = 0; map.visible = true; ARC.visible = true; };
   ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true;
     if (puPlane.constant < 50 && o && o.name === 'Object_5') return true;
     if (n === 'puppet' && puPlane.constant < 50 && p && p.y < 1.03) return true;
@@ -129,24 +130,151 @@ export async function build(ctx) {
     const op = r.pre; r.pre = () => { if (op) op(); PE.eyes(eyeK); PE.place(r.pos); }; return r; };
 
   // ===== 1) 0 – 4,56 "Voce sabe a verdadeira historia de Puppet, a personagem mais importante de FNAF?"
-  // ABERTURA: mergulho rapido do alto do Salao Principal ate o Prize Corner (a caixa ja no quadro desde o 1o quadro);
-  // no "Puppet" (1,86) a tampa estoura e ela sobe; a camera ARQUEIA subindo ate o rosto; clarao no fim
-  const riseAt = s => e_out(clamp((s - 1.86) / 0.85, 0, 1));
-  const headTop = s => mix(-1.75, -0.62, riseAt(s)) + PU_TOP;
-  SH.push({ a: 0, b: 4.56, name: 'abre', vis: ['puppet'], seen: { puppet: [2.2, 4.56] }, noMove: 1, fn: (t) => {
-    const rise = riseAt(t);
+  // ABERTURA (rev2): ja no 1o quadro a caixa iluminada e a camera avancando RAPIDO; a tampa da dois trancos (0,18 / 0,32) e
+  // ESTOURA em 0,45; a Puppet sobe de uma vez com overshoot; a camera TRANCA pra tras e SOBE junto; no "Puppet" (1,86) a
+  // cabeca levanta, os olhos acendem e os bracos se abrem; ARCO rapido por baixo dela; PUSH no rosto enquanto ela se
+  // inclina pra lente; clarao no fim (4,4)
+  const spring = (u) => u <= 0 ? 0 : u >= 1.6 ? 1 : (u < 0.55 ? 1.12 * smooth(u / 0.55) : 1 + 0.12 * Math.cos((u - 0.55) / 1.05 * Math.PI * 1.5) * Math.exp(-(u - 0.55) * 3.2));
+  const riseAt = s => { const bump = 0.4 * (gauss(s, 0.18, 0.065) + 0.85 * gauss(s, 0.36, 0.06)); return Math.max(bump, spring((s - 0.42) / 0.62)); };
+  const headTop = s => mix(-1.75, -0.62, Math.min(1, riseAt(s))) + PU_TOP + 0.12 * Math.max(0, riseAt(s) - 1);
+  const bright = (t, I = 1) => { L.hemi.intensity = 0.16; L.hemi.color.set(0x6a78b0); L.hemi.groundColor.set(0x0c0a14);
+    L.pt(2, V(27.0, 3.9, -17.5), 9 * I, 0x8f9cff, 16);                        // luz do salao (azul fria, fundo legivel)
+    L.pt(3, V(29.96, 3.4, -15.0), 1.8 * I, 0xffe2c0, 7);                      // geral quente em cima do Prize Corner
+    L.pt(4, V(22.0, 3.6, -22.0), 6 * I, 0xff6ab8, 14);                        // neon rosa la no fundo (mesas de festa)
+    L.key.intensity *= 1.1; L.rim.intensity *= 1.5; L.pts[0].intensity *= 0.45; };
+  const reach = (c, s, T, k) => { if (k <= 0.001) return; c.root.updateMatrixWorld(true); const tg = c.wp('bip_hand_' + s).lerp(T, k);
+    limbIK(c, 'bip_upperarm_' + s, 'bip_lowerarm_' + s, 'bip_hand_' + s, toLocal(c, tg), V(s === 'L' ? 0.7 : -0.7, -1, -0.5).normalize()); };
+  SH.push({ a: 0, b: 4.56, name: 'abre', vis: ['puppet'], seen: { puppet: [0.9, 4.56] }, noMove: 1, fn: (t) => {
+    const rise = Math.min(1.12, riseAt(t)), rr = Math.min(1, rise);
     const K = [
-      { t: 0.0, p: V(24.6, 3.7, -24.4), l: V(29.7, 0.9, -13.0), f: 50 },
-      { t: 0.85, p: V(27.2, 2.2, -19.6), l: V(29.9, 0.95, -12.9), f: 46 },
-      { t: 1.75, p: V(28.9, 1.25, -15.9), l: V(29.96, 1.05, -12.8), f: 44 },
-      { t: 2.8, p: V(30.55, 1.6, -15.5), l: () => head(PU).add(V(0, -0.35, 0)), f: 42 },
-      { t: 3.8, p: V(30.5, 2.3, -14.75), l: () => head(PU).add(V(0, -0.1, 0)), f: 38 },
-      { t: 4.56, p: V(30.1, 2.28, -14.45), l: () => head(PU), f: 34 }];
-    const r = path(t, K, { v0: true, v1: true }); r.mbk = 1.3;
-    puppetBox(t, rise, { look: r.pos, lookW: 0.8 * rise, headTilt: 0.14 * rise }, LID.sim(t, headTop, 1.9, 1.7));
-    r.light = () => { L.pt(2, V(27.4, 3.9, -19.5), 5 * (1 - 0.6 * smooth((t - 1.2) / 1.0)), 0x7f8cff, 14); L.pt(3, V(29.96, 3.2, -13.6), 2.5 * (1 - smooth((t - 1.6) / 0.4)), 0xffd9b0, 6); };
-    r.fx = g => { g.uFlash.value = 0.9 * smooth((t - 4.4) / 0.16); };
-    return base(r, 1, 0.55 * smooth((t - 2.3) / 0.5));
+      { t: 0.0, p: V(29.05, 1.55, -17.2), l: V(29.96, 0.9, -12.7), f: 48 },
+      { t: 0.44, p: V(29.75, 1.2, -14.55), l: V(29.96, 1.0, -12.7), f: 40 },
+      { t: 1.15, p: V(30.75, 1.75, -15.85), l: () => head(PU).add(V(0, -0.55, 0)), f: 48 },
+      { t: 1.9, p: V(31.55, 2.05, -15.0), l: () => head(PU).add(V(0, -0.3, 0)), f: 44 },
+      { t: 2.75, p: V(30.8, 1.05, -14.45), l: () => head(PU).add(V(0, -0.15, 0)), f: 44 },
+      { t: 3.45, p: V(29.0, 1.2, -14.55), l: () => head(PU).add(V(0, -0.12, 0)), f: 42 },
+      { t: 4.56, p: () => head(PU).add(V(-0.12, -0.02, -0.82)), l: () => head(PU), f: 34 }];
+    const r = path(t, K, { v0: true, v1: true }); r.mbk = 1.4;
+    // trancos da tampa e o estouro: a camera sente
+    const hit = 0.5 * gauss(t, 0.2, 0.03) + 0.45 * gauss(t, 0.33, 0.03) + 1.2 * Math.exp(-Math.max(0, t - 0.45) * 7) * (t > 0.45 ? 1 : 0);
+    r.shake = shake(t, 0.05 * hit, 3);
+    const up = smooth(rl(t, 1.62, 2.12)), open = e_io(rl(t, 1.95, 2.75)), lean = smooth(rl(t, 3.2, 4.3));
+    const sway = Math.sin(t * 3.1) * (1 - smooth(rl(t, 1.6, 2.4))) * clamp(rise);
+    puppetBox(t, rr, { look: r.pos, lookW: 0.95 * up, headTilt: 0.22 * (1 - up) + 0.24 * lean + 0.1 * sway, breathe: 0.9, lean: 0.06 + 0.22 * lean,
+      arms: c => { for (const s of ['L', 'R']) { const sg = s === 'L' ? -1 : 1; c.add('bip_upperarm_' + s, qAxis(Z, sg * (0.05 + 0.08 * sway))); } },
+      extra: c => {
+        c.add('bip_head', qAxis(X, 0.55 * (1 - up) * smooth(rl(t, 0.6, 1.2))));          // sobe de cabeca baixa
+        c.add('bip_spine', qAxis(Z, 0.06 * sway));
+        // bracos se abrem (1,95) e o direito avanca pra lente (3,3) — maos em alvos no mundo (IK)
+        const fw = V(Math.sin(yawTo(BOX, FACE)), 0, Math.cos(yawTo(BOX, FACE))), sd = V(fw.z, 0, -fw.x);
+        const ch = chest(c);
+        for (const s of ['L', 'R']) { const sg = s === 'L' ? 1 : -1;
+          const T = ch.clone().addScaledVector(sd, sg * (0.24 + (s === 'R' ? 0.16 : 0.24) * open)).addScaledVector(fw, 0.08 + 0.55 * open).add(V(0, -0.6 + 0.42 * open + 0.05 * Math.sin(t * 2.3 + sg) * open, 0));
+          if (s === 'R') T.lerp(ch.clone().addScaledVector(fw, 0.75).addScaledVector(sd, -0.22).add(V(0, 0.02, 0)), smooth(rl(t, 3.3, 4.2)));
+          reach(c, s, T, smooth(rl(t, 1.85, 2.0))); } } }, LID.sim(t, headTop, 2.2, 0.05));
+    r.light = () => { bright(t, 1); L.pt(5, V(29.96, 1.15, -13.9), 6 * Math.exp(-Math.max(0, t - 0.45) * 5) * (t > 0.45 ? 1 : 0), 0xc8b4ff, 5); };
+    r.fx = g => { g.uFlash.value = 0.25 * Math.exp(-Math.max(0, t - 0.45) * 12) * (t > 0.45 ? 1 : 0) + 0.9 * smooth((t - 4.4) / 0.16); };
+    const ig = t < 1.86 ? 0 : t < 2.02 ? (Math.sin(t * 95) > 0 ? 0.9 : 0.15) : 0.7;
+    return base(r, 1, ig);
+  } });
+
+  // ===== 2) 4,56 – 7,40 "A alma dentro dela e de uma garotinha chamada Charlotte." (rev2: no CENARIO REAL, sem vazio)
+  // do branco: CLOSE no peito da Puppet com a alma brilhando la dentro; GRUA DESCENDO revela a Charlie de pe na frente da
+  // caixa olhando pra cima; ARCO baixo em volta dela; no "Charlotte" (6,72) ela vira o rosto pra camera — PUSH no rosto;
+  // clarao no fim (vira a lampada da oficina)
+  const CHP = V(29.3, 0, -14.55);
+  SH.push({ a: 4.56, b: 7.40, name: 'alma', vis: ['puppet', 'charlie'], seen: { charlie: [5.5, 7.25] }, noMove: 1, fn: (t) => {
+    const turn = smooth(rl(t, 6.5, 6.95));
+    const K = [
+      { t: 4.56, p: () => chest(PU).add(V(-0.55, 0.15, -1.1)), l: () => chest(PU).add(V(0, 0.08, 0)), f: 40 },
+      { t: 5.5, p: V(28.75, 1.3, -16.1), l: () => head(CH).lerp(head(PU), 0.55), f: 48 },
+      { t: 6.45, p: V(28.3, 1.02, -14.2), l: () => head(CH).add(V(0, 0.05, 0)), f: 44 },
+      { t: 7.40, p: () => head(CH).add(V(-0.6, -0.04, 0.12)), l: () => head(CH), f: 36 }];
+    const r = path(t, K, { v0: true, v1: true });
+    puppetBox(t, 1, { look: head(CH), lookW: 0.7, headTilt: 0.25, breathe: 0.6, lean: 0.12 });
+    pose(CH, t, { pos: CHP, yaw: mix(yawTo(CHP, BOX), yawTo(CHP, r.pos), 0.8 * turn), look: t < 6.5 ? head(PU) : head(PU).lerp(r.pos, turn), lookW: 0.95, breathe: 0.8, expr: 0.4 + 0.4 * turn, lean: -0.05 });
+    // a alma: brilho violeta pulsando no peito da Puppet (na frente do peito, do lado da camera)
+    const pul = 0.8 + 0.2 * Math.sin(t * 6.5), cp = chest(PU).add(V(0, 0.05, 0)); soul.position.copy(cp.clone().add(r.pos.clone().sub(cp).normalize().multiplyScalar(0.18)));
+    soul.visible = true; soul.material.opacity = 0.5 * pul * (1 - 0.6 * smooth(rl(t, 5.8, 6.6))); soul.scale.setScalar(0.3 * pul);
+    r.light = () => { bright(t, 0.85); L.pt(5, cp.clone().add(V(0, 0, -0.5)), 1.4 * pul, 0xb49cff, 3); L.pt(6, V(28.4, 1.9, -15.6), 1.6, 0xffe8d0, 4); };
+    r.fx = g => { g.uFlash.value = 0.9 * (1 - smooth((t - 4.56) / 0.3)) + 0.95 * smooth((t - 7.14) / 0.26); };
+    return base(r, 1, 0.7);
+  } });
+
+  // ===== 7) 20,96 – 27,44 "O que poucos lembram e que a marionete original era um robo de seguranca, programado pelo pai
+  // dela justamente pra protege-la." (rev2: no salao do FNaF 2 ILUMINADO, nada de 'colada no Fredbear')
+  // do branco do raio: a Puppet PATRULHA o salao segurando um presente — TRAVELLING baixo na frente dela, os fliperamas e
+  // os baloes atras; no "seguranca" (23,86) varredura SECURITY UNIT; ela passa pela camera, que GIRA e SOBE atras dela —
+  // no "programado" (24,52) a mira trava na Charlie perto do carrossel (PROTECT: CHARLIE); ARCO pro perfil: ela AGACHA
+  // (pes no chao) e entrega o presente; a Charlie pega; PUSH rapido nos olhos da Puppet (match com a Puppet saindo na chuva)
+  const CHR = V(20.85, 0, -16.0);
+  const PW = planWalk(PU, { p0: V(26.6, 0, -15.0), p1: V(21.8, 0, -15.45), t0: 21.0, t1: 25.35, step: 0.82, lift: 0.14 });
+  const GIFT = new THREE.Group(); scene.add(GIFT); GIFT.visible = false; GIFT.userData.noCheck = true;
+  { const pap = new THREE.MeshStandardMaterial({ color: 0xd8344a, roughness: 0.45 }), rib = new THREE.MeshStandardMaterial({ color: 0xf6f0e0, roughness: 0.4 });
+    const bx = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.24), pap); bx.castShadow = true; GIFT.add(bx);
+    const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.245, 0.205, 0.05), rib), r2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.205, 0.245), rib); GIFT.add(r1, r2);
+    for (const sg of [-1, 1]) { const lp = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 8, 16), rib); lp.position.set(sg * 0.04, 0.12, 0); lp.rotation.y = Math.PI / 2; lp.rotation.x = sg * 0.5; GIFT.add(lp); } GIFT.traverse(o => (o.userData.noCheck = true)); }
+  const hall = (I = 1) => { L.hemi.intensity = 0.3; L.hemi.color.set(0x7a86c0); L.hemi.groundColor.set(0x140e18);
+    L.pt(0, V(24.6, 3.9, -15.4), 7 * I, 0xffd7a8, 9); L.pt(1, V(20.2, 3.7, -16.6), 6 * I, 0xff8ad0, 8); L.pt(2, V(27.4, 3.9, -17.5), 6 * I, 0x8f9cff, 12);
+    L.pt(3, V(22.0, 3.6, -22.0), 5 * I, 0xff6ab8, 12); L.pt(4, V(24.4, 1.4, -17.6), 2.4 * I, 0x6af0ff, 4);   // brilho das telas dos fliperamas
+    L.spot(L.key, V(23.4, 4.2, -12.9), V(22.2, 0.8, -15.8), 26 * I, 0xfff0dc, 0.6); L.key.penumbra = 0.7; L.spot(L.rim, V(18.6, 3.2, -18.6), V(21.4, 1.4, -15.8), 22 * I, 0x9a7cff, 0.65); };
+  SH.push({ a: 20.96, b: 27.44, name: 'robo', vis: ['puppet', 'charlie'], seen: { puppet: [20.96, 27.44], charlie: [24.4, 27.0] }, noMove: 1, fn: (t) => {
+    const P = PW.p0.clone().addScaledVector(PW.dir, PW.sAt(clamp(t, PW.t0, PW.t1)));
+    const sq = smooth(rl(t, 25.75, 26.5)), give = smooth(rl(t, 25.95, 26.55)), take = smooth(rl(t, 26.45, 26.8)), back = smooth(rl(t, 26.85, 27.3));
+    const lockT = smooth(rl(t, 24.4, 24.9));
+    // camera
+    const K = [
+      { t: 20.96, p: V(25.3, 0.7, -13.25), l: () => P.clone().add(V(0, 1.3, 0)), f: 50 },
+      { t: 22.3, p: V(23.9, 0.8, -13.2), l: () => P.clone().add(V(0, 1.4, 0)), f: 48 },
+      { t: 23.45, p: V(22.55, 1.3, -13.85), l: () => P.clone().add(V(0, 1.7, 0)), f: 48 },
+      { t: 24.0, p: V(23.1, 1.95, -13.2), l: () => head(PU).add(V(-0.1, -0.8, 0)), f: 52 },
+      { t: 24.55, p: () => P.clone().add(V(1.45, 1.85, 0.95)), l: () => head(CH).lerp(head(PU), 0.42), f: 44 },
+      { t: 25.45, p: V(22.95, 1.45, -14.2), l: () => head(CH).lerp(head(PU), 0.5), f: 46 },
+      { t: 26.4, p: V(21.4, 1.05, -12.6), l: () => head(CH).lerp(head(PU), 0.55).add(V(0, -0.15, 0)), f: 46 },
+      { t: 27.44, p: () => { const e = PU.wp('bip_eye_L').lerp(PU.wp('bip_eye_R'), 0.5); const d = V(-0.55, 0, 0.83).normalize(); return e.addScaledVector(d, 0.75).add(V(0, 0.03, 0)); },
+        l: () => PU.wp('bip_eye_L').lerp(PU.wp('bip_eye_R'), 0.5).lerp(PU.wp('bip_mask'), 0.3), f: 34 }];
+    const r = path(t, K, { v1: true });
+    // Puppet: patrulha -> para -> agacha e entrega
+    const pY = yawTo(PW.p1, CHR);
+    const yaw = t < 25.0 ? PW.yaw : mix(PW.yaw, pY, smooth(rl(t, 25.0, 25.7)));
+    const lookP = t < 24.3 ? undefined : head(CH).lerp(r.pos, smooth(rl(t, 26.9, 27.3)));
+    const puSt = { yaw, breathe: 0.4, twitch: false, expr: 0.35, lean: 0.06 + 0.42 * sq, crouch: 0.5 * sq,
+      look: lookP, lookW: t < 24.3 ? 0 : 0.85 * smooth(rl(t, 24.3, 24.8)), headTilt: 0.18 * sq,
+      hands: { R: { curl: 0.75 - 0.4 * take } },
+      extra: c => { const hp = chest(CH).add(V(0, -0.02, 0)).add(V(Math.sin(pY), 0, Math.cos(pY)).multiplyScalar(-0.2));
+        reach(c, 'R', hp, give * (1 - 0.65 * back));
+        if (sq > 0.01) reach(c, 'L', c.wp('bip_knee_L').add(V(0, 0.12, 0)), 0.8 * sq); } };
+    if (t < 25.75) pose(PU, t, Object.assign({ walk: PW }, puSt)); else pose(PU, t, Object.assign({ pos: PW.p1 }, puSt));
+    // Charlie: olha o carrossel; vira pra Puppet; pega o presente com as duas maos
+    const cTurn = smooth(rl(t, 24.9, 25.6));
+    pose(CH, t, { pos: CHR, yaw: mix(yawTo(CHR, V(18.3, 0, -17.6)), yawTo(CHR, PW.p1), cTurn), look: t < 25.3 ? V(18.3, 1.6, -17.6) : head(PU), lookW: 0.9 * Math.abs(1 - 2 * smooth(rl(t, 24.85, 25.75))), breathe: 0.8, expr: 0.5 + 0.5 * cTurn, lean: -0.04,
+      extra: c => { if (take <= 0.001) return; const g = GIFT.position.clone();
+        for (const s of ['L', 'R']) { const sd = V(Math.cos(yawTo(CHR, PW.p1)), 0, -Math.sin(yawTo(CHR, PW.p1))).multiplyScalar(s === 'L' ? 0.11 : -0.11);
+          c.root.updateMatrixWorld(true); const tg = c.wp('bip_hand_' + s).lerp(g.clone().add(sd), take);
+          limbIK(c, 'bip_upperarm_' + s, 'bip_lowerarm_' + s, 'bip_hand_' + s, toLocal(c, tg), V(s === 'L' ? 0.6 : -0.6, -1, -0.3).normalize()); } } });
+    // presente: na mao direita da Puppet; depois nas maos da Charlie (na frente do peito)
+    PU.root.updateMatrixWorld(true); const hR = PU.wp('bip_hand_R'), aR = PU.wp('bip_lowerarm_R');
+    const inP = hR.clone().addScaledVector(hR.clone().sub(aR).normalize(), 0.1).add(V(0, -0.08, 0));
+    const inC = chest(CH).add(V(Math.sin(yawTo(CHR, PW.p1)), 0, Math.cos(yawTo(CHR, PW.p1))).multiplyScalar(0.22)).add(V(0, -0.06, 0));
+    GIFT.visible = true; GIFT.position.copy(t < 26.8 ? inP : inP.lerp(inC, smooth(rl(t, 26.8, 27.1)))); GIFT.rotation.y = yaw;
+    r.ap = 0.0012; r.dust = 0.5; r.shaft = 0.3;
+    r.light = () => hall(1);
+    r.fx = g => { g.uFlash.value = 0.95 * (1 - smooth((t - 20.96) / 0.3)); };
+    r.pre = () => { PE.eyes(0.8); PE.place(r.pos); const W = 540, H = 960;
+      if (t > 23.86 && t < 26.0) hud.draw(g => {
+        g.globalAlpha = 1 - smooth((t - 25.6) / 0.4);
+        const pr = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H, q.z < 1]; };
+        g.strokeStyle = '#7dffb0'; g.fillStyle = '#7dffb0'; g.shadowColor = '#7dffb0'; g.shadowBlur = 10;
+        const sc = rl(t, 23.86, 24.4); const yl = mix(110, 860, e_io(sc)); if (sc < 1) { g.lineWidth = 3; g.beginPath(); g.moveTo(30, yl); g.lineTo(510, yl); g.stroke(); }
+        g.lineWidth = 2; g.strokeRect(24, 24, 492, 912); g.shadowBlur = 0;
+        g.font = 'bold 30px monospace'; g.fillText('SECURITY UNIT', 40, 72); g.font = '22px monospace'; g.fillText(t < 24.52 ? 'MODE: PATROL' : 'PROGRAMMED BY H. EMILY', 40, 104);
+        if (t > 24.52) { const [x, y, ok] = pr(head(CH).add(V(0, -0.15, 0))); if (ok) { const k = 1 - lockT, R0 = 46 + 120 * k;
+          g.shadowBlur = 12; g.lineWidth = 3; g.strokeStyle = k > 0.02 ? '#7dffb0' : '#ff5a7a';
+          for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + k * 2; g.beginPath(); g.arc(x, y, R0, a + 0.25, a + Math.PI / 2 - 0.25); g.stroke(); }
+          g.beginPath(); g.moveTo(x - R0 - 14, y); g.lineTo(x - R0 + 8, y); g.moveTo(x + R0 - 8, y); g.lineTo(x + R0 + 14, y); g.stroke();
+          g.shadowBlur = 0; g.fillStyle = g.strokeStyle; g.font = 'bold 26px monospace'; if (lockT > 0.6) g.fillText('PROTECT: CHARLIE', Math.max(30, Math.min(W - 300, x - 130)), y + R0 + 40); } } });
+      else hud.off(); };
+    return r;
   } });
 
   // ===== 12) 43,60 – 45,30 "a marionete tem consciencia.": chicote entra; a Puppet calma na caixa inclina a cabeca —
