@@ -342,3 +342,22 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - **HUD que marca o rosto (scan, MATCH, mira):** centrado no ROSTO de verdade (entre olhos e focinho), não no osso da cabeça.
 - **FÍSICA sempre:** objeto que um personagem empurra/abre reage. Caixa abre a tampa (dobradiça, empurrão, gravidade,
   quique e repouso estável), nada atravessa tampa/porta/objeto fechado. SFX sincronizados com cada impacto.
+
+## 14. Correções do vídeo 5 (feedback do dono) — REGRAS FIXAS
+- **Intro = a cena mais iluminada, mais movimentada e mais bonita do vídeo.** O assunto AGE logo (≤ 0,6 s: estoura, salta,
+  avança), nunca fica "paradinho" esperando. A câmera da intro é composta (arco + grua + push, rápida e motivada), nunca
+  um simples avanço reto. Luz forte e colorida no assunto (key + rim + cor do jogo), nada de intro escura.
+- **Nenhum personagem "no meio do nada".** Toda aparição acontece num cenário real e coerente com a história
+  (pizzaria, oficina, rua...). Fundo vazio/preto só em transição de 1-2 quadros.
+- **Conferir o chão sob cada personagem** (reflexo, faixas, z-fighting, borda de modelo): chão bugado = refazer.
+- **Toda cena precisa fazer sentido no espaço:** personagem nunca largado entre mesas ou colado em outro modelo sem motivo.
+  Pensar como diretor: onde ele está, por que está ali, o que faz (ação com objetivo: patrulhar, encontrar, agachar...).
+- **Personagem deitado:** costas/quadril/cabeça TOCANDO o chão (contato e sombra de contato), conferido de lado e de
+  frente. Nunca câmera de cima com horizonte torto que faça parecer que ele flutua.
+- **Clímax = as câmeras mais bonitas e inteligentes do vídeo:** ângulo baixo no chão com reflexo nas poças, órbita lenta
+  em volta do evento, seguir o elemento mágico (alma) até o destino, push no rosto na virada.
+- **Animações ricas, nunca simples:** antecipação, peso e quique; movimento secundário (cabeça, braços, mãos, respiração);
+  agachar/ajoelhar com pés plantados no chão; quedas em etapas (joelhos cedem → tronco tomba → assenta).
+- **Câmeras um pouco mais rápidas** que no vídeo 5, sempre com sentido (motivadas pela ação/fala).
+- **Músicas niveladas DE OUVIDO, inclusive a última:** no vídeo 5 a final (Ghost Fight) ficou baixa — subir até soar igual
+  às outras (≈ +3 dB). Conferir cada troca de música antes de entregar.
