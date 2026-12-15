@@ -50,7 +50,7 @@ export async function buildEnv(ctx) {
     box(0.05, DH, 0.06, 0, DH / 2, sgn * 0.03, alu); box(0.05, DH, 0.06, 0, DH / 2, sgn * (w - 0.03), alu);
     box(0.04, 0.5, 0.03, 0.06, 1.1, sgn * (w - 0.12), alu);                                  // puxador de fora
     box(0.04, 0.04, w - 0.2, -0.07, 1.0, sgn * w / 2, alu);                                   // barra de dentro
-    scene.add(g); return g; };
+    g.traverse(o => { o.userData.door = true; }); scene.add(g); return g; };
   const LA = leaf(1), LB = leaf(-1);
   // trava (borboleta) por dentro da folha B
   const lockG = new THREE.Group(); lockG.position.set(DOOR.x - 0.035, 1.22, DOOR.z + 0.12); LB.attach(lockG);
@@ -96,7 +96,7 @@ export async function buildEnv(ctx) {
     const arm = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.08, 0.1), poleM); arm.position.set(p.x + 0.5, 5.55, p.z); scene.add(arm);
     const hd = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.28), lampM); hd.position.set(p.x, 5.48, p.z); scene.add(hd);
     const c = lightCone(5.3, 2.1, 0xffb070); c.mesh.position.set(p.x, 5.42, p.z); scene.add(c.mesh); cones.push(c); }
-  const wipePole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 9, 20), new THREE.MeshStandardMaterial({ color: 0x1a1612, roughness: 0.7 })); wipePole.position.set(42.4, 4.5, -25.8); wipePole.castShadow = true; scene.add(wipePole);
+  const wipePole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 9, 20), new THREE.MeshStandardMaterial({ color: 0x1a1612, roughness: 0.7 })); wipePole.position.set(41.66, 4.5, -23.98); wipePole.userData.wipe = true; wipePole.castShadow = true; scene.add(wipePole);
   // ---------- chuva + respingos + luz do raio ----------
   const rain = makeRain(scene, { N: 9000, indoor: INDOOR });
   const splash = makeSplash(scene, { indoor: INDOOR });
@@ -190,16 +190,23 @@ export async function build(ctx) {
     pose(CH, t, { pos: ext.CHP, yaw: -Math.PI / 2, look: V(ext.AFP.x, 1.72, ext.AFP.z), lookW: 0.85, breathe: 1.4, lean: 0.05 });
     const f = mode === 'pound' ? 3.4 : 2.3;
     for (const s of mode === 'pound' ? ['R', 'L'] : ['R']) { const ph = t * f * Math.PI * 2 + (s === 'L' ? Math.PI : 0); const hit = 0.5 + 0.5 * Math.sin(ph);
-      const T = V(DOOR.x + 0.13 + 0.1 * (1 - hit), (mode === 'pound' ? 1.12 : 1.02) + 0.04 * hit, ext.CHP.z + (s === 'R' ? -0.15 : 0.15));
+      const T = V(DOOR.x + 0.2 + 0.1 * (1 - hit), (mode === 'pound' ? 1.12 : 1.02) + 0.04 * hit, ext.CHP.z + (s === 'R' ? -0.15 : 0.15));
       knockArm(CH, s, T, k0, V(s === 'L' ? 0.6 : -0.6, -1, 0).normalize()); } };
   const aftonAt = (t, o = {}) => pose(AF, t, Object.assign({ pos: ext.AFP, yaw: Math.PI / 2, look: V(ext.CHP.x, 1.05, ext.CHP.z), lookW: 0.8, breathe: 0.5, expr: 0.5 }, o));
   const base = (t, r, o = {}) => { r.ap = 0; r.dust = 0; r.shaft = 0; const ol = r.light; r.light = () => { E.night(t, o); if (ol) ol(); }; const op = r.pre; r.pre = () => { E.rainAt(r.pos, o.focus ?? r.tgt); if (op) op(); eyesPlace(r.pos); }; return r; };
+  // liberacoes do checador (so o que e INTENCIONAL): o push atravessa o vidro da porta fechada (14,6-14,9); dentro do saguao a
+  // Charlie fica atras do caixilho enquanto o assunto e o Afton (>15,0); o poste e a cortina de saida do 'saiu' (>31,7)
+  ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true; if (n !== null && n !== 'cam') return false;
+    const sh = window.APP._shot, T = window.APP._t ?? 0, ud = (o && o.userData) || {};
+    if (sh.name === 'vitima' && ud.door && (n === null ? T > 15.0 : (T > 14.55 && T < 14.95))) return true;
+    if (sh.name === 'saiu' && ud.wipe && T > 31.7) return true;
+    return false; };
   ctx.extraReset = () => { eyes(0); soulOff(); E.doorOpen(0, 0); E.lockG.rotation.x = 0; SP.ls.visible = false; };
 
   // ===== 4–5) 11,36 – 16,60 "Ela tambem foi a primeira vitima de todas. William Afton nao a pegou em uma sala secreta,"
   // chicote entra; GRUA DESCENDO do letreiro ate a Charlie batendo no vidro (raio no "vitima"); PUSH atravessa o vidro;
   // la dentro o Afton, parado, olhando pra ela — a camera contorna e para na frente do rosto dele
-  SH.push({ a: 11.36, b: 16.60, name: 'vitima', vis: ['charlie', 'afton'], noMove: 1, fn: (t) => {
+  SH.push({ a: 11.36, b: 16.60, name: 'vitima', vis: ['charlie', 'afton'], seen: { charlie: [12.2, 13.9], afton: [14.4, 16.5] }, noMove: 1, fn: (t) => {
     charlieDoor(t, 'knock', smooth((t - 12.9) / 0.4));
     aftonAt(t, { look: V(ext.CHP.x, 1.15, ext.CHP.z), lookW: t < 15.6 ? 0.85 : 0.85 - 0.6 * smooth((t - 15.6) / 0.6) });
     if (t > 15.6) { AF.root.updateMatrixWorld(true); }
@@ -218,7 +225,8 @@ export async function build(ctx) {
   } });
   // ===== 6a) 16,60 – 18,40 "ele simplesmente a trancou": chicote entra; ARCO BAIXO na mao do Afton girando a trava (17,36)
   const AW = planWalk(AF, { p0: ext.AFP, p1: ext.AFL, t0: 16.62, t1: 17.1, step: 0.55 });
-  SH.push({ a: 16.60, b: 18.40, name: 'tranca', vis: ['charlie', 'afton'], noMove: 1, fn: (t) => {
+  SH.push({ a: 16.60, b: 18.40, name: 'tranca', vis: ['charlie', 'afton'], seen: { charlie: [16.8, 18.4] }, noMove: 1,   // insert na mao do Afton girando a trava (a Charlie esmurra o vidro ao fundo)
+ fn: (t) => {
     charlieDoor(t, 'pound', 1);
     pose(AF, t, { walk: AW, yaw: Math.PI / 2, look: V(ext.CHP.x, 1.1, ext.CHP.z), lookW: 0.9, breathe: 0.5, expr: 0.5 });
     const turn = e_io(rl(t, 17.26, 17.5)); E.lockG.rotation.x = -Math.PI / 2 * turn;
@@ -255,14 +263,14 @@ export async function build(ctx) {
   // ela empurra as portas (abrem com inercia, 30,05) e sai na chuva; o poste passa rente a lente (cortina)
   // ate a porta (para e empurra) e, com as folhas abrindo (30,03), atravessa o vao e sai na chuva
   const PW1 = planWalk(PU, { p0: V(38.0, 0, -23.45), p1: V(39.35, 0, -23.5), t0: 28.5, t1: 29.62, step: 0.68 });
-  const PW = planWalk(PU, { p0: V(39.35, 0, -23.5), p1: V(42.7, 0, -24.15), t0: 30.0, t1: 31.9, step: 0.8 });
-  const DOORS = (() => { const sim = (t0, w0) => { const T = []; let th = 0, w = 0, tt = t0; for (let i = 0; i <= 600; i++) { T.push(th); if (i * 0.01 + 27 >= t0) { if (w === 0 && th === 0) w = w0; w -= w * 1.6 * 0.01; th += w * 0.01; if (th > 1.78) { th = 1.78; w = -0.28 * w; } } } return T; };
+  const PW = planWalk(PU, { p0: V(39.35, 0, -23.5), p1: V(42.9, 0, -23.35), t0: 30.0, t1: 31.9, step: 0.8 });
+  const DOORS = (() => { const sim = (t0, w0) => { const T = []; let th = 0, w = 0, hit = false; for (let i = 0; i <= 600; i++) { T.push(th); if (i * 0.01 + 27 >= t0) { if (w === 0 && th === 0 && !hit) w = w0; w -= w * (hit ? 9 : 1.6) * 0.01; th += w * 0.01; if (th > 1.78) { th = 1.78; w = -0.22 * w; hit = true; } } } return T; };   // bate no batente, quica curto e assenta
     const A = sim(30.03, 7.8), B = sim(30.07, 7.1); const at = (T, t) => { const i = clamp(Math.floor((t - 27) * 100), 0, 599), f = (t - 27) * 100 - i; return t < 27 ? 0 : mix(T[i], T[i + 1], clamp(f)); };
     return t => [at(A, t), at(B, t)]; })();
   const puExit = (t) => {
     const yaw0 = Math.PI, yw = PW1.yaw; const tw = smooth(rl(t, 28.15, 28.7));
     const ang = (yaw0 + (((yw - yaw0) + Math.PI * 3) % (Math.PI * 2) - Math.PI) * tw);
-    pose(PU, t, { walk: t < 29.8 ? PW1 : PW, yaw: t < 28.8 ? ang : undefined, look: t < 30.4 ? V(41.5, 1.2, DZ) : V(42.5, 1.0, -30), lookW: smooth(rl(t, 27.75, 27.95)) * 0.95, breathe: 0.4, twitch: false });
+    pose(PU, t, { walk: t < 29.8 ? PW1 : PW, yaw: t < 28.8 ? ang : undefined, look: V(41.5, 1.2, DZ).lerp(V(42.5, 1.0, -30), smooth(rl(t, 30.2, 30.9))), lookW: smooth(rl(t, 27.75, 27.95)) * 0.95, breathe: 0.4, twitch: false });
     const push = smooth(rl(t, 29.4, 29.85)) * (1 - smooth(rl(t, 30.1, 30.5)));
     for (const s of ['L', 'R']) knockArm(PU, s, V(DOOR.x + 0.05, 1.28, DZ + (s === 'L' ? -0.42 : 0.42)), push, V(s === 'L' ? 0.5 : -0.5, -1, 0).normalize());
     eyes(0.75);
@@ -274,12 +282,12 @@ export async function build(ctx) {
       { t: 28.35, p: V(37.2, 2.15, -24.15), l: V(38.6, 2.0, -23.3), f: 46 },
       { t: 29.4, p: V(37.2, 2.0, -23.5), l: V(40.4, 1.5, -23.5), f: 50 },
       { t: 30.5, p: V(38.7, 1.95, -23.8), l: V(42.2, 1.6, -24.0), f: 52 },
-      { t: 30.98, p: V(40.35, 1.88, -23.75), l: V(43.0, 1.6, -24.2), f: 52 },
-      { t: 31.45, p: V(41.0, 1.82, -25.45), l: V(42.4, 1.6, -24.2), f: 52 },
-      { t: 31.90, p: V(41.75, 1.72, -26.05), l: V(42.7, 1.6, -24.15), f: 52 }];
+      { t: 30.98, p: V(39.95, 1.9, -23.45), l: V(42.6, 1.6, -23.8), f: 52 },
+      { t: 31.45, p: V(40.75, 1.88, -23.5), l: V(43.2, 1.55, -23.7), f: 54 },
+      { t: 31.90, p: V(41.2, 1.8, -23.98), l: V(43.6, 1.5, -23.98), f: 56 }];
     const r = path(t, K, { v1: true });
     { const hp = head(PU).add(V(0, -0.45, 0)); r.tgt.lerp(hp, 0.55 * smooth(rl(t, 28.3, 29.2))); }
-    return base(t, r, { lobby: 3.4, focus: V(mix(39.5, 42.9, rl(t, 29.5, 31.9)), 0, -24.3) });
+    return base(t, r, { lobby: 3.4, focus: V(mix(39.5, 42.9, rl(t, 29.5, 31.9)), 0, -23.8) });
   } });
 
   // ===== 9–10) 31,90 – 41,24 beco: curto-circuito, queda abracada, alma, possessao
@@ -297,9 +305,9 @@ export async function build(ctx) {
   const FALL = t => { const u = rl(t, 33.88, 34.62); return u < 1 ? u * u * (3 - 2 * u) : 1 + 0.03 * Math.sin((t - 34.62) * 18) * Math.exp(-(t - 34.62) * 7); };
   const puFall = (t) => {
     const k = clamp(FALL(t), 0, 1.03);
-    pose(PU, t, t < 33.95 ? { walk: BW, look: V(35, 0.2, -45), lookW: 0.6 * smooth(rl(t, 32.6, 33.3)), breathe: 0.2, twitch: false } : { pos: BW.p1, yaw: BW.yaw + (0 - BW.yaw) * smooth(rl(t, 33.9, 34.45)), breathe: 0.05, twitch: false });
-    const sh = t > 32.75 && t < 34.0 ? 0.06 * Math.sin(t * 61) * Math.sin(t * 23) : 0;          // tranco eletrico
-    PU.add('bip_head', qAxis(Z, sh * 3).multiply(qAxis(X, 0.25 * smooth(rl(t, 33.3, 33.9)))));
+    pose(PU, t, t < 33.95 ? { walk: BW, look: V(35, 0.2, -45), lookW: 0.6 * smooth(rl(t, 32.6, 33.3)), breathe: 0.2, twitch: false } : { pos: BW.p1, yaw: BW.yaw + (0 - BW.yaw) * smooth(rl(t, 33.9, 34.45)), look: V(35, 0.2, -45), lookW: 0.6 * (1 - smooth(rl(t, 33.95, 34.45))), breathe: 0.05, twitch: false });
+    const sh = t > 32.75 && t < 34.0 ? 0.05 * Math.sin(t * 40) * Math.sin(t * 17) * smooth(rl(t, 32.75, 32.9)) * (1 - smooth(rl(t, 33.85, 34.0))) : 0;          // tranco eletrico
+    PU.add('bip_head', qAxis(Z, sh * 2).multiply(qAxis(X, 0.25 * smooth(rl(t, 33.3, 33.9)))));
     if (t >= 33.88) {
       // joelhos dobram (canelas pra tras), tronco tomba pra frente por cima da Charlie, bracos abracam
       PU.add('bip_hip_L', qAxis(X, -0.15 * k)); PU.add('bip_hip_R', qAxis(X, -0.15 * k));
@@ -318,12 +326,13 @@ export async function build(ctx) {
       spl.push({ tb: tt, o, v: V((R() - 0.5) * 3.2, 0.6 + R() * 2.6, (R() - 0.5) * 3.2), life: 0.28 + R() * 0.4 }); } };
     burst(32.78, 26, 1.95); burst(33.12, 14, 1.75); burst(33.42, 22, 1.95); burst(33.9, 30, 1.4); burst(34.35, 12, 0.6); burst(35.1, 6, 0.6); }
   const SP = makeSparks(scene, spl);
-  SH.push({ a: 31.90, b: 41.24, name: 'beco', vis: ['puppet', 'charlie'], noMove: 1, fn: (t) => {
+  SH.push({ a: 31.90, b: 41.24, name: 'beco', vis: ['puppet', 'charlie'], seen: { puppet: [31.9, 41.24], charlie: [35.8, 39.3] }, noMove: 1,   // 34,2-35,6: a Charlie fica sob o abraco da Puppet
+ fn: (t) => {
     puFall(t); charlieLie(t);
     const pos0 = () => BW.p0.clone().addScaledVector(BW.dir, BW.sAt(clamp(t, BW.t0, BW.t1)));
     const pc = V(35.85, 0.5, -45.4);                         // centro do abraco
     const K = [
-      { t: 31.90, p: V(41.3, 1.15, -43.1), l: V(39.2, 1.3, -45.4), f: 50 },
+      { t: 31.90, p: V(41.6, 1.2, -43.75), l: V(39.2, 1.3, -45.4), f: 50 },
       { t: 32.7, p: V(39.7, 1.05, -43.8), l: () => pos0().add(V(-0.3, 1.25, 0)), f: 46 },
       { t: 33.9, p: V(37.6, 0.85, -43.75), l: () => pos0().add(V(-0.3, 0.9, 0)), f: 44 },
       { t: 35.0, p: V(36.6, 1.4, -43.65), l: pc, f: 44 },
@@ -332,7 +341,7 @@ export async function build(ctx) {
       { t: 39.6, p: V(35.3, 1.9, -43.85), l: () => head(PU).add(V(0, -0.05, 0)), f: 42 },
       { t: 41.24, p: V(35.65, 1.05, -43.95), l: () => head(PU), f: 38 }];
     const r = path(t, K, { v1: true });
-    r.whip = whip5(t, 31.90, 41.24, 0, 1, 0.3, 0.15);
+    r.whip = whip5(t, 31.90, 41.24, 0, 1, 0.3, 0.22);
     // levanta a cabeca na "Puppet" (40,54)
     // alma: sobe do peito da Charlie e entra na Puppet
     const u = rl(t, 38.55, 39.92); const on = t > 38.45 && t < 40.15;

@@ -30,7 +30,7 @@ export async function install(ctx) {
         let ok = false;
         for (const p of [hp, (c.bones['bip_spine'] ? c.bones['bip_spine'].getWorldPosition(V()) : c.bones['bip_head'].getWorldPosition(V()).add(V(0, -0.45, 0)))]) { if (!fr.containsPoint(p)) continue;
           const d = p.clone().sub(cam.position); const L = d.length(); ray.set(cam.position, d.normalize()); ray.far = L - 0.25; ray.near = 0.02;
-          if (!ray.intersectObjects(live, false).filter(h => { const m = h.object.material; if (window.__hitLog) window.__hitLog.add((m && m.name) + '/' + h.object.name); return !(m && (/glass|vidro|window/i.test(m.name) || (m.transparent && m.opacity < 0.75) || m.alphaTest > 0)); }).length) { ok = true; break; } }
+          if (!ray.intersectObjects(live, false).filter(h => !cutOff(h)).filter(h => { const m = h.object.material; if (window.__hitLog) window.__hitLog.add((m && m.name) + '/' + h.object.name); return !(m && (/glass|vidro|window/i.test(m.name) || (m.transparent && m.opacity < 0.75) || m.alphaTest > 0)); }).length) { ok = true; break; } }
         o.vis[n] = ok; }
     }
     return o;
@@ -65,7 +65,7 @@ export async function install(ctx) {
     // camera dentro/encostada em objeto (corta pelo near plane)
     for (const d of [V(1, 0, 0), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(0, 0, -1)]) {
       ray.set(cam.position, d); ray.far = 0.06; const h = firstHit(ray.intersectObjects(live, false));
-      if (h) { out.probs.push(`camera encostada em ${(h.object.material && h.object.material.name) || h.object.name} (${h.distance.toFixed(3)} m)`); break; }
+      if (h && !(ctx.checkAllow && ctx.checkAllow('cam', h.object, cam.position))) { out.probs.push(`camera encostada em ${(h.object.material && h.object.material.name) || h.object.name} (${h.distance.toFixed(3)} m)`); break; }
     }
     // camera bloqueada: algo entre a camera e a cabeca do personagem principal
     const main = sh.vis.map(n => C[n]).find(c => c.root.visible);

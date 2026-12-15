@@ -40,8 +40,8 @@ export async function build(ctx) {
       { t: 4.56, p: V(0.3, 5.0, 3.2), l: V(0, 0.6, 0), f: 46 },
       { t: 5.9, p: V(0.7, 2.1, 2.2), l: () => head(CH).add(V(0, -0.25, 0)), f: 42 },
       { t: 6.75, p: V(0.75, 1.3, 1.75), l: () => head(CH).add(V(0, -0.02, 0)), f: 40 },
-      { t: 7.08, p: V(0.68, 1.2, 1.6), l: () => head(CH).add(V(0, 0.05, 0)), f: 40 },
-      { t: 7.40, p: V(0.5, 1.05, 1.3), l: V(0, 5.2, 0), f: 46 }];
+      { t: 7.0, p: V(0.7, 1.22, 1.62), l: () => head(CH).add(V(0, 0.05, 0)).lerp(V(0, 3.6, 0), 0.08), f: 41 },
+      { t: 7.40, p: V(0.5, 1.05, 1.3), l: V(0, 3.6, 0), f: 46 }];
     const r = path(t, K, { v0: true, v1: true });
     pose(CH, t, { pos: CP, yaw: Math.PI - 1.15 * turn, look: r.pos, lookW: 0.95 * turn, breathe: 0.7, expr: 0.3 * turn });
     r.ap = 0.0016; r.dust = 0; r.shaft = 0;

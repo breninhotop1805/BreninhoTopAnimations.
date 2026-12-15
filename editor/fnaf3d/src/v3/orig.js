@@ -18,6 +18,7 @@ function glints(scene, col) {
     set(c, camP, I, size = 0.05) { if (I < 0.01) return; for (const b of ['bip_eye_L', 'bip_eye_R']) { if (!c.has(b)) continue; const s = S[n++ % S.length]; const p = c.wp(b); s.position.copy(p.addScaledVector(camP.clone().sub(p).normalize(), 0.06)); s.scale.setScalar(size); s.material.opacity = I; s.visible = true; } } };
 }
 
+const smin = (a, b, k = 0.6) => b - k * Math.log1p(Math.exp((b - a) / k));   // minimo suave (sem freada seca)
 export async function build(ctx) {
   const { C, L, map, scene } = ctx;
   const { freddy: FR, bonnie: BO, chica: CH, foxy: FX } = C;
@@ -45,23 +46,23 @@ export async function build(ctx) {
 
   // ===== 11) 41,24 – 43,60 "Diferente dos outros que atacam por puro instinto,": chicote entra no corredor oeste; o Foxy
   // dispara contra a lente ("atacam" 42,36) — DOLLY RECUANDO rapido; bote com tremor no "instinto" (43,10); chicote sai
-  const RUN = planWalk(FX, { p0: V(-5.0, 0, 1.2), p1: V(-5.0, 0, 11.0), t0: 41.55, t1: 43.0, step: 1.1, lift: 0.2, run: true, ramp: 0.3 });
+  const RUN = planWalk(FX, { p0: V(-5.0, 0, 1.2), p1: V(-5.0, 0, 11.7), t0: 41.55, t1: 43.3, step: 1.1, lift: 0.2, run: true, ramp: 0.3 });
   const LG = 43.08;
   SH.push({ a: 41.24, b: 43.60, name: 'foxy', vis: ['foxy'], seen: { foxy: [41.3, 43.6] }, noMove: 1, fn: (t) => {
     const lg = e_io(clamp((t - LG) / 0.25));
     const o = { yaw: 0, look: undefined, jaw: t > LG ? 0.45 * e_out(clamp((t - LG) / 0.12)) : 0.12 + 0.06 * Math.sin(t * 9), brow: -1, lid: 0.15, ears: 1, blinks: false, lean: 0.35 * lg,
       arms: c => { if (lg <= 0) return; for (const s of ['L', 'R']) c.add('bip_upperarm_' + s, qAxis(V(1, 0, 0), -1.2 * lg)); } };
-    if (t < 43.0) o.walk = RUN; else o.pos = V(-5.0, 0, 11.0 + 0.55 * lg);
+    o.walk = RUN;
     pose(FX, t, o);
     const fz = FX.root.position.z;
     const K = [
       { t: 41.24, p: V(-4.75, 1.35, 7.2), l: V(-5.0, 1.4, 1.5), f: 54 },
-      { t: 42.0, p: () => V(-4.7, 1.2, Math.min(12.4, fz + 4.2)), l: () => head(FX).add(V(0, -0.2, 0)), f: 52 },
-      { t: 43.0, p: () => V(-4.65, 1.15, Math.min(13.2, fz + 2.0)), l: () => head(FX).add(V(0, -0.25, 0)), f: 54 },
-      { t: 43.60, p: V(-4.6, 1.2, 13.3), l: () => head(FX).add(V(0, -0.1, 0)), f: 58 }];
+      { t: 42.0, p: () => V(-4.7, 1.2, smin(fz + 4.2, 12.4)), l: () => V(-5.0, 1.6, fz + 0.2).lerp(head(FX), 0.35), f: 52 },
+      { t: 43.0, p: () => V(-4.65, 1.15, smin(fz + 2.4, 13.4)), l: () => V(-5.0, 1.6, fz + 0.2).lerp(head(FX), 0.35), f: 54 },
+      { t: 43.60, p: V(-4.6, 1.2, 13.6), l: () => V(-5.0, 1.7, fz + 0.2).lerp(head(FX), 0.35), f: 58 }];
     const r = path(t, K, { v0: true, v1: true });
     r.shake = impact(t, LG + 0.1, 0.035, 6);
-    r.whip = whip5(t, 41.24, 43.60, 1, -1, 0.3, 0.2);
+    r.whip = whip5(t, 41.24, 43.60, 1, -1, 0.3, 0.26);
     r.ap = 0.0012; r.mbk = 1.3;
     r.light = () => { const fp = FX.root.position; hall(V(-5, 3, fp.z + 1)); L.spot(L.key, V(-4.1, 3.3, fp.z + 2.4), chest(FX), 36, 0xffd9b0, 0.55); L.spot(L.rim, V(-5.8, 3.2, fp.z - 2.4), head(FX), 48, 0xa35cff); L.fill.position.set(-4.6, 1.0, fp.z + 1.6); L.fill.intensity = 1.1; };
     r.pre = () => GL.set(FX, r.pos, 0.85, 0.045);
@@ -70,17 +71,17 @@ export async function build(ctx) {
 
   // ===== 14) 48,72 – 52,30 "dando vida aos robos originais no famoso minigame de FNAF 2.": match-cut da mascara 8-bit pro rosto
   // do Freddy — os olhos acendem (48,8); PULL-OUT longo revela Bonnie e Chica no palco (49,34) acordando um a um
-  SH.push({ a: 48.72, b: 52.30, name: 'palco', vis: ['freddy', 'bonnie', 'chica'], seen: { freddy: [48.72, 52.3], bonnie: [50.6, 52.3], chica: [50.6, 52.3] }, noMove: 1, fn: (t) => {
+  SH.push({ a: 48.72, b: 52.30, name: 'palco', vis: ['freddy', 'bonnie', 'chica'], seen: { freddy: [48.72, 52.3], bonnie: [50.9, 52.3], chica: [50.9, 52.3] }, noMove: 1, fn: (t) => {
     const K = [
       { t: 48.72, p: () => head(FR).add(V(0.0, 0.26, 1.0)), l: () => head(FR).add(V(0, 0.2, 0)), f: 38 },
       { t: 49.25, p: V(0.2, 2.25, -8.4), l: () => head(FR).add(V(0, -0.35, 0)), f: 46 },
-      { t: 50.6, p: V(0.4, 2.3, -6.0), l: V(0.05, 1.8, -10.9), f: 54 },
-      { t: 52.30, p: V(0.3, 2.05, -4.9), l: V(0.05, 1.75, -10.9), f: 62 }];
+      { t: 50.6, p: V(0.35, 2.25, -5.7), l: V(0.08, 1.8, -10.9), f: 58 },
+      { t: 52.30, p: V(0.25, 2.0, -4.45), l: V(0.08, 1.75, -10.9), f: 64 }];
     const r = path(t, K, { v1: true });
     const wake = (t0) => e_io(clamp((t - t0) / 0.45));
     const lk = (c, t0) => ({ look: V(c.x, 2.4, -6.0).lerp(r.pos.clone().setY(Math.max(r.pos.y, 2.6)), wake(t0)), lookW: mix(0.2, 0.85, wake(t0)), brow: mix(0, -0.45, wake(t0)), lid: mix(0.35, 0.18, wake(t0)), headTilt: mix(-0.12, 0.04, wake(t0)) });
     pose(FR, t, Object.assign({ pos: pF, yaw: 0 }, lk(pF, 48.72)));
-    pose(BO, t, Object.assign({ pos: pB, yaw: 0.22 }, lk(pB, 49.5)));
+    pose(BO, t - 2.6, { pos: pB, yaw: 0.22, look: V(-1.6, 1.9, -6.0).lerp(V(-0.9, 2.25, -6.0), wake(49.5)), lookW: mix(0.2, 0.85, wake(49.5)), brow: mix(0, -0.45, wake(49.5)), lid: mix(0.35, 0.18, wake(49.5)), headTilt: mix(-0.12, 0.04, wake(49.5)) });
     pose(CH, t, Object.assign({ pos: pC, yaw: -0.22 }, lk(pC, 49.9)));
     const up = 0.3 + 0.7 * smooth((t - 48.9) / 0.8);
     r.ap = 0.0012; r.light = () => stageLight(up);

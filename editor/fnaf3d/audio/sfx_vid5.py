@@ -404,9 +404,9 @@ add(servo(0.5, 240), 26.4, 0.12); add(whoosh(0.6, True), 26.9, 0.2)             
 
 # ---------------- 8) SAIU NA CHUVA (27,44 – 31,90) ----------------
 add(servo(0.45, 230), 27.78, 0.16)
-steps(28.5, 30.0, 0.36, 0.14, 0.5, 0.4)
+steps(28.5, 29.62, 0.34, 0.14, 0.5, 0.4); add(creak(0.4, 160), 29.55, 0.1, 0.0)   # anda ate a porta e encosta as maos
 add(doors_burst(), 30.03, 0.5); add(whoosh(0.4, True), 30.0, 0.16)
-for t0 in np.arange(30.4, 31.8, 0.36): add(splash(), t0 + 0.01 * rng.standard_normal(), 0.2, 0.2, 0.2)
+for t0 in np.arange(30.3, 31.85, 0.36): add(splash(), t0 + 0.01 * rng.standard_normal(), 0.2, 0.2, 0.2)
 
 # ---------------- 9–10) BECO (31,90 – 41,24) ----------------
 for t0 in np.arange(31.95, 33.9, 0.31): add(splash(), t0, 0.2, 0.0, 0.2)

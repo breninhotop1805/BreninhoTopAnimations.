@@ -135,6 +135,6 @@ export function runner(ctx, SHOTS) {
     if (r.pre) r.pre();
     g.uTime.value = t;
     if (!noDraw) post.composer.render();
-    window.APP._shot = sh;
+    window.APP._shot = sh; window.APP._t = t;
   };
 }

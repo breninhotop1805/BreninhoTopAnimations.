@@ -113,15 +113,15 @@ export async function build(ctx) {
   // justamente pra protege-la." do branco do raio: o papel da planta da Puppet; GRUA SUBINDO + tilt revela a Puppet desligada;
   // varredura de HUD no "seguranca" (23,86); olhos ligam no "programado" (24,52); a Charlie entra ao lado ("protege-la" 26,68);
   // ORBITA e push final nos olhos (match-cut com a Puppet saindo na chuva)
-  const CW = planWalk(CH, { p0: V(1.05, 0, -1.0), p1: V(-0.7, 0, -1.05), t0: 25.3, t1: 26.75, step: 0.42 });
-  SH.push({ a: 20.96, b: 27.44, name: 'robo', vis: ['puppet', 'fredbear', 'sbonnie', 'charlie'], seen: { puppet: [21.8, 27.44], charlie: [26.3, 27.0] }, noMove: 1, fn: (t) => {
+  const CW = planWalk(CH, { p0: V(1.05, 0, -1.0), p1: V(-1.05, 0, -0.78), t0: 25.3, t1: 26.85, step: 0.42 });
+  SH.push({ a: 20.96, b: 27.44, name: 'robo', vis: ['puppet', 'fredbear', 'sbonnie', 'charlie'], seen: { puppet: [21.8, 27.44], charlie: [26.6, 27.0] }, noMove: 1, fn: (t) => {
     BP.material.map = texPup;
     statue(FB, t, FBP, 0.12, 0.05); statue(SB, t, SBP, -0.14, -0.06);
     const boot = smooth(rl(t, 24.52, 24.85)), wake = smooth(rl(t, 24.6, 25.4));
     pose(PU, t, { pos: PUP, yaw: 0.35, breathe: 0.25 * wake, twitch: false, expr: 0, headTilt: 0.18 * (1 - wake),
       look: t > 26.2 ? head(CH) : undefined, lookW: 0.8 * smooth(rl(t, 26.2, 26.9)),
       arms: c => { for (const s of ['L', 'R']) c.add('bip_upperarm_' + s, qAxis(V(0, 0, 1), (s === 'L' ? -1 : 1) * 0.08)); } });
-    pose(CH, t, { walk: CW, look: t > 26.5 ? head(PU) : undefined, lookW: 0.9, breathe: 0.7, expr: 0.6 });
+    pose(CH, t, { walk: CW, look: head(PU), lookW: 0.9 * smooth(rl(t, 26.3, 26.85)), breathe: 0.7, expr: 0.6 });
     const PF = V(Math.sin(0.35), 0, Math.cos(0.35)), pe = () => PU.wp('bip_eye_L').lerp(PU.wp('bip_eye_R'), 0.5).lerp(PU.wp('bip_mask'), 0.3);
     const K = [
       { t: 20.96, p: V(-0.12, 1.6, 0.6), l: V(-0.12, 1.16, 0.5), f: 50 },
