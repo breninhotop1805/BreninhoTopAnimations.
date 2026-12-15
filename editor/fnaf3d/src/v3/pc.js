@@ -141,7 +141,11 @@ export async function build(ctx) {
     L.pt(2, V(27.0, 3.9, -17.5), 9 * I, 0x8f9cff, 16);                        // luz do salao (azul fria, fundo legivel)
     L.pt(3, V(29.96, 3.4, -15.0), 1.8 * I, 0xffe2c0, 7);                      // geral quente em cima do Prize Corner
     L.pt(4, V(22.0, 3.6, -22.0), 6 * I, 0xff6ab8, 14);                        // neon rosa la no fundo (mesas de festa)
-    L.key.intensity *= 1.1; L.rim.intensity *= 1.5; L.pts[0].intensity *= 0.45; };
+    L.key.intensity *= 1.1; L.rim.intensity *= 1.5; L.pts[0].intensity *= 0.45;
+    // rev3: o Prize Corner ja ACESO desde o 1o quadro (antes so a Puppet tinha luz e o comeco ficava apagado)
+    L.ac(1, V(28.4, 3.2, -17.2), V(29.96, 0.7, -12.8), 26 * I, 0xffe4c8, 0.62);   // key quente na frente da caixa e no chao
+    L.pt(6, V(30.6, 1.3, -15.6), 1.6 * I, 0xb8c4ff, 6);                         // preenchimento frio na altura da lente
+  };
   const reach = (c, s, T, k) => { if (k <= 0.001) return; c.root.updateMatrixWorld(true); const tg = c.wp('bip_hand_' + s).lerp(T, k);
     limbIK(c, 'bip_upperarm_' + s, 'bip_lowerarm_' + s, 'bip_hand_' + s, toLocal(c, tg), V(s === 'L' ? 0.7 : -0.7, -1, -0.5).normalize()); };
   SH.push({ a: 0, b: 4.56, name: 'abre', vis: ['puppet'], seen: { puppet: [0.9, 4.56] }, noMove: 1, fn: (t) => {
@@ -301,18 +305,19 @@ export async function build(ctx) {
     const fov1 = 36, D = 0.37 / (Math.tan(fov1 * Math.PI / 360) * (9 / 16));
     const K = [
       { t: 45.30, p: V(26.85, 1.95, -6.2), l: V(26.3, 1.35, -10.4), f: 50 },
-      { t: 45.75, p: V(27.0, 1.6, -8.0), l: () => sc.clone().add(V(0.15, -0.05, 0)), f: 44 },
-      { t: 46.05, p: () => sc.clone().addScaledVector(nrm, D), l: () => sc, f: fov1 },
-      { t: 48.72, p: () => sc.clone().addScaledVector(nrm, D * 0.98), l: () => sc, f: fov1 }];
+      { t: 45.95, p: V(26.95, 1.62, -7.7), l: () => sc.clone().add(V(0.1, -0.04, 0)), f: 44 },
+      { t: 46.6, p: () => sc.clone().addScaledVector(nrm, D), l: () => sc, f: fov1 },
+      { t: 48.72, p: () => sc.clone().addScaledVector(nrm, D * 0.97), l: () => sc, f: fov1 }];
     const r = path(t, K, { v0: true }); r.whip = whip5(t, 45.30, 48.72, 1, 0, 0.28);
-    const grow = e_io(clamp((t - 45.98) / 0.3));
+    // rev3: o mergulho so comeca com a camera JA parada de frente pra tela, e a imagem cresce devagar (0,75 s)
+    const grow = e_io(clamp((t - 46.5) / 0.75)), gA = smooth(clamp((t - 46.5) / 0.3));
     r.ap = 0; r.dust = 0.4; r.shaft = 0;
     r.light = () => { cold(0.04); arcGlow.intensity = 2.2; L.spot(L.key, V(24.3, 3.6, -7.6), V(25.3, 1.0, -10.6), 22, 0xc8d4f0, 0.55); L.spot(L.rim, V(27.8, 3.0, -12.8), V(25.9, 1.4, -10.6), 18, 0x8a63ff, 0.6); };
     r.pre = () => { if (grow <= 0.001) return;
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [cx, cy] of [[-0.3, -0.24], [0.3, -0.24], [-0.3, 0.24], [0.3, 0.24]]) {
         const q = V(cx, cy, 0).applyMatrix4(scr.matrixWorld).project(cam); const X1 = (q.x + 1) / 2 * 540, Y1 = (1 - q.y) / 2 * 960; x0 = Math.min(x0, X1); x1 = Math.max(x1, X1); y0 = Math.min(y0, Y1); y1 = Math.max(y1, Y1); }
       const rx = mix(x0, 0, grow), ry = mix(y0, 0, grow), rw = mix(x1 - x0, 540, grow), rh = mix(y1 - y0, 960, grow);
-      hud.draw(g => { g.globalAlpha = 1; g.save(); g.beginPath(); g.rect(rx, ry, rw, rh); g.clip(); g.translate(rx, ry);
+      hud.draw(g => { g.globalAlpha = gA; g.save(); g.beginPath(); g.rect(rx, ry, rw, rh); g.clip(); g.translate(rx, ry);
         GG.draw(g, rw, rh, t, GG.camAt(t, rw, rh)); ST.crt(g, rw, rh, 1); g.restore(); }); };
     return r;
   } });

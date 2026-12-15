@@ -435,7 +435,7 @@ add(whoosh(0.4, True, (0.6, -0.6)), 43.4, 0.26)
 # ---------------- 12–13) CONSCIENCIA / MINIJOGO (43,60 – 48,72) ----------------
 add(whoosh(0.35, False), 43.6, 0.18); add(servo(0.55, 210), 44.15, 0.16); add(sting(1.0, 46), 44.48, 0.24)
 add(whoosh(0.4, True, (-0.6, 0.6)), 45.2, 0.24)
-add(buzz(1.0) * 0.5, 45.35, 0.05); add(riser(0.6), 45.5, 0.14); add(chipnoise(0.25), 45.98, 0.1)
+add(buzz(1.0) * 0.5, 45.35, 0.05); add(riser(1.0), 45.55, 0.14); add(chipnoise(0.5), 46.5, 0.1)   # rev3: mergulho mais lento (46,5 – 47,25)
 for i, t0 in enumerate((46.3, 46.8, 47.3, 47.75)): add(chip(440 + 110 * i, 0.12, 0.5, 1.4), t0, 0.14, -0.3 + 0.2 * i, 0.05)   # mascara + vida
 add(whoosh(0.7, True), 47.95, 0.16)
 
@@ -450,6 +450,11 @@ add(creak(0.7, 110), 52.6, 0.1); add(servo(0.5, 240), 53.4, 0.12)
 add(buzz(0.7, lambda t: (np.floor(t * 25) % 3 != 0).astype(float)), 54.9, 0.12)
 add(thump(70, 0.5, 0.6), 55.6, 0.3); add(click(0.8), 55.6, 0.3)                     # a luz apaga
 add(sting(1.2, 42), 55.62, 0.2)
+
+# ---------------- CLIQUE DO MINECRAFT em TODO corte seco (regra fixa) ----------------
+# cortes secos do video 5: tranca->tempestade, robo->saiu (match nos olhos), minijogo->palco, palco->final
+CK, _c = sf.read('../sfx/corte_clique_limpo.wav'); CK = CK if CK.ndim == 2 else np.stack([CK, CK], 1)
+for t0 in (18.40, 27.44, 48.72, 52.30): add(norm(CK, 1.0), t0, 1.15, 0, 0.05)
 
 # ---------------- render ----------------
 wet = np.stack([fftconvolve(WET[:, c], IR[:, c])[:N] for c in range(2)], 1)

@@ -361,3 +361,14 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - **Câmeras um pouco mais rápidas** que no vídeo 5, sempre com sentido (motivadas pela ação/fala).
 - **Músicas niveladas DE OUVIDO, inclusive a última:** no vídeo 5 a final (Ghost Fight) ficou baixa — subir até soar igual
   às outras (≈ +3 dB). Conferir cada troca de música antes de entregar.
+
+## 15. Regra fixa nova (feedback do vídeo 5 rev2)
+- **Clique do Minecraft em TODO corte seco.** Como os vídeos agora são quase só câmeras contínuas, os poucos cortes secos
+  que sobram (troca de plano sem whip, sem flash, sem wipe — inclusive match-cuts) levam SEMPRE o clique
+  (`../sfx/corte_clique_limpo.wav`, ganho 1.15, centro, exatamente no quadro do corte). Listar os cortes secos no
+  script de SFX de cada vídeo e conferir na mixagem.
+- **Iluminação desde o 1º quadro:** a intro já começa com o cenário e o objeto principal iluminados (bonito, sem
+  exagero). Nunca começar apagado e "do nada" acender quando o personagem aparece.
+- **Entrar num minigame/tela = transição lenta e limpa:** a câmera chega e PARA de frente pra tela; só então a imagem
+  cresce até o quadro inteiro (≈0,75 s, com fade nos primeiros 0,3 s). Nada de mergulho em 0,3 s nem retângulo preto
+  desalinhado com a moldura.
