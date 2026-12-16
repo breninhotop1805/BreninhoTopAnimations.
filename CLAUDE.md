@@ -757,3 +757,22 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
   sobrou uma respirada no começo → usar SEMPRE o áudio original inteiro como ele mandou (só a cadeia de volume da voz). Se um vídeo foi
   sincronizado num áudio cortado, remapear os tempos (cortes, legendas, efeitos) pro original com um mapa corte→original
   (`roblox_ep17/assets/timemap.json` + `g()` em `src/parts/99_tail.js` e `sfx.py`) em vez de reescrever as cenas.
+
+## Lições do EP18 "O galo" (bichos GLB que ele mandou) — aplicar sempre
+- **Bichos GLB** (`roblox_ep18/src/beasts.js` + `glb18.js`): cada modelo é carregado, os nomes de osso são limpos (sanitize), a textura
+  vira `lumTint` (luminância × cor) quando precisa trocar a cor, material FrontSide; cada bicho tem uma API de pose própria
+  (`hen/chick/owl/griffin/dragon/ice/cerberus .pose({...})`) com animações procedurais nos ossos (andar, bicar, bater asa, rugir,
+  dormir, acordar, espirrar). Tamanhos fixos por espécie definidos UMA vez (B = {...} no main.js).
+- **`beastQA`** (main.js): pontos da malha deformada de cada bicho × personagens/obstáculos/chão → `BICHO_ENTERRADO`, `ATRAVESSA`.
+  Bicho deitado/dormindo/pousando usa `settle: true` no `bput` (assenta o ponto mais baixo da malha no chão a cada quadro → nunca
+  enterrado nem flutuando).
+- **`sit15()` zera `root.position.y`**: quem senta em algo alto (bruxa na nuvem) recebe a altura DEPOIS do sit15 (a bruxa ficou no chão).
+- **Árvore na frente da câmera**: `hideTree(x, z, r)` esconde a árvore da rua naquele plano (volta no reset do mundo). Se o QA diz
+  `OCLUSAO/LENTE_TAPADA mundo 4.8×4.8` é copa de árvore.
+- **Morro/terreno**: a câmera ficou DENTRO do morro em 4 cenas (ele "come" a borda do pátio). Conferir a borda de todo morro/domo contra
+  as posições de câmera; afastar o morro em vez de remendar cena por cena.
+- **Noite**: nuvens brancas viram azul-escuro (`U.cloudMats`), sol/hemisfério caem junto; personagem no escuro sempre com uma luz
+  plausível (lua/poste) na frente do rosto.
+- **Telhado**: personagem/bicho "no telhado" precisa estar DENTRO da laje (x/z conferidos); câmera abaixo da laje não vê quem está em
+  cima — grua subindo até acima do telhado.
+- **Inserts pequenos (relógio, LED)**: se duas coisas não cabem acima da legenda, mostrar só a principal em close.
