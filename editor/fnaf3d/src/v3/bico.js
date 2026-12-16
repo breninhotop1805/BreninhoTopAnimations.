@@ -150,10 +150,8 @@ export async function build(ctx) {
   // palco" (2,22) PULA: antecipacao (agacha), voo (0,64 m + 0,12 de subida), aterrissa agachando e amortece.
   // Camera: ARCO rapido do salao (alto, esquerda) pra direita + GRUA descendo ate o chao junto com o pulo; sai em chicote.
   const HOP0 = 2.02, HOP1 = 2.4, EDGE = V(25.0, 0.64, -28.45), LAND = V(25.0, 0, -27.55);
-  const W1 = planWalk(TC, { p0: SC.clone(), p1: EDGE.clone(), t0: 1.15, t1: 1.9, step: 0.5, lift: 0.1 });
   const chicaHop = (t, look, lookW, o = {}) => {
-    if (t < 1.15) return pose(TC, t, Object.assign({ pos: SC, yaw: 0, look, lookW, breathe: 0.9 }, o));
-    if (t < HOP0) { const ant = sm(t, 1.86, HOP0); return pose(TC, t, Object.assign({ walk: W1, look, lookW, crouch: 0.16 * ant, lean: 0.12 * ant, armsOut: 0.3 * ant, expr: 0.6 * ant }, o)); }
+            if (t < HOP0) { const ant = sm(t, 1.62, HOP0); return pose(TC, t, Object.assign({ pos: EDGE, yaw: 0, look, lookW, crouch: 0.16 * ant, lean: 0.12 * ant, armsOut: 0.3, expr: 0.6 * ant, breathe: 0.9 }, o)); }   // na borda do palco: acena, agacha (antecipacao) e pula   // antecipacao: agacha (so fora do modo andar)
     const u = clamp((t - HOP0) / (HOP1 - HOP0)), land = sm(t, HOP1 - 0.02, HOP1 + 0.08) * (1 - sm(t, HOP1 + 0.1, 2.84));
     const p = EDGE.clone().lerp(LAND, smooth(u)); p.y = mix(0.64, 0, u * u) + 0.26 * Math.sin(Math.PI * u) * (1 - u * 0.3);
     if (t >= HOP1) p.copy(LAND);
@@ -162,11 +160,11 @@ export async function build(ctx) {
   };
   SH.push({ a: 0, b: 2.64, name: 'abre', vis: ['tchica', 'tfreddy', 'tbonnie'], seen: { tchica: [0, 2.64] }, noMove: 1, fn: (t) => {
     const K = [
-      { t: 0.0, p: V(22.6, 2.5, -24.6), l: V(24.8, 1.6, -30.0), f: 40 },
+      { t: 0.0, p: V(23.0, 2.3, -24.9), l: V(24.85, 1.35, -28.6), f: 40 },
       { t: 0.7, p: V(23.5, 1.95, -25.6), l: () => chest(TC).add(V(0, 0.25, 0)), f: 40 },
       { t: 1.5, p: V(25.6, 1.75, -25.4), l: () => chest(TC).add(V(0, 0.2, 0)), f: 42 },
-      { t: 2.1, p: V(26.9, 1.35, -25.9), l: () => chest(TC).add(V(0, 0.05, 0)), f: 44 },
-      { t: 2.64, p: V(27.2, 0.95, -25.6), l: () => chest(TC).add(V(0, -0.05, 0)), f: 46 }];
+      { t: 2.1, p: V(26.9, 1.35, -25.9), l: () => chest(TC).add(V(0, 0.05, 0)).lerp(V(25.0, 1.05, -27.95), 0.5), f: 44 },
+      { t: 2.64, p: V(27.2, 0.95, -25.6), l: () => chest(TC).add(V(0, -0.05, 0)).lerp(V(25.0, 0.95, -27.6), 0.4), f: 46 }];
     const r = path(t, K, { v0: true, v1: true }); r.whip = whip5(t, 0, 2.64, 0, 1, 0.3, 0.24);
     const wave = (1 - sm(t, 0.95, 1.3)), wv = Math.sin(t * 9.5);
     chicaHop(t, r.pos, 0.9, { headTilt: 0.16 * wave * Math.sin(t * 4.2) + 0.05, arms: waveArm(wave, wv), hands: { R: { spread: 1 * wave } } });

@@ -365,8 +365,7 @@ for a, b, k, g in ((0, 2.64, 'hum', 0.05), (2.64, 4.64, 'drone', 0.05), (4.64, 1
 # ---------------- 1) INTRO, Show Stage aceso (0 – 2,64) ----------------
 add(whoosh(0.55, True, (-0.5, 0.3)), 0.0, 0.26)                                    # arco do salao
 add(servo(0.5, 260), 0.12, 0.12, 0.2); add(servo(0.45, 280), 0.6, 0.1, 0.2)         # aceno
-steps(1.17, 1.9, 0.25, 0.14, 0.55, 0.35, 0.1, 0.2)                                  # anda ate a borda do palco
-add(servo(0.35, 200), 1.86, 0.12); add(creak(0.3, 170), 1.9, 0.08)                  # agacha (antecipacao)
+add(servo(0.45, 200), 1.62, 0.12); add(creak(0.4, 170), 1.7, 0.08)                  # agacha na borda (antecipacao)
 add(whoosh(0.4, True, (0.0, 0.4)), 2.02, 0.2)                                       # PULA
 add(thump(70, 0.5, 0.7), 2.4, 0.4, 0.2); add(metal_hit(240, 0.6, 0.6, 1.6), 2.41, 0.12, 0.2); add(creak(0.35, 140), 2.43, 0.08)   # aterrissa
 add(whoosh(0.35, True, (-0.6, 0.6)), 2.42, 0.24)                                    # chicote
