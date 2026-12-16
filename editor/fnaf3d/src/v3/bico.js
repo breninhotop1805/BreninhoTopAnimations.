@@ -153,7 +153,7 @@ export async function build(ctx) {
   const W1 = planWalk(TC, { p0: SC.clone(), p1: EDGE.clone(), t0: 1.15, t1: 1.9, step: 0.5, lift: 0.1 });
   const chicaHop = (t, look, lookW, o = {}) => {
     if (t < 1.15) return pose(TC, t, Object.assign({ pos: SC, yaw: 0, look, lookW, breathe: 0.9 }, o));
-    if (t < HOP0) { const ant = sm(t, 1.86, HOP0); return pose(TC, t, Object.assign({ walk: W1, look, lookW, crouch: 0.16 * ant, lean: 0.12 * ant }, o)); }
+    if (t < HOP0) { const ant = sm(t, 1.86, HOP0); return pose(TC, t, Object.assign({ walk: W1, look, lookW, crouch: 0.16 * ant, lean: 0.12 * ant, armsOut: 0.3 * ant, expr: 0.6 * ant }, o)); }
     const u = clamp((t - HOP0) / (HOP1 - HOP0)), land = sm(t, HOP1 - 0.02, HOP1 + 0.08) * (1 - sm(t, HOP1 + 0.1, 2.84));
     const p = EDGE.clone().lerp(LAND, smooth(u)); p.y = mix(0.64, 0, u * u) + 0.26 * Math.sin(Math.PI * u) * (1 - u * 0.3);
     if (t >= HOP1) p.copy(LAND);
@@ -268,7 +268,7 @@ export async function build(ctx) {
   // ===== 5) 14,36 – 16,94 "Para onde vai esse bico e por que ela tira?" — Party Room dir. baixo: o BICO largado na mesa entre
   // os chapeus de festa; GRUA descendo ate ele; "por que ela tira?" a camera sobe/gira e revela a Toy Chica sem bico atras da mesa.
   const BT = V(8.3, 0.71 + 0.05, -8.6), CP5 = V(9.62, 0, -8.5);   // mesa x 7,8..9,1 z -9,8..-7,6 (chapeus nas bordas x 7,75/8,85)
-  SH.push({ a: 14.36, b: 16.94, name: 'onde', vis: ['tchica'], seen: { tchica: [15.6, 16.94] }, noMove: 1, fn: (t) => {
+  SH.push({ a: 14.36, b: 16.94, name: 'onde', vis: ['tchica'], seen: { tchica: [16.15, 16.94] }, noMove: 1, fn: (t) => {
     beakOn(false); blackEyes(TC, true); setProp(restM(BT, 0.8));
     const K = [
       { t: 14.36, p: V(6.6, 2.5, -6.9), l: BT.clone().add(V(0, -0.05, 0)), f: 46 },
@@ -316,7 +316,7 @@ export async function build(ctx) {
     beakOn(false);
     if (t < TREL) { setProp(handM('R').multiply(G6)); return; }
     const t0 = TREL; rmPose(t0, look); const M0 = handM('R').multiply(G6); rmPose(t, look);
-    setProp(drop(M0, V(0.05, -0.3, 0.25), V(2.8, 1.2, -1.5), t - t0));
+    setProp(drop(M0, V(0.1, -0.2, 0.62), V(2.8, 1.2, -1.5), t - t0));
   };
   SH.push({ a: 16.94, b: 22.84, name: 'arranca', vis: ['tchica', 'tfreddy', 'tbonnie'], seen: { tchica: [16.94, 22.84] }, noMove: 1, fn: (t) => {
     const K = [
@@ -343,7 +343,7 @@ export async function build(ctx) {
     const lookP = V(22.6, 1.0, -19.6);
     const K = [
       { t: 22.84, p: V(20.6, 1.45, -20.3), l: () => chest(TC).add(V(0, 0.05, 0)), f: 44 },
-      { t: 23.6, p: V(21.3, 0.42, -19.8), l: V(21.85, 0.85, -21.4), f: 62 },
+      { t: 23.6, p: V(21.3, 0.45, -19.55), l: V(21.85, 0.72, -21.1), f: 64 },
       { t: 24.35, p: V(21.3, 1.0, -19.65), l: () => chest(TC).add(V(0, 0.1, 0)), f: 42 },
       { t: 25.51, p: V(21.65, 1.72, -20.0), l: () => head(TC).add(V(0, -0.05, 0)), f: 34 }];
     const r = path(t, K, { v1: true });
@@ -378,8 +378,8 @@ export async function build(ctx) {
 
   // ===== 9) 29,45 – 31,23 "Mas o buraco e mais embaixo." — PRIZE CORNER no escuro: o bico largado no chao ao lado da caixa de
   // presente; "mais embaixo" a camera DESCE rapido rente a caixa ate o chao. La no fundo escuro, os olhos dela.
-  const BP = V(29.35, 0.055, -14.05), CP9 = V(31.05, 0, -12.35);   // balcao x 31,1..31,9 z -15,85..-13,85; parede x 32,9
-  SH.push({ a: 29.45, b: 31.23, name: 'buraco', vis: ['tchica'], seen: {}, noMove: 1, fn: (t) => {
+  const BP = V(29.35, 0.055, -14.05), CP9 = V(31.2, 0, -11.7);   // balcao x 31,1..31,9 z -15,85..-13,85; parede x 32,9
+  SH.push({ a: 29.45, b: 31.23, name: 'buraco', vis: [], seen: {}, noMove: 1, fn: (t) => {
     beakOn(false); blackEyes(TC, true); setProp(restM(BP, -0.6));
     pose(TC, t, { pos: CP9, yaw: -2.36, look: V(29.6, 0.3, -14.2), lookW: 0.8, headTilt: 0.18, breathe: 0.8, twitch: false });
     const K = [
@@ -390,7 +390,6 @@ export async function build(ctx) {
     r.ap = 0.002; r.dust = 0.6; r.shaft = 0.5;
     r.light = () => { cold(0.04); L.spot(L.key, V(28.4, 3.6, -15.6), BP, 30, 0xe8eeff, 0.3); L.key.penumbra = 0.6; L.spot(L.rim, V(32.2, 2.7, -12.3), V(29.96, 1.0, -12.6), 18, 0x8a63ff, 0.6); L.pt(1, V(29.96, 1.15, -13.6), 0.6, 0xff4aa0, 3); };
     r.fx = g => { g.uStatic.value = 0.55 * (1 - smooth((t - 29.45) / 0.22)); };
-    r.pre = () => GL.set(TC, r.pos, 0.9, 0.035, 0.035);
     return r;
   } });
 
@@ -422,7 +421,7 @@ export async function build(ctx) {
     add(new THREE.PlaneGeometry(0.68, 0.56), new THREE.MeshStandardMaterial({ color: 0x050407, roughness: 0.4 }), 0, 1.47, 0.205, -0.12);
     const scr = add(new THREE.PlaneGeometry(0.6, 0.48), new THREE.MeshBasicMaterial({ map: tzTex, toneMapped: false }), 0, 1.47, 0.212, -0.12); scr.userData.noCheck = true; ARC.userData.scr = scr; }
   const CP10 = V(27.0, 0, -10.45);
-  SH.push({ a: 31.23, b: 34.85, name: 'criador', vis: ['tchica'], seen: { tchica: [31.23, 33.9] }, noMove: 1, fn: (t) => {
+  SH.push({ a: 31.23, b: 34.85, name: 'criador', vis: ['tchica'], seen: { tchica: [31.23, 32.9] }, noMove: 1, fn: (t) => {
     ARC.visible = true; beakOn(false); blackEyes(TC, true);
     const br = sm(t, 33.15, 33.6) * (0.85 + 0.15 * Math.sin(t * 13));
     drawTeaser(t, br);
