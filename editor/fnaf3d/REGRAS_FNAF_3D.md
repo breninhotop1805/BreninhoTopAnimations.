@@ -372,3 +372,8 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - **Entrar num minigame/tela = transição lenta e limpa:** a câmera chega e PARA de frente pra tela; só então a imagem
   cresce até o quadro inteiro (≈0,75 s, com fade nos primeiros 0,3 s). Nada de mergulho em 0,3 s nem retângulo preto
   desalinhado com a moldura.
+
+## 16. NÃO SER REPETITIVO (regra do dono, reforço no vídeo 6)
+- Mesmo quando o tema é limitado (um personagem só), **trocar de cenário a cada plano** (usar o mapa inteiro: palco, salas,
+  corredor, Prize Corner, Game Area, escritório, outros jogos) e **nunca repetir o movimento de câmera em planos seguidos**.
+  Fluido e profissional, pra prender o espectador. Conferir no PLANO.md a coluna de cenário/câmera antes de montar.
