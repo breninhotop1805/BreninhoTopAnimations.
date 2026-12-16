@@ -377,3 +377,13 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - Mesmo quando o tema é limitado (um personagem só), **trocar de cenário a cada plano** (usar o mapa inteiro: palco, salas,
   corredor, Prize Corner, Game Area, escritório, outros jogos) e **nunca repetir o movimento de câmera em planos seguidos**.
   Fluido e profissional, pra prender o espectador. Conferir no PLANO.md a coluna de cenário/câmera antes de montar.
+
+## 17. Tempo de render (feedback do vídeo 6)
+- **Render sozinho na máquina.** Nunca rodar checadores (`check_v3`/`motion_v3`), prévias ou outro render junto com o
+  render final: a CPU é dividida e cada quadro passa de ~2,5 s para 6–12 s. Ordem fixa: prévias → checadores (TOTAL 0 e
+  motion ok) → SÓ ENTÃO render (N=3) → finalizar.
+- **Verificação de velocidade:** 1 min depois de iniciar o render, ler os `seg/*.log`. Normal ≈ 2,3–3,5 s/quadro por
+  job (60 s de vídeo ≈ 35–45 min com N=3). Se passar de 4,5 s/quadro: procurar processo concorrente
+  (`ps aux | grep node`) ou cena pesada (luz/sombra a mais, malha extra) e corrigir antes de seguir.
+- **Corrigir antes de renderizar:** ajuste descoberto depois do render obriga a refazer o plano. Rodar o motion_v3 no
+  mapa todo ANTES do render, não em paralelo.
