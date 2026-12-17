@@ -275,6 +275,7 @@ function fingerRig(c) {
     if (Math.abs(sc) < 0.02) { const th = fingers.find(f => f.thumb); if (th) sc = c.cp(th.chain[0]).sub(cen).dot(n); }
     if (Math.abs(sc) < 0.005) { const sx = Math.sign(hp.x) || 1; sc = n.dot(V(-sx, -1, 0)); }
     if (sc < 0) n.negate();
+    if (c.palmFlip) n.negate();   // rigs em que a heuristica erra o lado da palma (dedos dobrando pra tras)
     out[s] = { fingers, hn, n, hdir };
   }
   c._fing = out; return out;
@@ -283,7 +284,7 @@ function hands(c, t, st) {
   if (typeof window !== "undefined" && window.__noHands) return;
   const R = fingerRig(c); const sd = c.name.length * 2.3, ex = st.expr ?? 1;
   for (const s of ['L', 'R']) {
-    const H = R[s]; if (!H) continue; const o = (st.hands && st.hands[s]) || {};
+    const H = R[s]; if (!H) continue; const o = (typeof window !== 'undefined' && window.__handsOv) || (st.hands && st.hands[s]) || {};
     const k = s === 'L' ? 0 : 7;
     // punho: nunca travado no bind
     const la = nm(c, 'bip_lowerarm_' + s);

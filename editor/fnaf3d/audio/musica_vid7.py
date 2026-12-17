@@ -1,10 +1,10 @@
 """trilha do video 7: 4 musicas niveladas no mesmo LUFS (-20) -> out/v7/aud/mus_raw.wav
-New Donk City 0-4,18 (-3 dB, corte seco no flash) | Mysterious Strange Things 4,18-17,6 | Stream Immaterial 17,6-32,95 | Ghost Fight 32,95-fim"""
+Lavender Town 0-9,04 (-3 dB; reconhecivel desde o 1o segundo, dura toda a abertura ate o Bonnie sumir no blackout) | Mysterious Strange Things 9,04-17,6 | Stream Immaterial 17,6-32,95 | Ghost Fight 32,95-fim"""
 import numpy as np, soundfile as sf, subprocess, tempfile, os
 from scipy.signal import resample_poly
 SR = 48000; DUR = 49.68; N = int(DUR * SR); M = "/tmp/claude-0/-home-user-BreninhoTopAnimations-/160acac5-b307-5059-8cfe-e8b2ecad7162/scratchpad/png/musn/"
 FLASH = 4.18
-TR = [("New_Donk_City_-_Super_Mario_Odyssey_OST(480P).wav", 0.0, 4.18, -3.0), ("Mysterious_Strange_Things(360P).wav", 4.18, 17.6, -1.0),
+TR = [("Pokemon_Fire_Red_and_Leaf_Green_-_Lavender_Town_music(480P).wav", 0.0, 9.04, -3.0), ("Mysterious_Strange_Things(360P).wav", 9.04, 17.6, -1.0),
       ("Stream___Immaterial(360P).wav", 17.6, 32.95, 0.0), ("010._Ghost_Fight_(UNDERTALE_Soundtrack)_-_Toby_Fox(1080P_HD).wav", 32.95, DUR, 2.0)]
 XF = 0.35; TARGET = -20.0
 def lufs(x):

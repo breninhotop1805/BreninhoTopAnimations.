@@ -158,7 +158,7 @@ function remap(g, M) {
   g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
   for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
 }
-export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25, fredbear: 2.2, sbonnie: 2.2, charlie: 1.3, gbonnie: 2.5, bonnie_broken: 2.5, monty: 2.4, gfreddy: 2.3, gchica: 2.15, gchica_lo: 2.15, roxy: 2.2, cassie: 1.5 };
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25, fredbear: 2.2, sbonnie: 2.2, charlie: 1.3, gbonnie: 3.0, bonnie_broken: 3.0, monty: 2.95, gfreddy: 2.8, gchica: 2.65, gchica_lo: 2.65, roxy: 2.7, cassie: 1.8 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
@@ -196,6 +196,7 @@ export async function loadChar(n, base = '/assets/') {
   if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || (/^Cube\d*_0$/.test(o.name) && o.material.name === 'Blue'))) o.visible = false; });   // pinos roxos soltos nas juntas
   const c = new Char(g, opt);
   if (n === 'afton') c.props.forEach(o => (o.visible = true));   // mechas de cabelo presas no osso da cabeca
+  if (n === 'monty') c.palmFlip = true;   // garras: a heuristica da palma erra o lado (dedos dobravam pra tras)
   c.face = FACE[n] || { lids: [], brows: [], eyes: [] };
   c.clips = (g.animations || []).map(a => { a.tracks = a.tracks.filter(tr => !/^(Transform_Bn|C_World_jnt|Plane_Bn|EyePlane|_rootJoint|Root_Bn)/.test(tr.name));
     if (n === 'ennard') for (const tr of a.tracks) if (tr.name === 'bip_pelvis.position') {      // posicao do mundo do jogo -> relativa ao repouso

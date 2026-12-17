@@ -387,3 +387,19 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
   (`ps aux | grep node`) ou cena pesada (luz/sombra a mais, malha extra) e corrigir antes de seguir.
 - **Corrigir antes de renderizar:** ajuste descoberto depois do render obriga a refazer o plano. Rodar o motion_v3 no
   mapa todo ANTES do render, não em paralelo.
+
+## 18. Feedback do vídeo 7 (Glamrock Bonnie, "o pior vídeo") — REGRAS FIXAS
+- **Planos curtos SEMPRE** (§1/§3: 0,8–2,5 s). Nada de plano de 4–5 s com câmera lenta e longe. ~25–30 planos num vídeo de 50 s.
+- **Câmera PERTO do personagem e movimentada** (mergulho na palavra-chave, órbita, grua, follow), com as **transições de
+  câmera** entre planos (chicote completo com borrão, passar por objeto em primeiro plano, apagão, match-cut). Planos
+  abertos só pra revelar o ambiente, e voltam pro personagem.
+- **Interpretar o SENTIDO da fala, não a palavra literal.** "Arte conceitual cortada da história" = o desenho no papel
+  recebe o carimbo, NUNCA o animatrônico partido ao meio. Nada de ação sem motivo (Bonnie acenando pro nada).
+- **Mãos e gestos com propósito** (segurar, tocar, apontar, golpear, esconder). Mãos do Monty: garras naturais, nunca tortas.
+- **Detalhe citado na fala aparece COM o corpo**: "marcas de garra e tinta verde" = o tronco do Bonnie com as marcas e a
+  tinta bem legíveis no quadro (não um macro abstrato).
+- **Proporção** dos animatrônicos com o cenário: medir uma referência real (pino de boliche 0,38 m, porta, corrimão ~1,05 m)
+  e escalar. No Security Breach os Glamrocks são enormes (~2,7–3 m).
+- **Cenários ricos e bonitos** (props, luz, atmosfera); nada de sala vazia "pobre".
+- **SFX fortes e presentes** (camadas, impacto), cobrindo cada ação. **Música da intro reconhecível desde o 1º segundo e
+  com o clima do vídeo** (vídeo 7: Lavender Town).

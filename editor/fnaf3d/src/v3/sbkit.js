@@ -108,6 +108,9 @@ export function floorAt(map, x, z, y0 = 8) {
   const R = new THREE.Raycaster(V(x, y0, z), V(0, -1, 0), 0, 40); const h = R.intersectObject(map, true)[0]; return h ? h.point.y : 0;
 }
 
+export function rayHit(map, o, d, far = 60) { const R = new THREE.Raycaster(o, d.clone().normalize(), 0, far); const h = R.intersectObject(map, true)[0]; return h ? h.point : null; }
+if (typeof window !== 'undefined') window.__rayHit = rayHit;
+
 // lanterna: corpo (cilindro escuro + lente acesa) que segue a mao; o facho (cone) e a luz ficam a cargo do plano
 export function flashlight(scene) {
   const g = new THREE.Group();
@@ -155,6 +158,87 @@ export function armTo(c, s, w, pole) {
   const ua = c.has('bip_upperarm_' + s) ? 'bip_upperarm_' + s : 'bip_upperArm_' + s, la = c.has('bip_lowerarm_' + s) ? 'bip_lowerarm_' + s : 'bip_lowerArm_' + s;
   limbIK(c, ua, la, 'bip_hand_' + s, toLocal(c, w), pole || V(s === 'L' ? 0.5 : -0.5, -0.6, -0.6).normalize());
 }
+
+// ---- GUITARRA do Glamrock Bonnie (azul eletrico, contorno magenta, escudo branco, captadores cromados, 6 cordas) ----
+// grupo: braco ao longo de +X, frente do corpo em +Z, origem na ponte (onde a mao direita palheta). L = comprimento total.
+export function guitar(scene, L = 1.45) {
+  const k = L / 1.0, g = new THREE.Group();
+  const sh = new THREE.Shape();   // corpo duplo-recorte (assimetrico, estilo rock)
+  const P = [[-0.34, 0.0], [-0.33, 0.1], [-0.27, 0.17], [-0.16, 0.19], [-0.07, 0.14], [0.03, 0.12], [0.12, 0.2], [0.19, 0.19], [0.17, 0.1], [0.1, 0.06],
+    [0.1, -0.06], [0.16, -0.12], [0.15, -0.18], [0.06, -0.17], [-0.05, -0.14], [-0.16, -0.19], [-0.28, -0.16], [-0.33, -0.09]];
+  sh.moveTo(P[0][0] * k, P[0][1] * k); for (let i = 1; i <= P.length; i++) { const a = P[(i) % P.length], b = P[(i + 1) % P.length]; sh.quadraticCurveTo(a[0] * k, a[1] * k, (a[0] + b[0]) / 2 * k, (a[1] + b[1]) / 2 * k); }
+  const blue = new THREE.MeshPhysicalMaterial({ color: 0x1550d0, roughness: 0.25, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.15, emissive: 0x06122e, emissiveIntensity: 0.4 });
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.045 * k, bevelEnabled: true, bevelThickness: 0.012 * k, bevelSize: 0.012 * k, bevelSegments: 4, curveSegments: 24 }).translate(0, 0, -0.0225 * k), blue);
+  const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.05 * k, bevelEnabled: false, curveSegments: 24 }).translate(0, 0, -0.025 * k).scale(1.025, 1.04, 1), new THREE.MeshStandardMaterial({ color: 0xff3fd0, emissive: 0xff2ac0, emissiveIntensity: 0.9, roughness: 0.3 }));
+  const pg = new THREE.Shape(); pg.moveTo(-0.2 * k, -0.1 * k); pg.quadraticCurveTo(-0.24 * k, 0.02 * k, -0.12 * k, 0.09 * k); pg.lineTo(0.1 * k, 0.05 * k); pg.lineTo(0.09 * k, -0.04 * k); pg.quadraticCurveTo(-0.05 * k, -0.15 * k, -0.2 * k, -0.1 * k);
+  const guard = new THREE.Mesh(new THREE.ShapeGeometry(pg, 16).translate(0, 0, 0.036 * k), new THREE.MeshStandardMaterial({ color: 0xf2f4ff, roughness: 0.35 }));
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xdfe4ee, roughness: 0.12, metalness: 1 }), dark = new THREE.MeshStandardMaterial({ color: 0x15121a, roughness: 0.5 });
+  const pick = x => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.04 * k, 0.085 * k, 0.012 * k), chrome); m.position.set(x * k, 0, 0.043 * k); return m; };
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.025 * k, 0.07 * k, 0.014 * k), chrome); bridge.position.set(-0.17 * k, 0, 0.043 * k);
+  const knobs = [-0.25, -0.21].map((x, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * k, 0.012 * k, 0.014 * k, 16).rotateX(Math.PI / 2), chrome); m.position.set(x * k, -0.11 * k + i * 0.025 * k, 0.045 * k); return m; });
+  const neck = new THREE.Mesh(new THREE.BoxGeometry(0.62 * k, 0.05 * k, 0.03 * k).translate(0.4 * k, 0, 0.022 * k), new THREE.MeshStandardMaterial({ color: 0x2a1a14, roughness: 0.55 }));
+  const frets = []; for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.003 * k, 0.05 * k, 0.004 * k), chrome); m.position.set((0.69 - 0.53 * (1 - Math.pow(0.94, i)) / (1 - Math.pow(0.94, 18))) * k, 0, 0.038 * k); frets.push(m); }
+  const hs = new THREE.Shape(); hs.moveTo(0, -0.03 * k); hs.lineTo(0.16 * k, -0.045 * k); hs.lineTo(0.17 * k, 0.04 * k); hs.lineTo(0.0, 0.03 * k);
+  const head = new THREE.Mesh(new THREE.ExtrudeGeometry(hs, { depth: 0.02 * k, bevelEnabled: false }).translate(0.71 * k, 0, 0.012 * k), blue);
+  const tun = []; for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008 * k, 0.008 * k, 0.03 * k, 8), chrome); m.position.set((0.74 + i * 0.022) * k, (i % 2 ? 0.045 : -0.05) * k, 0.022 * k); tun.push(m); }
+  const strMat = new THREE.MeshBasicMaterial({ color: 0xe8eef8 }); const strings = [];
+  for (let i = 0; i < 6; i++) { const y = (i - 2.5) * 0.0075 * k; const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0012 * k, 0.0012 * k, 0.9 * k, 4).rotateZ(Math.PI / 2).translate(0.28 * k, y, 0.047 * k), strMat); strings.push(m); }
+  const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 0.022 : 0.05) * k; i ? star.lineTo(Math.cos(a) * r, Math.sin(a) * r) : star.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+  const st = new THREE.Mesh(new THREE.ShapeGeometry(star), new THREE.MeshStandardMaterial({ color: 0xffe14a, emissive: 0xffc81a, emissiveIntensity: 1.2 })); st.position.set(-0.27 * k, 0.07 * k, 0.037 * k);
+  g.add(body, rim, guard, pick(-0.06), pick(0.03), bridge, ...knobs, neck, ...frets, head, ...tun, ...strings, st);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; } }); nc(g); g.visible = false; scene.add(g);
+  g.userData.strings = strings; g.userData.L = L;
+  return { g, strum: V(-0.08 * k, 0, 0.06 * k), fret: u => V((0.2 + 0.45 * u) * k, 0, 0.05 * k), headPt: V(0.8 * k, 0, 0), off() { g.visible = false; },
+    vibrate(t, amt) { strings.forEach((m, i) => { m.position.z = amt * 0.0025 * k * Math.sin(t * 190 + i * 1.3); }); } };
+}
+// Toca guitarra: posiciona a guitarra no peito do personagem (pendurada, braco subindo pra esquerda dele) e devolve os
+// alvos de mao em MUNDO: direita palhetando (strum 0..1 = amplitude), esquerda no braco (fret 0..1 desliza).
+export function wearGuitar(c, G, o = {}) {
+  c.root.updateMatrixWorld(true);
+  const q = c.root.getWorldQuaternion(new THREE.Quaternion());
+  const fwd = V(0, 0, 1).applyQuaternion(q), left = V(1, 0, 0).applyQuaternion(q), up = V(0, 1, 0).applyQuaternion(q);
+  const ch = c.bones['bip_spine'].getWorldPosition(V()); const h = c.height;
+  const sp = c.bones['bip_spine'].getWorldQuaternion(new THREE.Quaternion());
+  const base = ch.clone().add(fwd.clone().multiplyScalar(0.14 * h * (o.out ?? 1))).add(up.clone().multiplyScalar(-0.1 * h)).add(left.clone().multiplyScalar(-0.04 * h));
+  const tilt = o.tilt ?? 0.42;   // braco subindo
+  // eixo X da guitarra = pra esquerda do personagem e pra cima; Z = pra frente
+  const X = left.clone().multiplyScalar(Math.cos(tilt)).add(up.clone().multiplyScalar(Math.sin(tilt))).normalize();
+  const Z = fwd.clone().applyAxisAngle(X, o.roll ?? 0).normalize(); const Y = V().crossVectors(Z, X).normalize(); Z.crossVectors(X, Y);
+  const m = new THREE.Matrix4().makeBasis(X, Y, Z); G.g.quaternion.setFromRotationMatrix(m); G.g.position.copy(base); G.g.visible = true; G.g.updateMatrixWorld(true);
+  const w = v => v.clone().applyMatrix4(G.g.matrixWorld);
+  const t = o.t ?? 0, sa = o.strum ?? 0;
+  const strumW = w(G.strum.clone().add(V(0.02 * c.height * 0.3, sa * 0.05 * c.height * Math.sin(t * (o.rate ?? 14)), 0.03 * c.height)));
+  const fretW = w(G.fret(o.fret ?? 0.5).add(V(0, -0.035 * c.height * 0.3, 0.02 * c.height)));
+  return { R: strumW, L: fretW, fwd, left, up };
+}
+
+
+// ---- cacho de BALOES (brilhantes, com fio e peso no chao), balanco leve no tempo ----
+export function balloons(scene, base, n = 9, r = 0.32, seed = 1, H = 2.4) {
+  const g = new THREE.Group(); const cols = [0xff3fb4, 0x38d8ff, 0xffd23a, 0x9a5bff, 0xff7a3a, 0x50f0a0];
+  const items = [];
+  for (let i = 0; i < n; i++) {
+    const h1 = hash(seed * 31 + i * 7.1), h2 = hash(seed * 17 + i * 3.3), h3 = hash(seed * 5 + i * 11.7);
+    const col = cols[Math.floor(h1 * cols.length)];
+    const m = new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.2, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.1, sheen: 0.3, emissive: col, emissiveIntensity: 0.12 });
+    const rr = r * (0.85 + 0.3 * h2);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(rr, 24, 18).scale(1, 1.18, 1), m);
+    const knot = new THREE.Mesh(new THREE.ConeGeometry(rr * 0.12, rr * 0.18, 8).translate(0, -rr * 1.2, 0), m); b.add(knot);
+    const a = h1 * 6.283, d = r * 1.3 * Math.sqrt(h3);
+    const top = V(Math.cos(a) * d, H * (0.82 + 0.22 * h2), Math.sin(a) * d);
+    const str = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 4).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: 0xdddddd }));
+    g.add(b, str); items.push({ b, str, top, rr, ph: h3 * 10 });
+  }
+  const w = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.12, 16).translate(0, 0.06, 0), new THREE.MeshStandardMaterial({ color: 0xe8e0f0, metalness: 0.6, roughness: 0.3 }));
+  g.add(w); g.position.copy(base); nc(g); scene.add(g);
+  const tmp = V();
+  return { g, update(t, wind = 0) { for (const it of items) { const sw = 0.06 + wind; const p = it.top.clone().add(V(sw * Math.sin(t * 1.1 + it.ph), 0.03 * Math.sin(t * 1.7 + it.ph), sw * Math.cos(t * 0.9 + it.ph)));
+      it.b.position.copy(p); it.b.rotation.set(0.15 * Math.sin(t + it.ph), t * 0.2 + it.ph, 0.1 * Math.cos(t * 1.3 + it.ph));
+      const knotP = p.clone().add(V(0, -it.rr * 1.25, 0)); const L = knotP.length(); it.str.position.set(0, 0.12, 0); it.str.scale.set(1, Math.max(0.01, knotP.distanceTo(V(0, 0.12, 0))), 1);
+      it.str.quaternion.setFromUnitVectors(V(0, 1, 0), tmp.copy(knotP).sub(V(0, 0.12, 0)).normalize()); } },
+    show(v) { g.visible = v; } };
+}
+
 // mistura de dois alvos de braco (por peso)
 export const lerpV = (a, b, u) => a.clone().lerp(b, clamp(u));
 export { V, nc };

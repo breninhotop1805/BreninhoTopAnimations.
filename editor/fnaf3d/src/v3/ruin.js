@@ -1,17 +1,15 @@
-// Video 7 — BONNIE BOWL EM RUINAS (bowling.glb, escala 0,5; preset 'ruin': escuro, frio, poeira).
-// Medidas: pistas no piso ~0,6 correndo em x (de x ~-6 ate o fundo); pinos de cada pista em x ~-31,8..-32,6 (pista z -3,12);
-// parede do fundo (cartazes) em x -31,5 a partir de y ~1,5; colunas em x -16 (z ~-7 e ~3). Parede do letreiro BONNIE BOWL em
-// z ~-27,8 (x ~8,5), piso de cima ~1,95.
-// Planos: 'enterrado' (17,60–20,10: mergulho do alto ate os escombros sob o letreiro que falha), 'pista' (20,10–23,57: cartela
-// RUIN sobre a pista vazia; a Cassie passa rente a lente com a lanterna) e 'parede' (23,57–27,37: ela aperta o botao, a parede
-// DESCE com poeira e a camera mergulha no escuro da abertura).
+// Video 7 rev2 — BONNIE BOWL EM RUINAS (bowling.glb, escala 0,5; preset 'ruin'). Pistas ~0,6 (LY) em x; parede secreta x -30,95,
+// z -3,08; letreiro BONNIE BOWL em z ~-27,8 (x ~8,5), piso de cima F1 ~1,95.
+// Planos: 'enterrado' 17,60–20,11 (grua desce do letreiro ate a GUITARRA AZUL enterrada), 'pista' 20,11–21,65 (pista vazia +
+// cartela RUIN), 'cassie' 21,65–23,57 (Cassie anda com a lanterna; camera recua na frente), 'botao' 23,57–25,27 (aperta o
+// botao, luz verde, a parede treme), 'desce' 25,27–27,37 (a parede desce na poeira; push por cima do ombro ate o escuro).
 import * as THREE from 'three';
 import { clamp, smooth, hash, e_io } from '../core.js';
 import { pose, planWalk } from '../anim.js';
 import { V, chest } from '../v2/common.js';
 import { path, whip5, rl, toLocal } from './cam5.js';
 import { armTrack, geo, armsIK } from './sbat.js';
-import { cone, puffs, sparks, floorAt, flashlight, rubble, pile } from './sbkit.js';
+import { cone, puffs, sparks, floorAt, flashlight, rubble, pile, guitar } from './sbkit.js';
 
 const sm = (t, a, b) => smooth(rl(t, a, b));
 const flick = (t, seed = 0) => { const a = hash(Math.floor(t * 24) + seed * 101); return a > 0.82 ? 0.1 : a > 0.7 ? 0.55 : 1; };   // neon falhando
@@ -28,6 +26,8 @@ export async function build(ctx) {
   const shaft = cone(scene, 0x9fb8d8, 7, 1.6);
   const dust = puffs(scene, 60, 0x8e8a80);
   const spk = sparks(scene, 50, 0xffd28a);
+  const G = guitar(scene, 1.6); G.g.userData.noCheck = true;
+  G.g.traverse(o => { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.color && o.material.color.multiplyScalar(0.55); if (o.material.emissiveIntensity !== undefined) o.material.emissiveIntensity *= 0.35; if (o.material.roughness !== undefined) o.material.roughness = Math.max(0.55, o.material.roughness); if ('clearcoat' in o.material) o.material.clearcoat = 0.1; } });
 
   // ---- pinos: some com os 10 pinos da pista z -3,12 (vao pra parede secreta) e espalha copias deitadas pela pista
   let pinGeo = null, pinMat = null; const hidePins = [];
@@ -73,7 +73,7 @@ export async function build(ctx) {
   const setPanel = (drop, lit) => { panel.position.set(PX, LY + PH / 2 - drop * (PH + 0.05), PZ); panel.visible = drop < 0.999;
     btn.material.color.set(lit ? 0x2aff5a : 0xff2a1a).multiplyScalar(lit ? 5 : 3); };
 
-  ctx.extraReset = () => { lamp.off(); beam.off(); shaft.off(); dust.off(); spk.off(); R1.on(false); R2.on(false); PINS.visible = false; SECRET.visible = false; hidePins.forEach(o => (o.visible = true)); };
+  ctx.extraReset = () => { G.off(); lamp.off(); beam.off(); shaft.off(); dust.off(); spk.off(); R1.on(false); R2.on(false); PINS.visible = false; SECRET.visible = false; hidePins.forEach(o => (o.visible = true)); };
   ctx.checkAllow = (n, o) => !!(o && o.userData && o.userData.noCheck);
   const lanesSet = () => { setPanel(0, false); R1.on(true); PINS.visible = true; SECRET.visible = true; hidePins.forEach(o => (o.visible = false)); };
   const ruinAmb = (k = 1) => { L.hemi.intensity = 0.15 * k; L.hemi.color.set(0x6a7a90); L.hemi.groundColor.set(0x0a0c10); };
@@ -85,86 +85,129 @@ export async function build(ctx) {
   const KL = (x, y, z) => V(gK.sxL * x, y, z), KR = (x, y, z) => V(gK.sxR * x, y, z);
   const SH = [];
 
-  // ===== 5) 17,60 – 20,10 "Mas o segredo dele estava muito bem enterrado." — letreiro BONNIE BOWL falhando, mergulho ate os escombros
+
+  // ===== 13) 17,60 – 20,11 "Mas o segredo dele estava muito bem enterrado." — grua do letreiro ate a guitarra azul nos escombros
   {
+    const GP = V(7.7, F1 + 0.12, -25.0);
+    const R3 = rubble(scene, [...pile(V(7.45, F1, -24.75), 16, 0.75, 13, 0.32), ['slab', V(7.35, F1 + 0.22, -24.9), [0.35, 0.6, -0.25], [0.7, 1, 0.5]], ['tile', V(7.9, F1 + 0.2, -24.6), [0.4, 1.2, 0.3], 0.7], ['beam', V(7.2, F1 + 0.3, -24.6), [0.1, 1.1, 0.35], 0.6]], 17);
     const KC = [
-      { t: 17.6, p: V(7.0, F1 + 3.3, -17.6), l: V(8.5, F1 + 1.9, -27.8), f: 52 },
-      { t: 18.9, p: V(8.1, F1 + 2.0, -21.6), l: V(8.5, F1 + 0.95, -27.2), f: 48 },
-      { t: 20.1, p: V(8.65, F1 + 0.5, -23.9), l: V(8.5, F1 + 0.25, -27.2), f: 44 }];
-    SH.push({ name: 'enterrado', a: 17.6, b: 20.1, vis: [], seen: {},
+      { t: 17.6, p: V(6.6, F1 + 4.4, -18.4), l: V(8.5, F1 + 2.3, -27.8), f: 50 },
+      { t: 18.9, p: V(7.0, F1 + 2.5, -21.3), l: V(8.1, F1 + 1.1, -26.2), f: 46 },
+      { t: 20.11, p: V(7.05, F1 + 1.05, -23.15), l: V(7.75, F1 + 0.45, -25.0), f: 40 }];
+    SH.push({ name: 'enterrado', a: 17.6, b: 20.111, vis: [], seen: {},
       fn(t) {
-        R2.on(true); const cam = path(t, KC);
+        R2.on(true); R3.on(true); const cam = path(t, KC, { v1: true });
+        G.g.visible = true; G.g.position.copy(GP); G.g.rotation.set(-1.05, 0.8, 0.62); G.g.updateMatrixWorld(true); G.vibrate(t, 0);
         const nf = flick(t, 3) * sm(t, 17.75, 17.95);
-        shaft.set(V(9.3, F1 + 5.2, -25.2), V(8.4, F1, -26.0), 0.05);
+        shaft.set(V(8.3, F1 + 5.2, -23.8), GP, 0.06);
         spk.set(t, 18.62, V(10.2, F1 + 2.6, -27.6), V(-0.3, 0.2, 1), 1.3, 3);
-        dust.set(t, 16, V(8.4, F1 + 0.6, -25.8), { r: 2.2, rise: 1.6, size: 1.6, op: 0.12, life: 4 });
-        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, mbk: 1.1, dust: 0.9, shaft: 0,
-          light: () => { ruinAmb(1.4);
+        dust.set(t, 16, V(8.0, F1 + 0.6, -25.2), { r: 2.2, rise: 1.4, size: 1.4, op: 0.1, life: 4 });
+        const wh = whip5(t, 17.6, 20.111, 0, 1, 0.3, 0.22, 0.6);
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0.9, shaft: 0,
+          light: () => { ruinAmb(1.5);
             L.pt(0, V(8.5, F1 + 2.4, -26.9), 4.5 * nf, 0xff6ab8, 5); L.pt(1, V(6.8, F1 + 2.2, -26.9), 3 * nf, 0x4af0d0, 4);
-            L.spot(L.rim, V(9.3, F1 + 5.2, -25.2), V(8.4, F1, -26.0), 28, 0xa8c0e0, 0.32); L.rim.distance = 12;
-            L.pt(2, V(10.2, F1 + 2.6, -27.4), 10 * Math.max(0, 1 - Math.abs(t - 18.7) * 5), 0xffc070, 5); },
-          fx: g => { g.uFade.value = 1 - sm(t, 17.6, 18.0); g.uFlash.value = 0.85 * sm(t, 19.95, 20.1); g.uVig.value = 0.5; } };
+            L.spot(L.rim, V(8.3, F1 + 5.2, -23.8), GP, 26, 0xa8c0e0, 0.3); L.rim.distance = 12;
+            L.spot(L.key, V(5.8, F1 + 2.4, -22.4), GP, 6, 0x8fb0ff, 0.4); L.key.distance = 8;
+            L.pt(2, V(10.2, F1 + 2.6, -27.4), 10 * Math.max(0, 1 - Math.abs(t - 18.7) * 5), 0xffc070, 5);
+            L.pt(3, GP.clone().add(V(0.3, 0.5, 0.6)), 0.5, 0xff3fd0, 2.0); },
+          fx: g => { g.uFade.value = 1 - sm(t, 17.6, 18.0); g.uVig.value = 0.5; } };
       } });
   }
 
-  // ===== 6) 20,10 – 23,57 "No DLC Ruin, se você for até o fundo da velha pista de boliche" — cartela RUIN (20,87) sobre a pista vazia
+  // ===== 14) 20,11 – 21,65 "No DLC Ruin…" — pista vazia (cartela RUIN 20,87), dolly rasante na canaleta
   {
-    const W = planWalk(K, { p0: V(-9.9, LY, -2.55), p1: V(-18.0, LY, -3.5), t0: 21.55, t1: 25.3, step: 0.5, ramp: 0.25 });   // passa rente a lente
-    const AR = armTrack([[20, KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.22, 0.42)], [24, KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.2, 0.44)]]);
     const KC = [
-      { t: 20.1, p: V(-10.4, LY + 0.32, -3.12), l: V(-31, LY + 0.75, -3.1), f: 46 },
-      { t: 21.9, p: V(-11.2, LY + 0.42, -3.12), l: V(-31, LY + 0.85, -3.1), f: 46 },
-      { t: 23.57, p: V(-12.1, LY + 0.9, -3.15), l: V(-30, LY + 0.95, -3.1), f: 48 }];
-    SH.push({ name: 'pista', a: 20.1, b: 23.57, vis: ['cassie'], seen: { cassie: [22.95, 23.57] },
+      { t: 20.11, p: V(-9.4, LY + 0.22, -2.45), l: V(-31, LY + 0.7, -3.1), f: 48 },
+      { t: 21.65, p: V(-13.6, LY + 0.5, -2.6), l: V(-31, LY + 0.9, -3.1), f: 46 }];
+    SH.push({ name: 'pista', a: 20.111, b: 21.651, vis: [], seen: {},
       fn(t) {
-        lanesSet(); const cam = path(t, KC);
-        const aim = V(-27 + 1.5 * Math.sin(t * 0.9), LY + 0.4 + 0.25 * Math.sin(t * 1.3), -3.1 + 0.9 * Math.sin(t * 0.7));
-        pose(K, t, { walk: W, look: aim, lookW: 0.6, expr: 0.3, breathe: 1.3, guard: false, arms: armsIK(AR(t)), hands: { L: { curl: 0.4 }, R: { curl: 1 } } });
-        const { tip } = lampAt(aim);
+        lanesSet(); const cam = path(t, KC, { v0: true, v1: true });
         dust.set(t, 15, V(-16, LY + 0.8, -3.0), { r: 3.5, rise: 0.8, size: 1.4, op: 0.06, life: 5 });
-        const wh = whip5(t, 20.1, 23.57, 0, 1, 0.3, 0.26, 0.6);
-        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 1.0, shaft: 0,
-          light: () => { ruinAmb(1); lampLight(tip, aim, 55);
-            L.pt(0, V(-24, LY + 3.2, 3.5), 8 * flick(t, 1), 0xff3f8a, 12); L.pt(1, V(-28, LY + 3.0, -8), 7 * flick(t + 0.3, 2), 0x3ad8ff, 12); L.pt(3, V(-18, LY + 3.4, -3), 5, 0x5a7ab0, 14);
-            L.spot(L.rim, V(-31, LY + 3.5, -3.1), V(-20, LY + 0.8, -3.1), 25, 0x6a90c8, 0.5); L.rim.distance = 26;
-            const kc = chest(K); L.ac(0, kc.clone().add(V(-2.2, 1.6, 1.4)), kc, 18, 0x8fb0ff, 0.5); L.acc[0].distance = 6; L.ac(1, kc.clone().add(V(2.0, 0.6, -1.2)), kc, 10, 0xffb070, 0.6); L.acc[1].distance = 5; },
-          fx: g => { g.uFlash.value = 0.8 * (1 - sm(t, 20.1, 20.4)); g.uVig.value = 0.5; } };
+        const wh = whip5(t, 20.111, 21.651, 1, -1, 0.28, 0.22, 0.6);
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, roll: 0.05, mbk: 1.2, dust: 1.0, shaft: 0,
+          light: () => { ruinAmb(2.0); L.spot(L.key, V(-20, LY + 3.6, -1.5), V(-28, LY, -3.1), 30, 0x9fb8d8, 0.5); L.key.distance = 20;
+            L.pt(0, V(-24, LY + 3.2, 3.5), 8 * flick(t, 1), 0xff3f8a, 12); L.pt(1, V(-28, LY + 3.0, -8), 7 * flick(t + 0.3, 2), 0x3ad8ff, 12); L.pt(3, V(-18, LY + 3.4, -3), 6, 0x5a7ab0, 14);
+            L.spot(L.rim, V(-31, LY + 3.5, -3.1), V(-20, LY + 0.8, -3.1), 30, 0x6a90c8, 0.5); L.rim.distance = 26; },
+          fx: g => { g.uVig.value = 0.5; } };
       } });
   }
 
-  // ===== 7) 23,57 – 27,37 "e desativar uma parede secreta, vai acessar uma área que ninguém deveria ver." — a parede DESCE
+  // ===== 15) 21,65 – 23,57 "…se você for até o fundo da velha pista de boliche" — Cassie anda com a lanterna; camera recua na frente
+  const WK = planWalk(K, { p0: V(-24.6, LY, -3.3), p1: V(-30.15, LY, -4.0), t0: 21.0, t1: 24.1, step: 0.55, ramp: 0.2 });
+  const AR = armTrack([[20, KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.22, 0.42)], [24, KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.2, 0.44)]]);
   {
-    const W = planWalk(K, { p0: V(-27.4, LY, -3.6), p1: V(-29.85, LY, -4.0), t0: 23.1, t1: 24.42, step: 0.46, ramp: 0.3 });
-    const BTN = V(PX + 0.16, LY + 1.04, PZ - PW / 2 - 0.09);
-    const DROP0 = 25.0, DROP1 = 25.95;
     const KC = [
-      { t: 23.57, p: V(-26.6, LY + 1.25, -1.0), l: V(-30.2, LY + 1.0, -4.1), f: 48 },
-      { t: 24.9, p: V(-27.4, LY + 1.2, -1.5), l: V(-30.4, LY + 1.05, -3.9), f: 46 },
-      { t: 26.05, p: V(-28.3, LY + 1.3, -2.25), l: V(-31.1, LY + 1.15, -3.1), f: 44 },
-      { t: 27.37, p: V(-30.86, LY + 1.12, -3.08), l: V(-32.0, LY + 1.1, -3.08), f: 38 }];
-    SH.push({ name: 'parede', a: 23.57, b: 27.37, vis: ['cassie'], seen: { cassie: [23.57, 25.38] },
+      { t: 21.65, p: V(-27.9, LY + 1.5, -1.3), l: V(-25.7, LY + 1.05, -3.45), f: 46 },
+      { t: 22.6, p: V(-29.4, LY + 1.3, -1.55), l: V(-27.4, LY + 1.05, -3.65), f: 44 },
+      { t: 23.57, p: V(-30.45, LY + 1.6, -1.75), l: V(-29.2, LY + 1.0, -3.9), f: 46 }];
+    SH.push({ name: 'cassie', a: 21.651, b: 23.571, vis: ['cassie'], seen: { cassie: [21.65, 23.57] },
+      fn(t) {
+        lanesSet(); const cam = path(t, KC, { v0: true, v1: true });
+        const aim = V(-31, LY + 0.6 + 0.3 * Math.sin(t * 1.4), -3.4 + 1.2 * Math.sin(t * 0.9));
+        pose(K, t, { walk: WK, look: aim.clone().add(V(0, 0.4, 0)), lookW: 0.65, expr: 0.35, breathe: 1.5, arms: armsIK(AR(t)), hands: { L: { curl: 0.4 }, R: { curl: 1 } } });
+        const { tip } = lampAt(aim);
+        const wh = whip5(t, 21.651, 23.571, -1, 1, 0.26, 0.22, 0.6);
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 1.0, shaft: 0,
+          light: () => { ruinAmb(1); lampLight(tip, aim, 40);
+            const kc = chest(K); L.spot(L.rim, kc.clone().add(V(3, 1.8, 0.5)), kc, 22, 0x8fb0ff, 0.4); L.rim.distance = 8;
+            L.ac(0, kc.clone().add(V(-1.6, 0.8, 1.6)), kc, 9, 0xffb070, 0.5); L.acc[0].distance = 5;
+            L.pt(0, V(-24, LY + 3.2, 3.5), 8 * flick(t, 1), 0xff3f8a, 12); L.pt(1, V(-28, LY + 3.0, -8), 7 * flick(t + 0.3, 2), 0x3ad8ff, 12); },
+          fx: g => { g.uVig.value = 0.5; } };
+      } });
+  }
+
+  // ===== 16) 23,57 – 25,27 "…e desativar uma parede secreta…" — a mao aperta o botao (verde), a parede treme
+  const BTN = V(PX + 0.16, LY + 1.04, PZ - PW / 2 - 0.09);
+  const PRESS = 24.3, DROP0 = 25.35, DROP1 = 26.25;
+  {
+    const KC = [
+      { t: 23.57, p: V(-28.6, LY + 1.65, -5.9), l: V(-30.1, LY + 1.1, -4.2), f: 46 },
+      { t: 24.4, p: V(-29.4, LY + 1.45, -5.6), l: BTN.clone(), f: 40 },
+      { t: 25.27, p: V(-28.1, LY + 1.55, -1.7), l: V(PX, LY + 1.1, PZ), f: 44 }];
+    SH.push({ name: 'botao', a: 23.571, b: 25.271, vis: ['cassie'], seen: { cassie: [23.57, 25.27] },
       fn(t) {
         lanesSet(); const cam = path(t, KC);
-        const reach = sm(t, 24.35, 24.7) * (1 - sm(t, 24.95, 25.25)), flinch = sm(t, 25.0, 25.2) * (1 - sm(t, 25.9, 26.4));
-        const lit = t > 24.72, drop = e_io(clamp((t - DROP0) / (DROP1 - DROP0)));
-        setPanel(drop, lit);
-        const aim = V(PX, LY + 1.1 + 0.4 * Math.sin(t * 1.1), PZ + 0.5 * Math.sin(t * 0.8)).lerp(V(PX, LY + 0.8, PZ), sm(t, 25.3, 25.8));
-        pose(K, t, { walk: W, look: aim.clone().lerp(BTN, reach), lookW: 0.8, crouch: 0.08 * flinch, lean: -0.12 * flinch + 0.08 * reach, headTilt: -0.1 * flinch, expr: 0.3 + 0.7 * flinch, breathe: 1.5, guard: false,
-          arms: cc => { const g = geo(cc); const base = [KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.2, 0.44)];
-            if (reach > 0.001) base[0] = base[0].lerp(toLocal(cc, BTN), reach);
-            base[1].y += 0.06 * flinch; armsIK(base)(cc); },
+        const reach = sm(t, 23.95, 24.28) * (1 - sm(t, 24.55, 24.85)), lit = t > PRESS;
+        setPanel(0, lit); const rum = sm(t, 24.6, 24.75);
+        if (rum > 0) panel.position.x += 0.012 * rum * Math.sin(t * 70);
+        const aim = V(PX, LY + 1.0 + 0.3 * Math.sin(t * 1.1), PZ - 0.4).lerp(BTN, 0.5 * reach);
+        pose(K, t, { walk: WK, look: aim.clone().lerp(BTN, reach), lookW: 0.85, lean: 0.08 * reach - 0.08 * rum, crouch: 0.05 * rum, expr: 0.3 + 0.6 * rum, breathe: 1.6,
+          arms: cc => { const base = [KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.2, 0.44)];
+            if (reach > 0.001) base[0] = base[0].lerp(toLocal(cc, BTN), reach); armsIK(base)(cc); },
           hands: { L: { curl: 0.3 + 0.2 * (1 - reach), point: reach }, R: { curl: 1 } } });
-        const { tip } = lampAt(aim, 1); beam.mat.uniforms.uI.value *= 1 - sm(t, 25.8, 26.3);
-        dust.set(t, DROP0 + 0.05, V(PX + 0.5, LY + 0.2, PZ), { r: 1.2, rise: 1.1, size: 0.9, op: 0.12, life: 1.35, mode: 'burst', dir: V(0.35, 0.3, 0) });
-        const sh = t > DROP0 && t < DROP1 + 0.25 ? 0.012 * (1 - sm(t, DROP1 - 0.1, DROP1 + 0.25)) : 0;
-        const wh = whip5(t, 23.57, 27.37, -1, 0, 0.26, 0.3, 0.6);
-        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.15, dust: 1.0, shaft: 0, shake: sh ? V(sh * Math.sin(t * 83), sh * Math.cos(t * 71), 0) : null,
-          light: () => { ruinAmb(1); lampLight(tip, aim, 45, 0.36); const kc = chest(K); L.ac(0, kc.clone().add(V(2.4, 1.4, 1.6)), kc, 16, 0x8fb0ff, 0.5); L.acc[0].distance = 6;
-            L.pt(0, V(PX + 0.3, LY + 1.05, PZ - PW / 2 - 0.1), lit ? 2.5 : 1.8, lit ? 0x40ff70 : 0xff3020, 2.2);
-            L.pt(1, V(-26, LY + 3.2, -9), 5 * flick(t, 4), 0xff3f8a, 9);
-            L.spot(L.rim, V(-27, LY + 3.6, 2.5), V(-30, LY + 0.8, -3.8), 30, 0x6a90c8, 0.45); L.rim.distance = 14;
-            L.pt(2, V(PX - 0.4, LY + 0.3, PZ), 3 * drop, 0xff2a18, 3); },
-          fx: g => { g.uVig.value = 0.5 + 0.3 * sm(t, 26.4, 27.37); g.uFade.value = 0.85 * sm(t, 27.0, 27.37); } };
+        const { tip } = lampAt(aim, 1);
+        const wh = whip5(t, 23.571, 25.271, 1, 0, 0.26, 0.2, 0.6);
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 1.0, shaft: 0, shake: rum ? V(0.012 * rum * Math.sin(t * 83), 0.01 * rum * Math.cos(t * 71), 0) : undefined,
+          light: () => { ruinAmb(1); lampLight(tip, aim, 40, 0.36); const kc = chest(K); L.ac(0, kc.clone().add(V(2.4, 1.4, 1.6)), kc, 14, 0x8fb0ff, 0.5); L.acc[0].distance = 6;
+            L.pt(0, V(PX + 0.3, LY + 1.05, PZ - PW / 2 - 0.1), lit ? 2.8 : 1.8, lit ? 0x40ff70 : 0xff3020, 2.2);
+            L.spot(L.rim, V(-27, LY + 3.6, 2.5), V(-30, LY + 0.8, -3.8), 30, 0x6a90c8, 0.45); L.rim.distance = 14; },
+          fx: g => { g.uVig.value = 0.5; } };
+      } });
+  }
+
+  // ===== 17) 25,27 – 27,37 "…vai acessar uma área que ninguém deveria ver." — a parede DESCE na poeira; push por cima do ombro ate o escuro
+  {
+    const KC = [
+      { t: 25.27, p: V(-28.25, LY + 1.75, -4.75), l: V(PX, LY + 1.0, PZ), f: 46 },
+      { t: 26.4, p: V(-29.2, LY + 1.6, -4.15), l: V(PX - 0.4, LY + 1.0, PZ), f: 42 },
+      { t: 27.37, p: V(-30.75, LY + 1.15, -3.1), l: V(-32.4, LY + 1.05, -3.08), f: 38 }];
+    SH.push({ name: 'desce', a: 25.271, b: 27.37, vis: ['cassie'], seen: { cassie: [25.27, 26.6] },
+      fn(t) {
+        lanesSet(); const cam = path(t, KC, { v1: true });
+        const drop = e_io(clamp((t - DROP0) / (DROP1 - DROP0))); setPanel(drop, true);
+        const flinch = sm(t, 25.35, 25.55) * (1 - sm(t, 26.2, 26.7));
+        const aim = V(PX - 1.2, LY + 0.9 + 0.2 * Math.sin(t * 1.3), PZ + 0.3 * Math.sin(t * 0.8));
+        pose(K, t, { walk: WK, look: aim, lookW: 0.8, crouch: 0.1 * flinch, lean: -0.12 * flinch, headTilt: -0.1 * flinch, expr: 0.4 + 0.6 * flinch, breathe: 2,
+          arms: cc => { const base = [KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.2 + 0.08 * flinch, 0.44)]; base[0].y += 0.25 * flinch; base[0].z += 0.2 * flinch; armsIK(base)(cc); },
+          hands: { L: { curl: 0.4 }, R: { curl: 1 } } });
+        const { tip } = lampAt(aim, 1);
+        dust.set(t, DROP0 + 0.05, V(PX + 0.5, LY + 0.2, PZ), { r: 1.3, rise: 1.2, size: 1.0, op: 0.14, life: 1.5, mode: 'burst', dir: V(0.35, 0.3, 0) });
+        const sh = t > DROP0 && t < DROP1 + 0.25 ? 0.014 * (1 - sm(t, DROP1 - 0.1, DROP1 + 0.25)) : 0;
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, mbk: 1.15, dust: 1.0, shaft: 0, shake: sh ? V(sh * Math.sin(t * 83), sh * Math.cos(t * 71), 0) : undefined,
+          light: () => { ruinAmb(1); lampLight(tip, aim, 45, 0.36); const kc = chest(K); L.ac(0, kc.clone().add(V(2.4, 1.4, 1.6)), kc, 14, 0x8fb0ff, 0.5); L.acc[0].distance = 6;
+            L.pt(0, V(PX + 0.3, LY + 1.05, PZ - PW / 2 - 0.1), 2.8, 0x40ff70, 2.2); L.pt(2, V(PX - 0.4, LY + 0.3, PZ), 3 * drop, 0xff2a18, 3);
+            L.spot(L.rim, V(-27, LY + 3.6, 2.5), V(-30, LY + 0.8, -3.8), 26, 0x6a90c8, 0.45); L.rim.distance = 14; },
+          fx: g => { g.uVig.value = 0.5 + 0.3 * sm(t, 26.5, 27.37); g.uFade.value = sm(t, 27.0, 27.37); } };
       } });
   }
   return SH;

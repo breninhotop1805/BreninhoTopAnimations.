@@ -384,116 +384,150 @@ def eyes_on(dur=0.9):
     t = tt(dur); f = 90 + 300 * (t / dur) ** 2; s = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5
     return fade(norm(bp(s, 80, 4000) * np.minimum(1, t / 0.15) + 0.3 * spark(dur)[:len(t)]), 0.01, 0.2)
 
-# ---------------- camas de ambiente ----------------
-for a, b, k, g in ((0, 4.18, 'hum', 0.035), (4.18, 9.04, 'hum', 0.045), (9.04, 11.86, 'hum', 0.035), (11.86, 17.6, 'vent', 0.035),
-                   (17.6, 27.37, 'drone', 0.06), (27.37, 32.95, 'drone', 0.06), (32.95, 36.87, 'hum', 0.045), (36.87, 39.73, 'drone', 0.05),
-                   (39.73, 43.23, 'hum', 0.04), (43.23, 45.33, 'hum', 0.03), (45.33, 49.68, 'drone', 0.06)):
+def amp_hit(dur=1.4):
+    """acorde de guitarra SEM nota (nao e musica): ataque de palheta + ruido de amplificador saturado + cauda de sala"""
+    t = tt(dur); pick = hp(nz(0.03), 2500) * adsr(int(0.03 * SR), 0.0003, 0.006)
+    body = np.tanh(4 * bp(nz(dur), 150, 3500, 2)) * adsr(len(t), 0.003, dur * 0.3)
+    y = body * 0.8; y[:len(pick)] += pick * 0.9
+    return fade(norm(y + 0.6 * thump(70, dur, 0.3)[:len(t)]), 0.001, 0.2)
+def snap():
+    """correia arrebentando: estalo seco + chicotada"""
+    t = tt(0.2); return fade(norm(hp(nz(0.2), 1800) * adsr(len(t), 0.0003, 0.015) + 0.4 * whoosh(0.2, True, (0, 0))[:, 0]))
+def lands(t0, g=0.3, pan=0.0):
+    """corpo pesado de animatronico caindo: baque grave + chacoalhar de metal + plastico"""
+    add(thump(42, 1.0, 0.9), t0, g * 1.4, pan, 0.4); add(metal_hit(110, 1.3, 0.8, 1.0), t0 + 0.005, g * 0.55, pan, 0.4)
+    add(plastic(0.9), t0 + 0.01, g * 0.35, pan, 0.3); add(metal_hit(640, 0.5, 0.7, 2.2), t0 + 0.09, g * 0.2, -pan, 0.4)
+
+# ---------------- camas de ambiente (baixas: os efeitos de acao precisam se destacar) ----------------
+for a, b, k, g in ((0, 3.32, 'hum', 0.025), (3.32, 9.04, 'hum', 0.035), (9.04, 11.86, 'hum', 0.025), (11.86, 17.6, 'vent', 0.03),
+                   (17.6, 27.37, 'drone', 0.05), (27.37, 39.73, 'drone', 0.05), (39.73, 42.91, 'hum', 0.03), (42.91, 45.33, 'hum', 0.025),
+                   (45.33, 49.68, 'drone', 0.055)):
     roomtone(a, b, k, g)
 
-# ---------------- 1) INTRO no palco do atrio (0 – 4,18) ----------------
-add(hydraulic(1.3), 0.0, 0.3, 0, 0.3)                                                # plataforma subindo
-add(whoosh(0.5, True, (-0.5, 0.4)), 0.02, 0.22)
-at(0.05)(0.4, -0.3); at(0.18)(0.35, 0.3)                                              # holofotes
-add(thump(60, 0.6, 0.6), 0.62, 0.32); add(metal_hit(300, 0.6, 0.7, 1.6), 0.63, 0.1)   # trava no topo ("ROCK")
-add(flutter(1.6), 0.65, 0.22, -0.3); add(flutter(1.4), 0.9, 0.18, 0.3)               # confete
-add(servo(0.5, 260), 1.55, 0.1, 0.2); add(servo(0.45, 240), 2.55, 0.1, -0.2); add(servo(0.5, 220), 3.4, 0.1)   # shh / abre os bracos / ombros
+# ---------------- 1) INTRO no palco do atrio (0 – 3,32) ----------------
+add(hydraulic(0.9), 0.0, 0.34, 0, 0.3)                                                    # elevador subindo ja tocando
+at(0.02)(0.45, -0.3); at(0.12)(0.4, 0.3)                                                  # holofotes
+add(whoosh(0.7, True, (-0.5, 0.4)), 0.0, 0.25)                                            # camera mergulha
+add(thump(60, 0.5, 0.6), 0.6, 0.32); add(metal_hit(300, 0.6, 0.7, 1.6), 0.61, 0.12)       # trava no topo
+add(amp_hit(1.3), 0.64, 0.42); add(sting(1.1, 50), 0.64, 0.22)                              # ACORDE + pulo
+add(thump(70, 0.4, 0.7), 0.97, 0.26)                                                      # aterrissa do pulo
+add(flutter(1.6), 0.66, 0.25, -0.3); add(flutter(1.4), 0.85, 0.2, 0.3); add(riser(0.25), 0.4, 0.08)   # confete
+add(whoosh(0.3, True, (-0.6, 0.6)), 1.2, 0.3)                                             # chicote
+at(1.38)(0.4, 0.0); add(hydraulic(0.8)[::-1].copy(), 1.4, 0.24)                            # luzes caem pra 1 spot; desce
+add(servo(0.4, 240), 1.55, 0.1, -0.3); add(servo(0.4, 260), 1.8, 0.1, 0.3)                 # olha pros lados
+add(breath(0.7, True), 2.25, 0.04)
+add(flutter(0.6), 2.4, 0.1, -0.4); add(servo(0.5, 280), 2.5, 0.1, -0.2)                    # espia entre os baloes
+add(whoosh(1.0, True, (0.2, -0.2)), 2.65, 0.14)                                            # grua revela o shopping
+add(whoosh(0.3, True, (0.6, -0.6)), 3.15, 0.3)                                            # chicote
+
+# ---------------- 2) ROCKSTAR ROW: porta do camarim (3,32 – 9,04) ----------------
+add(creak(0.5, 120), 3.36, 0.22, 0.2); add(lock_click(), 3.33, 0.18, 0.2)                 # porta abre
+add(servo(0.4, 260), 3.5, 0.1, 0.1); add(eyes_on(0.5), 3.76, 0.12)                          # segura o batente; olhos
 FL, _sr = sf.read('../sfx/flash_1.wav'); FL = FL if FL.ndim == 2 else np.stack([FL, FL], 1)
-add(norm(FL, 1.0), 4.18 - 0.07, 0.8, 0, 0.2)                                         # FLASH no fim da intro
+add(norm(FL, 1.0), 4.18 - 0.07, 0.8, 0, 0.2)                                              # FLASH pos-intro
+add(whoosh(1.6, False, (0.5, -0.4)), 4.35, 0.12)                                           # travelling rasante no corredor
+add(buzz(1.8, lambda t: 0.5 + 0.5 * (np.floor(t * 11) % 4 != 0)) * 0.4, 4.3, 0.04, -0.3)
+add(whoosh(0.3, True, (-0.6, 0.6)), 6.0, 0.28)                                            # chicote
+at(6.25)(0.45, 0.1); add(sting(1.0, 46), 6.3, 0.18)                                        # spot no AVISO
+add(peel(0.3), 6.9, 0.08, 0.3)                                                             # fita balancando
+add(whoosh(0.3, True, (0.6, -0.6)), 7.5, 0.28)                                            # chicote
+add(servo(0.5, 230), 7.75, 0.1, 0.2); add(breath(0.6, False), 7.9, 0.04)                   # olha pros lados nervoso
+for t0 in (8.30, 8.42, 8.5, 8.6): add(click(0.7), t0, 0.14, 0.1); glitch(t0, 0.06, 0.16)   # pisca-pisca
+add(thump(55, 0.7, 0.5), 8.56, 0.32); add(sting(1.1, 40), 8.56, 0.24)                       # SUMIU
 
-# ---------------- 2) ROCKSTAR ROW: o Bonnie na porta (4,18 – 9,04) ----------------
-add(whoosh(1.2, False, (0.4, -0.2)), 4.3, 0.1)                                       # dolly longo
-add(buzz(2.2, lambda t: 0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t)) * 0.4, 4.4, 0.04)
-at(6.55)(0.5, -0.1); add(sting(1.0, 48), 6.56, 0.18)                                 # holofote acende: ele esta la
-add(servo(0.55, 240), 6.9, 0.12); add(servo(0.45, 280), 7.6, 0.1, -0.2); add(servo(0.4, 300), 7.95, 0.08, -0.2)   # vira / acena
-for t0 in (8.30, 8.44, 8.53): add(click(0.7), t0, 0.12, 0.1); glitch(t0, 0.06, 0.14)   # pisca-pisca do apagao
-add(thump(55, 0.7, 0.5), 8.56, 0.3); add(sting(1.1, 40), 8.56, 0.2)                  # some ("sumiu")
+# ---------------- 3) MONTY CORRENDO + pulo no palco (9,04 – 11,86) ----------------
+steps(9.04, 10.6, 0.27, 0.26, 1.2, 0.6, -0.1, 0.1, 0.25)
+add(flutter(0.6), 9.4, 0.15, -0.4); add(plastic(0.4), 9.75, 0.1, 0.4); add(flutter(0.5), 10.1, 0.13, 0.3)   # baloes
+add(whoosh(0.3, True, (-0.6, 0.6)), 10.48, 0.3)                                           # chicote
+add(whoosh(0.4, True, (0.0, 0.2)), 10.65, 0.2); add(growl(0.4, 80), 10.66, 0.08)            # salta
+add(thump(55, 0.7, 0.9), 10.98, 0.42); add(metal_hit(240, 0.8, 0.8, 1.4), 10.99, 0.16); add(creak(0.3, 170), 11.05, 0.08)   # ATERRISSA no palco
+add(plastic(0.3), 11.1, 0.08, 0.2); add(servo(0.35, 320), 11.15, 0.08)                     # ajusta os oculos
+at(11.42)(0.45, 0.0); add(servo(0.5, 240), 11.45, 0.12, -0.2); add(servo(0.5, 260), 11.46, 0.12, 0.2)   # bracos abertos, spot
+add(riser(0.3), 11.56, 0.12)
 
-# ---------------- 3) MONTY CORRENDO entre os baloes (9,04 – 11,86) ----------------
-steps(9.04, 10.55, 0.29, 0.2, 1.1, 0.5, -0.1, 0.1, 0.25)
-add(flutter(0.6), 9.4, 0.14, -0.4); add(plastic(0.4), 9.7, 0.08, 0.4); add(flutter(0.5), 10.1, 0.12, 0.3)   # baloes batendo
-add(thump(65, 0.5, 0.7), 10.6, 0.3); add(creak(0.35, 160), 10.62, 0.06)              # freia
-add(servo(0.5, 230), 10.72, 0.12, -0.2); add(servo(0.5, 250), 10.74, 0.12, 0.2); add(growl(0.6, 75), 10.85, 0.06)   # bracos pro alto
-add(whoosh(0.35, True, (-0.6, 0.6)), 11.6, 0.26)                                     # chicote
+# ---------------- 4) ESTUDIO DE DESIGN: arte conceitual (11,86 – 17,6) ----------------
+add(whoosh(1.2, False, (-0.4, 0.4)), 11.9, 0.12); add(flutter(0.5), 12.3, 0.06, 0.3)        # travelling no mural
+add(peel(0.3), 13.0, 0.08, 0.4)                                                             # canto rasgado da vaga do Bonnie
+add(whoosh(0.3, True, (-0.6, 0.6)), 13.45, 0.28)                                           # chicote
+add(pen(0.4), 13.75, 0.07, -0.2); add(flutter(0.4), 14.1, 0.06)
+add(whoosh(0.25, False, (0.0, 0.0)), 14.48, 0.14)                                          # carimbo descendo
+add(stamp(), 14.66, 0.5, 0.0); add(thump(95, 0.4, 0.9), 14.66, 0.3); add(wood_slam(), 14.665, 0.22)   # CARIMBO "CORTADO"
+add(sting(1.3, 44), 14.68, 0.26)
+add(buzz(1.0, lambda t: (np.floor(t * 19) % 3 != 0).astype(float)) * 0.5, 16.4, 0.07, 0.2)  # luminaria falhando
+add(click(0.8), 17.03, 0.16, 0.2)                                                           # apaga
+add(whoosh(0.6, False), 17.0, 0.08)
 
-# ---------------- 4) BLUEPRINT: arte conceitual cortada (11,86 – 17,6) ----------------
-add(whoosh(0.8, False, (0.2, -0.2)), 11.86, 0.12); add(flutter(0.5), 11.9, 0.1)       # papel se abre
-for k, t0 in enumerate(np.arange(12.1, 13.6, 0.21)): add(pen(0.12), t0, 0.04, -0.3 + 0.1 * k, 0.1)   # tracos sendo desenhados
-add(pen(0.6), 14.45, 0.22, -0.5); add(riser(0.3), 14.38, 0.08)                         # linha vermelha de corte
-add(scrape(0.3, 3000), 14.66, 0.2); add(sting(1.0, 46), 14.68, 0.22)                    # "cortada"
-add(whoosh(0.7, True, (0.0, 0.6)), 14.95, 0.16)                                        # metade de cima sai
-add(stamp(), 15.2, 0.36, 0.1); add(thump(90, 0.3, 0.8), 15.2, 0.14)                    # CARIMBO
-add(sweep_bp(nz(0.8), 6000, 1500, 2.0) * adsr(int(0.8 * SR), 0.05, 0.4) * 0.6, 15.85, 0.1)   # desenho se apagando
-add(whoosh(0.5, False), 17.1, 0.12)
+# ---------------- 5) RUIN: o fundo do Bonnie Bowl (17,6 – 21,65) ----------------
+add(sting(1.4, 36), 17.62, 0.26); add(whoosh(1.6, False, (0.3, -0.3)), 17.65, 0.16)        # grua desce do letreiro
+add(buzz(2.4, lambda t: (np.floor(t * 23) % 5 != 0).astype(float)) * 0.5, 17.7, 0.05, 0.3)  # neon falhando
+add(spark(0.35), 18.3, 0.24, 0.3); add(spark(0.2), 18.55, 0.14, 0.35)
+add(metal_hit(500, 0.8, 0.7, 1.8), 19.3, 0.06, -0.2); add(creak(0.6, 95), 19.4, 0.05)      # guitarra enterrada
+add(whoosh(0.3, True, (-0.6, 0.6)), 19.95, 0.28)                                           # chicote
+add(hiss(1.4) * 0.4, 20.15, 0.03); add(plastic(0.25), 20.8, 0.04, 0.4)                      # pista vazia; pino rola
+add(whoosh(0.3, True, (0.6, -0.6)), 21.49, 0.28)                                           # chicote
 
-# ---------------- 5) RUIN: letreiro do Bonnie Bowl (17,6 – 20,1) ----------------
-add(sting(1.4, 36), 17.62, 0.28); add(whoosh(1.4, False, (0.3, -0.3)), 17.65, 0.16)    # mergulho
-add(buzz(2.4, lambda t: (np.floor(t * 23) % 5 != 0).astype(float)) * 0.5, 17.7, 0.05, 0.3)   # neon falhando
-add(spark(0.35), 18.62, 0.3, 0.3); add(spark(0.2), 18.85, 0.18, 0.35)                 # faiscas do letreiro
-add(creak(0.8, 90), 19.1, 0.05, -0.2)
+# ---------------- 6) CASSIE ate o botao + PAREDE SECRETA (21,65 – 27,37) ----------------
+steps(21.0 + 0.66, 23.6, 0.45, 0.12, 0.35, 0.0, 0.3, -0.3, 0.35)                           # tenis
+add(whoosh(0.3, True, (-0.6, 0.6)), 23.41, 0.28)
+steps(23.65, 24.0, 0.45, 0.1, 0.35, 0.0, -0.1, 0.0, 0.35)
+add(click(1.0), 24.28, 0.34, -0.1); add(beep(1100, 0.12), 24.3, 0.12, -0.1); add(beep(1450, 0.1), 24.44, 0.1, -0.1)   # BOTAO
+add(rumble(1.0), 24.55, 0.32); add(metal_hit(150, 1.2, 0.8, 1.0), 24.6, 0.16)               # parede treme
+add(rumble(1.4), 25.3, 0.48); add(creak(0.9, 70), 25.35, 0.1)                              # concreto DESCE
+add(thump(48, 1.0, 0.9), 26.25, 0.5); add(hiss(1.2) * 0.6, 26.25, 0.12); lands(26.26, 0.12)  # bate no chao + poeira
+add(sting(1.5, 34), 26.4, 0.2); add(whoosh(1.0, True, (0.0, 0.0)), 26.35, 0.16)              # empurra pro escuro
 
-# ---------------- 6) PISTA de boliche (20,1 – 23,57) ----------------
-add(hiss(2.0) * 0.4, 20.15, 0.03)
-steps(21.6, 23.5, 0.42, 0.11, 0.35, 0.0, 0.3, -0.3, 0.35)                              # passos da Cassie (tenis)
-add(whoosh(0.6, True, (0.5, -0.5)), 22.55, 0.2)                                        # passa colada na lente
-add(plastic(0.3), 22.9, 0.06, 0.4)                                                      # chuta um pino
-add(whoosh(0.35, True, (-0.6, 0.6)), 23.32, 0.24)                                      # chicote
+# ---------------- 7) A SALA ESCONDIDA: o corpo (27,37 – 34,93) ----------------
+add(click(0.9), 27.42, 0.24, 0.3); add(buzz(5.0) * 0.2, 27.42, 0.02, 0.3)                   # lanterna
+add(breath(1.0, True), 27.9, 0.05, 0.2); steps(27.5, 28.4, 0.5, 0.06, 0.3, 0.0, 0.2, 0.2, 0.4)
+add(sting(1.6, 38), 28.5, 0.26)                                                             # acha o corpo
+add(whoosh(0.3, True, (-0.6, 0.6)), 29.17, 0.26)                                           # chicote
+add(whoosh(1.0, True, (0.0, 0.0)), 29.4, 0.12); add(spark(0.3), 30.05, 0.26, 0.4); add(spark(0.18), 30.25, 0.14, 0.4)   # rosto; faisca
+add(creak(0.6, 110), 30.9, 0.06, -0.3); add(metal_hit(700, 0.5, 0.6, 2.0), 31.5, 0.05, -0.3)   # orbita; sala rangendo
+for t0 in (32.02, 32.1, 32.18): add(click(0.6), t0, 0.12, 0.2)
+add(buzz(0.25) * 0.5, 32.25, 0.08); add(thump(80, 0.4, 0.5), 32.33, 0.16)                   # luz MORRE
+add(static(0.25, 0.9), 32.95, 0.2); add(click(0.9), 33.13, 0.2, 0.3)                        # lanterna volta
+add(whoosh(1.6, True, (0.4, -0.2)), 33.2, 0.08); add(creak(0.5, 130), 33.7, 0.04)
 
-# ---------------- 7) A PAREDE SECRETA (23,57 – 27,37) ----------------
-steps(23.6, 24.4, 0.42, 0.1, 0.35, 0.0, -0.1, 0.0, 0.35)
-add(click(1.0), 24.7, 0.3, -0.1); add(beep(900, 0.12), 24.72, 0.1, -0.1)               # aperta o botao
-add(metal_hit(160, 1.2, 0.8, 1.0), 25.0, 0.18); add(thump(45, 1.0, 0.6), 25.0, 0.3)     # trava solta
-add(rumble(1.2), 25.0, 0.4); add(creak(0.9, 70), 25.1, 0.08)                            # concreto descendo
-add(thump(50, 0.9, 0.9), 25.95, 0.45); add(hiss(1.0) * 0.6, 25.95, 0.1)                # BATE no chao + poeira
-add(sting(1.5, 34), 26.3, 0.22); add(whoosh(1.1, True, (0.0, 0.0)), 26.25, 0.18)        # mergulha no escuro
+# ---------------- 8) GARRAS e TINTA VERDE (34,93 – 39,73) ----------------
+add(sting(1.4, 42), 34.95, 0.2); add(hiss(1.5) * 0.4, 35.0, 0.04)
+add(scrape(0.6, 1700), 35.3, 0.12, -0.3); add(scrape(0.6, 1500), 36.0, 0.1, 0.3)           # luz rasante revela os sulcos
+add(whoosh(0.3, True, (0.0, 0.0)), 36.6, 0.24); add(metal_hit(220, 1.0, 0.8, 1.2), 36.87, 0.22); add(thump(70, 0.5, 0.8), 36.87, 0.26)   # PUSH
+add(whoosh(0.3, True, (-0.6, 0.6)), 38.03, 0.28)                                           # chicote
+add(sting(1.4, 40), 38.25, 0.2); add(hiss(1.0) * 0.4, 38.4, 0.04)                            # "tinta verde"
+add(riser(0.3), 39.45, 0.18)
 
-# ---------------- 8) A SALA ESCONDIDA: o corpo (27,37 – 32,95) ----------------
-add(click(0.8), 27.45, 0.22, 0.3); add(buzz(5.2) * 0.25, 27.45, 0.02, 0.3)               # lanterna
-add(breath(1.0, True), 28.0, 0.05, 0.2)
-add(sting(1.6, 38), 29.33, 0.24)                                                         # "Glamrock Bonnie": luz no rosto
-add(creak(0.6, 110), 30.4, 0.05, -0.3); add(metal_hit(700, 0.5, 0.6, 2.0), 30.9, 0.04, -0.3)   # sala rangendo
-add(whoosh(1.2, True, (0.0, 0.0)), 31.2, 0.14)                                           # aproxima
-add(static(0.3, 0.9), 32.7, 0.24)                                                        # estatica (saida)
+# ---------------- 9) FLASHBACK: pelas costas (39,73 – 42,91) ----------------
+add(norm(FL, 1.0) * 0.5, 39.73 - 0.07, 0.4, 0, 0.2)                                         # flash do flashback
+for k, t0 in enumerate(np.arange(39.8, 41.3, 0.32)): add(amp_hit(0.4), t0, 0.08, -0.3, 0.3)  # palhetadas (sem nota)
+steps(39.95, 40.95, 0.25, 0.2, 1.1, 0.6, 0.5, 0.2, 0.3)                                     # Monty se aproxima
+add(servo(0.45, 260), 40.62, 0.14, 0.2); add(growl(0.5, 70), 40.95, 0.12)                   # ergue a garra
+add(whoosh(0.3, True, (0.6, -0.6)), 41.08, 0.3); add(riser(0.15), 41.18, 0.14)               # garra desce + flash
+add(metal_hit(150, 1.2, 0.9, 1.0), TH := 41.36, 0.42); add(scrape(0.35, 2400), 41.36, 0.3); add(spark(0.5), 41.37, 0.42)   # GOLPE
+add(sting(1.3, 42), 41.36, 0.36); add(thump(60, 0.6, 0.8), 41.36, 0.34); add(snap(), 41.37, 0.2, -0.2)   # correia arrebenta
+add(whoosh(0.5, True, (-0.2, -0.6)), 41.4, 0.12)                                             # guitarra voando
+add(plastic(1.0), 42.05, 0.18, -0.5); add(wood_slam(), 42.06, 0.12, -0.5)                    # guitarra cai na pista
+add(servo(0.6, 160, False), 41.5, 0.14); add(thump(55, 0.5, 0.7), 41.85, 0.26)               # cai de joelhos
+lands(42.38, 0.36); add(hiss(1.0) * 0.5, 42.38, 0.06)                                         # TOMBA na pista
+add(whoosh(0.3, True, (0.6, -0.6)), 42.76, 0.3)                                            # chicote
 
-# ---------------- 9) A CULPA: Monty no camarim (32,95 – 36,87) ----------------
-add(static(0.25, 0.9), 32.95, 0.2)
-for t0 in np.arange(33.2, 34.6, 0.23): add(scrape(0.18, 2200 + 400 * rng.random()), t0, 0.05, 0.0, 0.2)   # esfrega as garras
-add(servo(0.5, 220), 33.6, 0.08, -0.2); add(servo(0.5, 240), 34.2, 0.08, 0.2)            # olha pros lados
-add(servo(0.5, 200), 34.7, 0.1); add(creak(0.4, 150), 34.95, 0.06)                      # esconde as maos
-add(growl(0.6, 62), 36.05, 0.1); add(servo(0.35, 300), 36.2, 0.1)                         # antecipacao
-add(whoosh(0.3, True, (0.6, -0.6)), 36.52, 0.36); add(scrape(0.25, 2600), 36.66, 0.22); add(sting(0.8, 50), 36.68, 0.22)   # GOLPE na lente
+# ---------------- 10) O PALCO PRINCIPAL: o Monty no lugar dele (42,91 – 45,33) ----------------
+at(42.95)(0.45, -0.3); at(43.05)(0.4, 0.3)
+add(hydraulic(1.0), 42.95, 0.3); add(thump(60, 0.5, 0.6), 43.85, 0.26)                      # elevador trava
+add(plastic(0.3), 43.6, 0.06); add(servo(0.5, 260), 43.85, 0.12, -0.2); add(servo(0.5, 280), 43.87, 0.12, 0.2)   # oculos; bracos
+add(flutter(1.4), 43.95, 0.24, -0.3); add(flutter(1.2), 44.15, 0.2, 0.3); add(sting(1.0, 52), 43.95, 0.16)   # confete
+add(growl(0.6, 68), 44.6, 0.08)
 
-# ---------------- 10) AS MARCAS (36,87 – 39,73) ----------------
-add(thump(70, 0.5, 0.8), 36.87, 0.25); add(metal_hit(220, 1.0, 0.8, 1.2), 36.88, 0.12)
-add(scrape(0.5, 1500), 37.2, 0.06, -0.2); add(sting(1.4, 40), 38.79, 0.18)               # "tinta verde"
-add(hiss(1.4) * 0.5, 37.0, 0.04)
-
-# ---------------- 11) FLASHBACK: pelas costas (39,73 – 43,23) ----------------
-add(whoosh(0.6, False, (0.0, 0.0)), 39.73, 0.16)
-steps(39.5, 40.75, 0.31, 0.15, 1.0, 0.5, 0.4, 0.1, 0.3)                                  # Monty se aproxima
-add(servo(0.45, 260), 40.75, 0.12, 0.1); add(growl(0.5, 70), 40.95, 0.08)                 # ergue a garra
-add(whoosh(0.3, True, (0.4, -0.2)), 41.15, 0.32)
-add(metal_hit(150, 1.2, 0.9, 1.0), 41.33, 0.36); add(spark(0.45), 41.35, 0.38); add(sting(1.3, 42), 41.34, 0.34)   # GOLPE
-add(scrape(0.35, 2400), 41.36, 0.2); add(thump(60, 0.6, 0.7), 41.36, 0.3)
-add(servo(0.6, 160, False), 41.5, 0.14); add(creak(0.5, 110), 41.55, 0.1)               # dobra os joelhos
-add(thump(45, 0.9, 0.9), 42.3, 0.5); add(metal_hit(120, 1.2, 0.8, 1.1), 42.31, 0.2); add(plastic(0.8), 42.33, 0.1)   # TOMBA na pista
-add(hiss(1.0) * 0.5, 42.3, 0.06)
-
-# ---------------- 12) O PALCO PRINCIPAL (43,23 – 45,33) ----------------
-at(43.25)(0.4, -0.3); at(43.32)(0.35, 0.3)
-add(hydraulic(0.9), 43.25, 0.2); add(servo(0.5, 260), 43.85, 0.1, -0.2); add(servo(0.5, 280), 43.87, 0.1, 0.2)   # bracos pro alto
-add(flutter(1.4), 44.0, 0.2, -0.3); add(flutter(1.2), 44.2, 0.16, 0.3)                    # confete
-
-# ---------------- 13) FINAL no escuro (45,33 – 49,68) ----------------
-add(click(0.7), 45.4, 0.12, 0.3); add(buzz(0.8) * 0.25, 45.4, 0.03, 0.3)
-add(breath(1.2, False), 45.8, 0.05)
-for t0 in (46.2, 46.35, 46.6, 46.78, 46.95): add(click(0.5), t0, 0.1, 0.3); glitch(t0, 0.04, 0.08)   # lanterna falhando
-add(click(1.0), 47.1, 0.22, 0.3)                                                           # apaga
-add(eyes_on(0.9), 47.12, 0.26); add(sting(1.6, 36), 47.18, 0.32); add(servo(0.3, 320), 47.18, 0.14)   # OLHOS acendem + tranco
-add(growl(1.0, 55), 47.5, 0.06); add(whoosh(1.6, False, (0.0, 0.0)), 47.8, 0.1)
+# ---------------- 11) FINAL no escuro (45,33 – 49,68) ----------------
+add(buzz(1.0) * 0.25, 45.35, 0.03, 0.3); add(breath(1.2, False), 45.6, 0.05)
+add(servo(1.1, 180), 45.7, 0.16); add(creak(0.9, 85), 45.75, 0.08)                          # a cabeca VIRA
+for t0 in (46.42, 46.55, 46.7, 46.84, 46.98): add(click(0.5), t0, 0.12, 0.3); glitch(t0, 0.04, 0.09)   # lanterna falhando
+add(click(1.0), 47.1, 0.24, 0.3)                                                             # apaga
+add(eyes_on(0.9), 47.1, 0.32); add(sting(1.6, 36), 47.17, 0.36); add(servo(0.3, 320), 47.17, 0.16)   # OLHOS acendem + tranco
+add(growl(1.2, 55), 47.6, 0.08); add(whoosh(1.8, False, (0.0, 0.0)), 47.8, 0.1)
 
 # ---------------- CLIQUE DO MINECRAFT em TODO corte seco (regra fixa) ----------------
 CK, _c = sf.read('../sfx/corte_clique_limpo.wav'); CK = CK if CK.ndim == 2 else np.stack([CK, CK], 1)
-for t0 in (9.04, 36.87, 43.23, 45.33): add(norm(CK, 1.0), t0, 1.15, 0, 0.05)
+for t0 in (9.04, 15.621, 25.271, 32.951, 45.331): add(norm(CK, 1.0), t0, 1.15, 0, 0.05)
 
 # ---------------- render ----------------
 wet = np.stack([fftconvolve(WET[:, c], IR[:, c])[:N] for c in range(2)], 1)
