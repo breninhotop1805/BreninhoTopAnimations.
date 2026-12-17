@@ -31,8 +31,8 @@ export async function build(ctx) {
   const AR = armTrack([
     [40.45, L_(0.5, Sy - 0.8, 0.25), R_(0.5, Sy - 0.8, 0.25)],
     [41.05, L_(0.58, Sy - 0.5, 0.3), R_(0.62, Sy + 0.78, -0.22)],            // ergue a garra
-    [41.28, L_(0.6, Sy - 0.45, 0.32), R_(0.6, Sy + 0.86, -0.3)],             // segura no alto
-    [41.42, L_(0.55, Sy - 0.62, 0.35), R_(0.05, Sy - 0.2, 0.95)],            // GOLPE diagonal nas costas
+    [41.2, L_(0.6, Sy - 0.45, 0.32), R_(0.6, Sy + 0.86, -0.3)],             // segura no alto
+    [41.44, L_(0.55, Sy - 0.62, 0.35), R_(0.05, Sy - 0.2, 0.95)],            // GOLPE diagonal nas costas
     [41.8, L_(0.5, Sy - 0.7, 0.3), R_(-0.15, Sy - 0.6, 0.75)],
     [42.7, L_(0.5, Sy - 0.78, 0.25), R_(0.45, Sy - 0.72, 0.4)]]);
   const TH = 41.36;                                    // impacto
@@ -65,7 +65,7 @@ export async function build(ctx) {
           const h = cc.height; const fl = 1 - k;   // bracos jogados pra tras no impacto; depois vao pra frente pra amortecer a queda
           for (const [s, sg] of [['L', 1], ['R', -1]]) { const sh_ = cc.wp('bip_upperarm_' + s);
             const tgt = sh_.clone().addScaledVector(lf, sg * 0.16 * h).addScaledVector(up, (0.05 * k - 0.2 * fl) * h).addScaledVector(fw, (-0.12 * k + 0.2 * fl) * h);
-            armTo(cc, s, HC[s].clone().lerp(tgt, sm(t, TH, TH + 0.16)), V(sg * 0.6, -0.4, -0.5).normalize()); } },
+            armTo(cc, s, HC[s].clone().lerp(tgt, sm(t, TH, TH + 0.34)), V(sg * 0.6, -0.4, -0.5).normalize()); } },
       hands: t < TH ? { L: { curl: 0.75 }, R: { curl: 0.85 } } : { L: { curl: 0.2, spread: 1 }, R: { curl: 0.2, spread: 1 } } });
     if (fall > 0) {   // tomba em torno da ponta dos pes (pra -x)
       const piv = BP.clone().add(V(-0.45, 0, 0)); const q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), 1.3 * fall);

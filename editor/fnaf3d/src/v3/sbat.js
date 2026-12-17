@@ -69,7 +69,7 @@ export async function build(ctx) {
   };
   // mao no braco/palheta da guitarra (alvos em mundo, calculados depois do corpo posado)
   const play = (t, o) => cc => { const w = wearGuitar(cc, G, o); const h = cc.height;
-    let Rw = w.R; if (o.wind) Rw = Rw.clone().add(w.up.clone().multiplyScalar(0.42 * h * o.wind)).add(w.fwd.clone().multiplyScalar(0.12 * h * o.wind)).add(w.left.clone().multiplyScalar(-0.12 * h * o.wind));
+    let Rw = w.R; if (o.wind) Rw = Rw.clone().add(w.up.clone().multiplyScalar(0.3 * h * o.wind)).add(w.fwd.clone().multiplyScalar(0.12 * h * o.wind)).add(w.left.clone().multiplyScalar(-0.12 * h * o.wind));
     if (o.blendR) Rw = cc.wp('bip_hand_R').clone().lerp(Rw, o.blendR);
     armTo(cc, 'L', w.L, V(0.6, -0.5, -0.4).normalize()); armTo(cc, 'R', Rw, V(-0.7, -0.5, -0.3).normalize()); };
 
@@ -84,7 +84,7 @@ export async function build(ctx) {
       fn(t) {
         const y = liftY(t); lift.set(LC, y); balT(t);
         const cam = path(t, KC, { v1: true });
-        const wind = sm(t, 0.36, 0.56) * (1 - sm(t, 0.6, 0.8));            // braco sobe (moinho) e desce no acorde
+        const wind = sm(t, 0.28, 0.58) * (1 - sm(t, 0.6, 0.82));            // braco sobe (moinho) e desce no acorde
         const hop = Math.max(0, Math.sin(Math.PI * clamp((t - 0.64) / 0.34)));
         const pre = Math.sin(Math.PI * clamp((t - 0.46) / 0.2));
         const land = Math.sin(Math.PI * clamp((t - 0.96) / 0.26));

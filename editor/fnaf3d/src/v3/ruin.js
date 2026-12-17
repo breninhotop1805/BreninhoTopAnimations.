@@ -167,11 +167,11 @@ export async function build(ctx) {
     SH.push({ name: 'botao', a: 23.571, b: 25.271, vis: ['cassie'], seen: { cassie: [23.57, 24.3] },
       fn(t) {
         lanesSet(); const cam = path(t, KC);
-        const reach = sm(t, 23.95, 24.28) * (1 - sm(t, 24.5, 24.98)), lit = t > PRESS;
+        const reach = sm(t, 23.95, 24.28) * (1 - sm(t, 24.45, 25.15)), lit = t > PRESS;
         setPanel(0, lit); const rum = sm(t, 24.58, 24.88);
         if (rum > 0) panel.position.x += 0.012 * rum * Math.sin(t * 70);
         const aim = V(PX, LY + 1.0 + 0.3 * Math.sin(t * 1.1), PZ - 0.4).lerp(BTN, 0.5 * reach);
-        pose(K, t, { walk: WK, look: aim.clone().lerp(BTN, reach), lookW: 0.85, lean: 0.08 * reach - 0.08 * rum, crouch: 0.05 * rum, expr: 0.3 + 0.6 * rum, breathe: 1.6,
+        pose(K, t, { walk: WK, look: aim.clone().lerp(BTN.clone().add(V(0, 0.45, 0)), reach), lookW: 0.85 - 0.3 * reach, lean: 0.08 * reach - 0.08 * rum, crouch: 0.05 * rum, expr: 0.3 + 0.6 * rum, breathe: 1.6,
           arms: cc => { const base = [KL(0.3, Sy - 0.62, 0.05), KR(0.22, Sy - 0.2, 0.44)];
             if (reach > 0.001) base[0] = base[0].lerp(toLocal(cc, BTN), reach); armsIK(base)(cc); },
           hands: { L: { curl: 0.3 + 0.2 * (1 - reach), point: reach }, R: { curl: 1 } } });
