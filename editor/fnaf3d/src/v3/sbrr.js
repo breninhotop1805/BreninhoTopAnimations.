@@ -72,13 +72,13 @@ export async function build(ctx) {
   // ===== 5) 4,18 – 6,16 "Durante o jogo base de Security Breach…" — corredor vazio de neon; travelling rasante + cartela SB
   {
     const KC = [
-      { t: 4.18, p: V(13.3, 0.45, -5.0), l: V(4, 0.9, -9.5), f: 58 },
+      { t: 4.18, p: V(11.3, 0.55, -3.8), l: V(3, 0.95, -9.8), f: 58 },
       { t: 5.2, p: V(7.5, 0.75, -6.6), l: V(-4, 1.6, -11.0), f: 54 },
       { t: 6.16, p: V(1.5, 1.35, -7.8), l: V(-12, 2.2, -12.0), f: 50 }];
     SH.push({ name: 'corredor', a: 4.181, b: 6.161, vis: [], seen: {},
       fn(t) {
         const cam = path(t, KC, { v0: true, v1: true }); D.open(0); D.sealed(true);
-        const wh = whip5(t, 4.181, 6.161, 0, 1, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 4.181, 6.161, 0, 1, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, roll: -0.06 + 0.08 * sm(t, 4.2, 6.1), mbk: 1.3, dust: 0.6, shaft: 0,
           light: () => { amb(1.3); doorLight(0.8); L.spot(L.key, V(2, 5.5, -8), V(-6, 0, -10), 60, 0xc8a0ff, 0.5); L.key.distance = 22;
             L.spot(L.rim, V(-10, 5, -6), V(-14, 0, -14), 90, 0xff3fc8, 0.5); L.rim.distance = 20;
@@ -97,7 +97,7 @@ export async function build(ctx) {
     SH.push({ name: 'aviso', a: 6.161, b: 7.661, vis: [], seen: {},
       fn(t) {
         const cam = path(t, KC, { v0: true }); D.open(0); D.sealed(true);
-        const wh = whip5(t, 6.161, 7.661, 1, -1, 0.28, 0.22, 0.6);
+        const wh = whip5(t, 6.161, 7.661, 1, -1, 0.28, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0.4, shaft: 0,
           light: () => { amb(0.8); doorLight(1.1);
             L.spot(L.key, DW(V(2.0, 4.6, 3.2)), NOTE, 22, 0xfff2dc, 0.35); L.key.distance = 10; L.key.penumbra = 0.5;
@@ -129,7 +129,7 @@ export async function build(ctx) {
         if (t >= 8.56) B.root.visible = false;
         eyes(t < 8.56 ? 0.5 * blk(t) : 0, t);
         const k = 1 - 0.9 * blk(t);
-        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: whip5(t, 7.661, 9.041, -1, 0, 0.26, 0.2, 0.6), mbk: 1.0, dust: 0.4, shaft: 0, shake: shk(blk(t) * 0.6, t),
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: whip5(t, 7.661, 9.041, -1, 0, 0.26, 0.2, 0.5), mbk: 1.0, dust: 0.4, shaft: 0, shake: shk(blk(t) * 0.6, t),
           light: () => { amb(0.7 * k); doorLight(k);
             const c = V(BP.x, 2.2, BP.z); L.spot(L.key, DW(V(3.5, 4.8, 4.6)), c, 70 * k, 0xe0e8ff, 0.35); L.key.distance = 12; L.key.penumbra = 0.5;
             L.spot(L.rim, DW(V(-0.5, 4.2, 0.3)), c, 110 * k, 0x9a5bff, 0.5); L.rim.distance = 10;

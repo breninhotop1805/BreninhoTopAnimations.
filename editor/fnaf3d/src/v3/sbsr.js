@@ -166,7 +166,7 @@ export async function build(ctx) {
         const cam = path(t, KC, { v1: true }); sway(t); sit(t);
         const aim = pathA(AK, t); cassieAim(t, aim); const tip = torchK(t, aim);
         dust.set(t, 25, V(0, 1.4, -1.2), { r: 2, rise: 0.4, size: 1.0, op: 0.05, life: 6 });
-        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: whip5(t, 27.37, 29.331, 0, 1, 0.3, 0.22, 0.6), mbk: 1.0, dust: 0.8, shaft: 0,
+        return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: whip5(t, 27.37, 29.331, 0, 1, 0.3, 0.22, 0.5), mbk: 1.0, dust: 0.8, shaft: 0,
           light: () => { roomAmb(1, 0.5); life(t, 0.6); torch(tip, aim, 1, 0.3); },
           fx: g => { g.uFade.value = 1 - sm(t, 27.37, 27.75); g.uVig.value = 0.55; } };
       } });
@@ -181,7 +181,7 @@ export async function build(ctx) {
         const cam = path(t, KC, { v0: true }); sway(t); sit(t);
         const aim = FACE().add(V(0.05 * Math.sin(t * 2), -0.35, 0)); const from = cam.pos.clone().add(V(0.4, -0.25, 0.3));
         spk.set(t, 30.05, V(1.3, 3.2, -2.5), V(-0.2, -0.3, 1), 1.0, 2.4);
-        const wh = whip5(t, 29.331, 30.731, 1, 1, 0.26, 0.22, 0.6);
+        const wh = whip5(t, 29.331, 30.731, 1, 1, 0.26, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0.7, shaft: 0,
           light: () => { roomAmb(1, 0.6); life(t, 0.7); torch(from, aim, 0.9, 0.34); beam.off(); L.pt(6, V(1.3, 3.0, -2.4), 8 * Math.max(0, 1 - Math.abs(t - 30.15) * 6), 0xffc070, 4); },
           fx: g => { g.uVig.value = 0.55; } };
@@ -196,7 +196,7 @@ export async function build(ctx) {
         const u = sm(t, 30.73, 32.95), a = 1.15 - 1.05 * u, r = 1.75 + 0.9 * sm(t, 32.2, 32.95);
         const pos = C0.clone().add(V(Math.sin(a) * r, 0.45 - 0.2 * u, Math.cos(a) * r)), tgt = C0.clone().add(V(0, 0.15, 0));
         const die = sm(t, 32.25, 32.4); const fl = t > 32.0 && t < 32.25 ? (hash(Math.floor(t * 30)) > 0.5 ? 1 : 0.1) : 1 - die;
-        const wh = whip5(t, 30.731, 32.951, 1, 0, 0.26, 0.2, 0.6);
+        const wh = whip5(t, 30.731, 32.951, 1, 0, 0.26, 0.2, 0.5);
         return { pos, tgt, fov: 42, whip: wh, mbk: 1.0, dust: 0.6, shaft: 0,
           light: () => { roomAmb(1, 0.4 + 0.6 * die); life(t, 0.7 * (1 - 0.8 * die)); torch(pos.clone().add(V(0.3, 0.4, 0.4)), FACE().add(V(0, -0.5, 0)), 0.9 * fl, 0.4); beam.off();
             L.spot(L.rim, V(-2.2, 3.6, -1.4), FACE(), 25 * (1 - die), 0x7a9ac8, 0.4); L.rim.distance = 6; },
@@ -229,7 +229,7 @@ export async function build(ctx) {
         const tgt = c.clone().add(V(0, 0.05, 0));
         const lp = c.clone().addScaledVector(n, 1.1).addScaledVector(side, -1.2 + 2.2 * sm(t, 35.1, 37.6)).add(V(0, 0.7, 0));   // luz rasante desliza e revela os sulcos
         const kick = Math.exp(-(((t - 36.87) / 0.06) ** 2));
-        return { pos, tgt, fov: 40 - 6 * push, whip: whip5(t, 34.931, 38.191, 0, 1, 0.3, 0.22, 0.6), mbk: 1.2, dust: 0.5, shaft: 0, shake: kick > 0.02 ? V(0.012 * kick * Math.sin(t * 90), 0.01 * kick * Math.cos(t * 80), 0) : undefined,
+        return { pos, tgt, fov: 40 - 6 * push, whip: whip5(t, 34.931, 38.191, 0, 1, 0.3, 0.22, 0.5), mbk: 1.2, dust: 0.5, shaft: 0, shake: kick > 0.02 ? V(0.012 * kick * Math.sin(t * 90), 0.01 * kick * Math.cos(t * 80), 0) : undefined,
           light: () => { roomAmb(1, 0.5); life(t, 0.5); L.spot(L.key, lp, c, 14, 0xfff0dc, 0.42); L.key.distance = 8; L.key.penumbra = 0.5;
             L.spot(L.rim, c.clone().addScaledVector(side, 1.4).add(V(0, 1.2, 0.3)), c, 9, 0x9ab8e0, 0.5); L.rim.distance = 6;
             L.pt(6, pos.clone().add(V(0, 0.3, 0)), 0.6, 0xffe8d0, 4); },
@@ -245,7 +245,7 @@ export async function build(ctx) {
         const u = sm(t, 38.19, 39.73), a = -0.75 + 1.3 * u;
         const pos = c.clone().addScaledVector(n, Math.cos(a) * 1.55).addScaledVector(side, Math.sin(a) * 1.55).add(V(0, 0.15, 0));
         const tgt = c.clone().add(V(0, -0.05, 0));
-        const wh = whip5(t, 38.191, 39.73, 1, 0, 0.26, 0.2, 0.6);
+        const wh = whip5(t, 38.191, 39.73, 1, 0, 0.26, 0.2, 0.5);
         return { pos, tgt, fov: 44, whip: wh, mbk: 1.1, dust: 0.5, shaft: 0,
           light: () => { roomAmb(1, 0.4); life(t, 0.5); L.spot(L.key, pos.clone().add(V(0.2, 0.6, 0.1)), c, 14, 0xfff4e4, 0.5); L.key.distance = 8; L.key.penumbra = 0.5;
             L.spot(L.rim, c.clone().addScaledVector(side, -1.2).add(V(0, 1.2, 0.4)), c, 10, 0x8aff7a, 0.5); L.rim.distance = 6;

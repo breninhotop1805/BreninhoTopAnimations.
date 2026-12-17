@@ -29,7 +29,7 @@ export async function build(ctx) {
   const gM = geo(M); const Sy = gM.Sy;
   const L_ = (x, y, z) => V(gM.sxL * x, y, z), R_ = (x, y, z) => V(gM.sxR * x, y, z);
   const AR = armTrack([
-    [40.6, L_(0.5, Sy - 0.8, 0.25), R_(0.5, Sy - 0.8, 0.25)],
+    [40.45, L_(0.5, Sy - 0.8, 0.25), R_(0.5, Sy - 0.8, 0.25)],
     [41.05, L_(0.58, Sy - 0.5, 0.3), R_(0.62, Sy + 0.78, -0.22)],            // ergue a garra
     [41.28, L_(0.6, Sy - 0.45, 0.32), R_(0.6, Sy + 0.86, -0.3)],             // segura no alto
     [41.42, L_(0.55, Sy - 0.62, 0.35), R_(0.05, Sy - 0.2, 0.95)],            // GOLPE diagonal nas costas
@@ -52,7 +52,9 @@ export async function build(ctx) {
     const m = new THREE.Mesh(bg); m.matrixWorld.copy(m_.matrixWorld); m.matrixAutoUpdate = false; return m; };
 
   // ---- Bonnie: toca balancando a cabeca; golpe -> arqueia, joelhos, tomba de cara na pista
+  let HC = null;   // maos no instante do golpe (continuidade: guitarra -> bracos jogados)
   const poseB = t => {
+    if (!HC && t >= TH) { poseB(TH - 0.001); HC = { L: B.wp('bip_hand_L'), R: B.wp('bip_hand_R') }; }
     const hit = sm(t, TH, TH + 0.08), buckle = sm(t, 41.5, 41.85), fall = sm(t, 41.82, 42.4) ** 1.6;
     const bob = Math.sin(t * 9.4) * (1 - hit);
     pose(B, t, { pos: BP, yaw: -Math.PI / 2 + 0.06 * Math.sin(t * 1.3), look: V(-30, LY + 1.6 + 0.8 * hit, -3.1 + 1.5 * Math.sin(t * 0.8)), lookW: 0.6 * (1 - buckle),
@@ -63,7 +65,7 @@ export async function build(ctx) {
           const h = cc.height; const fl = 1 - k;   // bracos jogados pra tras no impacto; depois vao pra frente pra amortecer a queda
           for (const [s, sg] of [['L', 1], ['R', -1]]) { const sh_ = cc.wp('bip_upperarm_' + s);
             const tgt = sh_.clone().addScaledVector(lf, sg * 0.16 * h).addScaledVector(up, (0.05 * k - 0.2 * fl) * h).addScaledVector(fw, (-0.12 * k + 0.2 * fl) * h);
-            armTo(cc, s, tgt, V(sg * 0.6, -0.4, -0.5).normalize()); } },
+            armTo(cc, s, HC[s].clone().lerp(tgt, sm(t, TH, TH + 0.16)), V(sg * 0.6, -0.4, -0.5).normalize()); } },
       hands: t < TH ? { L: { curl: 0.75 }, R: { curl: 0.85 } } : { L: { curl: 0.2, spread: 1 }, R: { curl: 0.2, spread: 1 } } });
     if (fall > 0) {   // tomba em torno da ponta dos pes (pra -x)
       const piv = BP.clone().add(V(-0.45, 0, 0)); const q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), 1.3 * fall);
@@ -103,7 +105,7 @@ export async function build(ctx) {
     const hit = sm(t, 41.3, 41.42), step = sm(t, 42.55, 43.0);
     pose(M, t, { walk: WM, look: chest(B).add(V(0, 0.6, 0)).lerp(B.wp('bip_head').add(V(0, 1.2, 0)), sm(t, 41.6, 42.3)), lookW: 0.85, expr: 0.6 + 0.8 * hit, jaw: 0.35 * sm(t, 41.0, 41.28) * (1 - sm(t, 41.8, 42.2)),
       lean: 0.2 * sm(t, 41.25, 41.42) * (1 - sm(t, 41.8, 42.3)) + 0.1 * step, crouch: 0.1 * sm(t, 41.1, 41.3) * (1 - sm(t, 41.5, 41.9)),
-      arms: cc => { const k = sm(t, 40.3, 40.7); const [tL, tR] = AR(t).map((v, i) => toLocal(cc, cc.wp(i ? 'bip_hand_R' : 'bip_hand_L')).lerp(v, k)); const g = geo(cc);
+      arms: cc => { const k = sm(t, 40.0, 40.65); const [tL, tR] = AR(t).map((v, i) => toLocal(cc, cc.wp(i ? 'bip_hand_R' : 'bip_hand_L')).lerp(v, k)); const g = geo(cc);
         limbIK(cc, 'bip_upperarm_L', 'bip_lowerarm_L', 'bip_hand_L', tL, V(g.sxL * 0.5, -0.5, -0.7).normalize());
         limbIK(cc, 'bip_upperarm_R', 'bip_lowerarm_R', 'bip_hand_R', tR, V(g.sxR * 0.6, -0.2, -0.7).normalize()); },
       hands: { L: { curl: 0.4 }, R: { curl: 0.15 * (1 - sm(t, 40.8, 41.1)), spread: 1.5 * sm(t, 40.8, 41.1) } } });
@@ -125,10 +127,10 @@ export async function build(ctx) {
       { t: 40.45, p: BP.clone().add(V(0.6, 2.1, -3.6)), l: BP.clone().add(V(1.3, 2.2, 0.8)), f: 48 },
       { t: 41.0, p: BP.clone().add(V(3.0, 1.35, -2.0)), l: BP.clone().add(V(0.7, 2.4, 0.2)), f: 46 },
       { t: 41.331, p: BP.clone().add(V(4.3, 1.0, -0.6)), l: BP.clone().add(V(0.9, 2.6, 0.3)), f: 50 }];
-    SH.push({ name: 'toca', a: 39.73, b: 41.331, vis: ['gbonnie', 'monty'], seen: { gbonnie: [39.73, 41.33], monty: [40.45, 41.28] },
+    SH.push({ name: 'toca', a: 39.73, b: 41.331, vis: ['gbonnie', 'monty'], seen: { gbonnie: [39.73, 40.4], monty: [40.52, 40.94] },
       fn(t) {
         const cam = path(t, KC, { v1: true }); poseB(t); poseM(t);
-        const wh = whip5(t, 39.73, 41.331, 0, 0, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 39.73, 41.331, 0, 0, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.2, dust: 0.4, shaft: 0,
           light: () => light(t, B.wp('bip_spine')),
           fx: g => { fxBase(g); g.uFlash.value = 0.85 * (1 - sm(t, 39.73, 39.88)) + 0.7 * sm(t, 41.27, 41.331); } };
@@ -150,7 +152,7 @@ export async function build(ctx) {
         goo.set(t, TH, back, { r: 0.3, rise: 0.2, size: 0.35, op: 0.6, life: 0.5, mode: 'burst', dir: V(0.6, 0.4, -0.6) });
         smoke.set(t, 42.3, BP.clone().add(V(-1.8, 0.1, 0)), { r: 1.4, rise: 0.7, size: 1.3, op: 0.2, life: 1.6, mode: 'burst', dir: V(0, 0.2, 0) });
         const sh = Math.max(t > TH ? Math.exp(-(t - TH) * 6) : 0, t > 42.35 ? 0.6 * Math.exp(-(t - 42.35) * 7) : 0);
-        const wh = whip5(t, 41.331, 42.91, 0, -1, 0.26, 0.22, 0.6);
+        const wh = whip5(t, 41.331, 42.91, 0, -1, 0.26, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov - 4 * (t > TH ? Math.exp(-(t - TH) * 8) : 0), whip: wh, mbk: 1.3, dust: 0.4, shaft: 0, shake: shk(sh, t),
           light: () => light(t, back),
           fx: g => { fxBase(g); g.uFlash.value = 0.7 * Math.exp(-(t - 41.331) * 14); } };

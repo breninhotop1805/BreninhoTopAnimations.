@@ -173,7 +173,7 @@ export async function build(ctx) {
         const cam = path(t, KC, { v0: true });
         stamp.position.set(0.0, 1.2, 0.0); ink.visible = false;
         dust.set(t, 0, V(0, 2.0, -1.8), { r: 1.6, rise: 0.2, size: 0.05, op: 0.5, life: 9 });
-        const wh = whip5(t, 11.86, 13.621, 0, 1, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 11.86, 13.621, 0, 1, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0.15, shaft: 0,
           light: () => room(1, 1), fx: g => { g.uFlash.value = 0.9 * (1 - sm(t, 11.86, 12.1)); g.uVig.value = 0.45; } };
       } });
@@ -195,7 +195,7 @@ export async function build(ctx) {
         ink.visible = t >= TC; ink.material.opacity = 1;
         dust.set(t, TC, V(0.2, 1.0, 0.25), { r: 0.35, rise: 0.25, size: 0.05, op: 0.8, life: 1.2, mode: 'burst' });
         const imp = Math.exp(-(((t - TC - 0.03) / 0.06) ** 2));
-        const wh = whip5(t, 13.621, 15.621, 1, 0, 0.3, 0.2, 0.6);
+        const wh = whip5(t, 13.621, 15.621, 1, 0, 0.3, 0.2, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.2, dust: 0.15, shaft: 0, shake: shk(imp * 1.4, t),
           light: () => room(1 + 0.25 * imp, 0.8), fx: g => { g.uVig.value = 0.45; g.uFlash.value = 0.18 * imp; } };
       } });

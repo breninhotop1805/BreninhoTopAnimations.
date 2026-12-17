@@ -84,7 +84,7 @@ export async function build(ctx) {
       fn(t) {
         const y = liftY(t); lift.set(LC, y); balT(t);
         const cam = path(t, KC, { v1: true });
-        const wind = sm(t, 0.4, 0.56) * (1 - sm(t, 0.62, 0.7));            // braco sobe (moinho) e desce no acorde
+        const wind = sm(t, 0.36, 0.56) * (1 - sm(t, 0.6, 0.8));            // braco sobe (moinho) e desce no acorde
         const hop = Math.max(0, Math.sin(Math.PI * clamp((t - 0.64) / 0.34)));
         const pre = Math.sin(Math.PI * clamp((t - 0.46) / 0.2));
         const land = Math.sin(Math.PI * clamp((t - 0.96) / 0.26));
@@ -95,7 +95,7 @@ export async function build(ctx) {
         G.vibrate(t, 1);
         conf.set(t, 0.64, V(CX, 12.4, CZ - 1.6), 8, 4.5, 0.4);
         smoke.set(t, -3, V(CX, y - 0.1, CZ), { r: 2.6, rise: 2.4, size: 2.4, op: 0.12, life: 3 });
-        const wh = whip5(t, 0, 1.341, 0, 1, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 0, 1.341, 0, 1, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.2, dust: 0, shaft: 0, shake: shk(0.5 * Math.exp(-(((t - 0.66) / 0.05) ** 2)), t),
           light: () => stageLights(t, 1.15 + 0.3 * Math.exp(-(((t - 0.66) / 0.08) ** 2)), V(CX, y, CZ)),
           fx: g => { g.uFlash.value = 0.16 * Math.exp(-(((t - 0.65) / 0.05) ** 2)); g.uVig.value = 0.28; } };
@@ -108,14 +108,14 @@ export async function build(ctx) {
     const KC = [
       { t: 1.34, p: V(CX - 3.3, TOP + 0.75, CZ - 3.6), l: V(CX, TOP + 1.9, CZ), f: 40 },
       { t: 2.12, p: V(CX - 2.5, TOP + 1.25, CZ - 3.0), l: V(CX, TOP + 0.95, CZ), f: 36 }];
-    SH.push({ name: 'esconde', a: 1.34, b: 2.121, vis: ['gbonnie'], seen: { gbonnie: [1.34, 2.0] },
+    SH.push({ name: 'esconde', a: 1.34, b: 2.121, vis: ['gbonnie'], seen: { gbonnie: [1.45, 2.0] },
       fn(t) {
         const y = liftY(t); lift.set(LC, y); balT(t);
         const cam = path(t, KC, { v0: true });
         const dn = sm(t, 1.36, 1.6), side = Math.sin((t - 1.55) * 7.5) * sm(t, 1.5, 1.65);
         pose(B, t, { pos: V(CX, y, CZ), yaw: Math.PI - 0.55 + 0.25 * side, crouch: 0.32 * dn, lean: 0.22 * dn, look: V(CX - 3 * side - 1, TOP + 2.2, CZ - 4), lookW: 0.9, headTilt: 0.15 * side, expr: -0.6 * dn, breathe: 2.2,
           arms: play(t, { t, strum: 0.0, fret: 0.3, tilt: 0.5, out: 1.05 }), hands: { L: { curl: 0.8 }, R: { curl: 0.9 } } });
-        const wh = whip5(t, 1.34, 2.121, 1, 0, 0.26, 0.2, 0.6);
+        const wh = whip5(t, 1.34, 2.121, 1, 0, 0.26, 0.2, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0, shaft: 0,
           light: () => { stageLights(t, 0.25 * (1 - dn) + 0.04, V(CX, y, CZ));
             L.spot(L.key, V(CX + 0.5, 15, CZ - 1), V(CX, y + 1.2, CZ), 120, 0xbcd4ff, 0.12); L.key.penumbra = 0.35; L.key.distance = 20;
@@ -144,7 +144,7 @@ export async function build(ctx) {
             limbIK(cc, 'bip_upperarm_R', 'bip_lowerarm_R', 'bip_hand_R', tr, V(g.sxR * 0.6, -0.6, -0.3).normalize()); },
           hands: { L: { curl: 0.9 }, R: { curl: 0.9 } } });
         B.add('bip_spine', qAxis(V(0, 0, 1), -0.16 * peek * (1 - back)));
-        const wh = whip5(t, 2.12, 3.321, 0, -1, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 2.12, 3.321, 0, -1, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0.3, shaft: 0,
           light: () => { stageLights(t, 1.0, LC);
             const c = chest(B); L.spot(L.key, V(-6.5, 13, 198.5), c, 55, 0xffe2f2, 0.3); L.key.distance = 18;
@@ -166,7 +166,7 @@ export async function build(ctx) {
         balT(t, 0.08); lift.set(LC, TOP);
         const cam = path(t, KC, { v0: true, v1: true });
         pose(M, t, { walk: W, look: cam.pos.clone().add(V(0, 0.5, 0)), lookW: 0.55, expr: 1.3, lean: 0.14, jaw: 0.2, hands: { L: { curl: 0.85 }, R: { curl: 0.85 } } });
-        const wh = whip5(t, 9.04, 10.621, 0, 1, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 9.04, 10.621, 0, 1, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.3, dust: 0.5, shaft: 0, shake: shk(0.12 * Math.abs(Math.sin(t * 9)), t),
           light: () => { L.hemi.intensity = 0.42; L.hemi.color.set(0x9a7ad8); L.hemi.groundColor.set(0x200a24);
             const c = chest(M); L.spot(L.key, V(-3.0, 14, c.z + 6), c, 90, 0xfff0e0, 0.3); L.key.distance = 22;
@@ -192,7 +192,7 @@ export async function build(ctx) {
         const slide = e_out(clamp((t - 10.92) / 0.22));
         const p = air ? J0.clone().lerp(J1, u).add(V(0, 0.9 * Math.sin(Math.PI * u), 0)) : J1.clone().lerp(J2, slide);
         const absorb = Math.sin(Math.PI * clamp((t - 10.92) / 0.3));
-        const gl = sm(t, 11.0, 11.15) * (1 - sm(t, 11.36, 11.5)), wide = sm(t, 11.45, 11.7);
+        const gl = sm(t, 10.98, 11.18) * (1 - sm(t, 11.3, 11.58)), wide = sm(t, 11.38, 11.8);
         pose(M, t, { pos: p, yaw: Math.PI + 0.35 - 0.25 * wide, crouch: (air ? 0.3 * Math.sin(Math.PI * u) : 0) + 0.34 * absorb, lean: (air ? 0.25 : 0.25 * (1 - slide) - 0.15 * absorb) - 0.1 * wide,
           look: cam.pos.clone().add(V(0, 0.4, 0)), lookW: 0.8 * sm(t, 10.9, 11.1), headTilt: 0.12 * gl - 0.12 * wide, expr: 1.4, jaw: 0.4 * wide, breathe: 2,
           arms: cc => { const g = geo(cc), Sy = g.Sy, Hy = g.Hy, h = cc.height;
@@ -204,7 +204,7 @@ export async function build(ctx) {
             limbIK(cc, 'bip_upperarm_L', 'bip_lowerarm_L', 'bip_hand_L', tl, V(g.sxL * 0.6, -0.5, -0.5).normalize());
             limbIK(cc, 'bip_upperarm_R', 'bip_lowerarm_R', 'bip_hand_R', tr, V(g.sxR * 0.6, -0.7 + 0.4 * gl, -0.3).normalize()); },
           hands: { L: { curl: 0.7 - 0.6 * wide, spread: wide }, R: { curl: 0.7 - 0.4 * gl - 0.3 * wide, point: 0.6 * gl, spread: wide } } });
-        const wh = whip5(t, 10.62, 11.861, 1, 0, 0.26, 0.2, 0.6);
+        const wh = whip5(t, 10.62, 11.861, 1, 0, 0.26, 0.2, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.2, dust: 0, shaft: 0, shake: shk(0.6 * Math.exp(-(((t - 10.93) / 0.05) ** 2)), t),
           light: () => stageLights(t, 1.0 + 0.4 * wide, V(CX + 1, TOP, 214.5)),
           fx: g => { g.uFlash.value = 0.95 * sm(t, 11.74, 11.861); g.uVig.value = 0.3; } };
@@ -219,7 +219,7 @@ export async function build(ctx) {
       { t: 44.1, p: V(CX + 1.8, 9.6, 208.6), l: V(CX, 9.8, CZ), f: 46 },
       { t: 45.33, p: V(CX + 1.2, 12.4, 202.4), l: V(CX - 0.6, 10.0, CZ), f: 56 }];
     const BAND = [[F, V(-13.3, TOP, 214.0), 0.5], [CH, V(-11.4, TOP, 221.0), 0.3], [R, V(-5.5, TOP, 214.6), -0.45]];
-    SH.push({ name: 'palco', a: 42.91, b: 45.331, vis: ['monty', 'gfreddy', 'gchica', 'roxy'], seen: { monty: [42.91, 45.33], gfreddy: [44.3, 45.33], roxy: [44.3, 45.33] },
+    SH.push({ name: 'palco', a: 42.91, b: 45.331, vis: ['monty', 'gfreddy', 'gchica', 'roxy'], seen: { monty: [43.05, 45.33] },
       fn(t) {
         const y = liftY(t); lift.set(LC, y); balT(t);
         const cam = path(t, KC, { v1: true });
@@ -237,7 +237,7 @@ export async function build(ctx) {
         for (const [c, p, yw] of BAND) pose(c, t, { pos: p, yaw: Math.PI + yw, look: V(CX, y + 2.2, CZ), lookW: 0.7, expr: 1.0, crouch: 0.04 * Math.sin(t * 8 + p.x) ** 2, headTilt: 0.08 * Math.sin(t * 4 + p.x) });
         conf.set(t, 43.95, V(CX, 12.6, CZ - 1.5), 9, 4.5, 0.4);
         smoke.set(t, 40, V(CX, y - 0.1, CZ), { r: 2.6, rise: 2.4, size: 2.4, op: 0.06 + 0.06 * (1 - sm(t, 43.2, 44.3)), life: 3 });
-        const wh = whip5(t, 42.91, 45.331, -1, 0, 0.28, 0.2, 0.6);
+        const wh = whip5(t, 42.91, 45.331, -1, 0, 0.28, 0.2, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.0, dust: 0, shaft: 0, light: () => stageLights(t, 1.1 + 0.4 * up, V(CX, y, CZ)),
           fx: g => { g.uFlash.value = 0.35 * Math.exp(-(((t - 43.95) / 0.06) ** 2)); g.uVig.value = 0.28; } };
       } });

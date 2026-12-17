@@ -102,7 +102,7 @@ export async function build(ctx) {
         shaft.set(V(8.3, F1 + 5.2, -23.8), GP, 0.06);
         spk.set(t, 18.62, V(10.2, F1 + 2.6, -27.6), V(-0.3, 0.2, 1), 1.3, 3);
         dust.set(t, 16, V(8.0, F1 + 0.6, -25.2), { r: 2.2, rise: 1.4, size: 1.4, op: 0.1, life: 4 });
-        const wh = whip5(t, 17.6, 20.111, 0, 1, 0.3, 0.22, 0.6);
+        const wh = whip5(t, 17.6, 20.111, 0, 1, 0.3, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 0.9, shaft: 0,
           light: () => { ruinAmb(1.5);
             L.pt(0, V(8.5, F1 + 2.4, -26.9), 4.5 * nf, 0xff6ab8, 5); L.pt(1, V(6.8, F1 + 2.2, -26.9), 3 * nf, 0x4af0d0, 4);
@@ -123,7 +123,7 @@ export async function build(ctx) {
       fn(t) {
         lanesSet(); const cam = path(t, KC, { v0: true, v1: true });
         dust.set(t, 15, V(-16, LY + 0.8, -3.0), { r: 3.5, rise: 0.8, size: 1.4, op: 0.06, life: 5 });
-        const wh = whip5(t, 20.111, 21.651, 1, -1, 0.28, 0.22, 0.6);
+        const wh = whip5(t, 20.111, 21.651, 1, -1, 0.28, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, roll: 0.05, mbk: 1.2, dust: 1.0, shaft: 0,
           light: () => { ruinAmb(2.0); L.spot(L.key, V(-20, LY + 3.6, -1.5), V(-28, LY, -3.1), 30, 0x9fb8d8, 0.5); L.key.distance = 20;
             L.pt(0, V(-24, LY + 3.2, 3.5), 8 * flick(t, 1), 0xff3f8a, 12); L.pt(1, V(-28, LY + 3.0, -8), 7 * flick(t + 0.3, 2), 0x3ad8ff, 12); L.pt(3, V(-18, LY + 3.4, -3), 6, 0x5a7ab0, 14);
@@ -146,7 +146,7 @@ export async function build(ctx) {
         const aim = V(-31, LY + 0.6 + 0.3 * Math.sin(t * 1.4), -3.4 + 1.2 * Math.sin(t * 0.9));
         pose(K, t, { walk: WK, look: aim.clone().add(V(0, 0.4, 0)), lookW: 0.65, expr: 0.35, breathe: 1.5, arms: armsIK(AR(t)), hands: { L: { curl: 0.4 }, R: { curl: 1 } } });
         const { tip } = lampAt(aim);
-        const wh = whip5(t, 21.651, 23.571, -1, 1, 0.26, 0.22, 0.6);
+        const wh = whip5(t, 21.651, 23.571, -1, 1, 0.26, 0.22, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 1.0, shaft: 0,
           light: () => { ruinAmb(1); lampLight(tip, aim, 40);
             const kc = chest(K); L.spot(L.rim, kc.clone().add(V(3, 1.8, 0.5)), kc, 22, 0x8fb0ff, 0.4); L.rim.distance = 8;
@@ -164,11 +164,11 @@ export async function build(ctx) {
       { t: 23.57, p: V(-28.6, LY + 1.65, -5.9), l: V(-30.1, LY + 1.1, -4.2), f: 46 },
       { t: 24.4, p: V(-29.4, LY + 1.45, -5.6), l: BTN.clone(), f: 40 },
       { t: 25.27, p: V(-28.1, LY + 1.55, -1.7), l: V(PX, LY + 1.1, PZ), f: 44 }];
-    SH.push({ name: 'botao', a: 23.571, b: 25.271, vis: ['cassie'], seen: { cassie: [23.57, 25.27] },
+    SH.push({ name: 'botao', a: 23.571, b: 25.271, vis: ['cassie'], seen: { cassie: [23.57, 24.3] },
       fn(t) {
         lanesSet(); const cam = path(t, KC);
-        const reach = sm(t, 23.95, 24.28) * (1 - sm(t, 24.55, 24.85)), lit = t > PRESS;
-        setPanel(0, lit); const rum = sm(t, 24.6, 24.75);
+        const reach = sm(t, 23.95, 24.28) * (1 - sm(t, 24.5, 24.98)), lit = t > PRESS;
+        setPanel(0, lit); const rum = sm(t, 24.58, 24.88);
         if (rum > 0) panel.position.x += 0.012 * rum * Math.sin(t * 70);
         const aim = V(PX, LY + 1.0 + 0.3 * Math.sin(t * 1.1), PZ - 0.4).lerp(BTN, 0.5 * reach);
         pose(K, t, { walk: WK, look: aim.clone().lerp(BTN, reach), lookW: 0.85, lean: 0.08 * reach - 0.08 * rum, crouch: 0.05 * rum, expr: 0.3 + 0.6 * rum, breathe: 1.6,
@@ -176,7 +176,7 @@ export async function build(ctx) {
             if (reach > 0.001) base[0] = base[0].lerp(toLocal(cc, BTN), reach); armsIK(base)(cc); },
           hands: { L: { curl: 0.3 + 0.2 * (1 - reach), point: reach }, R: { curl: 1 } } });
         const { tip } = lampAt(aim, 1);
-        const wh = whip5(t, 23.571, 25.271, 1, 0, 0.26, 0.2, 0.6);
+        const wh = whip5(t, 23.571, 25.271, 1, 0, 0.26, 0.2, 0.5);
         return { pos: cam.pos, tgt: cam.tgt, fov: cam.fov, whip: wh, mbk: 1.1, dust: 1.0, shaft: 0, shake: rum ? V(0.012 * rum * Math.sin(t * 83), 0.01 * rum * Math.cos(t * 71), 0) : undefined,
           light: () => { ruinAmb(1); lampLight(tip, aim, 40, 0.36); const kc = chest(K); L.ac(0, kc.clone().add(V(2.4, 1.4, 1.6)), kc, 14, 0x8fb0ff, 0.5); L.acc[0].distance = 6;
             L.pt(0, V(PX + 0.3, LY + 1.05, PZ - PW / 2 - 0.1), lit ? 2.8 : 1.8, lit ? 0x40ff70 : 0xff3020, 2.2);
@@ -191,7 +191,7 @@ export async function build(ctx) {
       { t: 25.27, p: V(-28.25, LY + 1.75, -4.75), l: V(PX, LY + 1.0, PZ), f: 46 },
       { t: 26.4, p: V(-29.2, LY + 1.6, -4.15), l: V(PX - 0.4, LY + 1.0, PZ), f: 42 },
       { t: 27.37, p: V(-30.75, LY + 1.15, -3.1), l: V(-32.4, LY + 1.05, -3.08), f: 38 }];
-    SH.push({ name: 'desce', a: 25.271, b: 27.37, vis: ['cassie'], seen: { cassie: [25.27, 26.6] },
+    SH.push({ name: 'desce', a: 25.271, b: 27.37, vis: ['cassie'], seen: { cassie: [25.27, 25.9] },
       fn(t) {
         lanesSet(); const cam = path(t, KC, { v1: true });
         const drop = e_io(clamp((t - DROP0) / (DROP1 - DROP0))); setPanel(drop, true);
