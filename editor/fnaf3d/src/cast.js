@@ -85,6 +85,8 @@ export const FACE = {
   fredbear: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   sbonnie: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   charlie: { lids: [], brows: [], eyes: [] },
+  gbonnie: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] }, bonnie_broken: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] }, monty: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
+  gfreddy: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] }, gchica: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] }, roxy: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] }, cassie: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
 };
 // ---- elenco do video 2: renomeia ossos para bip_* (nome curto sanitizado, sem sufixo numerico) ----
 const RN = {
@@ -128,6 +130,26 @@ const RN = {
     rightUpperArm: 'bip_upperarm_R', rightForearm: 'bip_lowerarm_R', rightHand: 'bip_hand_R', leftThigh: 'bip_hip_L', leftCalf: 'bip_knee_L', leftFoot: 'bip_foot_L',
     rightThigh: 'bip_hip_R', rightCalf: 'bip_knee_R', rightFoot: 'bip_foot_R' },
 };
+
+// ---- video 7 (Security Breach): renomeia por prefixo exato + sufixos numericos (_12, _jnt_66_59...) ----
+const SBJ = { Root_jnt: 'bip_pelvis', Neck_jnt: 'bip_neck', Head_jnt: 'bip_head', Jaw_jnt: 'bip_jaw', L_Eye_jnt: 'bip_eye_L', R_Eye_jnt: 'bip_eye_R',
+  L_UpperEyelid_jnt: 'bip_eyelid_L', R_UpperEyelid_jnt: 'bip_eyelid_R', L_Shoulder_jnt: 'bip_upperarm_L', L_Elbow_jnt: 'bip_lowerarm_L', L_Wrist_jnt: 'bip_hand_L',
+  R_Shoulder_jnt: 'bip_upperarm_R', R_Elbow_jnt: 'bip_lowerarm_R', R_Wrist_jnt: 'bip_hand_R', L_UpperLeg_jnt: 'bip_hip_L', L_Knee_jnt: 'bip_knee_L', L_Ankle_jnt: 'bip_foot_L', L_Toe_jnt: 'bip_toe_L',
+  R_UpperLeg_jnt: 'bip_hip_R', R_Knee_jnt: 'bip_knee_R', R_Ankle_jnt: 'bip_foot_R', R_Toe_jnt: 'bip_toe_R' };
+const SBB = { Bip_Pelvis: 'bip_pelvis', Bip_Spine_1: 'bip_spine', Bip_Neck: 'bip_neck', Bip_Head: 'bip_head', Jaw_jnt: 'bip_jaw', L_Eye: 'bip_eye_L', R_Eye: 'bip_eye_R', L_Eye_jnt: 'bip_eye_L', R_Eye_jnt: 'bip_eye_R',
+  L_UpperEyelid: 'bip_eyelid_L', R_UpperEyelid: 'bip_eyelid_R', L_UpperEyelid_jnt: 'bip_eyelid_L', R_UpperEyelid_jnt: 'bip_eyelid_R', L_EarA: 'bip_ear_L', R_EarA: 'bip_ear_R', L_Ear_jnt: 'bip_ear_L', R_Ear_jnt: 'bip_ear_R',
+  Bip_UpperArm_L: 'bip_upperarm_L', Bip_LowerArm_L: 'bip_lowerarm_L', Bip_Hand_L: 'bip_hand_L', Bip_UpperArm_R: 'bip_upperarm_R', Bip_LowerArm_R: 'bip_lowerarm_R', Bip_Hand_R: 'bip_hand_R',
+  Bip_Hip_L: 'bip_hip_L', Bip_Knee_L: 'bip_knee_L', Bip_Foot_L: 'bip_foot_L', Bip_Toe_L: 'bip_toe_L', Bip_Hip_R: 'bip_hip_R', Bip_Knee_R: 'bip_knee_R', Bip_Foot_R: 'bip_foot_R', Bip_Toe_R: 'bip_toe_R' };
+const SBH = { Hips: 'bip_pelvis', Chest: 'bip_spine', Neck: 'bip_neck', Head: 'bip_head', Jaw: 'bip_jaw', Left_EyeBall: 'bip_eye_L', Right_EyeBall: 'bip_eye_R', Left_Upper_EyeLid: 'bip_eyelid_L', Right_Upper_EyeLid: 'bip_eyelid_R',
+  Left_Upper_EyeLID: 'bip_eyelid_L', Right_Upper_EyeLID: 'bip_eyelid_R', Left_Arm: 'bip_upperarm_L', Left_Elbow: 'bip_lowerarm_L', Left_Hand: 'bip_hand_L', Right_Arm: 'bip_upperarm_R', Right_Elbow: 'bip_lowerarm_R', Right_Hand: 'bip_hand_R',
+  Left_leg: 'bip_hip_L', Left_Knee: 'bip_knee_L', Left_Foot: 'bip_foot_L', Left_Toe: 'bip_toe_L', Right_leg: 'bip_hip_R', Right_Knee: 'bip_knee_R', Right_Foot: 'bip_foot_R', Right_Toe: 'bip_toe_R', Left_Ear: 'bip_ear_L', Right_Ear: 'bip_ear_R' };
+const SBL = { spine: 'bip_pelvis', spine002: 'bip_spine', Neck: 'bip_neck', Head: 'bip_head', Jaw: 'bip_jaw_gb', EyeL: 'bip_eye_L', EyeR: 'bip_eye_R', UpperEyeL: 'bip_eyelid_L', UpperEyeR: 'bip_eyelid_R',
+  UpperEarL: 'bip_ear_L', UpperEarR: 'bip_ear_R', upper_armL: 'bip_upperarm_L', forearmL: 'bip_lowerarm_L', handL: 'bip_hand_L', upper_armR: 'bip_upperarm_R', forearmR: 'bip_lowerarm_R', handR: 'bip_hand_R',
+  thighL: 'bip_hip_L', shinL: 'bip_knee_L', footL: 'bip_foot_L', toeL: 'bip_toe_L', thighR: 'bip_hip_R', shinR: 'bip_knee_R', footR: 'bip_foot_R', toeR: 'bip_toe_R' };
+const SBMAP = { monty: { ...SBJ, Spine1_jnt: 'bip_spine' }, gchica_lo: { ...SBJ, Spine1_jnt: 'bip_spine' }, cassie: { ...SBJ, Spine2_jnt: 'bip_spine', L_Eyelid_Upper_jnt: 'bip_eyelid_L', R_Eyelid_Upper_jnt: 'bip_eyelid_R', L_Brow_jnt: 'bip_eyebrow_L', R_Brow_jnt: 'bip_eyebrow_R' },
+  gfreddy: SBB, bonnie_broken: SBB, gchica: SBH, roxy: SBH, gbonnie: SBL };
+function sbRename(sc, M) { const used = new Set(); sc.traverse(o => { if (!o.isBone) return; const cs = [o.name]; let n = o.name; while (/_\d+$/.test(n)) { n = n.replace(/_\d+$/, ''); cs.push(n); }   // nome exato primeiro (Bip_Spine_1), depois sem sufixos
+  const k = cs.find(c => M[c] && !used.has(M[c])); if (k) { used.add(M[k]); o.name = M[k]; } }); }
 // religa um no sob outro mantendo a pose de mundo (para riggings com IK solto)
 function reparent(sc, child, parent) { const c = sc.getObjectByName(child), p = sc.getObjectByName(parent); if (!c || !p) { console.warn('reparent falhou', child, parent); return; } sc.updateMatrixWorld(true); p.attach(c); }
 // renomeia ossos e as trilhas das animacoes oficiais (para o AnimationMixer continuar achando os ossos)
@@ -136,7 +158,7 @@ function remap(g, M) {
   g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
   for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
 }
-export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25, fredbear: 2.2, sbonnie: 2.2, charlie: 1.3 };
+export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25, fredbear: 2.2, sbonnie: 2.2, charlie: 1.3, gbonnie: 2.5, bonnie_broken: 2.5, monty: 2.4, gfreddy: 2.3, gchica: 2.15, gchica_lo: 2.15, roxy: 2.2, cassie: 1.5 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
@@ -166,6 +188,7 @@ export async function loadChar(n, base = '/assets/') {
     reparent(g.scene, 'Bone052_052', 'Bone014_048'); reparent(g.scene, 'Bone053_054', 'Bone017_051'); }   // pes (pecas no osso de IK) seguem a perna
   if (n === 'charlie') g.scene.traverse(o => { if (!o.isMesh) return; const b = o.material; o.material = new THREE.MeshStandardMaterial({ name: b.name, map: b.map, color: b.color, transparent: b.transparent, opacity: b.opacity, alphaTest: b.alphaTest, side: b.side, roughness: /hair|cabel/i.test(b.name) ? 0.55 : 0.8 }); });
   if (RN[n]) remap(g, RN[n]);
+  if (SBMAP[n]) { sbRename(g.scene, SBMAP[n]); g.scene.traverse(o => { if (o.isLight) o.intensity = 0; }); }
   const opt = { name: n, height: HEIGHT[n] };
   if (n === 'nmarionne' || n === 'afton') opt.forward = V(0, 0, 1);
   if (n === 'baby' || n === 'nfredbear' || n === 'tfreddy' || n === 'fredbear' || n === 'sbonnie') opt.rigid = true;

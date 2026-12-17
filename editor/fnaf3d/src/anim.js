@@ -203,7 +203,7 @@ export function legIK(c, f, T, pitch = 0) {
 export function lookAt(c, target, w = 1, t = 0) {
   c.root.updateMatrixWorld(true);
   const hp = c.cur('bip_head'); const tl = c.root.worldToLocal(target.clone()); const d = tl.sub(hp);
-  const yaw = clamp(Math.atan2(d.x, d.z), -1.2, 1.2) * w, pitch = clamp(Math.atan2(-d.y, Math.hypot(d.x, d.z)), -0.6, 0.6) * w;
+  const yaw = clamp(Math.atan2(d.x, d.z), -1.2, 1.2) * w, pitch = clamp(Math.atan2(-d.y, Math.hypot(d.x, d.z)), -0.6, c.maxDown ?? 0.6) * w;   // maxDown: focinho/queixo longo nao afunda no peito
   c.add('bip_neck', qAxis(Y, yaw * 0.4).multiply(qAxis(X, pitch * 0.35)));
   // cabeca: compensa o que o pescoco ja girou (rotacoes no referencial do pai)
   c.add('bip_head', qAxis(Y, yaw * 0.6).multiply(qAxis(X, pitch * 0.65)));

@@ -10,6 +10,13 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 export const MAPS = {
+  // video 7 (Security Breach / Ruin): Pizzaplex colorido e quente; Ruin frio e sujo; sala secreta; blueprint (arte conceitual)
+  sbat: { file: 'atrium.glb', s: 0.5, keepEm: 1, chars: ['gbonnie', 'monty', 'gfreddy', 'gchica', 'roxy'], bg: 0x05030a, fog: [0x14081c, 0.012], env: 0.22, grade: { sh: [0.02, 0.0, 0.04], hi: [0.05, 0.02, -0.01], vib: 0.5, sat: 1.14 } },
+  sbrr: { file: 'rockstar.glb', s: 0.5, keepEm: 1, chars: ['gbonnie', 'monty'], bg: 0x030206, fog: [0x0c0614, 0.03], env: 0.12, dark: 0.6, grade: { sh: [0.015, 0.0, 0.045], hi: [0.05, 0.015, 0.0], vib: 0.48, sat: 1.12 } },
+  sbbo: { file: 'bowling.glb', s: 0.5, keepEm: 1, chars: ['gbonnie', 'monty'], bg: 0x030308, fog: [0x0a0814, 0.02], env: 0.14, dark: 0.7, grade: { sh: [0.01, 0.0, 0.04], hi: [0.05, 0.02, -0.01], vib: 0.45, sat: 1.1 } },
+  ruin: { file: 'bowling.glb', s: 0.5, keepEm: 1, chars: ['cassie'], bg: 0x010203, fog: [0x050a0c, 0.035], env: 0.04, dark: 0.32, dustCol: [0.6, 0.65, 0.63], grade: { sh: [0.0, 0.02, 0.035], hi: [0.02, 0.025, 0.01], vib: 0.25, sat: 0.86 } },
+  sbsr: { file: null, chars: ['bonnie_broken', 'cassie'], bg: 0x010101, fog: [0x040606, 0.09], env: 0.03, dustCol: [0.62, 0.66, 0.62], grade: { sh: [0.0, 0.018, 0.03], hi: [0.025, 0.02, 0.0], vib: 0.22, sat: 0.84 } },
+  sbbp: { file: null, chars: ['gbonnie'], bg: 0x0a2a6a, fog: [0x0a2a6a, 0.0], env: 0.1, grade: { sh: [0.0, 0.0, 0.0], hi: [0.0, 0.0, 0.0], vib: 0.2, sat: 1.0 } },
   lin: { file: null, chars: ['freddy', 'bb', 'springtrap', 'nfredbear', 'baby'], bg: 0x010102, fog: [0x030308, 0.05], env: 0.06, grade: { sh: [0.01, 0.0, 0.04], hi: [0.045, 0.02, -0.01], vib: 0.45, sat: 1.1 } },
   f1: { file: 'fnaf_pizzeria.glb', s: 1.3, chars: ['freddy', 'foxy', 'bonnie', 'chica'], cs: 1.05, bg: 0x020203, fog: [0x07080c, 0.04], grade: { sh: [0.012, 0.0, 0.035], hi: [0.045, 0.018, -0.012], vib: 0.45, sat: 1.1 } },
   f2: { file: 'fnaf2_map.glb', s: 0.2, chars: ['bb', 'wfoxy', 'mike'], bg: 0x010204, fog: [0x04060b, 0.07], env: 0.05, dark: 0.55, grade: { sh: [0.0, 0.01, 0.045], hi: [0.02, 0.0, 0.03], vib: 0.4, sat: 1.08 } },
@@ -51,7 +58,7 @@ export async function setup(mapKey, W, H) {
   map.traverse(o => { if (!o.isMesh) return; o.receiveShadow = true; o.castShadow = false;
     if (o.material && o.material.isMeshBasicMaterial) { const b = o.material; o.material = new THREE.MeshStandardMaterial({ name: b.name, map: b.map, color: b.color, transparent: b.transparent, opacity: b.opacity, alphaTest: b.alphaTest, side: b.side, roughness: 0.85 }); }
     const ms = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of ms) { if (m.map) m.map.anisotropy = 8; m.envMapIntensity = 1.4 * (M.env ?? 0.18); if (m.emissive && !m.emissiveMap) m.emissive.set(0); if (M.dark && m.color && !m.userData.dk) { m.color.multiplyScalar(M.dark); if (m.emissiveMap) m.emissiveIntensity *= 0.12; m.userData.dk = 1; } } });
+    for (const m of ms) { if (m.map) m.map.anisotropy = 8; m.envMapIntensity = 1.4 * (M.env ?? 0.18); if (m.emissive && !m.emissiveMap && !M.keepEm) m.emissive.set(0); if (M.dark && m.color && !m.userData.dk) { m.color.multiplyScalar(M.dark); if (m.emissiveMap) m.emissiveIntensity *= 0.12; m.userData.dk = 1; } } });
   map.updateMatrixWorld(true);
   THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.Mesh.prototype.raycast = acceleratedRaycast;
   map.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.position) o.geometry.computeBoundsTree(); });
