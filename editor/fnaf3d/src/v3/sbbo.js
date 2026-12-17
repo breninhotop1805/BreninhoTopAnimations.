@@ -54,8 +54,8 @@ export async function build(ctx) {
   // ---- Bonnie: toca balancando a cabeca; golpe -> arqueia, joelhos, tomba de cara na pista
   let HC = null;   // maos no instante do golpe (continuidade: guitarra -> bracos jogados)
   const poseB = t => {
-    if (!HC && t >= TH) { poseB(TH - 0.001); HC = { L: B.wp('bip_hand_L'), R: B.wp('bip_hand_R') }; }
-    const hit = sm(t, TH, TH + 0.08), buckle = sm(t, 41.5, 41.85), fall = sm(t, 41.82, 42.4) ** 1.6;
+    if (!HC && t >= TH) { poseB(TH - 0.001); B.root.updateMatrixWorld(true); HC = { L: B.root.worldToLocal(B.wp('bip_hand_L')), R: B.root.worldToLocal(B.wp('bip_hand_R')) }; }
+    const hit = sm(t, TH - 0.02, TH + 0.2), buckle = sm(t, 41.5, 41.85), fall = sm(t, 41.82, 42.4) ** 1.6;
     const bob = Math.sin(t * 9.4) * (1 - hit);
     pose(B, t, { pos: BP, yaw: -Math.PI / 2 + 0.06 * Math.sin(t * 1.3), look: V(-30, LY + 1.6 + 0.8 * hit, -3.1 + 1.5 * Math.sin(t * 0.8)), lookW: 0.6 * (1 - buckle),
       crouch: 0.12 * Math.abs(bob) * (1 - hit) + 0.55 * buckle, lean: 0.06 * bob - 0.38 * hit * (1 - buckle) + 0.4 * buckle, headTilt: 0.12 * bob + 0.3 * buckle, expr: 0.9 * (1 - hit), jaw: 0.25 * hit * (1 - buckle), breathe: 1.2 * (1 - hit),
@@ -65,7 +65,7 @@ export async function build(ctx) {
           const h = cc.height; const fl = 1 - k;   // bracos jogados pra tras no impacto; depois vao pra frente pra amortecer a queda
           for (const [s, sg] of [['L', 1], ['R', -1]]) { const sh_ = cc.wp('bip_upperarm_' + s);
             const tgt = sh_.clone().addScaledVector(lf, sg * 0.16 * h).addScaledVector(up, (0.05 * k - 0.2 * fl) * h).addScaledVector(fw, (-0.12 * k + 0.2 * fl) * h);
-            armTo(cc, s, HC[s].clone().lerp(tgt, sm(t, TH, TH + 0.34)), V(sg * 0.6, -0.4, -0.5).normalize()); } },
+            cc.root.updateMatrixWorld(true); armTo(cc, s, cc.root.localToWorld(HC[s].clone()).lerp(tgt, sm(t, TH, TH + 0.34)), V(sg * 0.6, -0.4, -0.5).normalize()); } },
       hands: t < TH ? { L: { curl: 0.75 }, R: { curl: 0.85 } } : { L: { curl: 0.2, spread: 1 }, R: { curl: 0.2, spread: 1 } } });
     if (fall > 0) {   // tomba em torno da ponta dos pes (pra -x)
       const piv = BP.clone().add(V(-0.45, 0, 0)); const q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), 1.3 * fall);
