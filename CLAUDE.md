@@ -776,3 +776,20 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
 - **Telhado**: personagem/bicho "no telhado" precisa estar DENTRO da laje (x/z conferidos); câmera abaixo da laje não vê quem está em
   cima — grua subindo até acima do telhado.
 - **Inserts pequenos (relógio, LED)**: se duas coisas não cabem acima da legenda, mostrar só a principal em close.
+
+## Lições do EP19 "Mãos grudadas" + EP20 "Voz da meia-noite" (feitos em paralelo, pastas separadas)
+- Dois vídeos ao mesmo tempo: uma pasta por episódio (`roblox_ep19`, `roblox_ep20`), nada importado de uma na outra; render de um
+  só depois do outro terminar (2 processos no máximo).
+- **Cachorro GLB** (`dog20.js`/EP19): modelo arredondado com coleira e plaquinha dourada; texto gravado na plaquinha = CircleGeometry
+  filha da placa com textura canvas e UV invertida nos DOIS eixos (`repeat -1` + `offset 1`) — senão sai espelhado/de cabeça pra baixo.
+- **Noite**: rosto no escuro = `lampKey(p)` (PointLight posicionada no bulbo do poste mais próximo) — luz com fonte real, nada de fill.
+- **Árvore tapando a câmera**: `hideTree(x, z, r)` com raio grande (~7,5): as esferas da copa ficam deslocadas do tronco.
+- **Deitados na cama**: os dois DE COSTAS com a cabeça virada um pro outro (de lado o cabelo tapa o rosto); cartola inclinada PRA TRÁS
+  apoiada no travesseiro (pra frente tapa o rosto); abraço com o braço de cima (`hugL`); câmera DE CIMA sobre os rostos
+  (largura visível no vertical: fov 50 a ~8 un. cabe ~4 un. → os dois rostos). "Travesseiro na cabeça" = sentado com as mãos nas laterais.
+- `x.lensOk` é SEMPRE um `Set` (array quebra o qa15). Blob segurado com as duas mãos: `allow: new Set([nome])` (hold 'RL' não existe).
+  Abajur cônico aberto (DoubleSide) acusa CAMERA_DENTRO de baixo: marcar `userData.lensOk = true` na malha.
+- Cozinha/cômodo herdado de outro episódio: conferir os móveis extras (cadeira no meio do caminho) e remover no set do episódio.
+- `faceShot` pode jogar a câmera pra fora de cômodo pequeno: conferir contra os limites do `room` (z de −d/2+cz a d/2+cz).
+- Insert de papel/folha: câmera de frente com a folha virada π; calendário de folha precisa de plano de fundo (verso) pra não sumir de lado.
+- Barramento de efeitos: o volume antes do compressor depende do episódio (EP19 4,8; EP20 6,6) — SEMPRE medir: média 16–18 dB abaixo da voz.
