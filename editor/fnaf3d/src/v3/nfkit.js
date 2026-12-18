@@ -22,8 +22,8 @@ export function closet(scene, map, { day = false } = {}) {
     g.fillStyle = '#e9e6de'; g.fillRect(0, h / 2 - 14, w, 28);   // travessa do meio
     g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 3; g.strokeRect(S, top, w - 2 * S, bot - top);
   });
-  const mat = new THREE.MeshStandardMaterial({ map: louv, roughness: 0.62, color: day ? 0xffffff : 0x8c8a86 });
-  const edge = new THREE.MeshStandardMaterial({ color: day ? 0xe8e4da : 0x8e8b86, roughness: 0.6 });
+  const mat = new THREE.MeshStandardMaterial({ map: louv, roughness: 0.62, color: day ? 0xb8b4ac : 0x8c8a86 });
+  const edge = new THREE.MeshStandardMaterial({ color: day ? 0xbcb8b0 : 0x8e8b86, roughness: 0.6 });
   const W = (CL.x1 - CL.x0) / 2 - 0.006, T = 0.034;
   const mk = (side) => { const piv = new THREE.Group(); const hx = side < 0 ? CL.x0 : CL.x1; piv.position.set(hx, 0, CL.z);
     const geo = new THREE.BoxGeometry(W, CL.h - 0.02, T); geo.translate(-side * W / 2, CL.h / 2, 0);
@@ -32,7 +32,7 @@ export function closet(scene, map, { day = false } = {}) {
     knob.position.set(-side * (W - 0.07), 1.05, T / 2 + 0.02); knob.name = 'macaneta'; piv.add(leaf, knob); scene.add(piv); return piv; };
   const L = mk(-1), R = mk(1);
   // batente (3 pecas) rente a parede
-  const fm = new THREE.MeshStandardMaterial({ color: day ? 0xeeeae2 : 0x929089, roughness: 0.55 });
+  const fm = new THREE.MeshStandardMaterial({ color: day ? 0xc4c0b8 : 0x929089, roughness: 0.55 });
   for (const [x, y, w, h] of [[CL.x0 - 0.05, CL.h / 2 + 0.03, 0.1, CL.h + 0.06], [CL.x1 + 0.05, CL.h / 2 + 0.03, 0.1, CL.h + 0.06], [CL.cx, CL.h + 0.07, CL.x1 - CL.x0 + 0.2, 0.1]]) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.14), fm); b.position.set(x, y, CL.z + 0.02); b.receiveShadow = true; b.name = 'batente'; scene.add(b); }
   return { L, R,
@@ -134,7 +134,7 @@ export function clipper(c) {
     mx.setTime(Math.max(0, Math.min(time, cl.duration - 1e-3))); return cl; };
   return {
     dur(name) { return c.clips.find(a => a.name.includes(name)).duration; },
-    pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false } = {}) {
+    pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false, floor } = {}) {
       c.reset(); c.root.position.copy(pos); c.root.rotation.set(0, yaw, 0); c.root.scale.setScalar(scale);
       let ref = null; if (mode === 'anchor') { at(name, refT); ref = pel(); }
       at(name, time); const p = pel();
@@ -143,6 +143,9 @@ export function clipper(c) {
       if (ground) {   // pe mais baixo na altura do pe no bind (anda/para no chao, sem flutuar)
         const fy = Math.min(...['bip_foot_L', 'bip_foot_R'].map(b => c.wp(b).y)); const by = Math.min(c.cp('bip_foot_L').y, c.cp('bip_foot_R').y) * scale;
         c.root.position.y += by - (fy - pos.y) + dy; c.root.updateMatrixWorld(true); }
+      if (floor !== undefined) {   // nada abaixo do chao: sobe a raiz o quanto precisar (pes, maos e bacia com folga)
+        const m = Math.min(...['bip_foot_L', 'bip_foot_R', 'bip_hand_L', 'bip_hand_R', 'bip_pelvis'].filter(b => c.has(b)).map(b => c.wp(b).y)) - 0.16 * scale;
+        if (m < floor) { c.root.position.y += floor - m; c.root.updateMatrixWorld(true); } }
     },
     stop() { mx.stopAllAction(); last = null; } };
 }
@@ -153,4 +156,29 @@ export function eyeGlow(scene, col = 0xffd23a) {
   return { off() { S.forEach(s => (s.visible = false)); },
     set(c, camP, I = 1, size = 0.06, push = 0.03) { ['bip_eye_L', 'bip_eye_R'].forEach((b, i) => { const s = S[i]; s.visible = I > 0.01; if (!s.visible) return; const p = c.wp(b);
       s.position.copy(p.addScaledVector(camP.clone().sub(p).normalize(), push)); s.scale.set(size, size, 1); s.material.opacity = Math.min(1, I); }); } };
+}
+
+// camera do MATCH-CUT (o pulo do irmao no flashback = o pulo do Nightmare Foxy a noite): mesma lente, mesmo movimento
+export const JC = { p0: V(1.75, 0.45, -2.95), p1: V(1.55, 0.5, -3.35), l0: V(0.3, 1.6, -5.9), l1: V(0.4, 1.5, -5.2), f: 58 };
+
+// so a SOMBRA: o personagem fica invisivel pra camera mas continua projetando sombra (colorWrite/depthWrite desligados)
+export function shadowOnly(c) {
+  const ms = []; c.root.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => ms.push(m)); });
+  const keep = ms.map(m => [m.colorWrite, m.depthWrite]);
+  return { on() { ms.forEach(m => { m.colorWrite = false; m.depthWrite = false; }); }, off() { ms.forEach((m, i) => { m.colorWrite = keep[i][0]; m.depthWrite = keep[i][1]; }); } };
+}
+// desmancha: materiais transparentes com opacidade k (1 = normal)
+export function fader(c) {
+  const ms = []; c.root.traverse(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => ms.push(m)); });
+  const keep = ms.map(m => [m.transparent, m.opacity, m.depthWrite]);
+  return { set(k) { ms.forEach(m => { if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } m.opacity = k; m.depthWrite = k > 0.6; }); },
+    off() { ms.forEach((m, i) => { if (m.transparent !== keep[i][0]) m.needsUpdate = true; m.transparent = keep[i][0]; m.opacity = keep[i][1]; m.depthWrite = keep[i][2]; }); } };
+}
+// textura de "persiana": listras de luz (cookie do spot) — luz entrando pelas venezianas do armario
+export function louverCookie() {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const g = cv.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  for (let y = 0; y < 256; y += 16) { g.fillStyle = gr; g.fillRect(0, y, 256, 7); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }

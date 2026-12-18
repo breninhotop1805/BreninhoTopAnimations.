@@ -36,8 +36,14 @@ export async function build(ctx) {
   const doorR = new THREE.Group(); doorR.position.set(3.48, 0, -3.319); scene.add(doorR);
   { const dl = []; map.traverse(o => { if (o.isMesh && /^BDoor_Right_(Doorframe|DoorHandle)_0$/.test(o.name)) dl.push(o); }); dl.forEach(o => doorR.attach(o)); }
   const setDoorR = a => { doorR.rotation.y = -a; doorR.updateMatrixWorld(true); };
-  ctx.extraReset = () => { EG.off(); dust.off(); D.set(0); setDoorR(0); };
-  ctx.checkAllow = (n, o) => !!(o && o.userData && o.userData.noCheck);
+  ctx.extraReset = () => { EG.off(); dust.off(); D.set(0); setDoorR(0); F.root.userData.hang = false; };
+  ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true; const sh = window.APP._shot, T = window.APP._t ?? 0; if (!sh || !o) return false;
+    // Foxy ESCONDIDO atras das folhas do armario (e a ideia do plano) / a Chica ainda no corredor antes da porta abrir
+    if (n === null && /portaArmario|batente/.test(o.name) && /^(intro|unico|esconde|fresta)$/.test(sh.name)) return true;
+    if (n === null && sh.name === 'invadir' && T < 13.35) return true;
+    // a garra agarra a BORDA da folha por fora: o ponto (vertice) fica fora do solido da folha
+    if (n === 'nfoxy' && o.name === 'portaArmario' && sh.name === 'fresta') { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); return !o.geometry.boundingBox.containsPoint(o.worldToLocal(p.clone())); }
+    return false; };
   F.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
 
   const FP = V(CL.cx, 0, -7.45);                     // Foxy dentro do armario, de frente pra porta (+z)
@@ -137,7 +143,7 @@ export async function build(ctx) {
     const K = [{ t: 7.88, p: V(4.35, 1.35, -0.6), l: V(5.0, 1.25, -13.5), f: 44 }, { t: 9.80, p: V(4.75, 1.55, -3.0), l: V(4.9, 1.35, -13.8), f: 40 }];
     SH.push({ name: 'noite', a: 7.88, b: 9.80, vis: ['nfreddy'], seen: { nfreddy: [8.6, 9.8] }, fn(t) {
       FRC.pose('Hallway_Walk', 20 + t, { pos: V(5.7 - 0.75 * (t - 7.88), 0, -15.5), yaw: -Math.PI / 2, ground: true });
-      const r = path(t, K); r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0008;
+      const r = path(t, K); r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0008; r.whip = whip5(t, 7.88, 9.80, 1, 0, 0.26, 0.22, 0.5);
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
         L.spot(L.key, V(6.42, 2.25, -5.0), V(4.2, 0.0, -5.5), 34, 0x8fb0ff, 0.42); L.key.penumbra = 0.35; L.key.distance = 8;
         L.ac(0, V(6.42, 2.25, -7.0), V(4.2, 0.0, -7.5), 26, 0x8fb0ff, 0.42); L.acc[0].penumbra = 0.35; L.acc[0].distance = 8;
@@ -191,8 +197,8 @@ export async function build(ctx) {
       pose(CH, t, { walk: CW, look: V(0.5, 1.2, -1.0), lookW: 0.6, jaw: 0.3 + 0.35 * sm(t, 13.4, 13.8), expr: 1.3, lean: 0.18, breathe: 1.4,
         arms: cc => { const k = sm(t, 13.2, 13.8); const q = cc.root.quaternion, fw = V(0, 0, 1).applyQuaternion(q), up = V(0, 1, 0), lf = V(1, 0, 0).applyQuaternion(q);
           for (const [sd, sg] of [['L', 1], ['R', -1]]) { const sh_ = cc.wp('bip_upperarm_' + sd); const tg = sh_.clone().addScaledVector(fw, 0.55 * k + 0.1).addScaledVector(up, -0.45 + 0.4 * k).addScaledVector(lf, sg * (0.06 + 0.02 * k)); armTo(cc, sd, tg, V(sg * 0.5, -0.6, -0.3).normalize()); } } });
-      const K = [{ t: 12.80, p: V(1.7, 0.55, -0.45), l: V(3.2, 1.25, -2.6), f: 46 }, { t: 13.92, p: V(1.95, 0.5, -0.85), l: V(3.2, 1.5, -2.6), f: 42 }];
-      const r = path(t, K); r.dust = 0.7; r.shaft = 0.6; r.ap = 0.0014; r.shake = shk(0.35 * Math.exp(-Math.max(0, t - 13.2) * 8) * (t > 13.2 ? 1 : 0), t);
+      const K = [{ t: 12.80, p: V(2.0, 0.62, -1.0), l: V(3.4, 1.3, -2.6), f: 46 }, { t: 13.92, p: V(2.2, 0.56, -1.3), l: V(3.4, 1.4, -2.6), f: 42 }];
+      const r = path(t, K); r.tgt = r.tgt.clone().lerp(head(CH).add(V(-0.1, -0.25, 0)), 0.85 * sm(t, 13.15, 13.65)); r.dust = 0.7; r.shaft = 0.6; r.ap = 0.0014; r.shake = shk(0.35 * Math.exp(-Math.max(0, t - 13.2) * 8) * (t > 13.2 ? 1 : 0), t);
       r.light = () => { nightRoom(L, 0.9); L.spot(L.key, V(5.5, 2.8, -2.6), V(3.4, 0.6, -2.6), 34 * sm(t, 12.82, 13.15), 0xffc890, 0.55); L.key.distance = 9;
         L.spot(L.rim, V(5.6, 2.6, -4.5), head(CH), 30, 0xff3a8a, 0.5); L.rim.distance = 7; };
       r.fx = FXN; return r; } });
@@ -246,12 +252,12 @@ export async function build(ctx) {
   {
     const CAM = V(0.25, 1.9, -3.3), HEND = V(0.25, 2.0, -3.85);
     const T0 = 19.66;
-    SH.push({ name: 'cara', a: 19.55, b: 20.70, vis: ['nfoxy'], seen: { nfoxy: [19.75, 20.7] }, fn(t) {
-      D.set(0.6 + 0.85 * sm(t, T0 - 0.06, T0 + 0.1), 1.45 * sm(t, T0 - 0.05, T0 + 0.11));
+    SH.push({ name: 'cara', a: 19.55, b: 20.70, vis: ['nfoxy'], seen: { nfoxy: [19.75, 20.5] }, fn(t) {
+      D.set(0.6 + 0.85 * sm(t, T0 - 0.11, T0 - 0.0), 1.45 * sm(t, T0 - 0.11, T0 - 0.0));
       const ct = 0.42 + (1.7 - 0.42) * clamp((t - T0) / (20.7 - T0));
       const pos = V(HEND.x - 0.08, HEND.y + 0.13 - 1.2 + 0.0 - 0.6 + 0.6 - 0.6, HEND.z + 0.14 - 0.75 + 0.13);
       const fly = 1 - sm(t, T0, T0 + 0.3);
-      FC.pose('JumpScare', Math.max(0.42, ct), { pos: pos.clone().add(V(0, -0.1 * fly, -2.9 * fly)), yaw: 0, mode: 'anchor', refT: 1.7 });
+      FC.pose('JumpScare', Math.min(1.56, Math.max(0.42, ct)), { pos: pos.clone().add(V(0, -0.1 * fly, -2.0 * fly)), yaw: 0, mode: 'anchor', refT: 1.7, floor: 0.02 }); F.root.userData.hang = true;
       const imp = t > T0 + 0.28 ? Math.exp(-(t - T0 - 0.28) * 4) : 0;
       const tg0 = V(0.25, 1.5, -5.8), tg1 = HEND.clone().add(V(0, -0.1, 0));
       const r = { pos: CAM.clone(), tgt: tg0.lerp(tg1, sm(t, T0 - 0.1, T0 + 0.45)), fov: 50 + 6 * sm(t, T0, T0 + 0.4) };

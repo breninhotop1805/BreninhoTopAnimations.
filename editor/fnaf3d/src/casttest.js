@@ -22,6 +22,7 @@ try {
     if (qs.get('clip')) { if (!c.mixer) { c.mixer = new THREE.AnimationMixer(c.inner.children[0]); const cl = c.clips.find(a => a.name.includes(qs.get('clip'))); c.act = c.mixer.clipAction(cl); c.act.play(); }
       c.mixer.setTime(t); c.root.updateMatrixWorld(true); }
     else pose(c, t, { pos: new THREE.Vector3(0, 0, 0), yaw: 0, blinks: false, ...pp, ...(qs.get('jaw') ? { jaw: +qs.get('jaw') } : {}), ...(qs.get('down') ? { look: new THREE.Vector3(0, c.height * 0.25, 1.6), lookW: 1 } : {}) });
+    if (qs.get('ex')) { const T = THREE, V = (x, y, z) => new THREE.Vector3(x, y, z); eval(qs.get('ex')); c.root.updateMatrixWorld(true); }
     const hd = c.bones['bip_head'].getWorldPosition(new THREE.Vector3());
     const yaw = +(qs.get('yaw') || 0) * Math.PI / 180;
     if (qs.get('shot') === 'face') { const d = +(qs.get('d') || 0.95) * c.height / 2; cam.position.set(hd.x + Math.sin(yaw) * d, hd.y + 0.05, hd.z + Math.cos(yaw) * d); cam.lookAt(hd.x, hd.y + 0.02, hd.z); }
