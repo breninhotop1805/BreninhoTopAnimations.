@@ -183,9 +183,9 @@ export async function build(ctx) {
   {
     const T0 = 47.9;
     SH.push({ name: 'match', a: 47.75, b: 49.15, vis: ['nfoxy'], seen: { nfoxy: [47.95, 49.15] }, fn(t) {
-      D.set(1.35 * sm(t, T0 - 0.05, T0 + 0.12), 1.35 * sm(t, T0 - 0.04, T0 + 0.13));
+      D.set(1.5 * sm(t, T0 - 0.05, T0 + 0.12), 1.5 * sm(t, T0 - 0.04, T0 + 0.13));
       const u = sm(t, T0, T0 + 0.62), air = Math.sin(Math.PI * clamp((t - T0) / 0.62));
-      FC.pose('Hallway_Run', 1.2 + (t - T0) * 1.1, { pos: V(CL.cx - 0.05 + 0.1 * u, 0.12 * air, -7.4 + 2.3 * u), yaw: 0.1, floor: 0.02, scale: 0.9 }); F.root.userData.hang = true;
+      FC.pose('Hallway_Run', 1.2 + (t - T0) * 1.1, { pos: V(CL.cx - 0.22 + 0.08 * u, 0.12 * air, -7.4 + 2.3 * u), yaw: 0.1, floor: 0.02, scale: 0.9 }); F.root.userData.hang = true;
       { const fw = V(Math.sin(0.22), 0, Math.cos(0.22)); const k = sm(t, T0 - 0.05, T0 + 0.25);
         for (const [sd, sg] of [['L', 1], ['R', -1]]) { const sh_ = F.wp('bip_upperarm_' + sd); armTo(F, sd, F.wp('bip_hand_' + sd).lerp(sh_.clone().addScaledVector(fw, 0.55).add(V(sg * 0.25, 0.45, 0)), k), V(sg * 0.6, -0.4, -0.5).normalize()); } }
       const r = { pos: JC.p0.clone().lerp(JC.p1, sm(t, 47.75, 49.15)), tgt: JC.l0.clone().lerp(JC.l1, sm(t, T0, T0 + 0.8)), fov: JC.f };
@@ -236,7 +236,7 @@ export async function build(ctx) {
   // la no fim o Foxy cruza correndo na frente do relogio
   SH.push({ name: 'corredor', a: 53.33, b: 55.59, vis: ['nfoxy'], seen: { nfoxy: [55.0, 55.59] }, fn(t) {
     D.set(0, 0);
-    const x = Math.max(-4.9, -1.4 - 3.6 * (t - 54.6)); FC.pose('Hallway_Run', 2 + (t - 53.33) * 1.0, { pos: V(x, 0, -15.5), yaw: -Math.PI / 2, ground: true });
+    const x = Math.max(-4.6, -1.4 - 3.2 * (t - 54.6)); FC.pose('Hallway_Run', 2 + (t - 53.33) * 1.0, { pos: V(x, 0, -15.5), yaw: -Math.PI / 2, ground: true });
     const K2 = [{ t: 53.33, p: V(-5.0, 2.2, 0.9), l: V(-5.0, 1.6, -6.0), f: 50 }, { t: 54.5, p: V(-5.1, 1.85, -6.5), l: V(-4.9, 1.4, -14.0), f: 46 }, { t: 55.59, p: V(-4.85, 1.5, -11.4), l: V(-4.3, 1.3, -15.5), f: 40 }];
     const r = path(t, K2, { v0: true }); r.roll = 0.08 * Math.sin((t - 53.33) * 2.2); r.dust = 1.3; r.shaft = 1.0; r.ap = 0.0012; r.mbk = 1.4;
     r.whip = whip5(t, 53.33, 55.59, 1, -1, 0.26, 0.22, 0.5);

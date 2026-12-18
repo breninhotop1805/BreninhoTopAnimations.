@@ -28,7 +28,7 @@ export async function build(ctx) {
   K.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
   ctx.extraReset = () => { hud.off(); TR.off(); dust.off(); D.set(0); M.root.userData.hang = false; };
   ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true; const sh = window.APP._shot; if (!sh || !o) return false;
-    if (n === null && /portaArmario|batente/.test(o.name) && sh.name === 'esconde') return true;   // ele se fecha DENTRO do armario
+    if (n === null && /portaArmario|batente/.test(o.name) && (sh.name === 'esconde' || (sh.name === 'pulo' && (window.APP._t ?? 0) < 45.42))) return true;   // ele se fecha DENTRO do armario
     return false; };
 
   // ---- luz de dia: sol baixo e quente entrando pela porta lateral, ceu azulado de preenchimento ----
@@ -64,13 +64,14 @@ export async function build(ctx) {
       arms: cc => { const fw = kfw(); for (const [sd, sg] of [['L', 1], ['R', -1]]) { const e = cc.wp(sd === 'L' ? 'bip_eye_L' : 'bip_eye_R');
         const down = cc.wp('bip_upperarm_' + sd).add(V(0, -0.42, 0)).addScaledVector(fw, 0.05);
         const up = sd === 'R' ? e.clone().addScaledVector(fw, 0.06).add(V(0, -0.04, 0)) : cc.wp('bip_spine').addScaledVector(fw, 0.16).add(V(-0.02, 0.02, 0)), fl = cc.wp('bip_upperarm_' + sd).addScaledVector(fw, 0.25).add(V(sg * 0.12, 0.3, 0));
-        armTo(cc, sd, down.lerp(up, cover).lerp(fl, Math.sin(Math.PI * clamp(fall * 1.6)) * 0.8), V(sg * 0.4, -0.8, -0.2).normalize()); } } });
+        armTo(cc, sd, down.lerp(up, cover).lerp(fl, Math.sin(Math.PI * clamp(fall * 1.6)) * 0.5), V(sg * 0.4, -0.8, -0.2).normalize()); } } });
     if (fall > 0) {   // cai sentado: quadril desce ate o chao e vai pra tras, pernas pra frente
       const f = e_out(clamp(fall));
-      for (const s of ['L', 'R']) { K.set('bip_hip_' + s, qx(-1.45 * f)); K.set('bip_knee_' + s, qx(0.55 * f)); }
+      for (const s of ['L', 'R']) { K.set('bip_hip_' + s, qx(-1.62 * f)); K.set('bip_knee_' + s, qx(0.35 * f)); }
       K.root.updateMatrixWorld(true); const hp = K.wp('bip_hip_L').lerp(K.wp('bip_hip_R'), 0.5);
-      const hy0 = K.cp('bip_hip_L').y; const wantY = hy0 + (0.13 - hy0) * f;
+      const hy0 = K.cp('bip_hip_L').y; const wantY = hy0 + (0.21 - hy0) * f;
       K.root.position.add(V(0, wantY - hp.y, 0)).addScaledVector(kfw(), -0.3 * f); K.root.updateMatrixWorld(true);
+      const fy = Math.min(K.wp('bip_foot_L').y, K.wp('bip_foot_R').y, K.wp('bip_knee_L').y - 0.05, K.wp('bip_knee_R').y - 0.05); if (fy < 0.11) { K.root.position.y += 0.11 - fy; K.root.updateMatrixWorld(true); }
     }
   };
   const SH = [];
@@ -188,7 +189,7 @@ export async function build(ctx) {
   // ===== 33) 46,25 – 47,75 "so para assustar a crianca." — camera BAIXA: o menino cai sentado pra tras chorando
   SH.push({ name: 'cai', a: 46.25, b: 47.75, vis: ['cchild'], seen: { cchild: [46.25, 47.75] }, fn(t) {
     D.set(1.35, 1.35);
-    const fall = clamp((t - 46.3) / 0.45);
+    const fall = clamp((t - 46.3) / 0.6);
     kid(t, V(1.05, 0, -3.75), Math.PI - 0.35, { fall, cover: sm(t, 46.9, 47.4), look: V(0.4, 1.8, -5.6), lookW: 0.7 });
     const h = head(K);
     const K2 = [{ t: 46.25, p: V(0.35, 0.32, -4.95), l: h.clone().add(V(0, -0.15, 0)), f: 46 }, { t: 47.75, p: V(0.55, 0.3, -4.85), l: h.clone().add(V(0, -0.1, 0)), f: 40 }];

@@ -237,11 +237,11 @@ export async function build(ctx) {
   {
     SH.push({ name: 'fresta', a: 18.24, b: 19.55, vis: ['nfoxy'], seen: {}, fn(t) {
       const op = 0.26 * sm(t, 18.3, 18.62) + 0.34 * sm(t, 18.95, 19.4); D.set(op, 0.0);
-      FC.pose('Hallway_Idle', 30 + t, { pos: FP.clone().add(V(0.05, 0, 0.2)), yaw: -0.08 });
+      FC.pose('Hallway_Idle', 30 + t, { pos: FP.clone().add(V(0.05, 0, 0.08)), yaw: -0.08 });
       const a_ = op, n = V(-Math.sin(a_), 0, Math.cos(a_)), along = V(Math.cos(a_), 0, Math.sin(a_));
       const ed = D.edgeL(); const g = sm(t, 18.6, 18.92);
-      const grip = ed.clone().add(V(0, 1.3, 0)).addScaledVector(n, 0.075).addScaledVector(along, -0.05);
-      const hp = F.wp('bip_hand_L'); armTo(F, 'L', hp.lerp(grip, g), V(0.7, -0.4, -0.5).normalize());
+      const grip = ed.clone().add(V(0, 1.3, 0)).addScaledVector(n, 0.16).addScaledVector(along, -0.08);
+      const hp = F.wp('bip_hand_L'); armTo(F, 'L', hp.lerp(grip, g).addScaledVector(along, -0.1 * Math.sin(Math.PI * g)), V(0.7, -0.4, -0.5).normalize());
       const K = [{ t: 18.24, p: V(1.15, 1.3, -4.75), l: V(0.2, 1.35, -5.85), f: 40 }, { t: 19.55, p: V(0.9, 1.45, -4.85), l: V(0.1, 1.5, -5.85), f: 38 }];
       const r = path(t, K); r.dust = 0.5; r.shaft = 0.5; r.ap = 0.0018;
       r.light = () => { nightRoom(L, 1.0); L.spot(L.key, V(1.8, 2.8, -2.4), V(0.25, 1.2, -6.0), 12, 0x9ab4ff, 0.45); L.key.distance = 9;
@@ -253,13 +253,13 @@ export async function build(ctx) {
     const CAM = V(0.25, 1.9, -3.3), HEND = V(0.25, 2.0, -3.85);
     const T0 = 19.66;
     SH.push({ name: 'cara', a: 19.55, b: 20.70, vis: ['nfoxy'], seen: { nfoxy: [19.75, 20.5] }, fn(t) {
-      D.set(0.6 + 0.85 * sm(t, T0 - 0.11, T0 - 0.0), 1.45 * sm(t, T0 - 0.11, T0 - 0.0));
-      const ct = 0.42 + (1.7 - 0.42) * clamp((t - T0) / (20.7 - T0));
-      const pos = V(HEND.x - 0.08, HEND.y + 0.13 - 1.2 + 0.0 - 0.6 + 0.6 - 0.6, HEND.z + 0.14 - 0.75 + 0.13);
+      D.set(1.62, 1.62);
+      const ct = 0.42 + 0.68 * clamp((t - T0) / (20.7 - T0));
+      const pos = V(HEND.x - 0.2, HEND.y + 0.13 - 1.2 + 0.0 - 0.6 + 0.6 - 0.6, HEND.z + 0.14 - 0.75 + 0.13 - 0.4);
       const fly = 1 - sm(t, T0, T0 + 0.3);
-      FC.pose('JumpScare', Math.min(1.56, Math.max(0.42, ct)), { pos: pos.clone().add(V(0, -0.1 * fly, -2.0 * fly)), yaw: 0, mode: 'anchor', refT: 1.7, floor: 0.02 }); F.root.userData.hang = true;
+      FC.pose('JumpScare', Math.min(1.56, Math.max(0.42, ct)), { pos: pos.clone().add(V(0, -0.1 * fly, -1.4 * fly)), yaw: 0, mode: 'anchor', refT: 1.7, floor: 0.02 }); F.root.userData.hang = true;
       const imp = t > T0 + 0.28 ? Math.exp(-(t - T0 - 0.28) * 4) : 0;
-      const tg0 = V(0.25, 1.5, -5.8), tg1 = HEND.clone().add(V(0, -0.1, 0));
+      const tg0 = V(0.25, 1.5, -5.8), tg1 = HEND.clone().add(V(0, -0.1, 0)).lerp(head(F), 0.7 * sm(t, T0 + 0.1, T0 + 0.5));
       const r = { pos: CAM.clone(), tgt: tg0.lerp(tg1, sm(t, T0 - 0.1, T0 + 0.45)), fov: 50 + 6 * sm(t, T0, T0 + 0.4) };
       r.shake = shk(1.6 * imp + 0.4 * sm(t, T0, T0 + 0.2), t); r.dust = 0.5; r.shaft = 0.3; r.ap = 0; r.mbk = 1.5;
       r.light = () => { nightRoom(L, 1.1); L.spot(L.key, V(0.9, 2.8, -2.6), head(F), 30, 0xb8c6ff, 0.6); L.key.distance = 8;
