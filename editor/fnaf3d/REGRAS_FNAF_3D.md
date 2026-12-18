@@ -112,7 +112,7 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
   câmera, jumpscare, caixinha de música, respiração, zumbido de lâmpada, lanterna, alarme de oxigênio, sino 6 AM...).
   Nada de efeitos de meme/transição do pack de 70. Sempre abaixo da voz.
 - **Narração 3× mais alta (+9,5 dB) com tratamento** (EQ, compressão, de-esser), sem estourar (limitador).
-- **Música: as do Drive (pasta MÚSICAS DO CANAL), NUNCA Numbers.** São **3 faixas por vídeo**: uma pra **intro**, uma pro **meio**
+- ~~Música: as do Drive, NUNCA Numbers~~ **(SUBSTITUÍDO pela §19: agora é SÓ a Numbers.)** São **3 faixas por vídeo**: uma pra **intro**, uma pro **meio**
   e outra **mais pro final**, todas tratadas com o **clima do vídeo** (FNaF: escuro/abafado). Troca no flash pós-intro
   (regra do canal) e na virada pro trecho final. Regras de uso das faixas no `editor/GUIA_PNGTUBER.md` §6.
 - **Legenda:** a dos vídeos de GTA (palavra por palavra, Komika Axis, contorno preto), pop com mola elástica leve e um
@@ -403,3 +403,14 @@ São de humor (os dele não são) — servem para **estilo de animação e câme
 - **Cenários ricos e bonitos** (props, luz, atmosfera); nada de sala vazia "pobre".
 - **SFX fortes e presentes** (camadas, impacto), cobrindo cada ação. **Música da intro reconhecível desde o 1º segundo e
   com o clima do vídeo** (vídeo 7: Lavender Town).
+
+## 19. A partir do vídeo 8 (Nightmare Foxy) — REGRAS FIXAS
+- **MÚSICA ÚNICA DO CANAL: "Numbers" (TEMPOREX – Numbers Instrumental, perfect intro loop).** Vale para TODOS os vídeos daqui
+  pra frente, o vídeo inteiro, sem trocar de faixa (esquecer Lavender Town, Ghost Fight etc. e as regras de 3-4 faixas /
+  troca no flash). Boa qualidade (sem compressão estragada, sem clipping), loop sem emenda audível, **volume excelente:
+  abaixo da narração mas claramente audível** (≈ 12–13 dB abaixo da voz, conferir a sensação de volume). Flash pós-intro
+  continua com o efeito sonoro, sem troca de música.
+- **NÃO SER REPETITIVO** (retenção!): nunca o mesmo movimento de câmera, enquadramento, cenário ou tipo de transição em
+  sequência; variar ângulo, lente, ritmo, luz e lugar o tempo todo.
+- **INTRO cabulosa de linda**: o plano mais bonito e impactante do vídeo, iluminado, com movimento e o personagem principal
+  bem retratado logo de cara.
