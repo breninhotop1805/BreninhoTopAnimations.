@@ -1,0 +1,8 @@
+<!doctype html><html><head><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const g = await new GLTFLoader().loadAsync('/assets/glb/monster.glb'); g.scene.updateMatrixWorld(true); let m; g.scene.traverse(o => { if (o.isMesh) m = o; });
+const P = m.geometry.attributes.position; const v = new THREE.Vector3(); let best = [];
+for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); if (v.y > 21.5 && v.y < 25.1) best.push([v.y, v.z, v.x]); }
+const rows = {}; for (const [y, z, x] of best) { const k = Math.round(y / 0.3) * 0.3; const r = rows[k] ||= { zmax: -9, zmin: 9, xmax: -9 }; r.zmax = Math.max(r.zmax, z); r.zmin = Math.min(r.zmin, z); r.xmax = Math.max(r.xmax, x); }
+console.log('LOG ' + Object.keys(rows).map(Number).sort((a, b) => b - a).map(k => k.toFixed(1) + ' z ' + rows[k].zmin.toFixed(2) + '..' + rows[k].zmax.toFixed(2) + ' xmax ' + rows[k].xmax.toFixed(2)).join('\\n')); window.APP = { ready: true };
+</script></body></html>

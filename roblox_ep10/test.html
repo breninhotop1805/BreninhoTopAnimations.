@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import * as KIT from '/src/kit.js';
+import * as ORI from '/src/origami.js';
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 360, H = +q.get('h') || 480;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.9; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+await KIT.loadFonts();
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.05, 500);
+window.CTX = { THREE, KIT, ORI, r, cam, W, H, V: (x, y, z) => new THREE.Vector3(x, y, z) };
+window.RUN = async (code) => { const f = new Function('ctx', `return (async () => { const {THREE,KIT,ORI,r,cam,V}=ctx; ${code} })()`); const s = await f(window.CTX); r.render(s, cam); };
+window.READY = 1;
+</script></body></html>
