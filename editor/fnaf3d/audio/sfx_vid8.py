@@ -414,14 +414,15 @@ add(whoosh(1.3, True, (-0.4, 0.3)), 0.0, 0.3)
 add(louver(0.7), 0.08, 0.3, 0.0); add(eyes_on(0.8), 0.42, 0.34); add(sting(1.2, 46), 0.45, 0.3)
 add(growl(0.8, 62), 0.7, 0.12); add(whoosh(0.3, True, (-0.6, 0.6)), 1.48, 0.3)
 # ---- 2-4) rosto / planta / porta fecha (1,62 – 4,88)
-add(breath(1.0, False), 1.75, 0.06); add(servo(0.6, 200), 2.0, 0.1); add(growl(0.6, 70), 2.3, 0.1)
+add(doors_burst(), 1.82, 0.34, 0.0); add(thump(55, 0.6, 0.8), 1.86, 0.3); add(servo(0.6, 200), 2.0, 0.1); add(growl(0.8, 62), 2.05, 0.16)
+steps(2.95, 3.7, 0.2, 0.16, 1.1, 0.5, -0.3, -0.1, 0.35)                                     # os tres se esgueirando
 add(hiss(0.8) * 0.4, 2.9, 0.05); add(louver(0.6, False), 4.05, 0.28, 0.1); add(wood_slam(), 4.55, 0.36, 0.1); add(thump(70, 0.5, 0.7), 4.55, 0.3)
 FL, _sr = sf.read('../sfx/flash_1.wav'); FL = FL if FL.ndim == 2 else np.stack([FL, FL], 1)
 add(norm(FL, 1.0), 4.88 - 0.07, 0.8, 0, 0.2)                                               # FLASH pos-intro (cartela FNaF 4)
 add(card_in(), 4.92, 0.2); add(metal_hit(900, 1.4, 0.5, 2.5), 5.2, 0.04, -0.3)               # relogio do corredor
 for t0 in np.arange(5.0, 5.96, 0.5): add(click(0.3), t0, 0.05, -0.4)                         # tique-taque
 # ---- 6-7) cama, portas, janela com luar (5,96 – 9,80)
-add(whoosh(1.6, True, (0.3, -0.3)), 6.0, 0.12); add(whoosh(0.3, True, (-0.6, 0.6)), 7.74, 0.3)
+add(whoosh(1.6, True, (0.3, -0.3)), 6.0, 0.12); [add(kid_step(), t0, 0.08, 0.1, 0.3) for t0 in np.arange(6.1, 7.8, 0.5)]; steps(8.05, 9.75, 0.42, 0.18, 1.1, 0.6, 0.4, -0.2, 0.3); add(whoosh(0.3, True, (-0.6, 0.6)), 7.74, 0.3)
 steps(7.95, 9.7, 0.68, 0.16, 1.4, 0.6, 0.5, 0.2, 0.4)                                         # Freddy pesado no fundo
 # ---- 8-10) Bonnie / Chica / Freddy (9,80 – 12,80)
 steps(9.8, 10.7, 0.3, 0.24, 1.2, 0.6, -0.3, 0.2, 0.3); add(servo(0.4, 250), 10.75, 0.12); add(growl(0.6, 75), 10.85, 0.16)
@@ -449,8 +450,10 @@ add(plastic(0.3), 28.52, 0.08); add(whoosh(1.4, False, (0.2, -0.2)), 28.8, 0.1);
 add(sting(1.6, 36), 30.6, 0.26); add(growl(1.2, 48), 31.2, 0.1)
 # ---- 25-26) CRT liga: o minijogo; os pixels ESTOURAM (32,89 – 37,01)
 add(static(0.35, 0.9), 32.89, 0.3); add(beep(15700, 0.4) * 0.3, 32.9, 0.03); add(thump(120, 0.2, 0.3), 32.95, 0.12)
-chip8(33.3, [330, 330, 392, 330], 0.11); chip8(34.1, [523, 466, 440], 0.06, 0.06)   # porta abre
-add(chipnoise(0.3), 34.55, 0.16); chip8(34.58, [880, 1046, 1318, 880, 1318], 0.05, 0.1)   # PULO no 8-bit
+for k in range(5): add(chip(220 if k % 2 else 262, 0.05, 0.5), 32.95 + k * 0.2, 0.05, 0, 0.05)   # passinhos 8-bit
+chip8(34.0, [330, 392], 0.1); chip8(34.12, [523, 466, 440], 0.06, 0.06)   # porta abre
+add(chipnoise(0.3), 34.42, 0.18); chip8(34.44, [880, 1046, 1318, 880, 1318], 0.05, 0.1)   # PULO no 8-bit
+for k in range(4): chip8(34.8 + k * 0.13, [784, 659], 0.05, 0.07)                          # HA HA 8-bit
 add(chipnoise(0.25), 35.37, 0.2); add(riser(0.3), 35.1, 0.12); add(whoosh(0.6, True, (-0.5, 0.5)), 35.37, 0.3)
 for k in range(8): add(chip(1200 - 120 * k, 0.04, 0.5), 35.4 + k * 0.05, 0.04, rng.uniform(-0.6, 0.6), 0.05)
 add(whoosh(0.3, True, (0.6, -0.6)), 36.86, 0.28)

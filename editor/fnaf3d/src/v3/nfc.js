@@ -8,6 +8,8 @@ import { pose, planWalk } from '../anim.js';
 import { V, head } from '../v2/common.js';
 import { path, whip5, rl } from './cam5.js';
 import { puffs, armTo } from './sbkit.js';
+import { loadMocap, mocap } from '../mocap.js';
+import { mini8b } from './mini8b.js';
 import { closet, CL, tears, makeHud, mini8, M8, JC } from './nfkit.js';
 
 const sm = (t, a, b) => smooth(rl(t, a, b));
@@ -23,7 +25,7 @@ export async function build(ctx) {
   const dust = puffs(scene, 30, 0xd8b890);
   const hud = makeHud(cam, scene);
   const MG = document.createElement('canvas'); MG.width = 540; MG.height = 960; const mg = MG.getContext('2d');
-  const drawMini = t => { mg.clearRect(0, 0, 540, 960); mini8(mg, 540, 960, t); };
+  const drawMini = t => { mg.clearRect(0, 0, 540, 960); mini8b(mg, 540, 960, t); };
   M.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
   K.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
   ctx.extraReset = () => { hud.off(); TR.off(); dust.off(); D.set(0); M.root.userData.hang = false; };
@@ -58,6 +60,15 @@ export async function build(ctx) {
   };
   // ---- o menino em pe chorando, maos no rosto; 'fall' 0..1 = cai sentado pra tras ----
   const kq = () => K.root.getWorldQuaternion(new THREE.Quaternion());
+  const MO = await loadMocap(['82_11', '79_72', '80_45', '77_29', '111_16', '77_34', '91_39', '113_08', '79_70', '79_73']);
+  const Q = new URLSearchParams(location.search), qn = (k, d) => (Q.has(k) ? parseFloat(Q.get(k)) : d);
+  const MKT0 = qn('mkt0', 3.55), MKS = qn('mks', 0.75), MKA = qn('mka', 2.95), MKB = qn('mkb', 2.55);   // mascara: tempo do clipe "esconde o rosto"
+  const JT0 = qn('jt0', 0.75), JTS = qn('jts', 1.1), FT0 = qn('ft0', 1.0), FTS = qn('fts', 2.2), FY = qn('fy', Math.PI - 0.35);
+  const maskTo = k => { M.offset('bip_mask', V()); M.root.updateMatrixWorld(true); if (k >= 0.999) return; const P0 = M.wp('bip_mask'), hf = handFace(), hp = M.wp('bip_hand_L');
+    const want = hp.clone().add(P0.clone().sub(hf)).addScaledVector(mfw(), 0.14).lerp(P0, k);
+    M.offset('bip_mask', want.sub(P0).applyQuaternion(mq().invert())); M.root.updateMatrixWorld(true); };
+  const mich = (clip, tc, o, k) => { mocap(M, MO[clip], tc, o); maskTo(k); };
+  const boy = (clip, tc, o) => mocap(K, MO[clip], tc, o);
   const kfw = () => V(0, 0, 1).applyQuaternion(kq());
   const kid = (t, P, yaw, { fall = 0, cover = 1, look, lookW = 0.6 } = {}) => {
     pose(K, t, { pos: P, yaw, expr: 1.0, breathe: 2.2, twitch: false, look, lookW, lean: 0.12 * cover,
@@ -108,95 +119,88 @@ export async function build(ctx) {
         g.save(); g.globalAlpha = Math.max(0, 1 - Math.pow(kk, 1.4)); g.translate(x + bs / 2, y + bs / 2); g.rotate((hash(i + 5) - 0.5) * 5 * ek); g.drawImage(MG, bx, by, bs, bs, -bs * s / 2, -bs * s / 2, bs * s, bs * s); g.restore(); } }); };
     return r; } });
 
-  // ===== 27) 37,01 – 38,45 "o irmao mais velho atormentava" — corredor ENSOLARADO (sol pelas janelas): o Michael vem
-  // andando com a mascara de Foxy pendurada na mao; a camera recua na frente dele
-  {
-    const MW = planWalk(M, { p0: V(5.05, 0, -10.6), p1: V(5.0, 0, -8.3), t0: 36.9, t1: 38.6, step: 0.55, ramp: 0.2 });
-    SH.push({ name: 'irmao', a: 37.01, b: 38.45, vis: ['mafton'], seen: { mafton: [37.01, 38.45] }, fn(t) {
-      michael(t, { walk: MW, yaw: 0, look: V(4.6, 1.45, -5.5), lookW: 0.5 }, 0);
-      const h = head(M); const mp = M.root.position;
-      const r = { pos: V(4.55, 1.3, mp.z + 2.0 - 0.15 * sm(t, 37.01, 38.45)), tgt: h.clone().add(V(0, -0.35, 0)), fov: 44 - 4 * sm(t, 37.01, 38.45) };
-      r.dust = 1.8; r.shaft = 1.6; r.ap = 0.0016; r.whip = whip5(t, 37.01, 38.45, 1, 0, 0.26, 0.22, 0.5);
-      r.light = () => { L.hemi.intensity = 0.2; L.hemi.color.set(0xffe2c0); L.hemi.groundColor.set(0x5a3a2a);
-        L.spot(L.key, V(9.0, 3.6, -7.4), V(4.6, 0.4, -8.6), 75, 0xffc078, 0.5); L.key.penumbra = 0.5; L.key.distance = 16; L.key.decay = 1.3;
-        L.pt(0, V(5.8, 1.6, -5.6), 1.2, 0xffd8a0, 5); L.pt(1, V(4.0, 2.4, -12.0), 0.8, 0xa0b8ff, 6); };
-      r.fx = FXD; return r; } });
-  }
-  // ===== 28) 38,45 – 39,95 "a crianca chorona o dia inteiro" — o menino em pe no quarto, maos no rosto, chorando; orbita
+  // ===== 27) 37,01 – 38,45 "o irmao mais velho atormentava" — corredor ENSOLARADO: o Michael vem andando (mocap real)
+  // com a mascara de Foxy balancando na mao; a camera recua na frente dele, baixa
+  SH.push({ name: 'irmao', a: 37.01, b: 38.45, vis: ['mafton'], seen: { mafton: [37.01, 38.45] }, fn(t) {
+    mich('82_11', 1.6 + (t - 37.01) * 1.05, { pos: V(5.0, 0, -10.9), yaw: 0, ref: 1.6, dir: [1.6, 4.4] }, 0);
+    const h = head(M); const mp = M.root.position, u = sm(t, 37.01, 38.45);
+    const r = { pos: V(4.45 + 0.25 * u, 0.95 + 0.15 * u, mp.z + 1.75 - 0.25 * u), tgt: h.clone().add(V(0, -0.3, 0)), fov: 46 - 5 * u, roll: -0.06 + 0.08 * u };
+    r.dust = 1.8; r.shaft = 1.6; r.ap = 0.0016; r.whip = whip5(t, 37.01, 38.45, 1, 0, 0.26, 0.22, 0.5);
+    r.light = () => { L.hemi.intensity = 0.2; L.hemi.color.set(0xffe2c0); L.hemi.groundColor.set(0x5a3a2a);
+      L.spot(L.key, V(9.0, 3.6, -7.4), V(4.6, 0.4, -8.6), 75, 0xffc078, 0.5); L.key.penumbra = 0.5; L.key.distance = 16; L.key.decay = 1.3;
+      L.pt(0, V(5.8, 1.6, -5.6), 1.2, 0xffd8a0, 5); L.pt(1, V(4.0, 2.4, -12.0), 0.8, 0xa0b8ff, 6); };
+    r.fx = FXD; return r; } });
+
+  // ===== 28) 38,45 – 39,95 "a crianca chorona o dia inteiro" — o menino CHORANDO de verdade (mocap): curvado, maos no rosto
   const KP = V(0.95, 0, -3.95), KY = Math.PI - 0.15;
   SH.push({ name: 'chorona', a: 38.45, b: 39.95, vis: ['cchild'], seen: { cchild: [38.45, 39.95] }, fn(t) {
-    D.set(0, 0); kid(t, KP, KY, { cover: 1, look: V(0.9, 0.6, -6), lookW: 0.4 });
+    D.set(0, 0); boy('79_72', 2.0 + (t - 38.45), { pos: KP, yaw: KY, inPlace: true });
     const h = head(K); const u = (t - 38.45) / 1.5, a = -0.55 + 0.75 * u, R = 0.95;
-    const r = { pos: V(KP.x + Math.sin(Math.PI + a) * R * -1, 1.0 + 0.05 * u, KP.z - Math.cos(a) * R), tgt: h.clone().add(V(0, -0.1, 0)), fov: 40 };
+    const r = { pos: V(KP.x + Math.sin(Math.PI + a) * R * -1, 0.85 + 0.05 * u, KP.z - Math.cos(a) * R), tgt: h.clone().add(V(0, -0.12, 0)), fov: 42 };
     r.dust = 1.4; r.shaft = 1.2; r.ap = 0.0024; r.whip = whip5(t, 38.45, 39.95, -1, 0, 0.26, 0.22, 0.5);
     r.light = () => { dayRoom(1.0); L.spot(L.rim, V(-1.2, 2.4, -5.6), h, 12, 0xffd8b0, 0.5); L.rim.distance = 6; };
     r.fx = FXD; r.pre = () => TR.set(t, K, 1); return r; } });
 
-  // ===== 29) 39,95 – 42,09 "fazendo exatamente a mesma coisa:" — camera baixa na frente do menino; atras dele o irmao
-  // entra no quadro e a SOMBRA dele cobre o menino
-  {
-    const MW = planWalk(M, { p0: V(2.3, 0, -1.6), p1: V(1.35, 0, -2.75), t0: 39.95, t1: 41.3, step: 0.55, ramp: 0.3 });
-    SH.push({ name: 'sombra', a: 39.95, b: 42.09, vis: ['cchild', 'mafton'], seen: { cchild: [39.95, 42.09] }, fn(t) {
-      D.set(0, 0); kid(t, KP, KY, { cover: 1 - 0.6 * sm(t, 41.2, 41.8), look: V(0.9, 0.6, -6), lookW: 0.3 });
-      michael(t, { walk: MW, yaw: Math.PI + 0.75, look: head(K), lookW: 0.8 }, 0);
-      const h = head(K);
-      const K2 = [{ t: 39.95, p: V(0.85, 0.55, -5.25), l: h.clone().add(V(0, 0.05, 0)), f: 44 }, { t: 42.09, p: V(1.15, 0.5, -5.35), l: h.clone().add(V(0.15, 0.25, 0.4)), f: 46 }];
-      const r = path(t, K2); r.dust = 1.3; r.shaft = 1.2; r.ap = 0.0016;
-      r.light = () => { L.hemi.intensity = 0.1; L.hemi.color.set(0xffe2c0); L.hemi.groundColor.set(0x5a3a2a);
-        L.spot(L.key, V(2.6, 2.3, 0.6), V(0.9, 0.9, -4.0), 55, 0xffc890, 0.55); L.key.penumbra = 0.45; L.key.distance = 12; L.key.decay = 1.3;
-        L.pt(1, V(-0.6, 1.2, -5.0), 0.35, 0x9ab8ff, 4); };
-      r.fx = FXD; r.pre = () => TR.set(t, K, 1); return r; } });
-  }
-  // ===== 30) 42,09 – 43,87 "ele colocava uma mascara do Foxy," — close de perfil: ele ERGUE a mascara e PUXA pro rosto
+  // ===== 29) 39,95 – 42,09 "fazendo exatamente a mesma coisa:" — camera baixa na frente do menino que chora; atras dele o
+  // irmao vem ESPREITANDO (mocap de andar furtivo) e a sombra dele cobre o menino
+  SH.push({ name: 'sombra', a: 39.95, b: 42.09, vis: ['cchild', 'mafton'], seen: { cchild: [39.95, 42.09] }, fn(t) {
+    D.set(0, 0); boy('80_45', 3.0 + (t - 39.95), { pos: KP, yaw: KY, inPlace: true });
+    mich('77_29', 3.5 + (t - 39.95) * 1.25, { pos: V(2.35, 0, -1.45), yaw: -2.45, ref: 3.5, dir: [3.5, 6.5] }, 0);
+    const h = head(K);
+    const K2 = [{ t: 39.95, p: V(0.85, 0.5, -5.25), l: h.clone().add(V(0, 0.05, 0)), f: 46 }, { t: 42.09, p: V(1.2, 0.45, -5.4), l: h.clone().add(V(0.2, 0.3, 0.45)), f: 48 }];
+    const r = path(t, K2); r.dust = 1.3; r.shaft = 1.2; r.ap = 0.0016;
+    r.light = () => { L.hemi.intensity = 0.1; L.hemi.color.set(0xffe2c0); L.hemi.groundColor.set(0x5a3a2a);
+      L.spot(L.key, V(2.6, 2.3, 0.6), V(0.9, 0.9, -4.0), 55, 0xffc890, 0.55); L.key.penumbra = 0.45; L.key.distance = 12; L.key.decay = 1.3;
+      L.pt(1, V(-0.6, 1.2, -5.0), 0.35, 0x9ab8ff, 4); };
+    r.fx = FXD; r.pre = () => TR.set(t, K, 1); return r; } });
+
+  // ===== 30) 42,09 – 43,87 "ele colocava uma mascara do Foxy," — close: as duas maos levam a mascara ao rosto (mocap)
   const MP = V(1.35, 0, -2.75), MY = Math.PI + 0.75;
   SH.push({ name: 'mascara', a: 42.09, b: 43.87, vis: ['mafton'], seen: { mafton: [42.09, 43.87] }, fn(t) {
-    D.set(0, 0); const k = sm(t, 42.35, 43.25);
-    michael(t, { pos: MP, yaw: MY, look: V(0.95, 0.9, -3.95), lookW: 0.6 + 0.3 * k, expr: 0.9 }, k);
+    D.set(0, 0); const tc = MKT0 - (t - 42.09) * MKS, k = clamp((MKA - tc) / (MKA - MKB));
+    mich('111_16', tc, { pos: MP, yaw: MY, inPlace: true }, e_io(k));
     const h = head(M); const fw = mfw(), sx = V(1, 0, 0).applyQuaternion(mq());
-    const K2 = [{ t: 42.09, p: h.clone().addScaledVector(fw, 1.25).addScaledVector(sx, -0.55).add(V(0, -0.3, 0)), l: h.clone().add(V(0, -0.38, 0)), f: 46 },
-      { t: 43.87, p: h.clone().addScaledVector(fw, 0.7).addScaledVector(sx, -0.3).add(V(0, -0.05, 0)), l: h.clone().add(V(0, -0.04, 0)), f: 36 }];
+    const K2 = [{ t: 42.09, p: h.clone().addScaledVector(fw, 1.3).addScaledVector(sx, -0.6).add(V(0, -0.35, 0)), l: h.clone().add(V(0, -0.4, 0)), f: 46 },
+      { t: 43.87, p: h.clone().addScaledVector(fw, 0.95).addScaledVector(sx, -0.35).add(V(0, -0.08, 0)), l: h.clone().add(V(0, -0.1, 0)), f: 40 }];
     const r = path(t, K2); r.dust = 1.0; r.shaft = 1.0; r.ap = 0.002;
     r.light = () => { dayRoom(0.8); L.spot(L.rim, h.clone().add(V(-0.9, 0.6, -0.9)), h, 14, 0xffc890, 0.5); L.rim.distance = 5; };
     r.fx = g => { FXD(g); g.uSat.value = 1.0 - 0.15 * k; }; return r; } });
 
-  // ===== 31) 43,87 – 45,15 "se escondia no escuro do quarto" — ele entra no armario e fecha as folhas; os olhos da
-  // mascara pela fresta (o espelho do plano da garra a noite)
+  // ===== 31) 43,87 – 45,15 "se escondia no escuro do quarto" — agachado dentro do armario (mocap furtivo), as folhas fecham
   SH.push({ name: 'esconde', a: 43.87, b: 45.15, vis: ['mafton'], seen: { mafton: [43.87, 44.4] }, fn(t) {
     const op = 1.2 - 1.0 * sm(t, 44.05, 44.75); D.set(op, op * 0.95);
-    michael(t, { pos: V(CL.cx - 0.05, 0, -6.75), yaw: 0, look: V(0.4, 1.4, -4.7), lookW: 0.7, expr: 0.4 }, 1);
-    const K2 = [{ t: 43.87, p: V(0.55, 1.25, -3.9), l: V(CL.cx, 1.35, -6.6), f: 40 }, { t: 45.15, p: V(0.35, 1.42, -4.95), l: V(CL.cx, 1.42, -6.3), f: 34 }];
+    mich('77_34', 2.0 + (t - 43.87), { pos: V(CL.cx - 0.05, 0, -6.8), yaw: 0, inPlace: true }, 1);
+    const K2 = [{ t: 43.87, p: V(0.55, 1.2, -3.9), l: V(CL.cx, 1.3, -6.6), f: 40 }, { t: 45.15, p: V(0.35, 1.38, -4.95), l: V(CL.cx, 1.38, -6.3), f: 34 }];
     const r = path(t, K2); r.dust = 1.2; r.shaft = 1.0; r.ap = 0.0018;
     r.light = () => { dayRoom(0.9); L.pt(3, V(CL.cx, 2.2, -8.5), 0.3, 0xffd8a0, 3); };
     r.fx = FXD; return r; } });
 
-  // ===== 32) 45,15 – 46,25 "e pulava gritando" — ele SALTA do armario de bracos erguidos (a MESMA lente do match-cut)
+  // ===== 32) 45,15 – 46,25 "e pulava gritando" — SALTO real (mocap) pra fora do armario, bracos erguidos; mesma lente do match-cut
   {
     const T0 = 45.3;
     SH.push({ name: 'pulo', a: 45.15, b: 46.25, vis: ['mafton', 'cchild'], seen: { mafton: [45.35, 46.25] }, fn(t) {
       D.set(1.35 * sm(t, T0 - 0.05, T0 + 0.12), 1.35 * sm(t, T0 - 0.04, T0 + 0.13));
-      const u = sm(t, T0, T0 + 0.55), air = Math.sin(Math.PI * clamp((t - T0) / 0.55));
-      const P = V(CL.cx + 0.1 + 0.3 * u, 0.3 * air, -7.15 + 2.1 * u);
-      michael(t, { pos: P, yaw: 0.22, look: head(K), lookW: 0.6, lean: 0.25 * air, crouch: 0.08 * (1 - air) * sm(t, T0 - 0.1, T0), breathe: 2,
-        armsR: cc => { const fw = mfw(), sx = V(1, 0, 0).applyQuaternion(mq()); const sh = cc.wp('bip_upperarm_R'); armTo(cc, 'R', sh.clone().addScaledVector(fw, 0.35).addScaledVector(sx, -0.25).add(V(0, 0.45 * sm(t, T0 - 0.05, T0 + 0.2), 0)), V(-0.6, -0.4, -0.5).normalize()); } }, 1,
-        M.wp('bip_upperarm_L').addScaledVector(mfw(), 0.35).add(V(0.25, 0.45 * sm(t, T0 - 0.05, T0 + 0.2), 0)));
-      M.root.userData.hang = true;
-      kid(t, V(1.05, 0, -3.75), Math.PI - 0.35, { cover: 0.2, look: head(M), lookW: 0.8 });
+      mich('91_39', JT0 + (t - 45.15) * JTS, { pos: V(CL.cx + 0.1, 0, -7.15), yaw: 0.2, ref: JT0, dir: [JT0, JT0 + 1.6], ground: false }, 1);
+      const up = sm(t, T0 - 0.05, T0 + 0.22), fw = mfw(), sx = V(1, 0, 0).applyQuaternion(mq());
+      for (const [sd, sg] of [['L', 1], ['R', -1]]) { const sh = M.wp('bip_upperarm_' + sd); const tg = sh.clone().addScaledVector(fw, 0.3).addScaledVector(sx, sg * 0.28).add(V(0, 0.42, 0));
+        armTo(M, sd, M.wp('bip_hand_' + sd).lerp(tg, up), V(sg * 0.6, -0.4, -0.5).normalize()); }
+      M.root.updateMatrixWorld(true); maskTo(1); M.root.userData.hang = true;
+      boy('79_73', 1.0 + (t - 45.15), { pos: V(1.05, 0, -3.75), yaw: Math.PI - 0.35, inPlace: true });
       const r = { pos: JC.p0.clone().lerp(JC.p1, sm(t, 45.15, 46.25)), tgt: JC.l0.clone().lerp(JC.l1, sm(t, T0, T0 + 0.8)), fov: JC.f };
       r.shake = shk(1.0 * Math.exp(-Math.max(0, t - T0 - 0.3) * 4) * (t > T0 + 0.3 ? 1 : 0), t); r.dust = 1.4; r.shaft = 1.2; r.ap = 0.0012; r.mbk = 1.3;
       r.light = () => { dayRoom(1.0); L.spot(L.rim, V(-1.5, 2.6, -4.0), head(M), 16, 0xffd8b0, 0.5); L.rim.distance = 7; };
       r.fx = FXD; return r; } });
   }
-  // ===== 33) 46,25 – 47,75 "so para assustar a crianca." — camera BAIXA: o menino cai sentado pra tras chorando
-  SH.push({ name: 'cai', a: 46.25, b: 47.75, vis: ['cchild'], seen: { cchild: [46.25, 47.75] }, fn(t) {
+  // ===== 33) 46,25 – 47,75 "so para assustar a crianca." — o menino CAI no chao (mocap) e atras o irmao de mascara RI dele
+  SH.push({ name: 'cai', a: 46.25, b: 47.75, vis: ['cchild', 'mafton'], seen: { cchild: [46.25, 47.75] }, fn(t) {
     D.set(1.35, 1.35);
-    const fall = clamp((t - 46.3) / 0.6);
-    kid(t, V(1.05, 0, -3.75), Math.PI - 0.35, { fall, cover: sm(t, 46.9, 47.4), look: V(0.4, 1.8, -5.6), lookW: 0.7 });
-    const h = head(K);
-    const K2 = [{ t: 46.25, p: V(0.35, 0.32, -4.95), l: h.clone().add(V(0, -0.15, 0)), f: 46 }, { t: 47.75, p: V(0.55, 0.3, -4.85), l: h.clone().add(V(0, -0.1, 0)), f: 40 }];
+    boy('113_08', FT0 + clamp((t - 46.3) * FTS, 0, 1.45), { pos: V(1.05, 0, -3.75), yaw: FY, ref: FT0, ground: false });
+    mich('79_70', 1.0 + (t - 46.25), { pos: V(0.5, 0, -5.75), yaw: 0.35, inPlace: true }, 1);
+    const h = head(K), hm = head(M);
+    const K2 = [{ t: 46.25, p: V(2.45, 1.05, -2.55), l: h.clone().lerp(hm, 0.4).add(V(0, -0.25, 0)), f: 50 }, { t: 47.75, p: V(2.3, 0.9, -2.95), l: h.clone().lerp(hm, 0.5).add(V(0, -0.15, 0)), f: 44 }];
     const r = path(t, K2); r.dust = 1.4; r.shaft = 1.1; r.ap = 0.0018;
     r.shake = shk(0.6 * Math.exp(-Math.max(0, t - 46.72) * 6) * (t > 46.72 ? 1 : 0), t);
     r.light = () => { dayRoom(0.95); L.spot(L.rim, V(2.2, 2.4, -1.5), h, 12, 0xffd8b0, 0.5); L.rim.distance = 6; };
     r.fx = FXD; r.pre = () => { TR.set(t, K, sm(t, 46.6, 47.0)); dust.set(t, 46.72, K.wp('bip_pelvis').setY(0.05), { r: 0.35, rise: 0.25, size: 0.4, op: 0.35, life: 0.9, mode: 'burst' }); }; return r; } });
-
   return SH;
 }

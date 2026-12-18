@@ -4,12 +4,13 @@
 // Medidas: quarto x ±3,43, z -6..2 (teto 3); cama x ±1,57, z -1,78..2,01; armario (vao) x -0,8..1,3 em z -6,06, dentro
 // x ±3,43, z -13..-6,1; corredores laterais x ±(3,53..6,53), z -17..2; corredor do fundo z -17..-14; portas x ±3,48, z -1,94..-3,32.
 import * as THREE from 'three';
-import { smooth, clamp } from '../core.js';
+import { smooth, clamp, e_io, e_out } from '../core.js';
 import { pose, planWalk } from '../anim.js';
 import { V, head, chest } from '../v2/common.js';
 import { path, whip5, rl } from './cam5.js';
 import { puffs, armTo, flashlight } from './sbkit.js';
-import { closet, CL, clipper, eyeGlow } from './nfkit.js';
+import { closet, CL, clipper, eyeGlow, louverCookie } from './nfkit.js';
+import { loadMocap, mocap } from '../mocap.js';
 
 const sm = (t, a, b) => smooth(rl(t, a, b));
 const shk = (a, t) => (a > 0.005 ? V(0.03 * a * Math.sin(t * 83), 0.024 * a * Math.cos(t * 71), 0) : undefined);
@@ -26,7 +27,8 @@ export function nightRoom(L, I = 1) {
 
 export async function build(ctx) {
   const { C, L, scene, map, cam } = ctx;
-  const { nfoxy: F, nbonnie: B, nchica: CH, nfreddy: FR } = C;
+  const { nfoxy: F, nbonnie: B, nchica: CH, nfreddy: FR, cchild: KC } = C;
+  const MO = await loadMocap(['77_29', '120_08', '120_22', '91_18']); const LV = louverCookie();
   const D = closet(scene, map);
   const FLs = flashlight(scene); FLs.g.scale.setScalar(1.6); FLs.set(V(0.15, 0.8, -1.25), V(1, 0, -0.35).normalize(), 0);   // lanterna largada na cama
   const FC = clipper(F), FRC = clipper(FR), BC = clipper(B);
@@ -36,7 +38,7 @@ export async function build(ctx) {
   const doorR = new THREE.Group(); doorR.position.set(3.48, 0, -3.319); scene.add(doorR);
   { const dl = []; map.traverse(o => { if (o.isMesh && /^BDoor_Right_(Doorframe|DoorHandle)_0$/.test(o.name)) dl.push(o); }); dl.forEach(o => doorR.attach(o)); }
   const setDoorR = a => { doorR.rotation.y = -a; doorR.updateMatrixWorld(true); };
-  ctx.extraReset = () => { EG.off(); dust.off(); D.set(0); setDoorR(0); F.root.userData.hang = false; };
+  ctx.extraReset = () => { EG.off(); dust.off(); D.set(0); setDoorR(0); F.root.userData.hang = false; L.key.map = null; FLs.g.scale.setScalar(1.6); FLs.set(V(0.15, 0.8, -1.25), V(1, 0, -0.35).normalize(), 0); };
   ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true; const sh = window.APP._shot, T = window.APP._t ?? 0; if (!sh || !o) return false;
     // Foxy ESCONDIDO atras das folhas do armario (e a ideia do plano) / a Chica ainda no corredor antes da porta abrir
     if (n === null && /portaArmario|batente/.test(o.name) && /^(intro|unico|esconde|fresta)$/.test(sh.name)) return true;
@@ -57,48 +59,53 @@ export async function build(ctx) {
   };
   const SH = [];
 
-  // ===== 1) 0,00 – 1,62 "Existe um motivo perturbador" — INTRO: dolly rasteiro e rapido pelo carpete, entre os brinquedos,
-  // ate o armario; sobe no fim; a folha esquerda abre uma FRESTA e os olhos do Nightmare Foxy acendem no escuro.
+  // ===== 1) 0,00 – 1,62 "Existe um motivo perturbador" — INTRO: DENTRO do armario, colado no rosto do Nightmare Foxy;
+  // a lanterna do menino varre la fora e as LISTRAS da veneziana correm pelo rosto dele; orbita rapida do perfil pra frente
   {
-    const K = [
-      { t: 0.0, p: V(0.75, 0.28, -1.95), l: V(0.3, 0.52, -5.85), f: 50 },
-      { t: 0.8, p: V(0.45, 0.45, -3.05), l: V(0.24, 1.0, -5.85), f: 46 },
-      { t: 1.62, p: V(0.6, 1.32, -4.05), l: V(0.05, 1.47, -5.9), f: 42 }];
-    SH.push({ name: 'intro', a: 0, b: 1.62, vis: ['nfoxy'], seen: { nfoxy: [0.45, 1.62] }, fn(t) {
-      const r = path(t, K, { v1: true }); foxIdle(t);
-      const op = 0.72 * sm(t, 0.05, 0.75) + 0.18 * sm(t, 1.0, 1.62); D.set(op, 0.0);
-      r.whip = whip5(t, 0, 1.62, 0, 1, 0.3, 0.22, 0.5); r.mbk = 1.3; r.dust = 1.0; r.shaft = 0.9; r.ap = 0.0016;
-      r.light = () => { nightRoom(L, 1.0); inCloset(1.0, op);
-        L.spot(L.key, V(-1.4, 2.85, 0.4), V(0.25, 0.6, -5.6), 14, 0x9ab4ff, 0.42); L.key.penumbra = 0.7; L.key.distance = 11;
-        L.pt(3, V(CL.cx - 0.1, 1.2, -6.5), 2.4, 0xff4a30, 2.0); };
-      r.fx = g => { FXN(g); g.uFlash.value = 0.35 * (1 - sm(t, 0, 0.12)); };
-      r.pre = () => EG.set(F, r.pos, sm(t, 0.3, 0.55), 0.1, 0.12);
+    SH.push({ name: 'intro', a: 0, b: 1.62, vis: ['nfoxy'], seen: { nfoxy: [0.0, 1.62] }, fn(t) {
+      D.set(0, 0); foxIdle(t, 2); const h = head(F); const u = e_io(clamp(t / 1.62));
+      const ang = 1.35 - 0.8 * u, R = 1.05 - 0.1 * u;
+      const r = { pos: h.clone().add(V(Math.sin(ang) * R, -0.18 + 0.12 * u, Math.cos(ang) * R)), tgt: h.clone().add(V(0, -0.02, 0.15)), fov: 64 - 14 * u, roll: 0.12 * (1 - u) };
+      r.whip = whip5(t, 0, 1.62, 0, 1, 0.3, 0.22, 0.5); r.mbk = 1.3; r.dust = 0.9; r.shaft = 0.6; r.ap = 0.0016;
+      const sw = Math.sin(t * 3.2) * 0.55;   // feixe varrendo
+      r.light = () => { inCloset(0.9, 0.2); L.key.map = LV;
+        L.spot(L.key, V(CL.cx + 0.2 + sw, 1.55, -6.12), h.clone().add(V(-sw * 0.4, 0, 0)), 55, 0xb8c8ff, 0.5); L.key.penumbra = 0.35; L.key.distance = 4; L.key.decay = 1.2;
+        L.pt(3, V(CL.cx - 0.1, 0.5, -6.6), 1.6, 0xff3a2a, 2.0); };
+      r.fx = g => { FXN(g); g.uFlash.value = 0.5 * (1 - sm(t, 0, 0.14)); };
+      r.pre = () => EG.set(F, r.pos, sm(t, 0.25, 0.5), 0.07, 0.1);
       return r; } });
   }
-  // ===== 2) 1,62 – 2,84 "pelo qual Nightmare Foxy" — DENTRO do armario: orbita do lado pra frente do rosto
+  // ===== 2) 1,62 – 2,84 "pelo qual Nightmare Foxy" — as portas ESTOURAM: ele aparece INTEIRO no batente, contra-plongee do
+  // carpete, camera recuando rapido
   {
-    SH.push({ name: 'nome', a: 1.62, b: 2.84, vis: ['nfoxy'], seen: { nfoxy: [1.62, 2.84] }, fn(t) {
-      foxIdle(t, 3); const h = head(F);
-      const K = [
-        { t: 1.62, p: V(2.35, 1.25, -7.25), l: h.clone().add(V(0, -0.1, 0.05)), f: 40 },
-        { t: 2.84, p: V(1.35, 1.5, -6.3), l: h.clone().add(V(0, -0.05, 0.12)), f: 36 }];
-      const r = path(t, K, { v0: true });
-      D.set(0.12, 0.02); r.whip = whip5(t, 1.62, 2.84, 1, 0, 0.3, 0.22, 0.5); r.mbk = 1.2; r.dust = 0.5; r.shaft = 0.4; r.ap = 0.002;
-      r.light = () => { inCloset(1.3, 0.5); L.ac(0, V(1.6, 0.6, -6.3), head(F), 9, 0xff5a3a, 0.5); L.acc[0].distance = 5; };
-      r.fx = FXN; r.pre = () => EG.set(F, r.pos, 0.9, 0.05, 0.1);
+    SH.push({ name: 'nome', a: 1.62, b: 2.84, vis: ['nfoxy'], seen: { nfoxy: [1.7, 2.84] }, fn(t) {
+      const op = 1.55 * e_out(clamp((t - 1.66) / 0.18)); D.set(op, op);
+      const lean = sm(t, 1.68, 2.2);
+      FC.pose('Hallway_Idle', 14 + t, { pos: FP.clone().add(V(0, 0, 0.55 * lean)), yaw: 0 });
+      const h = head(F), u = sm(t, 1.62, 2.84);
+      const r = { pos: V(0.55 - 0.15 * u, 0.32 + 0.1 * u, -4.15 + 1.0 * u), tgt: h.clone().add(V(0, -0.45 + 0.2 * u, 0)), fov: 54 - 6 * u };
+      r.whip = whip5(t, 1.62, 2.84, 1, 0, 0.3, 0.22, 0.5); r.mbk = 1.2; r.dust = 1.0; r.shaft = 0.8; r.ap = 0.0014;
+      const slam = Math.exp(-Math.max(0, t - 1.84) * 7) * (t > 1.84 ? 1 : 0); r.shake = shk(0.9 * slam, t);
+      r.light = () => { nightRoom(L, 1.0); inCloset(1.3, 1.0); L.spot(L.key, V(1.2, 0.2, -3.6), h, 30, 0x8aa2ff, 0.45); L.key.distance = 8;
+        L.spot(L.rim, V(CL.cx, 2.6, -8.2), h, 40, 0xff3a2a, 0.6); L.rim.distance = 6; };
+      r.fx = FXN; r.pre = () => { EG.set(F, r.pos, 1.0, 0.07, 0.1); dust.set(t, 1.84, V(CL.cx, 0.1, -5.9), { r: 1.0, rise: 0.5, size: 0.5, op: 0.3, life: 0.9, mode: 'burst' }); };
       return r; } });
   }
-  // ===== 3) 2,84 – 3,70 "e o unico monstro que" — PLANTA de cima do quarto escuro, girando: so a fresta do armario brilha
+  // ===== 3) 2,84 – 3,70 "e o unico monstro que" — os OUTROS tres andando (mocap) em fila pelo corredor do fundo, silhuetas
+  // contra a luz vermelha; camera baixa no fim do corredor subindo
   {
-    const K = [
-      { t: 2.84, p: V(0.9, 2.82, -1.6), l: V(0.25, 0.0, -4.4), f: 58 },
-      { t: 3.70, p: V(0.2, 2.86, -2.4), l: V(0.3, 0.0, -4.9), f: 54 }];
-    SH.push({ name: 'unico', a: 2.84, b: 3.70, vis: ['nfoxy'], seen: {}, fn(t) {
-      const r = path(t, K); foxIdle(t, 5); D.set(0.14, 0.02);
-      r.roll = 0.35 - 0.3 * sm(t, 2.84, 3.7); r.dust = 0.6; r.shaft = 0.3;
-      r.light = () => { nightRoom(L, 0.8); inCloset(1.2, 0.6); L.pt(3, V(CL.cx, 0.4, -6.4), 2.2, 0xffb040, 2.4); };
-      r.fx = FXN; r.pre = () => EG.set(F, r.pos, 0.8, 0.12, 0.05);
-      return r; } });
+    SH.push({ name: 'unico', a: 2.84, b: 3.70, vis: ['nfreddy', 'nbonnie', 'nchica'], seen: { nfreddy: [2.84, 3.7] }, fn(t) {
+      const tc = 3.5 + (t - 2.84) * 1.3;
+      mocap(FR, MO['77_29'], tc, { pos: V(0.9, 0, -15.2), yaw: Math.PI / 2, ref: 3.5, dir: [3.5, 7] });
+      mocap(B, MO['77_29'], tc + 2.0, { pos: V(-1.7, 0, -15.85), yaw: Math.PI / 2, ref: 5.5, dir: [5.5, 9] });
+      mocap(CH, MO['77_29'], tc + 4.5, { pos: V(-4.4, 0, -15.35), yaw: Math.PI / 2, ref: 8.0, dir: [8, 11.5] });
+      const u = sm(t, 2.84, 3.7), hf = head(FR);
+      const r = { pos: V(4.9 - 0.35 * u, 2.3 + 0.12 * u, -14.95 - 0.1 * u), tgt: V(-1.2, 0.55, -15.5), fov: 48 - 3 * u };
+      r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0012; r.whip = whip5(t, 2.84, 3.7, -1, 0, 0.26, 0.22, 0.5);
+      r.light = () => { L.hemi.intensity = 0.04; L.hemi.color.set(0x3a4a90);
+        L.spot(L.rim, V(-4.6, 2.4, -15.5), hf, 60, 0xff2a3a, 0.5); L.rim.distance = 12;
+        L.spot(L.key, V(3.6, 2.8, -14.8), hf, 14, 0x7a8cff, 0.6); L.key.distance = 9; L.pt(0, V(-2.0, 2.7, -15.5), 1.0, 0xffb070, 4); };
+      r.fx = FXN; return r; } });
   }
   // ===== 4) 3,70 – 4,88 "se esconde dentro do armario" — travelling lateral rente as portas; os olhos recuam e a folha FECHA
   {
@@ -126,41 +133,45 @@ export async function build(ctx) {
       r.fx = g => { FXN(g); g.uFlash.value = 0.9 * (1 - sm(t, 4.88, 5.1)); };
       return r; } });
   }
-  // ===== 6) 5,96 – 7,88 "Repara bem na diferenca de comportamento" — GRUA subindo do travesseiro e virando da porta da
-  // esquerda pra da direita (as duas entradas do quarto)
+  // ===== 6) 5,96 – 7,88 "Repara bem na diferenca de comportamento" — o MENINO anda devagar pelo quarto escuro olhando em
+  // volta (mocap), lanterna na mao; a camera gira em volta dele
   {
-    const K = [{ t: 5.96, p: V(0.3, 1.0, 1.55), l: V(-3.4, 1.15, -2.6), f: 50 }, { t: 6.9, p: V(0.15, 1.7, 1.2), l: V(-0.3, 1.0, -4.0), f: 52 },
-      { t: 7.88, p: V(-0.1, 2.35, 0.95), l: V(3.4, 1.1, -2.6), f: 50 }];
-    SH.push({ name: 'repara', a: 5.96, b: 7.88, vis: [], seen: {}, fn(t) {
-      const r = path(t, K); r.dust = 0.7; r.shaft = 0.6; r.ap = 0.0012; r.whip = whip5(t, 5.96, 7.88, 0, 1, 0.3, 0.22, 0.5);
-      r.light = () => { nightRoom(L, 1.1); L.spot(L.key, V(0.0, 2.85, 0.5), V(0, 0.2, -3.0), 10, 0x9ab4ff, 0.7); L.key.distance = 9;
-        L.pt(4, V(-4.6, 1.2, -2.6 + 0.8 * Math.sin(t * 2)), 2.0, 0x8a4dff, 3.5); L.pt(5, V(4.6, 1.2, -2.6), 1.6, 0xffa040, 3.5); };
+    SH.push({ name: 'repara', a: 5.96, b: 7.88, vis: ['cchild'], seen: { cchild: [5.96, 7.88] }, fn(t) {
+      FLs.off(); mocap(KC, MO['91_18'], 3.0 + (t - 5.96) * 1.1, { pos: V(0.9, 0, -2.0), yaw: Math.PI, ref: 3.0, dir: [3.0, 5.2] });
+      const hp = KC.wp('bip_hand_R'), d = hp.clone().sub(KC.wp('bip_lowerarm_R')).normalize();
+      FLs.set(hp.clone().addScaledVector(d, 0.04), d, 1); FLs.g.scale.setScalar(1.15);
+      const h = head(KC), u = e_io(clamp((t - 5.96) / 1.92)), a = 2.55 + 1.2 * u, R = 1.35 - 0.2 * u;
+      const r = { pos: h.clone().add(V(Math.sin(a) * R, -0.15 + 0.1 * u, Math.cos(a) * R)), tgt: h.clone().add(V(0, -0.2, 0)), fov: 48 };
+      r.dust = 0.8; r.shaft = 0.6; r.ap = 0.0012; r.whip = whip5(t, 5.96, 7.88, 0, 1, 0.3, 0.22, 0.5);
+      r.light = () => { nightRoom(L, 0.9); const tip = hp.clone().addScaledVector(d, 0.12);
+        L.spot(L.key, tip, tip.clone().addScaledVector(d, 3), 40, 0xfff0d0, 0.42); L.key.penumbra = 0.35; L.key.distance = 9;
+        L.spot(L.rim, V(-1.5, 2.6, -4.5), h, 16, 0x8a4dff, 0.5); L.rim.distance = 6; L.pt(5, V(4.6, 1.2, -2.6), 1.6, 0xffa040, 3.5); };
       r.fx = FXN; return r; } });
   }
-  // ===== 7) 7,88 – 9,80 "entre os animatronicos durante a noite." — corredor da direita: o LUAR entra pelas janelas em
-  // fachos; la no fundo o Nightmare Freddy cruza o corredor de tras (silhueta)
+  // ===== 7) 7,88 – 9,80 "entre os animatronicos durante a noite." — corredor da direita, LUAR em fachos: a Nightmare Chica
+  // vem andando curvada (mocap) direto pra lente; camera baixa recuando na frente dela
   {
-    const K = [{ t: 7.88, p: V(4.35, 1.35, -0.6), l: V(5.0, 1.25, -13.5), f: 44 }, { t: 9.80, p: V(4.75, 1.55, -3.0), l: V(4.9, 1.35, -13.8), f: 40 }];
-    SH.push({ name: 'noite', a: 7.88, b: 9.80, vis: ['nfreddy'], seen: { nfreddy: [8.6, 9.8] }, fn(t) {
-      FRC.pose('Hallway_Walk', 20 + t, { pos: V(5.7 - 0.75 * (t - 7.88), 0, -15.5), yaw: -Math.PI / 2, ground: true });
-      const r = path(t, K); r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0008; r.whip = whip5(t, 7.88, 9.80, 1, 0, 0.26, 0.22, 0.5);
+    SH.push({ name: 'noite', a: 7.88, b: 9.80, vis: ['nchica'], seen: { nchica: [8.0, 9.8] }, fn(t) {
+      mocap(CH, MO['77_29'], 3.5 + (t - 7.88) * 1.25, { pos: V(5.0, 0, -12.6), yaw: 0, ref: 3.5, dir: [3.5, 7.5] });
+      const h = head(CH), cz = CH.root.position.z, u = sm(t, 7.88, 9.8);
+      const r = { pos: V(4.55 + 0.2 * u, 0.6 + 0.2 * u, cz + 2.3 - 0.5 * u), tgt: h.clone().add(V(0, -0.35, 0)), fov: 48 - 4 * u, roll: 0.05 * Math.sin(t * 1.7) };
+      r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0012; r.whip = whip5(t, 7.88, 9.80, 1, 0, 0.26, 0.22, 0.5);
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
-        L.spot(L.key, V(6.42, 2.25, -5.0), V(4.2, 0.0, -5.5), 34, 0x8fb0ff, 0.42); L.key.penumbra = 0.35; L.key.distance = 8;
-        L.ac(0, V(6.42, 2.25, -7.0), V(4.2, 0.0, -7.5), 26, 0x8fb0ff, 0.42); L.acc[0].penumbra = 0.35; L.acc[0].distance = 8;
-        L.pt(0, V(6.3, 1.4, -11.8), 1.4, 0xffb070, 3.5); L.spot(L.rim, V(3.8, 2.8, -13.2), V(5.5, 1.6, -15.5), 30, 0xa04dff, 0.5); L.rim.distance = 6; };
+        L.spot(L.key, V(6.42, 2.25, -9.0), V(4.2, 0.0, -9.5), 34, 0x8fb0ff, 0.42); L.key.penumbra = 0.35; L.key.distance = 8;
+        L.ac(0, V(6.42, 2.25, -11.5), V(4.2, 0.0, -12.0), 26, 0x8fb0ff, 0.42); L.acc[0].penumbra = 0.35; L.acc[0].distance = 8;
+        L.spot(L.rim, V(4.0, 2.8, -15.0), h, 40, 0xff3a8a, 0.5); L.rim.distance = 8; L.pt(0, V(5.6, 1.4, -8.0), 1.0, 0xffb070, 3.5); };
       r.fx = FXN; return r; } });
   }
-  // ===== 8) 9,80 – 10,70 "Enquanto o Bonnie," — Nightmare Bonnie VEM pelo corredor da esquerda; camera baixa recuando
+  // ===== 8) 9,80 – 10,70 "Enquanto o Bonnie," — Nightmare Bonnie ESPREITANDO rapido (mocap) pelo corredor da esquerda
   {
-    const BW = (t) => V(-5.0, 0, -10.3 + 1.15 * (t - 9.8));
     SH.push({ name: 'bonnie', a: 9.80, b: 10.70, vis: ['nbonnie'], seen: { nbonnie: [9.8, 10.7] }, fn(t) {
-      BC.pose('JackOBonnie_Walk_Fast', (t - 9.8) * 1.0 + 0.3, { pos: BW(t), yaw: 0, ground: true });
-      const hb = head(B);
-      const K = [{ t: 9.80, p: V(-4.55, 0.5, -8.0), l: hb.clone().add(V(0, -0.25, 0)), f: 50 }, { t: 10.70, p: V(-4.75, 0.42, -7.25), l: hb.clone().add(V(0, -0.15, 0)), f: 48 }];
+      mocap(B, MO['120_08'], 2.0 + (t - 9.8) * 1.3, { pos: V(-5.0, 0, -9.8), yaw: 0, ref: 2.0, dir: [2.0, 6.0] });
+      const hb = head(B), bz = B.root.position.z;
+      const K = [{ t: 9.80, p: V(-4.45, 0.45, bz + 2.0), l: hb.clone().add(V(0, -0.3, 0)), f: 52 }, { t: 10.70, p: V(-4.7, 0.4, bz + 1.6), l: hb.clone().add(V(0, -0.15, 0)), f: 48 }];
       const r = path(t, K); r.dust = 0.7; r.shaft = 0.6; r.ap = 0.0014; r.whip = whip5(t, 9.8, 10.7, -1, 0, 0.26, 0.22, 0.5);
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
-        L.spot(L.key, V(-4.2, 2.85, -7.0), chest(B), 26, 0xb8c6ff, 0.5); L.key.distance = 8;
-        L.spot(L.rim, V(-5.8, 2.8, -12.5), hb, 40, 0x8a4dff, 0.5); L.rim.distance = 7; L.pt(0, V(-6.3, 1.35, -3.2), 1.6, 0xffb070, 4); };
+        L.spot(L.key, V(-4.2, 2.85, bz + 2.5), chest(B), 26, 0xb8c6ff, 0.5); L.key.distance = 8;
+        L.spot(L.rim, V(-5.8, 2.8, bz - 3.0), hb, 40, 0x8a4dff, 0.5); L.rim.distance = 7; L.pt(0, V(-6.3, 1.35, -3.2), 1.6, 0xffb070, 4); };
       r.fx = FXN; return r; } });
   }
   // ===== 9) 10,70 – 11,44 "a Chica" — contra-plongee da Nightmare Chica na porta do quarto; a cabeca vira pra lente
@@ -176,13 +187,13 @@ export async function build(ctx) {
         L.spot(L.rim, V(5.8, 2.6, -5.0), head(CH), 46, 0xff3a8a, 0.5); L.rim.distance = 7; L.ac(0, V(4.1, 0.1, -1.6), head(CH), 10, 0x5a7cff, 0.5); };
       r.fx = FXN; return r; } });
   }
-  // ===== 10) 11,44 – 12,80 "e o Freddy vem pelos corredores" — Nightmare Freddy andando (animacao oficial), travelling lateral
+  // ===== 10) 11,44 – 12,80 "e o Freddy vem pelos corredores" — Nightmare Freddy arrastando o corpo (mocap) pelo corredor
+  // do fundo; travelling lateral acompanhando, perto
   {
     SH.push({ name: 'freddy', a: 11.44, b: 12.80, vis: ['nfreddy'], seen: { nfreddy: [11.44, 12.8] }, fn(t) {
-      const fp = V(2.4 - 0.75 * (t - 11.44), 0, -15.6);
-      FRC.pose('Hallway_Walk', 40 + t, { pos: fp, yaw: -Math.PI / 2, ground: true });
-      const c = chest(FR);
-      const K = [{ t: 11.44, p: V(fp.x - 2.1, 0.75, -14.2), l: c.clone().add(V(-0.2, 0.15, 0)), f: 46 }, { t: 12.80, p: V(fp.x - 2.4, 1.05, -14.25), l: c.clone().add(V(-0.25, 0.3, 0)), f: 46 }];
+      mocap(FR, MO['120_22'], 2.6 + (t - 11.44) * 1.1, { pos: V(2.6, 0, -15.6), yaw: -Math.PI / 2, ref: 2.6, dir: [2.6, 8.0] });
+      const fp = FR.wp('bip_pelvis'), c = chest(FR);
+      const K = [{ t: 11.44, p: V(fp.x - 1.9, 0.75, -14.25), l: c.clone().add(V(-0.2, 0.2, 0)), f: 48 }, { t: 12.80, p: V(fp.x - 2.2, 1.0, -14.3), l: c.clone().add(V(-0.25, 0.35, 0)), f: 46 }];
       const r = path(t, K); r.dust = 0.7; r.shaft = 0.5; r.ap = 0.0014;
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
         L.spot(L.key, V(fp.x - 1.6, 2.85, -14.4), c, 24, 0xffcfa0, 0.55); L.key.distance = 7;

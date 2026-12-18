@@ -125,6 +125,7 @@ export function mini8(g, W, H, t) {
 // ---------- clipes oficiais (Help Wanted) com a raiz compensada: o jogo anima o personagem na posicao do MUNDO dele.
 // modo 'inPlace': tira o deslocamento horizontal da bacia (andar/correr parado no lugar; a cena move a raiz);
 // modo 'anchor': a bacia no instante refT cai em pos (o resto do movimento e relativo a esse instante).
+window.THREE = THREE;
 export function clipper(c) {
   const mx = new THREE.AnimationMixer(c.inner.children[0]); const acts = {}; let last = null;
   const bindP = c.cp('bip_pelvis');
@@ -132,13 +133,23 @@ export function clipper(c) {
   const at = (name, time) => { const cl = c.clips.find(a => a.name.includes(name)); if (!cl) throw new Error('clipe ' + name);
     if (last !== cl) { mx.stopAllAction(); acts[cl.name] = acts[cl.name] || mx.clipAction(cl); acts[cl.name].reset(); acts[cl.name].play(); last = cl; }
     mx.setTime(Math.max(0, Math.min(time, cl.duration - 1e-3))); return cl; };
+  const STR = {};
+  const strideTab = name => { if (STR[name]) return STR[name]; const cl = at(name, 0), D = cl.duration, N = Math.max(2, Math.round(D * 120)); const s = [0]; let prev = null;
+    for (let i = 0; i <= N; i++) { at(name, i / N * D); c.root.updateMatrixWorld(true); const fl = c.root.worldToLocal(c.wp('bip_foot_L')), fr = c.root.worldToLocal(c.wp('bip_foot_R'));
+      const st = fl.y < fr.y ? 'L' : 'R', cur = { L: fl.z, R: fr.z };
+      if (prev) s.push(s[s.length - 1] + Math.max(0, -(cur[st] - prev[st]))); prev = cur; }
+    return (STR[name] = { dur: D, s }); };
   return {
+    speed(name) { const S = strideTab(name); return S.s[S.s.length - 1] / S.dur; },
     dur(name) { return c.clips.find(a => a.name.includes(name)).duration; },
     pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false, floor } = {}) {
       c.reset(); c.root.position.copy(pos); c.root.rotation.set(0, yaw, 0); c.root.scale.setScalar(scale);
-      let ref = null; if (mode === 'anchor') { at(name, refT); ref = pel(); }
+      let ref = null, adv = 0; if (mode === 'anchor') { at(name, refT); ref = pel(); }
+      if (mode === 'stride') {   // clipe no lugar: a raiz avanca exatamente o que o pe de apoio empurra (sem patinar)
+        const S = strideTab(name), D = S.dur, n = S.s.length - 1, f = tt => { const k = Math.floor(tt / D), r = (tt - k * D) / D * n, i = Math.floor(r); return k * S.s[n] + S.s[i] + (S.s[Math.min(n, i + 1)] - S.s[i]) * (r - i); };
+        adv = f(time) - f(refT); time = ((time % D) + D) % D; }
       at(name, time); const p = pel();
-      const off = mode === 'anchor' ? V(bindP.x - ref.x, bindP.y - ref.y + dy, bindP.z - ref.z) : V(bindP.x - p.x, dy, bindP.z - p.z);
+      const off = mode === 'anchor' ? V(bindP.x - ref.x, bindP.y - ref.y + dy, bindP.z - ref.z) : V(bindP.x - p.x, dy, bindP.z - p.z + adv);
       c.root.position.add(off.multiplyScalar(scale).applyAxisAngle(V(0, 1, 0), yaw)); c.root.updateMatrixWorld(true);
       if (ground) {   // pe mais baixo na altura do pe no bind (anda/para no chao, sem flutuar)
         const fy = Math.min(...['bip_foot_L', 'bip_foot_R'].map(b => c.wp(b).y)); const by = Math.min(c.cp('bip_foot_L').y, c.cp('bip_foot_R').y) * scale;

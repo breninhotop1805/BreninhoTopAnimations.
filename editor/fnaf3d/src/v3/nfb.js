@@ -3,13 +3,14 @@
 // e a do monstro; depois do flashback: match-cut do pulo, espiral, o menino na cama, o Foxy se ergue atras, voo pelo
 // corredor, o Foxy vira fumaca, e no escuro do armario quem esta e o IRMAO de mascara.
 import * as THREE from 'three';
-import { smooth, clamp } from '../core.js';
+import { smooth, clamp, e_io } from '../core.js';
 import { pose, planWalk } from '../anim.js';
 import { V, head } from '../v2/common.js';
 import { path, whip5, rl } from './cam5.js';
 import { puffs, sparks, armTo, flashlight, cone } from './sbkit.js';
 import { closet, CL, clipper, eyeGlow, plush, tears, JC, shadowOnly, fader, louverCookie } from './nfkit.js';
 import { FXN, nightRoom } from './nfa.js';
+import { loadMocap, mocap } from '../mocap.js';
 
 const sm = (t, a, b) => smooth(rl(t, a, b));
 const shk = (a, t) => (a > 0.005 ? V(0.03 * a * Math.sin(t * 83), 0.024 * a * Math.cos(t * 71), 0) : undefined);
@@ -58,6 +59,18 @@ export async function build(ctx) {
     K.root.updateMatrixWorld(true); const hp = K.wp('bip_hip_L').lerp(K.wp('bip_hip_R'), 0.5);
     K.root.position.add(V(P.x - hp.x, BED + 0.15 - hp.y, P.z - hp.z)); K.root.updateMatrixWorld(true);
   };
+  const MO = await loadMocap(['120_19', '79_88', '80_43', '80_44']);
+  const LEGS = { bip_pelvis: 1, bip_hip_L: 1, bip_knee_L: 1, bip_foot_L: 1, bip_hip_R: 1, bip_knee_R: 1, bip_foot_R: 1 };
+  // menino sentado na cama com o tronco/bracos/cabeca de MOCAP de verdade (pernas esticadas no colchao)
+  const kidBedMo = (clip, tc, ref = 0) => { const P = V(0.05, 0, 1.25);
+    mocap(K, MO[clip], tc, { pos: P, yaw: Math.PI, inPlace: true, ground: false, ref, skip: LEGS });
+    K.set('bip_pelvis', new THREE.Quaternion());
+    for (const s of ['L', 'R']) { K.set('bip_hip_' + s, qx(-1.62)); K.set('bip_knee_' + s, qx(0.1)); K.set('bip_foot_' + s, qx(-0.2)); }
+    K.offset('bip_pelvis', V()); K.root.updateMatrixWorld(true); const hp = K.wp('bip_hip_L').lerp(K.wp('bip_hip_R'), 0.5);
+    K.root.position.add(V(P.x - hp.x, BED + 0.15 - hp.y, P.z - hp.z)); K.root.updateMatrixWorld(true); };
+  // o menino andando devagar ate o armario (mocap) — mesmos parametros nos dois planos = continuidade no corte
+  const KWP = V(0.78, 0, -2.25), KWY = Math.PI + 0.22;
+  const kidWalk = tc => mocap(K, MO['120_19'], tc, { pos: KWP, yaw: KWY, ref: 9.9, dir: [9.9, 11.4] });
   const beamLight = (tip, tg, I = 1, ang = 0.3) => { L.spot(L.key, tip, tg, 60 * I, 0xfff0d6, ang); L.key.penumbra = 0.35; L.key.distance = 14; L.key.decay = 1.6; };
   const SH = [];
 
@@ -78,15 +91,14 @@ export async function build(ctx) {
   // ===== 18) 22,77 – 24,27 "se voce apontar" — o MENINO (o jogador do FNaF 4) anda devagar ate o armario, lanterna
   // desligada na mao; camera atras dele, na altura dele, acompanhando
   {
-    const KW = planWalk(K, { p0: V(0.95, 0, -2.05), p1: V(0.6, 0, -3.5), t0: 22.8, t1: 24.27, step: 0.32, ramp: 0.35 });
     SH.push({ name: 'apontar', a: 22.77, b: 24.27, vis: ['cchild'], seen: { cchild: [22.77, 24.27] }, fn(t) {
       D.set(0.0, 0);
-      pose(K, t, { walk: KW, yaw: Math.PI + 0.24, expr: 0.6, breathe: 1.5, look: V(CL.cx, 1.1, -6.06), lookW: 0.7, twitch: false,
-        arms: () => {} });
-      holdFL(V(CL.cx, 0.6, -6.0), 0);
-      const h = head(K);
-      const kp = K.root.position.clone(); const u = sm(t, 22.77, 24.27);
-      const r = { pos: kp.clone().add(V(0.7 - 0.12 * u, 1.18 - 0.04 * u, 1.15 - 0.1 * u)), tgt: h.clone().add(V(0, -0.3, 0)).lerp(V(CL.cx, 1.0, -6.0), 0.14 + 0.1 * u), fov: 46 - 4 * u }; r.pos.y += 0.012 * Math.sin(t * 9.5); r.dust = 0.9; r.shaft = 0.7; r.ap = 0.0016;
+      kidWalk(9.9 + (t - 22.77));
+      const hp = K.wp('bip_hand_R'), d = hp.clone().sub(K.wp('bip_lowerarm_R')).normalize();
+      FL.set(hp.clone().addScaledVector(d, 0.04), d, 0); FL.g.scale.setScalar(1.15);
+      // travelling LATERAL rente ao chao: comeca nos pes/lanterna e sobe ate o rosto olhando o armario
+      const kp = K.root.position.clone(), h = head(K); const u = e_io(clamp((t - 22.77) / 1.5));
+      const r = { pos: kp.clone().add(V(1.15 - 0.2 * u, 0.32 + 0.75 * u, 0.25 - 0.45 * u)), tgt: hp.clone().lerp(h, 0.15 + 0.65 * u), fov: 50 - 8 * u }; r.dust = 0.9; r.shaft = 0.7; r.ap = 0.0016; r.mbk = 1.2;
       r.whip = whip5(t, 22.77, 24.27, -1, 0, 0.26, 0.22, 0.5);
       r.light = () => { nightRoom(L, 1.0); L.spot(L.key, V(-2.9, 2.6, 1.2), V(0.5, 0.8, -3.6), 22, 0x6a86ff, 0.5); L.key.penumbra = 0.8; L.key.distance = 12;
         L.spot(L.rim, V(2.9, 2.2, -5.4), head(K), 10, 0xff3a8a, 0.5); L.rim.distance = 6; };
@@ -96,8 +108,7 @@ export async function build(ctx) {
     // na lente e ilumina o rosto dele de baixo
     SH.push({ name: 'clique', a: 24.27, b: 25.53, vis: ['cchild'], seen: { cchild: [24.27, 25.53] }, fn(t) {
       D.set(0.0, 0);
-      const P = V(0.6, 0, -3.5);
-      pose(K, t, { pos: P, yaw: Math.PI + 0.24, expr: 0.8, breathe: 2.0, look: V(CL.cx, 1.0, -6.06), lookW: 0.8, twitch: false, arms: () => {} });
+      kidWalk(11.4 + (t - 24.27) * 0.9);
       const on = sm(t, 24.42, 24.47);
       const aim = V(CL.cx + 0.1, 1.0, -6.06);
       const tip = holdFL(aim, on, 0.05 * sm(t, 24.3, 24.6));
@@ -198,7 +209,7 @@ export async function build(ctx) {
   // ===== 35) 49,15 – 50,43 "nao e um monstro aleatorio," — de CIMA, do canto do teto, girando: o Foxy parado no pe da
   // cama, olhando o menino encolhido — ele existe POR CAUSA do menino
   SH.push({ name: 'vigia', a: 49.15, b: 50.43, vis: ['nfoxy', 'cchild'], seen: { nfoxy: [49.15, 50.43] }, fn(t) {
-    D.set(1.35, 1.35); kidBed(t, { look: V(0.6, 1.9, -2.6), lookW: 0.7 });
+    D.set(1.35, 1.35); kidBedMo('79_88', 2.0 + (t - 49.15), 2.0);
     const FPm = V(0.55, 0, -2.75); FC.pose('Hallway_Idle', 30 + t * 0.8, { pos: FPm, yaw: 0.05 });
     const u = sm(t, 49.15, 50.43);
     const pos = V(1.95 - 0.5 * u, 2.74, -4.75 - 0.25 * u);
@@ -210,7 +221,7 @@ export async function build(ctx) {
 
   // ===== 36) 50,43 – 51,77 "ele e o trauma real do garoto" — o menino na cama a noite, encolhido, chorando; push no rosto
   SH.push({ name: 'menino', a: 50.43, b: 51.77, vis: ['cchild'], seen: { cchild: [50.43, 51.77] }, fn(t) {
-    D.set(0, 0); kidBed(t, { look: V(0.05, 0.9, -1.0), lookW: 0.6, arms: cc => { const fw = kfw(); for (const [sd, sg] of [['L', 1], ['R', -1]]) { const e = cc.wp(sd === 'L' ? 'bip_eye_L' : 'bip_eye_R'); armTo(cc, sd, e.clone().addScaledVector(fw, 0.075).add(V(0, -0.05, 0)), V(sg * 0.4, -0.8, -0.2).normalize()); } } });
+    D.set(0, 0); kidBedMo('80_43', 1.6 + (t - 50.43), 1.6);
     const h = head(K);
     const K2 = [{ t: 50.43, p: V(0.6, 1.35, 0.15), l: h.clone().add(V(0, -0.08, 0)), f: 40 }, { t: 51.77, p: V(0.25, 1.32, 0.62), l: h.clone().add(V(0, -0.02, 0)), f: 32 }];
     const r = path(t, K2); r.dust = 0.9; r.shaft = 0.8; r.ap = 0.0026;
@@ -222,7 +233,7 @@ export async function build(ctx) {
   // ===== 37) 51,77 – 53,33 "ganhando vida no pesadelo." — por tras da cabeca do menino: la no fundo o armario abre e o
   // Foxy da um passo pra fora, os olhos acendem
   SH.push({ name: 'ergue', a: 51.77, b: 53.33, vis: ['nfoxy', 'cchild'], seen: { nfoxy: [52.4, 53.33] }, fn(t) {
-    kidBed(t, { look: V(CL.cx, 1.3, -6), lookW: 0.9 });
+    kidBedMo('79_88', 4.0 + (t - 51.77), 4.0);
     const op = 1.2 * sm(t, 51.95, 52.5); D.set(op, op * 0.9);
     const u = sm(t, 52.2, 53.2);
     FC.pose('Hallway_Idle', 50 + t * 0.9, { pos: V(CL.cx, 0, -7.6 + 0.85 * u), yaw: 0 });
@@ -236,7 +247,7 @@ export async function build(ctx) {
   // la no fim o Foxy cruza correndo na frente do relogio
   SH.push({ name: 'corredor', a: 53.33, b: 55.59, vis: ['nfoxy'], seen: { nfoxy: [55.0, 55.59] }, fn(t) {
     D.set(0, 0);
-    const x = Math.max(-4.6, -1.4 - 3.2 * (t - 54.6)); FC.pose('Hallway_Run', 2 + (t - 53.33) * 1.0, { pos: V(x, 0, -15.5), yaw: -Math.PI / 2, ground: true });
+    FC.pose('Hallway_Run', 2 + (t - 53.33), { pos: V(3.5, 0, -15.5), yaw: -Math.PI / 2 + 0.34, mode: 'anchor', refT: 2, ground: true }); const x = F.wp('bip_pelvis').x;
     const K2 = [{ t: 53.33, p: V(-5.0, 2.2, 0.9), l: V(-5.0, 1.6, -6.0), f: 50 }, { t: 54.5, p: V(-5.1, 1.85, -6.5), l: V(-4.9, 1.4, -14.0), f: 46 }, { t: 55.59, p: V(-4.85, 1.5, -11.4), l: V(-4.3, 1.3, -15.5), f: 40 }];
     const r = path(t, K2, { v0: true }); r.roll = 0.08 * Math.sin((t - 53.33) * 2.2); r.dust = 1.3; r.shaft = 1.0; r.ap = 0.0012; r.mbk = 1.4;
     r.whip = whip5(t, 53.33, 55.59, 1, -1, 0.26, 0.22, 0.5);
@@ -262,7 +273,8 @@ export async function build(ctx) {
   }
   // ===== 40) 57,03 – 58,45 "mas o proprio irmao" — no escuro do ARMARIO, entre as listras de luz da veneziana: o Michael
   // de mascara de Foxy, parado, a cabeca inclinada
-  const mich = (t, o = {}) => pose(M, t, Object.assign({ pos: V(CL.cx, 0, -7.85), yaw: 0, expr: 0.4, breathe: 1.4, twitch: false, look: V(CL.cx, 1.35, -4.0), lookW: 0.6, headTilt: 0.12,
+  const mich = (t, o = {}) => mocap(M, MO['80_44'], 6.0 + (t - 57.03) * 0.55, { pos: V(CL.cx, 0, -7.85), yaw: 0, inPlace: true, ref: 6.0 });
+  const michOld = (t, o = {}) => pose(M, t, Object.assign({ pos: V(CL.cx, 0, -7.85), yaw: 0, expr: 0.4, breathe: 1.4, twitch: false, look: V(CL.cx, 1.35, -4.0), lookW: 0.6, headTilt: 0.12,
     arms: cc => { for (const [s, sg] of [['L', 1], ['R', -1]]) { const sh = cc.wp('bip_upperarm_' + s); armTo(cc, s, sh.clone().add(V(sg * 0.12, -0.52, 0.16)), V(sg * 0.5, -0.5, -0.6).normalize()); } } }, o));
   SH.push({ name: 'irmao', a: 57.03, b: 58.45, vis: ['mafton'], seen: { mafton: [57.03, 58.45] }, fn(t) {
     D.set(0.0, 0); mich(t);
