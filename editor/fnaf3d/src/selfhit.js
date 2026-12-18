@@ -29,6 +29,12 @@ function proxy(o, idx) {
 function setup(c) {
   if (c._jg !== undefined) return c._jg;
   if (!c.bones['bip_jaw']) return (c._jg = null);
+  // monta SEMPRE na pose de repouso (a 1a chamada pode vir no meio de um mocap de cabeca baixa: a 'frente' do rosto sairia torta)
+  const snap = Object.fromEntries(Object.entries(c.bones).map(([k, b]) => [k, [b.quaternion.clone(), b.position.clone()]])); const RR = c.R;
+  c.reset();
+  try { return setup0(c); } finally { for (const [k, [qq, pp]] of Object.entries(snap)) { c.bones[k].quaternion.copy(qq); c.bones[k].position.copy(pp); } c.R = RR; c.root.updateMatrixWorld(true); }
+}
+function setup0(c) {
   const key = new Map(Object.entries(c.bones).map(([k, b]) => [b, k]));
   c.root.updateMatrixWorld(true);
   const meshes = []; c.root.traverse(o => { if (o.isMesh && !o.userData.guardProxy && o.geometry && o.geometry.attributes.position && o.visible !== false) meshes.push(o); });

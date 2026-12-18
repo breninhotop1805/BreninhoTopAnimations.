@@ -28,7 +28,7 @@ export function nightRoom(L, I = 1) {
 export async function build(ctx) {
   const { C, L, scene, map, cam } = ctx;
   const { nfoxy: F, nbonnie: B, nchica: CH, nfreddy: FR, cchild: KC } = C;
-  const MO = await loadMocap(['77_29', '120_08', '120_22', '91_18']); const LV = louverCookie();
+  const MO = await loadMocap(['77_29', '120_08', '120_15', '91_18']); const LV = louverCookie();
   const D = closet(scene, map);
   const FLs = flashlight(scene); FLs.g.scale.setScalar(1.6); FLs.set(V(0.15, 0.8, -1.25), V(1, 0, -0.35).normalize(), 0);   // lanterna largada na cama
   const FC = clipper(F), FRC = clipper(FR), BC = clipper(B);
@@ -43,6 +43,7 @@ export async function build(ctx) {
     // Foxy ESCONDIDO atras das folhas do armario (e a ideia do plano) / a Chica ainda no corredor antes da porta abrir
     if (n === null && /portaArmario|batente/.test(o.name) && /^(intro|unico|esconde|fresta)$/.test(sh.name)) return true;
     if (n === null && sh.name === 'invadir' && T < 13.35) return true;
+    if (n === null && /portaArmario/.test(o.name) && sh.name === 'nome' && T < 1.75) return true;   // as folhas ainda ESTOURANDO pra fora
     // a garra agarra a BORDA da folha por fora: o ponto (vertice) fica fora do solido da folha
     if (n === 'nfoxy' && o.name === 'portaArmario' && sh.name === 'fresta') { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); return !o.geometry.boundingBox.containsPoint(o.worldToLocal(p.clone())); }
     return false; };
@@ -64,7 +65,7 @@ export async function build(ctx) {
   {
     SH.push({ name: 'intro', a: 0, b: 1.62, vis: ['nfoxy'], seen: { nfoxy: [0.0, 1.62] }, fn(t) {
       D.set(0, 0); foxIdle(t, 2); const h = head(F); const u = e_io(clamp(t / 1.62));
-      const ang = 1.35 - 0.8 * u, R = 1.05 - 0.1 * u;
+      const ang = 1.35 - 0.8 * u, R = 1.02 - 0.24 * u;
       const r = { pos: h.clone().add(V(Math.sin(ang) * R, -0.18 + 0.12 * u, Math.cos(ang) * R)), tgt: h.clone().add(V(0, -0.02, 0.15)), fov: 64 - 14 * u, roll: 0.12 * (1 - u) };
       r.whip = whip5(t, 0, 1.62, 0, 1, 0.3, 0.22, 0.5); r.mbk = 1.3; r.dust = 0.9; r.shaft = 0.6; r.ap = 0.0016;
       const sw = Math.sin(t * 3.2) * 0.55;   // feixe varrendo
@@ -96,9 +97,9 @@ export async function build(ctx) {
   {
     SH.push({ name: 'unico', a: 2.84, b: 3.70, vis: ['nfreddy', 'nbonnie', 'nchica'], seen: { nfreddy: [2.84, 3.7] }, fn(t) {
       const tc = 3.5 + (t - 2.84) * 1.3;
-      mocap(FR, MO['77_29'], tc, { pos: V(0.9, 0, -15.2), yaw: Math.PI / 2, ref: 3.5, dir: [3.5, 7] });
-      mocap(B, MO['77_29'], tc + 2.0, { pos: V(-1.7, 0, -15.85), yaw: Math.PI / 2, ref: 5.5, dir: [5.5, 9] });
-      mocap(CH, MO['77_29'], tc + 4.5, { pos: V(-4.4, 0, -15.35), yaw: Math.PI / 2, ref: 8.0, dir: [8, 11.5] });
+      mocap(FR, MO['77_29'], tc, { pos: V(0.9, 0, -15.2), yaw: Math.PI / 2, ref: 3.5, dir: [3.5, 7], headUp: 0.2, liftAuto: [3.5, 4.65] });
+      mocap(B, MO['77_29'], tc + 2.0, { pos: V(-1.7, 0, -15.85), yaw: Math.PI / 2, ref: 5.5, dir: [5.5, 9], headUp: 0.2, liftAuto: [5.5, 6.65] });
+      mocap(CH, MO['77_29'], tc + 4.5, { pos: V(-4.4, 0, -15.35), yaw: Math.PI / 2, ref: 8.0, dir: [8, 11.5], headUp: 0.2, liftAuto: [8.0, 9.15] });
       const u = sm(t, 2.84, 3.7), hf = head(FR);
       const r = { pos: V(4.9 - 0.35 * u, 2.3 + 0.12 * u, -14.95 - 0.1 * u), tgt: V(-1.2, 0.55, -15.5), fov: 48 - 3 * u };
       r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0012; r.whip = whip5(t, 2.84, 3.7, -1, 0, 0.26, 0.22, 0.5);
@@ -152,9 +153,9 @@ export async function build(ctx) {
   // vem andando curvada (mocap) direto pra lente; camera baixa recuando na frente dela
   {
     SH.push({ name: 'noite', a: 7.88, b: 9.80, vis: ['nchica'], seen: { nchica: [8.0, 9.8] }, fn(t) {
-      mocap(CH, MO['77_29'], 3.5 + (t - 7.88) * 1.25, { pos: V(5.0, 0, -12.6), yaw: 0, ref: 3.5, dir: [3.5, 7.5] });
+      mocap(CH, MO['77_29'], 3.5 + (t - 7.88) * 1.25, { pos: V(5.0, 0, -12.6), yaw: 0, ref: 3.5, dir: [3.5, 7.5], headUp: 0.2, liftAuto: [3.5, 5.9] });
       const h = head(CH), cz = CH.root.position.z, u = sm(t, 7.88, 9.8);
-      const r = { pos: V(4.55 + 0.2 * u, 0.6 + 0.2 * u, cz + 2.3 - 0.5 * u), tgt: h.clone().add(V(0, -0.35, 0)), fov: 48 - 4 * u, roll: 0.05 * Math.sin(t * 1.7) };
+      const r = { pos: V(4.55 + 0.2 * u, 0.6 + 0.2 * u, cz + 2.3 - 0.5 * u), tgt: CH.root.position.clone().add(V(0, 1.55, 0)), fov: 48 - 4 * u, roll: 0.05 * Math.sin(t * 1.7) };
       r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0012; r.whip = whip5(t, 7.88, 9.80, 1, 0, 0.26, 0.22, 0.5);
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
         L.spot(L.key, V(6.42, 2.25, -9.0), V(4.2, 0.0, -9.5), 34, 0x8fb0ff, 0.42); L.key.penumbra = 0.35; L.key.distance = 8;
@@ -165,9 +166,9 @@ export async function build(ctx) {
   // ===== 8) 9,80 – 10,70 "Enquanto o Bonnie," — Nightmare Bonnie ESPREITANDO rapido (mocap) pelo corredor da esquerda
   {
     SH.push({ name: 'bonnie', a: 9.80, b: 10.70, vis: ['nbonnie'], seen: { nbonnie: [9.8, 10.7] }, fn(t) {
-      mocap(B, MO['120_08'], 2.0 + (t - 9.8) * 1.3, { pos: V(-5.0, 0, -9.8), yaw: 0, ref: 2.0, dir: [2.0, 6.0] });
+      mocap(B, MO['120_08'], 2.0 + (t - 9.8) * 1.3, { pos: V(-5.0, 0, -9.8), yaw: 0, ref: 2.0, dir: [2.0, 6.0], headUp: 0.2, liftAuto: [2.0, 3.2] });
       const hb = head(B), bz = B.root.position.z;
-      const K = [{ t: 9.80, p: V(-4.45, 0.45, bz + 2.0), l: hb.clone().add(V(0, -0.3, 0)), f: 52 }, { t: 10.70, p: V(-4.7, 0.4, bz + 1.6), l: hb.clone().add(V(0, -0.15, 0)), f: 48 }];
+      const bt = B.root.position.clone().add(V(0, 1.7, 0)); const K = [{ t: 9.80, p: V(-4.45, 0.45, bz + 2.0), l: bt.clone().add(V(0, -0.1, 0)), f: 52 }, { t: 10.70, p: V(-4.7, 0.4, bz + 1.6), l: bt.clone().add(V(0, 0.05, 0)), f: 48 }];
       const r = path(t, K); r.dust = 0.7; r.shaft = 0.6; r.ap = 0.0014; r.whip = whip5(t, 9.8, 10.7, -1, 0, 0.26, 0.22, 0.5);
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
         L.spot(L.key, V(-4.2, 2.85, bz + 2.5), chest(B), 26, 0xb8c6ff, 0.5); L.key.distance = 8;
@@ -191,9 +192,9 @@ export async function build(ctx) {
   // do fundo; travelling lateral acompanhando, perto
   {
     SH.push({ name: 'freddy', a: 11.44, b: 12.80, vis: ['nfreddy'], seen: { nfreddy: [11.44, 12.8] }, fn(t) {
-      mocap(FR, MO['120_22'], 2.6 + (t - 11.44) * 1.1, { pos: V(2.6, 0, -15.6), yaw: -Math.PI / 2, ref: 2.6, dir: [2.6, 8.0] });
-      const fp = FR.wp('bip_pelvis'), c = chest(FR);
-      const K = [{ t: 11.44, p: V(fp.x - 1.9, 0.75, -14.25), l: c.clone().add(V(-0.2, 0.2, 0)), f: 48 }, { t: 12.80, p: V(fp.x - 2.2, 1.0, -14.3), l: c.clone().add(V(-0.25, 0.35, 0)), f: 46 }];
+      mocap(FR, MO['120_15'], 3.4 + (t - 11.44) * 1.1, { pos: V(2.6, 0, -15.6), yaw: -Math.PI / 2, ref: 3.4, dir: [3.4, 5.0], headUp: 0.12, liftAuto: [3.4, 4.95] });
+      const fp = FR.wp('bip_pelvis'), c = FR.root.position.clone().add(V(0, 1.5, 0));   // alvo na raiz (macio), nao no peito que balanca
+      const K = [{ t: 11.44, p: V(fp.x - 1.9, 0.75, -14.25), l: c.clone().add(V(-0.2, 0.42, 0)), f: 50 }, { t: 12.80, p: V(fp.x - 2.2, 1.0, -14.3), l: c.clone().add(V(-0.25, 0.5, 0)), f: 48 }];
       const r = path(t, K); r.dust = 0.7; r.shaft = 0.5; r.ap = 0.0014;
       r.light = () => { L.hemi.intensity = 0.05; L.hemi.color.set(0x3a4a90);
         L.spot(L.key, V(fp.x - 1.6, 2.85, -14.4), c, 24, 0xffcfa0, 0.55); L.key.distance = 7;

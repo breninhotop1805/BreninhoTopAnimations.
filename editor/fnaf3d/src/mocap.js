@@ -2,6 +2,7 @@
 // Para cada osso: qw = H · Wsrc(t) · Rfix, onde Wsrc e a rotacao de mundo do osso no BVH (repouso = identidade),
 // Rfix leva a direcao de bind do alvo a direcao de repouso da fonte e H tira o rumo inicial (o clipe sempre "olha" +Z).
 import * as THREE from 'three';
+import { guardJaw } from './selfhit.js';
 import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -57,7 +58,41 @@ export function mocapYaw(m, t) { m.sample(t); const f = V(0, 0, 1).applyQuaterni
 // aplica o clipe m no personagem c no tempo de clipe tc.
 // pos/yaw: onde o clipe "comeca" (o quadril do 1o quadro cai em pos, olhando yaw); inPlace: ignora deslocamento horizontal;
 // floor: forca o pe mais baixo a encostar em y = floor (sem afundar); w: peso (0..1) por cima da pose atual
-export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, floor = 0.0, ground = true, w = 1, skip = {}, dir = null } = {}) {
+// vertices da malha presos aos pes/dedos (sola real), amostrados uma vez por personagem
+function footVerts(c) {
+  if (c._fv) return c._fv;
+  const feet = new Set(); for (const n of ['bip_foot_L', 'bip_foot_R']) if (c.has(n)) c.bones[n].traverse(b => feet.add(b));
+  const out = [];
+  c.root.traverse(o => { if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+    if (!o.isSkinnedMesh || !o.geometry.attributes.skinIndex) { let p = o.parent; while (p && !feet.has(p)) p = p.parent; if (!p) return;
+      const n = o.geometry.attributes.position.count, st = Math.max(1, Math.floor(n / 200)); for (let k = 0; k < n; k += st) out.push([o, k]); return; } const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight, P = o.geometry.attributes.position;
+    const idx = []; for (let i = 0; i < P.count; i++) { let bi = 0, bw = -1; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; bi = si.getComponent(i, j); } } if (feet.has(o.skeleton.bones[bi])) idx.push(i); }
+    const st = Math.max(1, Math.floor(idx.length / 400)); for (let k = 0; k < idx.length; k += st) out.push([o, idx[k]]); });
+  return (c._fv = out);
+}
+// sola real (vertices dos pes) encostada em y = floor; a raiz fica NO chao e quem sobe/desce e a bacia
+export function groundLift(c, floor = 0) {
+  c.root.position.y = floor; c.root.updateMatrixWorld(true);
+  const FV = footVerts(c); let fy = Infinity; const v = V();
+  for (const [o, i] of FV) { (o.isSkinnedMesh ? o.getVertexPosition(i, v) : v.fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld); if (v.y < fy) fy = v.y; }
+  if (fy === Infinity) return;
+  const b = c.bones['bip_pelvis']; b.parent.updateWorldMatrix(true, false); const inv = new THREE.Matrix4().copy(b.parent.matrixWorld).invert();
+  b.position.add(V(0, floor + 0.006 - fy, 0).applyMatrix4(inv).sub(V().applyMatrix4(inv))); c.root.updateMatrixWorld(true);
+}
+// quanto a cabeca precisa subir (guarda da mandibula) ao longo de [tc0, tc1]: envelope maximo suavizado e cacheado,
+// aplicado como headUp continuo -> a cabeca sobe/desce macia em vez de 'pular' quadro a quadro
+function autoLift(c, m, tc, opts, [a, b]) {
+  const key = m.name + '|' + a + '|' + b; c._la = c._la || {}; let T = c._la[key];
+  if (!T) { const dt = 0.04, raw = [];
+    for (let x = a; x <= b + 1e-6; x += dt) { c.reset(); c._lift = 0; mocap(c, m, x, Object.assign({}, opts, { liftAuto: null })); raw.push(c._lift); }
+    const W = 7, env = raw.map((_, i) => Math.max(...raw.slice(Math.max(0, i - W), i + W + 1)));
+    const sm = env.map((_, i) => { let s = 0, n = 0; for (let j = Math.max(0, i - W); j <= Math.min(env.length - 1, i + W); j++) { s += env[j]; n++; } return s / n; });
+    T = c._la[key] = { a, dt, v: sm.map(v => v * 1.25 + 0.03 * Math.min(1, v / 0.05)) }; c.reset(); }
+  const r = Math.min(Math.max((tc - T.a) / T.dt, 0), T.v.length - 1), i = Math.floor(r), f = r - i;
+  return T.v[i] * (1 - f) + T.v[Math.min(i + 1, T.v.length - 1)] * f;
+}
+export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, floor = 0.0, ground = true, w = 1, skip = {}, dir = null, headUp = 0, liftAuto = null } = {}) {
+  if (liftAuto) headUp += autoLift(c, m, tc, arguments[3], liftAuto);
   if (!c._mo) c._mo = new Map();
   let fx = c._mo.get(m.name);
   if (!fx) {   // Rfix por osso (alvo -> fonte), escala
@@ -91,12 +126,13 @@ export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, 
     if (w < 1) { const cur = c.chain(tb).multiply(c.R[tb] || new THREE.Quaternion()); q.copy(cur.slerp(q, w)); }
     c.orient(tb, q);
   }
+  if (headUp) for (const n of ['bip_neck', 'bip_head']) if (c.has(n)) { c.R[n] = (c.R[n] || new THREE.Quaternion()).clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -headUp)); c.apply(n); }   // cabeca mais erguida (Nightmares: mandibula longe do peito, sem 'pulos' do guarda)
   c.offset('bip_pelvis', V(0, (hp.y - m.hipH) * fx.s, 0));
   c.root.updateMatrixWorld(true);
-  if (ground) {   // pe mais baixo no chao (corrige diferenca de proporcao)
-    const fy = Math.min(c.wp('bip_foot_L').y, c.wp('bip_foot_R').y);
-    if (c._footH === undefined) { c._footH = c.cp('bip_foot_L').y; }
-    c.root.position.y += floor + c._footH - fy; c.root.updateMatrixWorld(true);
+  if (ground) {   // ponto mais baixo (pe OU dedos) na altura de repouso dele (corrige proporcao e dedo dobrado pra baixo)
+    groundLift(c, pos.y + floor);
   }
+  // REGRA RIGIDA: a mandibula nunca entra no peito (Nightmares de cabeca baixa): levanta a cabeca o necessario
+  if (c.has('bip_jaw')) for (let k = 0; k < 2; k++) guardJaw(c, 0, () => {}, a => { c._lift = (c._lift || 0) + a; for (const n of ['bip_neck', 'bip_head']) { if (!c.has(n)) continue; const q0 = c.R[n] ? c.R[n].clone() : new THREE.Quaternion(); c.R[n] = q0.multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -a)); c.apply(n); } c.root.updateMatrixWorld(true); });
   return { d, yaw: mocapYaw(m, tc) - y0 };
 }

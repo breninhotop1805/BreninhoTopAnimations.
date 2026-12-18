@@ -10,7 +10,7 @@ import { path, whip5, rl } from './cam5.js';
 import { puffs, sparks, armTo, flashlight, cone } from './sbkit.js';
 import { closet, CL, clipper, eyeGlow, plush, tears, JC, shadowOnly, fader, louverCookie } from './nfkit.js';
 import { FXN, nightRoom } from './nfa.js';
-import { loadMocap, mocap } from '../mocap.js';
+import { loadMocap, mocap, groundLift } from '../mocap.js';
 
 const sm = (t, a, b) => smooth(rl(t, a, b));
 const shk = (a, t) => (a > 0.005 ? V(0.03 * a * Math.sin(t * 83), 0.024 * a * Math.cos(t * 71), 0) : undefined);
@@ -35,7 +35,7 @@ export async function build(ctx) {
   ctx.extraReset = () => { EG.off(); dust.off(); smoke.off(); SP.off(); SP2.off(); D.set(0); FL.off(); BEAM.off(); PL.off(); TR.off(); SHD.off(); FAD.off(); FC.stop(); L.key.map = null; F.root.userData.hang = false; };
   ctx.checkAllow = (n, o, p) => { if (o && o.userData && o.userData.noCheck) return true; const sh = window.APP._shot; if (!sh || !o) return false;
     if (n === null && /portaArmario|batente/.test(o.name) && (/^(ergue|calma)$/.test(sh.name) || (sh.name === 'match' && (window.APP._t ?? 0) < 47.98))) return true;
-    if (n === null && sh.name === 'corredor' && (window.APP._t ?? 0) < 55.0) return true;   // o Foxy ainda nao entrou no corredor do fundo   // Foxy la no fundo, atras das folhas
+    if (n === null && sh.name === 'corredor' && (window.APP._t ?? 0) < 55.08) return true;   // o Foxy ainda nao entrou no corredor do fundo   // Foxy la no fundo, atras das folhas
     return false; };
 
   const FP = V(CL.cx, 0, -7.45);
@@ -67,7 +67,7 @@ export async function build(ctx) {
     K.set('bip_pelvis', new THREE.Quaternion());
     for (const s of ['L', 'R']) { K.set('bip_hip_' + s, qx(-1.62)); K.set('bip_knee_' + s, qx(0.1)); K.set('bip_foot_' + s, qx(-0.2)); }
     K.offset('bip_pelvis', V()); K.root.updateMatrixWorld(true); const hp = K.wp('bip_hip_L').lerp(K.wp('bip_hip_R'), 0.5);
-    K.root.position.add(V(P.x - hp.x, BED + 0.15 - hp.y, P.z - hp.z)); K.root.updateMatrixWorld(true); };
+    K.root.position.add(V(P.x - hp.x, BED + 0.175 - hp.y, P.z - hp.z)); K.root.updateMatrixWorld(true); };
   // o menino andando devagar ate o armario (mocap) — mesmos parametros nos dois planos = continuidade no corte
   const KWP = V(0.78, 0, -2.25), KWY = Math.PI + 0.22;
   const kidWalk = tc => mocap(K, MO['120_19'], tc, { pos: KWP, yaw: KWY, ref: 9.9, dir: [9.9, 11.4] });
@@ -245,9 +245,9 @@ export async function build(ctx) {
 
   // ===== 38) 53,33 – 55,59 "Na mente dele, o verdadeiro terror daquela casa" — VOO pelo corredor escuro (lado esquerdo),
   // la no fim o Foxy cruza correndo na frente do relogio
-  SH.push({ name: 'corredor', a: 53.33, b: 55.59, vis: ['nfoxy'], seen: { nfoxy: [55.0, 55.59] }, fn(t) {
+  SH.push({ name: 'corredor', a: 53.33, b: 55.59, vis: ['nfoxy'], seen: { nfoxy: [55.08, 55.59] }, fn(t) {
     D.set(0, 0);
-    FC.pose('Hallway_Run', 2 + (t - 53.33), { pos: V(3.5, 0, -15.5), yaw: -Math.PI / 2 + 0.34, mode: 'anchor', refT: 2, ground: true }); const x = F.wp('bip_pelvis').x;
+    FC.pose('Hallway_Run', 2 + (t - 53.33), { pos: V(3.5, 0, -15.32), yaw: -Math.PI / 2 + 0.34, mode: 'anchor', refT: 2, ground: true }); groundLift(F, 0); const x = F.wp('bip_pelvis').x;
     const K2 = [{ t: 53.33, p: V(-5.0, 2.2, 0.9), l: V(-5.0, 1.6, -6.0), f: 50 }, { t: 54.5, p: V(-5.1, 1.85, -6.5), l: V(-4.9, 1.4, -14.0), f: 46 }, { t: 55.59, p: V(-4.85, 1.5, -11.4), l: V(-4.3, 1.3, -15.5), f: 40 }];
     const r = path(t, K2, { v0: true }); r.roll = 0.08 * Math.sin((t - 53.33) * 2.2); r.dust = 1.3; r.shaft = 1.0; r.ap = 0.0012; r.mbk = 1.4;
     r.whip = whip5(t, 53.33, 55.59, 1, -1, 0.26, 0.22, 0.5);
