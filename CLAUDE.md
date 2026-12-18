@@ -793,3 +793,22 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
 - `faceShot` pode jogar a câmera pra fora de cômodo pequeno: conferir contra os limites do `room` (z de −d/2+cz a d/2+cz).
 - Insert de papel/folha: câmera de frente com a folha virada π; calendário de folha precisa de plano de fundo (verso) pra não sumir de lado.
 - Barramento de efeitos: o volume antes do compressor depende do episódio (EP19 4,8; EP20 6,6) — SEMPRE medir: média 16–18 dB abaixo da voz.
+
+## Lições do EP21 "Espantalhos" + EP22 "Pensamentos" (feitos em sequência, pastas separadas)
+- **Reset de personagem/criatura entre cenas** volta TUDO (inclusive `body.visible = true`): o espantalho que sumia numa cena
+  continuava invisível nas seguintes.
+- **Prop acima da cabeça** (colírio, objeto erguido): o braço R15 tem alcance fixo — prop logo acima do punho e a cabeça inclinada
+  pra trás, nunca o prop "esticado" acima do alcance (mão sai do prop).
+- `sb.sh`: nomes de cena só com minúsculas/underscore (`janela_s`), senão o regex não acha a cena.
+- Criatura vista pela janela de dentro de casa: câmera dentro do cômodo, janela no centro do quadro, luz fria de lua no corredor
+  (`corrMoon`), nada de luz de estúdio. Cerca/estrutura longa (`fenceRun`) conferida contra celeiros/casas (não atravessar).
+- **Balão de pensamento 3D** (`roblox_ep22/src/props22.js thought()`): nuvem de esferas achatadas + texto Montserrat auto-quebrado,
+  billboard, pop com mola; emissive baixo (0,1) senão estoura em sala clara. Posicionar ATRÁS/ao lado da cabeça e conferir que não
+  corta no topo do quadro (encolher `sz` ou baixar o alvo da câmera). Multidão de balões = instâncias pequenas (`crowdThoughts`).
+- **Sala de aula (carteiras em fileiras)**: o encosto da cadeira da frente tapa tudo de trás → câmeras pelos corredores (x≈0 / −4,6)
+  ou de frente e um pouco acima; dois alunos em fileiras seguidas = câmera baixa NA FRENTE e deslocada ~2,7 no x (os dois rostos
+  aparecem um acima/ao lado do outro); quando um vira pra trás pro outro = plano por cima do ombro de quem está atrás.
+  Plano lateral de longe pra mostrar duas fileiras fica minúsculo no vertical — não usar.
+- Pegou no QA completo e não nos stills de 50%: câmera dentro de poste/cadeira/parede só em parte do plano, copo batendo no braço
+  quando o corpo inclina (tosse), alvo saindo do quadro no fim do push-in. Rodar `chk.sh` no vídeo inteiro SEMPRE.
+- Comida grande na carteira vista de frente vira "discos flutuando" — mostrar no balão/expressão em vez de prop esquisito.
