@@ -16,6 +16,7 @@ export const MAPS = {
   sbbo: { file: 'bowling.glb', s: 0.5, keepEm: 1, chars: ['gbonnie', 'monty'], bg: 0x030308, fog: [0x0a0814, 0.02], env: 0.14, dark: 0.7, grade: { sh: [0.01, 0.0, 0.04], hi: [0.05, 0.02, -0.01], vib: 0.45, sat: 1.1 } },
   ruin: { file: 'bowling.glb', s: 0.5, keepEm: 1, chars: ['cassie'], bg: 0x010203, fog: [0x050a0c, 0.035], env: 0.04, dark: 0.32, dustCol: [0.6, 0.65, 0.63], grade: { sh: [0.0, 0.02, 0.035], hi: [0.02, 0.025, 0.01], vib: 0.25, sat: 0.86 } },
   sbsr: { file: null, chars: ['bonnie_broken', 'cassie'], bg: 0x010101, fog: [0x040606, 0.09], env: 0.03, dustCol: [0.62, 0.66, 0.62], grade: { sh: [0.0, 0.018, 0.03], hi: [0.025, 0.02, 0.0], vib: 0.22, sat: 0.84 } },
+  cliptest: { file: 'fnaf4_map.glb', s: 1.0, chars: ['nfoxy', 'nbonnie', 'nchica', 'nfreddy'], bg: 0x2a2018, fog: [0x3a2a1c, 0.0], env: 0.3, dark: 0.95 },
   nftest: { file: 'fnaf4_map.glb', s: 1.0, chars: [], bg: 0x010104, fog: [0x04050e, 0.0], env: 0.3, dark: 1 },
   nfa: { file: 'fnaf4_map.glb', s: 1.0, chars: ['nfoxy', 'nbonnie', 'nchica', 'nfreddy', 'cchild'], bg: 0x010104, fog: [0x04050e, 0.05], env: 0.05, dark: 0.62, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.48, sat: 1.12 } },
   nfb: { file: 'fnaf4_map.glb', s: 1.0, chars: ['nfoxy', 'mafton', 'cchild'], bg: 0x010104, fog: [0x04050e, 0.05], env: 0.05, dark: 0.62, grade: { sh: [0.012, 0.0, 0.05], hi: [0.05, 0.02, -0.015], vib: 0.48, sat: 1.12 } },
