@@ -130,11 +130,11 @@ export async function build(ctx) {
     const shR = F.wp('bip_upperarm_R');
     armTo(F, 'R', F.wp('bip_hand_R').lerp(h.clone().addScaledVector(fw, 0.45).add(V(-0.12, -0.05, 0)), k), V(-0.4, -0.7, -0.5).normalize());
     const src = V(-0.2, 1.0, -3.9), aim = V(CL.cx + 0.2, 1.6, -7.8);
-    const K2 = [{ t: 25.53, p: V(1.05, 1.75, -8.75), l: V(CL.cx - 0.1, 1.5, -6.06), f: 46 }, { t: 26.43, p: V(0.85, 1.9, -8.45), l: V(CL.cx - 0.05, 1.6, -6.06), f: 42 }];
+    const K2 = [{ t: 25.53, p: V(-2.4, 1.45, -6.45), l: V(CL.cx - 0.15, 1.45, -6.75), f: 50 }, { t: 26.43, p: V(-2.15, 1.6, -6.5), l: V(CL.cx - 0.1, 1.55, -6.7), f: 46 }];
     const r = path(t, K2); r.dust = 1.6; r.shaft = 1.4; r.ap = 0.0014; r.shake = shk(0.5 * sm(t, 25.6, 25.8) * (1 - sm(t, 25.9, 26.3)), t);
     r.light = () => { L.hemi.intensity = 0.03; L.hemi.color.set(0x3a4a90); beamLight(src, aim, 1.3, 0.22); L.pt(2, V(CL.cx + 0.4, 0.2, -6.6), 1.2, 0xff2a3a, 3.2);
       L.spot(L.rim, V(CL.cx - 2.2, 2.6, -9.6), h, 12, 0x9a4dff, 0.5); L.rim.distance = 7; };
-    r.fx = FXN; r.pre = () => { EG.set(F, r.pos, 0.4 * (1 - k), 0.06, 0.1); BEAM.set(src, aim, 0.45); }; return r; } });
+    r.fx = FXN; r.pre = () => { EG.set(F, r.pos, 0.4 * (1 - k), 0.06, 0.1); BEAM.set(src, aim, 0.16); }; return r; } });
 
   // ===== 21) 26,43 – 27,73 "aquele monstro gigante" — CONTRA-PLONGEE do chao: o Foxy enorme no feixe, boca abrindo
   SH.push({ name: 'gigante', a: 26.43, b: 27.73, vis: ['nfoxy'], seen: { nfoxy: [26.43, 27.73] }, fn(t) {
@@ -210,10 +210,10 @@ export async function build(ctx) {
   // cama, olhando o menino encolhido — ele existe POR CAUSA do menino
   SH.push({ name: 'vigia', a: 49.15, b: 50.43, vis: ['nfoxy', 'cchild'], seen: { nfoxy: [49.15, 50.43] }, fn(t) {
     D.set(1.35, 1.35); kidBedMo('79_88', 2.0 + (t - 49.15), 2.0);
-    const FPm = V(0.55, 0, -2.75); FC.pose('Hallway_Idle', 30 + t * 0.8, { pos: FPm, yaw: 0.05 });
+    const FPm = V(1.45, 0, -2.75); FC.pose('Hallway_Idle', 30 + t * 0.8, { pos: FPm, yaw: -0.34, ground: true });
     const u = sm(t, 49.15, 50.43);
-    const pos = V(1.95 - 0.5 * u, 2.74, -4.75 - 0.25 * u);
-    const r = { pos, tgt: V(0.3 - 0.1 * u, 0.95, 0.1), fov: 56, roll: 0.12 - 0.2 * u, dust: 0.9, shaft: 0.7, ap: 0.0008, mbk: 1.2 };
+    const pos = V(3.05 - 0.12 * u, 2.6 - 0.1 * u, -5.25 - 0.15 * u);
+    const r = { pos, tgt: V(0.25 - 0.1 * u, 1.05, 0.2), fov: 50, roll: 0.12 - 0.2 * u, dust: 0.9, shaft: 0.7, ap: 0.0008, mbk: 1.2 };
     r.whip = whip5(t, 49.15, 50.43, 0, 1, 0.26, 0.22, 0.5);
     r.light = () => { nightRoom(L, 1.2); L.spot(L.key, V(-2.6, 2.9, 1.5), V(0.4, 0.6, -1.2), 30, 0x7a96ff, 0.6); L.key.distance = 12;
       L.pt(3, V(FPm.x + 0.3, 0.4, FPm.z - 0.8), 2.0, 0xff3a8a, 3.5); L.pt(4, V(1.9, 1.05, 1.75), 1.0, 0xffb466, 3.0); };

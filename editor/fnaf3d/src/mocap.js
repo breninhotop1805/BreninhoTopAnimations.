@@ -3,6 +3,7 @@
 // Rfix leva a direcao de bind do alvo a direcao de repouso da fonte e H tira o rumo inicial (o clipe sempre "olha" +Z).
 import * as THREE from 'three';
 import { guardJaw } from './selfhit.js';
+import { life } from './anim.js';
 import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -106,7 +107,7 @@ function autoLift(c, m, tc, opts, [a, b]) {
   const r = Math.min(Math.max((tc - T.a) / T.dt, 0), T.v.length - 1), i = Math.floor(r), f = r - i;
   return T.v[i] * (1 - f) + T.v[Math.min(i + 1, T.v.length - 1)] * f;
 }
-export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, floor = 0.0, ground = true, w = 1, skip = {}, dir = null, headUp = 0, liftAuto = null } = {}) {
+export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, floor = 0.0, ground = true, w = 1, skip = {}, dir = null, headUp = 0, liftAuto = null, st = null, lt = null } = {}) {
   if (liftAuto) headUp += autoLift(c, m, tc, arguments[3], liftAuto);
   if (!c._mo) c._mo = new Map();
   let fx = c._mo.get(m.name);
@@ -150,5 +151,7 @@ export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, 
   }
   // REGRA RIGIDA: a mandibula nunca entra no peito (Nightmares de cabeca baixa): levanta a cabeca o necessario
   if (c.has('bip_jaw')) for (let k = 0; k < 2; k++) guardJaw(c, 0, () => {}, a => { c._lift = (c._lift || 0) + a; for (const n of ['bip_neck', 'bip_head']) { if (!c.has(n)) continue; const q0 = c.R[n] ? c.R[n].clone() : new THREE.Quaternion(); c.R[n] = q0.multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -a)); c.apply(n); } c.root.updateMatrixWorld(true); });
+  // VIDA por cima do mocap (humanos): piscar, olhos, boca, dedos — o menino triste por padrao (palpebra meio baixa, cantos caidos)
+  if (st !== false && (c.name === 'cchild' || c.name === 'mafton')) life(c, lt ?? tc * 1.0 + 3.7, Object.assign(c.name === 'cchild' ? { lid: 0.22, brow: -0.5, frown: 0.7, hands: { L: { curl: 0.45 }, R: { curl: 0.45 } } } : { lid: 0.08, brow: -0.15, hands: { L: { curl: 0.35 }, R: { curl: 0.35 } } }, st || {}));
   return { d, yaw: mocapYaw(m, tc) - y0 };
 }

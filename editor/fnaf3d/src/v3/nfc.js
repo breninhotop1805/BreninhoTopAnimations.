@@ -4,7 +4,7 @@
 // esconde no armario (olhos pela fresta), SALTA (mesma lente do match-cut com o Nightmare Foxy) e o menino cai pra tras.
 import * as THREE from 'three';
 import { smooth, clamp, hash, e_out, e_io } from '../core.js';
-import { pose, planWalk } from '../anim.js';
+import { pose, planWalk, life } from '../anim.js';
 import { V, head } from '../v2/common.js';
 import { path, whip5, rl } from './cam5.js';
 import { puffs, armTo } from './sbkit.js';
@@ -134,9 +134,10 @@ export async function build(ctx) {
   // ===== 28) 38,45 – 39,95 "a crianca chorona o dia inteiro" — o menino CHORANDO de verdade (mocap): curvado, maos no rosto
   const KP = V(0.95, 0, -3.95), KY = Math.PI - 0.15;
   SH.push({ name: 'chorona', a: 38.45, b: 39.95, vis: ['cchild'], seen: { cchild: [38.45, 39.95] }, fn(t) {
-    D.set(0, 0); boy('79_72', 2.0 + (t - 38.45), { pos: KP, yaw: KY, inPlace: true });
-    const h = head(K); const u = (t - 38.45) / 1.5, a = -0.55 + 0.75 * u, R = 0.95;
-    const r = { pos: V(KP.x + Math.sin(Math.PI + a) * R * -1, 0.85 + 0.05 * u, KP.z - Math.cos(a) * R), tgt: h.clone().add(V(0, -0.12, 0)), fov: 42 };
+    D.set(0, 0); kid(t, KP, KY, { cover: 0.85 + 0.15 * Math.sin(t * 2.3), lookW: 0 });
+    life(K, t, { lid: 0.55, brow: -0.9, frown: 1, sob: 1, jaw: 0.05, hands: { L: { curl: 0.55 }, R: { curl: 0.3 } } });
+    const h = head(K); const u = e_io(clamp((t - 38.45) / 1.5)), a = KY + 0.55 - 0.8 * u, R = 1.25 - 0.2 * u;
+    const r = { pos: V(KP.x + Math.sin(a) * R, 1.0 + 0.06 * u, KP.z + Math.cos(a) * R), tgt: h.clone().add(V(0, -0.14, 0)), fov: 40 };
     r.dust = 1.4; r.shaft = 1.2; r.ap = 0.0024; r.whip = whip5(t, 38.45, 39.95, -1, 0, 0.26, 0.22, 0.5);
     r.light = () => { dayRoom(1.0); L.spot(L.rim, V(-1.2, 2.4, -5.6), h, 12, 0xffd8b0, 0.5); L.rim.distance = 6; };
     r.fx = FXD; r.pre = () => TR.set(t, K, 1); return r; } });
@@ -147,7 +148,10 @@ export async function build(ctx) {
     D.set(0, 0); boy('80_45', 3.0 + (t - 39.95), { pos: KP, yaw: KY, inPlace: true });
     mich('77_29', 3.5 + (t - 39.95) * 1.25, { pos: V(2.35, 0, -1.45), yaw: -2.45, ref: 3.5, dir: [3.5, 6.5] }, 0);
     const h = head(K);
-    const K2 = [{ t: 39.95, p: V(0.85, 0.5, -5.25), l: h.clone().add(V(0, 0.05, 0)), f: 46 }, { t: 42.09, p: V(1.2, 0.45, -5.4), l: h.clone().add(V(0.2, 0.3, 0.45)), f: 48 }];
+    const hm = head(M), mid = h.clone().lerp(hm, 0.45);
+    const H0 = V(0.56, 1.0, -4.04), km = V(1.9, 0, -2.4).sub(H0).setY(0).normalize(), pp = V(km.z, 0, -km.x);
+    const cp = (bk, sd, y) => H0.clone().addScaledVector(km, -bk).addScaledVector(pp, sd).setY(y);
+    const K2 = [{ t: 39.95, p: cp(0.9, -0.22, 1.2), l: hm.clone().lerp(h, 0.42).add(V(0, -0.2, 0)), f: 50 }, { t: 42.09, p: cp(0.78, -0.3, 1.15), l: hm.clone().lerp(h, 0.45).add(V(0, -0.15, 0)), f: 46 }];
     const r = path(t, K2); r.dust = 1.3; r.shaft = 1.2; r.ap = 0.0016;
     r.light = () => { L.hemi.intensity = 0.1; L.hemi.color.set(0xffe2c0); L.hemi.groundColor.set(0x5a3a2a);
       L.spot(L.key, V(2.6, 2.3, 0.6), V(0.9, 0.9, -4.0), 55, 0xffc890, 0.55); L.key.penumbra = 0.45; L.key.distance = 12; L.key.decay = 1.3;
@@ -170,7 +174,7 @@ export async function build(ctx) {
   SH.push({ name: 'esconde', a: 43.87, b: 45.15, vis: ['mafton'], seen: { mafton: [43.87, 44.4] }, fn(t) {
     const op = 1.2 - 1.0 * sm(t, 44.05, 44.75); D.set(op, op * 0.95);
     mich('77_34', 2.0 + (t - 43.87), { pos: V(CL.cx - 0.05, 0, -6.8), yaw: 0, inPlace: true }, 1);
-    const K2 = [{ t: 43.87, p: V(0.55, 1.2, -3.9), l: V(CL.cx, 1.3, -6.6), f: 40 }, { t: 45.15, p: V(0.35, 1.38, -4.95), l: V(CL.cx, 1.38, -6.3), f: 34 }];
+    const K2 = [{ t: 43.87, p: V(-0.2, 1.3, -3.25), l: V(0.35, 0.95, -6.7), f: 46 }, { t: 45.15, p: V(0.05, 1.38, -3.95), l: V(0.3, 1.15, -6.3), f: 42 }];
     const r = path(t, K2); r.dust = 1.2; r.shaft = 1.0; r.ap = 0.0018;
     r.light = () => { dayRoom(0.9); L.pt(3, V(CL.cx, 2.2, -8.5), 0.3, 0xffd8a0, 3); };
     r.fx = FXD; return r; } });
