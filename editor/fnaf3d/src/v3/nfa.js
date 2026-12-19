@@ -100,9 +100,9 @@ export async function build(ctx) {
   // de espreita, o Bonnie no passo rapido, a Chica la no fim; silhuetas contra a luz vermelha, camera alta descendo
   {
     SH.push({ name: 'unico', a: 2.84, b: 3.70, vis: ['nfreddy', 'nbonnie', 'nchica'], seen: { nfreddy: [2.84, 3.7], nbonnie: [2.84, 3.7] }, fn(t) {
-      FRC.pose('Hallway_Walk', 14 + (t - 2.84) * 1.2, { pos: V(-0.6, 0, -14.95), yaw: Math.PI / 2, mode: 'anchor', refT: 14, ground: true });
+      FRC.pose('Hallway_Walk', 14 + (t - 2.84) * 1.2, { pos: V(-0.6, 0, -14.95), yaw: Math.PI / 2, mode: 'anchor', refT: 14, ground: true, dy: 0.035 });
       BC.pose('Walk_Fast', 0.4 + (t - 2.84), { pos: V(-1.3, 0, -16.25), yaw: Math.PI / 2, mode: 'stride', refT: 0.4, loop: [0, 2.0], ground: true });
-      CHC.pose('DoorClosed_RIG', 1.2 + (t - 2.84), { pos: V(-4.9, 0, -15.3), yaw: -Math.PI / 2, ground: true });
+      CHC.pose('DoorClosed_RIG', 1.2 + (t - 2.84), { pos: V(-4.9, 0, -15.3), yaw: -Math.PI / 2, ground: true, jaw: 1 });
       const u = sm(t, 2.84, 3.7), hf = head(FR);
       const r = { pos: V(4.6 - 0.45 * u, 2.25 - 0.35 * u, -14.85 - 0.1 * u), tgt: V(-1.6 + 0.3 * u, 1.1, -15.55), fov: 50 - 4 * u };
       r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0012; r.whip = whip5(t, 2.84, 3.7, -1, 0, 0.26, 0.22, 0.5);
@@ -141,7 +141,7 @@ export async function build(ctx) {
   // volta (mocap), lanterna na mao; a camera gira em volta dele
   {
     SH.push({ name: 'repara', a: 5.96, b: 7.88, vis: ['cchild'], seen: { cchild: [5.96, 7.88] }, fn(t) {
-      FLs.off(); mocap(KC, MO['91_18'], 3.0 + (t - 5.96) * 1.1, { pos: V(0.9, 0, -2.0), yaw: Math.PI, ref: 3.0, dir: [3.0, 5.2] });
+      FLs.off(); mocap(KC, MO['91_18'], 3.0 + (t - 5.96) * 1.1, { pos: V(0.9, 0, -2.45), yaw: Math.PI, ref: 3.0, dir: [3.0, 5.2] });
       const hp = KC.wp('bip_hand_R'), d = hp.clone().sub(KC.wp('bip_lowerarm_R')).normalize();
       FLs.set(hp.clone().addScaledVector(d, 0.04), d, 1); FLs.g.scale.setScalar(1.15);
       const h = head(KC), u = e_io(clamp((t - 5.96) / 1.92)), a = 2.55 + 1.2 * u, R = 1.35 - 0.2 * u;
@@ -156,7 +156,7 @@ export async function build(ctx) {
   // vem no andar oficial de espreita (anda, para, anda) direto pra lente; camera baixa recuando na frente dele
   {
     SH.push({ name: 'noite', a: 7.88, b: 9.80, vis: ['nfreddy'], seen: { nfreddy: [7.88, 9.8] }, fn(t) {
-      FRC.pose('Hallway_Walk', 19.4 + (t - 7.88) * 1.15, { pos: V(5.0, 0, -12.9), yaw: 0, mode: 'anchor', refT: 19.4, ground: true });
+      FRC.pose('Hallway_Walk', 19.4 + (t - 7.88) * 1.15, { pos: V(5.0, 0, -12.9), yaw: 0, mode: 'anchor', refT: 19.4, ground: true, dy: 0.035 });
       const h = head(FR), cz = FR.root.position.z + 0, u = sm(t, 7.88, 9.8), pz = FR.wp('bip_pelvis').z;
       const r = { pos: V(4.55 + 0.3 * u, 0.75 + 0.3 * u, pz + 4.3 - 0.5 * u), tgt: V(5.0, 1.35, pz).lerp(h, 0.45), fov: 48 - 5 * u, roll: 0.04 * Math.sin(t * 1.7) };
       r.dust = 1.0; r.shaft = 1.0; r.ap = 0.0012; r.whip = whip5(t, 7.88, 9.80, 1, 0, 0.26, 0.22, 0.5);
@@ -184,7 +184,7 @@ export async function build(ctx) {
   {
     const CP = V(4.75, 0, -2.7);
     SH.push({ name: 'chica', a: 10.70, b: 11.44, vis: ['nchica'], seen: { nchica: [10.7, 11.44] }, fn(t) {
-      CHC.pose('DoorOpen', 1.5 + (t - 10.7) * 1.3, { pos: CP, yaw: Math.PI / 2, ground: true });
+      CHC.pose('DoorOpen', 1.5 + (t - 10.7) * 1.3, { pos: CP, yaw: Math.PI / 2, ground: true, jaw: 1 });
       const hc = head(CH);
       const K = [{ t: 10.70, p: V(4.05, 0.42, -0.15), l: hc.clone().lerp(chest(CH), 0.5), f: 50 }, { t: 11.44, p: V(4.2, 0.4, -0.5), l: hc.clone().lerp(chest(CH), 0.4), f: 47 }];
       const r = path(t, K); r.dust = 0.6; r.shaft = 0.5; r.ap = 0.0015;
@@ -197,7 +197,7 @@ export async function build(ctx) {
   // ate o rosto do Freddy enquanto ele atravessa o quadro no andar oficial
   {
     SH.push({ name: 'freddy', a: 11.44, b: 12.80, vis: ['nfreddy'], seen: { nfreddy: [11.44, 12.8] }, fn(t) {
-      FRC.pose('Hallway_Walk', 30.2 + (t - 11.44) * 1.2, { pos: V(2.9, 0, -15.6), yaw: -Math.PI / 2, mode: 'anchor', refT: 30.2, ground: true });
+      FRC.pose('Hallway_Walk', 30.2 + (t - 11.44) * 1.2, { pos: V(2.9, 0, -15.6), yaw: -Math.PI / 2, mode: 'anchor', refT: 30.2, ground: true, dy: 0.035 });
       const fp = FR.wp('bip_pelvis'), hf = head(FR), u = sm(t, 11.44, 12.8);
       const r = { pos: V(fp.x - 2.6 - 0.3 * u, 0.4 + 0.7 * u, -14.2), tgt: V(fp.x - 0.1, 0.6, -15.55).lerp(hf, 0.2 + 0.65 * u), fov: 50 - 3 * u };
       r.dust = 0.8; r.shaft = 0.6; r.ap = 0.0014; r.whip = whip5(t, 11.44, 12.8, 0, 1, 0.26, 0.22, 0.45);
@@ -211,7 +211,7 @@ export async function build(ctx) {
   {
     SH.push({ name: 'invadir', a: 12.80, b: 13.92, vis: ['nchica'], seen: { nchica: [13.25, 13.92] }, fn(t) {
       setDoorR(1.25 * sm(t, 12.82, 13.2));
-      CHC.pose('DoorOpen', 1.2 + (t - 12.8) * 1.5, { pos: V(4.85 - 0.55 * sm(t, 13.1, 13.9), 0, -2.65), yaw: Math.PI / 2, ground: true });
+      CHC.pose('DoorOpen', 1.2 + (t - 12.8) * 1.5, { pos: V(4.85 - 0.55 * sm(t, 13.1, 13.9), 0, -2.65), yaw: Math.PI / 2, ground: true, jaw: 1 });
       const K = [{ t: 12.80, p: V(1.7, 0.62, -0.95), l: V(3.4, 1.3, -2.6), f: 48 }, { t: 13.92, p: V(1.95, 0.56, -1.3), l: V(3.4, 1.4, -2.6), f: 44 }];
       const r = path(t, K); r.tgt = r.tgt.clone().lerp(head(CH).lerp(chest(CH), 0.4), 0.8 * sm(t, 13.15, 13.65)); r.dust = 0.7; r.shaft = 0.6; r.ap = 0.0014; r.shake = shk(0.35 * Math.exp(-Math.max(0, t - 13.2) * 8) * (t > 13.2 ? 1 : 0), t);
       r.light = () => { nightRoom(L, 0.9); L.spot(L.key, V(5.5, 2.8, -2.6), V(3.4, 0.6, -2.6), 34 * sm(t, 12.82, 13.15), 0xffc890, 0.55); L.key.distance = 9;

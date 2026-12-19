@@ -1,6 +1,7 @@
 // Video 8 (Nightmare Foxy) — kit: portas venezianas do armario (abrem/fecham de verdade), pelucia do Foxy, lagrimas,
 // HUD de tela (CRT/pixels) e o MINIJOGO 8-bit proprio (o irmao de mascara de Foxy assusta o menino que chora).
 import * as THREE from 'three';
+import { guardJaw } from '../selfhit.js';
 import { clamp, hash } from '../core.js';
 import { loadGLB } from '../cast.js';
 import { softTex } from './sbkit.js';
@@ -146,7 +147,7 @@ export function clipper(c) {
   return {
     speed(name, loop) { const S = strideTab(name, loop); return S.s[S.s.length - 1] / S.dur; },
     dur(name) { return c.clips.find(a => a.name.includes(name)).duration; },
-    pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false, floor, loop } = {}) {
+    pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false, floor, loop, jaw = 0 } = {}) {
       c.reset(); c.root.position.copy(pos); c.root.rotation.set(0, yaw, 0); c.root.scale.setScalar(scale);
       let ref = null, adv = 0; if (mode === 'anchor') { at(name, refT); ref = pel(); }
       if (mode === 'stride') {   // clipe no lugar: a raiz avanca exatamente o que o pe de apoio empurra (sem patinar)
@@ -162,6 +163,12 @@ export function clipper(c) {
       if (floor !== undefined) {   // nada abaixo do chao: sobe a raiz o quanto precisar (pes, maos e bacia com folga)
         const m = Math.min(...['bip_foot_L', 'bip_foot_R', 'bip_hand_L', 'bip_hand_R', 'bip_pelvis'].filter(b => c.has(b)).map(b => c.wp(b).y)) - 0.16 * scale;
         if (m < floor) { c.root.position.y += floor - m; c.root.updateMatrixWorld(true); } }
+      if (jaw && c.has('bip_jaw')) {   // a boca nunca entra no peito: ergue pescoco/cabeca o necessario (eixo = lado do corpo; jaw = sinal)
+        const rx = new THREE.Vector3(jaw, 0, 0).applyQuaternion(c.root.getWorldQuaternion(new THREE.Quaternion())).normalize();
+        const lift = a => { for (const n of ['bip_neck', 'bip_head']) { if (!c.has(n)) continue; const b = c.bones[n]; const wq = b.getWorldQuaternion(new THREE.Quaternion());
+          const nw = new THREE.Quaternion().setFromAxisAngle(rx, a * 0.7).multiply(wq); const pq = b.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+          b.quaternion.copy(pq.multiply(nw)); b.updateMatrixWorld(true); } };
+        for (let k = 0; k < 4; k++) guardJaw(c, 0, () => {}, lift); }
     },
     stop() { mx.stopAllAction(); last = null; } };
 }

@@ -196,9 +196,9 @@ export async function build(ctx) {
     SH.push({ name: 'match', a: 47.75, b: 49.15, vis: ['nfoxy'], seen: { nfoxy: [47.95, 49.15] }, fn(t) {
       D.set(1.5 * sm(t, T0 - 0.05, T0 + 0.12), 1.5 * sm(t, T0 - 0.04, T0 + 0.13));
       const u = sm(t, T0, T0 + 0.62), air = Math.sin(Math.PI * clamp((t - T0) / 0.62));
-      FC.pose('Hallway_Run', 1.2 + (t - T0) * 1.1, { pos: V(CL.cx - 0.22 + 0.08 * u, 0.12 * air, -7.4 + 2.3 * u), yaw: 0.1, floor: 0.02, scale: 0.9 }); F.root.userData.hang = true;
+      FC.pose('Hallway_Idle', 21.5 + (t - T0) * 0.5, { pos: V(CL.cx - 0.22 + 0.08 * u, 0.08 * air, -7.4 + 2.3 * u), yaw: 0.1, ground: true, floor: 0.04, scale: 0.9 }); F.root.userData.hang = true;
       { const fw = V(Math.sin(0.22), 0, Math.cos(0.22)); const k = sm(t, T0 - 0.05, T0 + 0.25);
-        for (const [sd, sg] of [['L', 1], ['R', -1]]) { const sh_ = F.wp('bip_upperarm_' + sd); armTo(F, sd, F.wp('bip_hand_' + sd).lerp(sh_.clone().addScaledVector(fw, 0.55).add(V(sg * 0.25, 0.45, 0)), k), V(sg * 0.6, -0.4, -0.5).normalize()); } }
+        for (const [sd, sg] of [['L', 1], ['R', -1]]) { const sh_ = F.wp('bip_upperarm_' + sd); armTo(F, sd, F.wp('bip_hand_' + sd).lerp(sh_.clone().addScaledVector(fw, 0.6).add(V(sg * 0.2, 0.12, 0)), k), V(sg * 0.6, -0.4, -0.5).normalize()); } }
       const r = { pos: JC.p0.clone().lerp(JC.p1, sm(t, 47.75, 49.15)), tgt: JC.l0.clone().lerp(JC.l1, sm(t, T0, T0 + 0.8)), fov: JC.f };
       r.shake = shk(1.2 * Math.exp(-Math.max(0, t - T0 - 0.3) * 4) * (t > T0 + 0.3 ? 1 : 0), t); r.dust = 1.2; r.shaft = 0.9; r.ap = 0.0012; r.mbk = 1.3;
       r.light = () => { nightRoom(L, 1.0); L.spot(L.key, V(-1.4, 2.85, -2.0), head(F), 40, 0x9ab4ff, 0.5); L.key.distance = 10;

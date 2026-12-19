@@ -8,7 +8,7 @@ import { pose, planWalk, life } from '../anim.js';
 import { V, head } from '../v2/common.js';
 import { path, whip5, rl } from './cam5.js';
 import { puffs, armTo } from './sbkit.js';
-import { loadMocap, mocap } from '../mocap.js';
+import { loadMocap, mocap, flatFeet, groundLift } from '../mocap.js';
 import { mini8b } from './mini8b.js';
 import { closet, CL, tears, makeHud, mini8, M8, JC } from './nfkit.js';
 
@@ -85,6 +85,14 @@ export async function build(ctx) {
       const fy = Math.min(K.wp('bip_foot_L').y, K.wp('bip_foot_R').y, K.wp('bip_knee_L').y - 0.05, K.wp('bip_knee_R').y - 0.05); if (fy < 0.11) { K.root.position.y += 0.11 - fy; K.root.updateMatrixWorld(true); }
     }
   };
+  // ponto mais baixo da malha inteira (amostrado) -> nada abaixo do chao (menino caido sentado no carpete)
+  const lowY = (c, step = 7) => { let m = Infinity; const v = V(); c.root.updateMatrixWorld(true);
+    c.root.traverse(o => { if (!o.isMesh || !o.visible) return; const n = o.geometry.attributes.position.count;
+      for (let i = 0; i < n; i += step) { (o.isSkinnedMesh ? o.getVertexPosition(i, v) : v.fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld); if (v.y < m) m = v.y; } });
+    return m; };
+  const keepUp = (c, floor = 0.012) => { const m = lowY(c); if (m >= floor) return;
+    const b = c.bones['bip_pelvis']; b.parent.updateWorldMatrix(true, false); const inv = new THREE.Matrix4().copy(b.parent.matrixWorld).invert();
+    b.position.add(V(0, floor - m, 0).applyMatrix4(inv).sub(V().applyMatrix4(inv))); c.root.updateMatrixWorld(true); };
   const SH = [];
 
   // ===== 25) 32,89 – 35,37 "A resposta esta escondida nos minigames do proprio jogo." — o CRT LIGA no minijogo 8-bit
@@ -134,7 +142,7 @@ export async function build(ctx) {
   // ===== 28) 38,45 – 39,95 "a crianca chorona o dia inteiro" — o menino CHORANDO de verdade (mocap): curvado, maos no rosto
   const KP = V(0.95, 0, -3.95), KY = Math.PI - 0.15;
   SH.push({ name: 'chorona', a: 38.45, b: 39.95, vis: ['cchild'], seen: { cchild: [38.45, 39.95] }, fn(t) {
-    D.set(0, 0); kid(t, KP, KY, { cover: 0.85 + 0.15 * Math.sin(t * 2.3), lookW: 0 });
+    D.set(0, 0); kid(t, KP, KY, { cover: 0.85 + 0.15 * Math.sin(t * 2.3), lookW: 0 }); flatFeet(K, 0); groundLift(K, 0);
     life(K, t, { lid: 0.55, brow: -0.9, frown: 1, sob: 1, jaw: 0.05, hands: { L: { curl: 0.55 }, R: { curl: 0.3 } } });
     const h = head(K); const u = e_io(clamp((t - 38.45) / 1.5)), a = KY + 0.55 - 0.8 * u, R = 1.25 - 0.2 * u;
     const r = { pos: V(KP.x + Math.sin(a) * R, 1.0 + 0.06 * u, KP.z + Math.cos(a) * R), tgt: h.clone().add(V(0, -0.14, 0)), fov: 40 };
@@ -198,7 +206,7 @@ export async function build(ctx) {
   // ===== 33) 46,25 – 47,75 "so para assustar a crianca." — o menino CAI no chao (mocap) e atras o irmao de mascara RI dele
   SH.push({ name: 'cai', a: 46.25, b: 47.75, vis: ['cchild', 'mafton'], seen: { cchild: [46.25, 47.75] }, fn(t) {
     D.set(1.35, 1.35);
-    boy('113_08', FT0 + clamp((t - 46.3) * FTS, 0, 1.45), { pos: V(1.05, 0, -3.75), yaw: FY, ref: FT0, ground: false });
+    boy('113_08', FT0 + clamp((t - 46.3) * FTS, 0, 1.45), { pos: V(1.05, 0, -3.75), yaw: FY, ref: FT0, ground: false }); keepUp(K);
     mich('79_70', 1.0 + (t - 46.25), { pos: V(0.5, 0, -5.75), yaw: 0.35, inPlace: true }, 1);
     const h = head(K), hm = head(M);
     const K2 = [{ t: 46.25, p: V(2.45, 1.05, -2.55), l: h.clone().lerp(hm, 0.4).add(V(0, -0.25, 0)), f: 50 }, { t: 47.75, p: V(2.3, 0.9, -2.95), l: h.clone().lerp(hm, 0.5).add(V(0, -0.15, 0)), f: 44 }];
