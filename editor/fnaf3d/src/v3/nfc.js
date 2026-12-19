@@ -152,7 +152,7 @@ export async function build(ctx) {
 
   // ===== 29) 39,95 – 42,09 "fazendo exatamente a mesma coisa:" — camera baixa na frente do menino que chora; atras dele o
   // irmao vem ESPREITANDO (mocap de andar furtivo) e a sombra dele cobre o menino
-  SH.push({ name: 'sombra', a: 39.95, b: 42.09, vis: ['cchild', 'mafton'], seen: { cchild: [39.95, 42.09] }, fn(t) {
+  SH.push({ name: 'sombra', a: 39.95, b: 42.09, vis: ['cchild', 'mafton'], seen: { mafton: [39.95, 42.09] }, fn(t) {
     D.set(0, 0); boy('80_45', 3.0 + (t - 39.95), { pos: KP, yaw: KY, inPlace: true });
     mich('77_29', 3.5 + (t - 39.95) * 1.25, { pos: V(2.35, 0, -1.45), yaw: -2.45, ref: 3.5, dir: [3.5, 6.5] }, 0);
     const h = head(K);
