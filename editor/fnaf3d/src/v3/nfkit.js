@@ -132,22 +132,27 @@ export function clipper(c) {
   const pel = () => { c.root.updateMatrixWorld(true); return c.root.worldToLocal(c.wp('bip_pelvis')); };
   const at = (name, time) => { const cl = c.clips.find(a => a.name.includes(name)); if (!cl) throw new Error('clipe ' + name);
     if (last !== cl) { mx.stopAllAction(); acts[cl.name] = acts[cl.name] || mx.clipAction(cl); acts[cl.name].reset(); acts[cl.name].play(); last = cl; }
-    mx.setTime(Math.max(0, Math.min(time, cl.duration - 1e-3))); return cl; };
+    mx.setTime(Math.max(0, Math.min(time, cl.duration - 1e-3)));
+    // o mixer so escreve no osso quando o valor MUDA desde a ultima vez; como c.reset() sobrescreve os ossos (e cada quadro avalia
+    // o plano 2x), forca a escrita de todos os canais -> sem isso a animacao oficial congela na pose de repouso
+    const ai = mx._accuIndex; for (const pm of mx._bindings) pm.binding.setValue(pm.buffer, (ai + 1) * pm.valueSize);
+    return cl; };
   const STR = {};
-  const strideTab = name => { if (STR[name]) return STR[name]; const cl = at(name, 0), D = cl.duration, N = Math.max(2, Math.round(D * 120)); const s = [0]; let prev = null;
-    for (let i = 0; i <= N; i++) { at(name, i / N * D); c.root.updateMatrixWorld(true); const fl = c.root.worldToLocal(c.wp('bip_foot_L')), fr = c.root.worldToLocal(c.wp('bip_foot_R'));
+  const strideTab = (name, lp) => { const key = name + (lp ? lp.join() : ''); if (STR[key]) return STR[key]; const cl = at(name, 0), A = lp ? lp[0] : 0, D = lp ? lp[1] - lp[0] : cl.duration, N = Math.max(2, Math.round(D * 120)); const s = [0]; let prev = null;
+    for (let i = 0; i <= N; i++) { at(name, A + i / N * D); c.root.updateMatrixWorld(true); const fl = c.root.worldToLocal(c.wp('bip_foot_L')), fr = c.root.worldToLocal(c.wp('bip_foot_R'));
       const st = fl.y < fr.y ? 'L' : 'R', cur = { L: fl.z, R: fr.z };
       if (prev) s.push(s[s.length - 1] + Math.max(0, -(cur[st] - prev[st]))); prev = cur; }
-    return (STR[name] = { dur: D, s }); };
+    return (STR[key] = { dur: D, s }); };
   return {
-    speed(name) { const S = strideTab(name); return S.s[S.s.length - 1] / S.dur; },
+    speed(name, loop) { const S = strideTab(name, loop); return S.s[S.s.length - 1] / S.dur; },
     dur(name) { return c.clips.find(a => a.name.includes(name)).duration; },
-    pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false, floor } = {}) {
+    pose(name, time, { pos, yaw = 0, mode = 'inPlace', refT = 0, dy = 0, scale = 1, ground = false, floor, loop } = {}) {
       c.reset(); c.root.position.copy(pos); c.root.rotation.set(0, yaw, 0); c.root.scale.setScalar(scale);
       let ref = null, adv = 0; if (mode === 'anchor') { at(name, refT); ref = pel(); }
       if (mode === 'stride') {   // clipe no lugar: a raiz avanca exatamente o que o pe de apoio empurra (sem patinar)
-        const S = strideTab(name), D = S.dur, n = S.s.length - 1, f = tt => { const k = Math.floor(tt / D), r = (tt - k * D) / D * n, i = Math.floor(r); return k * S.s[n] + S.s[i] + (S.s[Math.min(n, i + 1)] - S.s[i]) * (r - i); };
-        adv = f(time) - f(refT); time = ((time % D) + D) % D; }
+        const S = strideTab(name, loop), D = S.dur, A = loop ? loop[0] : 0, n = S.s.length - 1, f = tt => { const k = Math.floor(tt / D), r = (tt - k * D) / D * n, i = Math.floor(r); return k * S.s[n] + S.s[i] + (S.s[Math.min(n, i + 1)] - S.s[i]) * (r - i); };
+        adv = f(time) - f(refT); time = A + ((time % D) + D) % D; }
+      else if (loop) time = loop[0] + (((time - loop[0]) % (loop[1] - loop[0])) + (loop[1] - loop[0])) % (loop[1] - loop[0]);
       at(name, time); const p = pel();
       const off = mode === 'anchor' ? V(bindP.x - ref.x, bindP.y - ref.y + dy, bindP.z - ref.z) : V(bindP.x - p.x, dy, bindP.z - p.z + adv);
       c.root.position.add(off.multiplyScalar(scale).applyAxisAngle(V(0, 1, 0), yaw)); c.root.updateMatrixWorld(true);
