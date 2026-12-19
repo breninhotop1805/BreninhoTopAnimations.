@@ -86,6 +86,10 @@ export const FACE = {
   ennard: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   mike: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   afton: { lids: [], brows: [], eyes: [] },
+  cchild: { lids: [], cx: 0.3745, eyes: ['bip_eye_L', 'bip_eye_R'], mouth: 'bip_mouth', mouthAng: 0.35, corners: ['bip_mcorner_L', 'bip_mcorner_R'],
+    lidOff: [['DEF-lidTL', -0.004], ['DEF-lidTL001', -0.02], ['DEF-lidTL002', -0.025], ['DEF-lidTL003', -0.018], ['DEF-lidTR', -0.004], ['DEF-lidTR001', -0.02], ['DEF-lidTR002', -0.025], ['DEF-lidTR003', -0.018],
+      ['DEF-lidBL001', 0.0015], ['DEF-lidBL002', 0.0018], ['DEF-lidBR001', 0.0015], ['DEF-lidBR002', 0.0018]],
+    brows: ['DEF-browTR', 'DEF-browTR001', 'DEF-browTR002', 'DEF-browTR003', 'DEF-browTL', 'DEF-browTL001', 'DEF-browTL002', 'DEF-browTL003'], browNoRot: 1, browAmp: 0.25 },
   tfreddy: { lids: [], brows: [], eyes: [] },
   tbonnie: { lids: [], brows: [], eyes: ['bip_eye_L', 'bip_eye_R'] },
   tchica: { lids: [], brows: ['bip_eyebrow_L', 'bip_eyebrow_R'], eyes: ['bip_eye_L', 'bip_eye_R'] },
@@ -172,12 +176,121 @@ function remap(g, M) {
   g.scene.traverse(o => { if (!o.isBone && !o.isObject3D) return; const k = o.name.replace(/_\d+$/, ''); if (M[k] && !Object.values(ren).includes(M[k])) { ren[o.name] = M[k]; o.name = M[k]; } });
   for (const a of g.animations || []) for (const tr of a.tracks) { const i = tr.name.lastIndexOf('.'); const nn = tr.name.slice(0, i); if (ren[nn]) tr.name = ren[nn] + tr.name.slice(i); }
 }
+// Rigify -> cadeia de deformacao limpa (DEF) com nomes bip_*: bracos/pernas/rosto passam a seguir a coluna DEF
+// palpebras de verdade: o modelo nao tem peso nas palpebras de cima -> casca de pele (calota esferica) sobre cada olho, presa na cabeca,
+// gira pra baixo no piscar. Cor = a pele logo acima do olho (UV constante no texel da palpebra)
+function childLids(sc, G) {
+  sc.updateMatrixWorld(true);
+  const head = G('DEF-spine.006'); const skins = []; sc.traverse(o => { if (o.isSkinnedMesh && o.material.name === 'skin') skins.push(o); }); let skin = skins[0];
+  const eyes = ['Sphere.028', 'Sphere.003'].map(k => { let e = null; sc.traverse(o => { if (!e && o.name.replace(/_\d+$/, '') === k.replace('.', '')) e = o; }); return e; });
+  if (!head || !skin || eyes.some(e => !e)) { console.warn('rigify: sem palpebra'); return []; }
+  const white = eyes.map(e => { let w = null; e.traverse(o => { if (o.isMesh && /Material\.?010/.test(o.material.name)) w = o; }); return w || e; });
+  const bx = white.map(e => new THREE.Box3().setFromObject(e)); const cen = bx.map(b => b.getCenter(V(0, 0, 0)));
+  const hp = head.getWorldPosition(V(0, 0, 0)); const mid = cen[0].clone().add(cen[1]).multiplyScalar(0.5);
+  const up = V(0, 1, 0); const fwd = mid.clone().sub(hp); fwd.y = 0; fwd.normalize();
+  const tmp = V(0, 0, 0);
+  return eyes.map((e, i) => {
+    const sz = bx[i].getSize(V(0, 0, 0)); const r = sz.y / 2;
+    const probe = cen[i].clone().addScaledVector(up, r * 1.05).addScaledVector(fwd, r * 0.55); let bi = 0, bd = 1e9;
+    let bm = skins[0]; for (const m of skins) { const pos = m.geometry.attributes.position; for (let k = 0; k < pos.count; k++) { m.getVertexPosition(k, tmp); m.localToWorld(tmp); const d = tmp.distanceToSquared(probe); if (d < bd) { bd = d; bi = k; bm = m; } } }
+    skin = bm; const uv = skin.geometry.attributes.uv;
+    const rr = r, T0 = +(new URLSearchParams(location.search).get('lidT0')) || 0.85, T1 = +(new URLSearchParams(location.search).get('lidT1')) || 2.3;
+    const gm = new THREE.SphereGeometry(rr, 28, 6, Math.PI / 2 - 1.08, 2.16, T0, 0.01); const u = uv.getX(bi), v = uv.getY(bi);
+    for (let k = 0; k < gm.attributes.uv.count; k++) gm.attributes.uv.setXY(k, u, v);
+    const mat = skin.material.clone(); mat.name = 'lid'; mat.side = THREE.DoubleSide; if (location.search.includes('lidRed')) { mat.map = null; mat.color.set(0xff0000); }
+    const cap = new THREE.Mesh(gm, mat); cap.name = 'lidcap_' + 'LR'[i];
+    const lg = new THREE.SphereGeometry(rr * 1.003, 28, 1, Math.PI / 2 - 1.0, 2.0, T0, 0.01);
+    const lash = new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: 0x2a1a12, roughness: 0.9, side: THREE.DoubleSide })); lash.name = 'lidlash_' + 'LR'[i];
+    const piv = new THREE.Object3D(); piv.name = 'lidpiv_' + 'LR'[i]; piv.position.copy(cen[i]);
+    piv.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 0).crossVectors(up, fwd), up, fwd));
+    const shp = new THREE.Object3D(); const kk = +(new URLSearchParams(location.search).get('lidK')) || 1.01;   // elipsoide do globo (mais fundo que largo)
+    shp.scale.set(kk * sz.x / 2 / rr, kk * sz.y / 2 / rr, kk * sz.z / 2 / rr); piv.add(shp); shp.add(cap); shp.add(lash);
+    sc.add(piv); piv.updateMatrixWorld(true); head.attach(piv);
+    // a palpebra e uma faixa da esfera de T0 (borda de cima da abertura do olho) ate a borda que desce com o piscar: nunca sai da abertura
+    const band = (g, R, p0, pl, t0, tl) => { const P = g.attributes.position, W = g.parameters.widthSegments, H = g.parameters.heightSegments; let k = 0;
+      for (let iy = 0; iy <= H; iy++) { const th = t0 + tl * iy / H; for (let ix = 0; ix <= W; ix++) { const ph = p0 + pl * ix / W; P.setXYZ(k++, -R * Math.cos(ph) * Math.sin(th), R * Math.cos(th), R * Math.sin(ph) * Math.sin(th)); } }
+      P.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere(); };
+    piv.userData.set = lid => { const e = T0 + Math.max(0, Math.min(1, lid)) * (T1 - T0); cap.visible = lash.visible = lid > 0.03;
+      if (!cap.visible) return; band(gm, rr, Math.PI / 2 - 1.08, 2.16, T0, e - T0); band(lg, rr * 1.003, Math.PI / 2 - 1.0, 2.0, Math.max(T0, e - 0.05), Math.min(0.07, e - T0 + 0.001)); };
+    piv.userData.set(0); return piv; });
+}
+// tenis: o modelo nao tem pes (a perna termina num toco arredondado) -> tenis modelado aqui: sola branca com borda escura,
+// cabedal vermelho com biqueira e faixa brancas, cadarcos e gola; preso no osso do pe (gira no tornozelo), o toco da perna entra pela gola
+function childShoes(sc, G) {
+  sc.updateMatrixWorld(true); const skins = []; sc.traverse(o => { if (o.isSkinnedMesh && o.material.name === 'skin') skins.push(o); });
+  const v = V(0, 0, 0);
+  for (const s of ['L', 'R']) {
+    const foot = G('DEF-foot.' + s), toe = G('DEF-toe.' + s), shin = G('DEF-shin.' + s + '.001'), thigh = G('DEF-thigh.' + s); if (!foot || !toe || !shin || !thigh) continue;
+    const ank = foot.getWorldPosition(V(0, 0, 0)), U = thigh.getWorldPosition(V(0, 0, 0)).distanceTo(ank) / 0.55;   // unidade do modelo (perna de crianca ~0,55 m)
+    let low = null; for (const skin of skins) { const si = skin.geometry.attributes.skinIndex, sw = skin.geometry.attributes.skinWeight;
+      for (let i = 0; i < si.count; i++) { let bi = 0, bw = -1; for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; bi = si.getComponent(i, j); } }
+        if (skin.skeleton.bones[bi] !== shin) continue; skin.getVertexPosition(i, v); v.applyMatrix4(skin.matrixWorld); if (!low || v.y < low.y) low = v.clone(); } }
+    if (!low) { console.warn('rigify: sem toco da perna', s); continue; }
+    const tp = toe.getWorldPosition(V(0, 0, 0)); const fw = V(tp.x - ank.x, 0, tp.z - ank.z); if (fw.lengthSq() < 1e-8) fw.set(0, 0, 1); fw.normalize();
+    const up = V(0, 1, 0), lat = V(0, 0, 0).crossVectors(up, fw);
+    const N = 26, M = 20, SOLE = 0.021, z0 = -0.047, L = 0.172, sec = [];
+    for (let k = 0; k <= N; k++) { const u = k / N;
+      const r = u < 0.14 ? Math.sqrt(1 - Math.pow(1 - u / 0.14, 2)) : u > 0.84 ? Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.84) / 0.16, 2))) : 1;
+      const w = 0.032 * (0.84 + 0.16 * Math.sin(Math.PI * Math.min(1, u / 0.75))) * Math.max(r, 0.16);
+      const h = u < 0.36 ? 0.078 - 0.016 * Math.max(0, (u - 0.2) / 0.16) : 0.062 - 0.026 * Math.min(1, (u - 0.36) / 0.5);
+      sec.push({ z: z0 + L * u, w, h: SOLE * 0.8 + (h - SOLE * 0.8) * Math.max(r, 0.3) }); }
+    const pos = [], col = [], idx = [], red = new THREE.Color(0xc91f2a), wht = new THREE.Color(0xf3f3ef), dk = new THREE.Color(0x1c1c22);
+    for (let k = 0; k <= N; k++) { const q = sec[k], u = k / N;
+      for (let j = 0; j <= M; j++) { const a = Math.PI * j / M, ca = Math.cos(a), sa = Math.sin(a);
+        pos.push(q.w * Math.sign(ca) * Math.pow(Math.abs(ca), 0.5), SOLE * 0.8 + (q.h - SOLE * 0.8) * Math.pow(sa, 0.65), q.z);
+        const stripe = Math.abs(u - 0.52 + 0.3 * sa) < 0.04 && sa < 0.85 && sa > 0.2;   // faixa diagonal na lateral
+        const c = u > 0.82 ? wht : (u < 0.3 && sa > 0.93 ? dk : (u < 0.14 ? dk : (stripe ? wht : red))); col.push(c.r, c.g, c.b); } }
+    for (let k = 0; k < N; k++) for (let j = 0; j < M; j++) { const a = k * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const ug = new THREE.BufferGeometry(); ug.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ug.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); ug.setIndex(idx); ug.computeVertexNormals();
+    const grp = new THREE.Group(); grp.name = 'shoe_' + s;
+    grp.add(Object.assign(new THREE.Mesh(ug, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, side: THREE.DoubleSide })), { name: 'shoe_upper_' + s }));
+    const sh = new THREE.Shape(), outl = []; for (let k = 0; k <= N; k++) outl.push([sec[k].w + 0.003, sec[k].z]); for (let k = N; k >= 0; k--) outl.push([-sec[k].w - 0.003, sec[k].z]);
+    outl.forEach(([x, z], i) => (i ? sh.lineTo(x, z) : sh.moveTo(x, z)));
+    const sg = new THREE.ExtrudeGeometry(sh, { depth: SOLE - 0.006, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2, curveSegments: 4 });
+    sg.applyMatrix4(new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0.003, 0, 1, 0, 0, 0, 0, 0, 1));   // (x, zShape, ext) -> (x, ext, zShape)
+    grp.add(Object.assign(new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0xf1f1ec, roughness: 0.7 })), { name: 'shoe_sole_' + s }));
+    const og = sg.clone(); og.scale(1.012, 0.25, 1.012); grp.add(Object.assign(new THREE.Mesh(og, new THREE.MeshStandardMaterial({ color: 0x26262c, roughness: 0.9 })), { name: 'shoe_out_' + s }));
+    const lace = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+    for (let n = 0; n < 4; n++) { const k = Math.round((0.42 + n * 0.08) * N), q = sec[k]; const b = new THREE.Mesh(new THREE.BoxGeometry(q.w * 1.1, 0.005, 0.007), lace);
+      b.position.set(0, q.h + 0.0015, q.z); b.rotation.x = -0.3; b.name = 'shoe_lace_' + s; grp.add(b); }
+
+    // sola embaixo do toco (o toco fica ~3 cm acima da palmilha, dentro do cano)
+    const fr = new THREE.Object3D(); fr.name = 'shoeframe_' + s; fr.position.set(low.x, low.y - 0.03 * U, low.z);
+    fr.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lat, up, fw)); fr.scale.setScalar(U); sc.add(fr); fr.add(grp); fr.updateMatrixWorld(true); foot.attach(fr);
+    foot.userData.shoeUp = V(0, 1, 0).applyQuaternion(fr.quaternion).normalize(); foot.userData.shoeFw = V(0, 0, 1).applyQuaternion(fr.quaternion).normalize();
+  }
+}
+function rigifyChild(sc) {
+  const B = {}; sc.traverse(o => { if (o.isBone) { const k = o.name.replace(/_\d+$/, ''); if (!B[k]) B[k] = o; } });
+  sc.updateMatrixWorld(true);
+  const K = k => k.replace(/\./g, ''); const G = k => B[K(k)];   // o GLTFLoader troca '.' por '_' nos nomes
+  const at = (c, p) => { if (G(c) && G(p)) G(p).attach(G(c)); else console.warn('rigify: falta', c, p); };
+  for (const s of ['L', 'R']) {
+    at('DEF-thigh.' + s, 'DEF-spine'); at('DEF-pelvis.' + s, 'DEF-spine'); at('DEF-shoulder.' + s, 'DEF-spine.003'); at('DEF-upper_arm.' + s, 'DEF-shoulder.' + s); at('DEF-breast.' + s, 'DEF-spine.003');
+    for (const f of ['thumb', 'f_index', 'f_middle', 'f_ring', 'f_pinky']) at(`DEF-${f}.01.${s}`, 'DEF-hand.' + s);
+    for (const q of ['01', '02', '03', '04']) { at(`DEF-palm.${q}.${s}`, 'DEF-hand.' + s); if (G(`ORG-palm.${q}.${s}`)) G('DEF-spine').attach(G(`ORG-palm.${q}.${s}`)); }
+  }
+  at('ORG-face', 'DEF-spine.006');
+  // cabelo (no controle FK da cabeca) e olhos (num osso solto na raiz) passam a seguir a cabeca de deformacao
+  sc.traverse(o => { if (o.isBone) return; if (/^NurbsPath/.test(o.name) && !o.isMesh) G('DEF-spine.006').attach(o); });
+  for (const k of ['Bone.002', 'Bone', 'Bone.001', 'DEF-nose.L.001', 'DEF-nose.R.001']) at(k, 'DEF-spine.006');   // cantos da boca/bochechas pendurados na raiz
+  const R = { 'DEF-spine': 'bip_pelvis', 'DEF-spine.001': 'bip_spine_0', 'DEF-spine.002': 'bip_spine', 'DEF-spine.003': 'bip_spine_2', 'DEF-spine.004': 'bip_neck', 'DEF-spine.006': 'bip_head',
+    'eye.L': 'bip_eye_L', 'eye.R': 'bip_eye_R', jaw_master: 'bip_mouth', Bone: 'bip_mcorner_L', 'Bone.001': 'bip_mcorner_R' };
+  for (const s of ['L', 'R']) Object.assign(R, { ['DEF-shoulder.' + s]: 'bip_collar_' + s, ['DEF-upper_arm.' + s]: 'bip_upperarm_' + s, ['DEF-forearm.' + s]: 'bip_lowerarm_' + s, ['DEF-hand.' + s]: 'bip_hand_' + s,
+    ['DEF-thigh.' + s]: 'bip_hip_' + s, ['DEF-shin.' + s]: 'bip_knee_' + s, ['DEF-foot.' + s]: 'bip_foot_' + s, ['DEF-toe.' + s]: 'bip_toe_' + s });
+  for (const [k, v] of Object.entries(R)) { if (G(k)) G(k).name = v; else console.warn('rigify: sem', k); }
+  sc.userData.caps = childLids(sc, G); childShoes(sc, G);
+  // material: o glTF veio sem PBR (metalico 1 = pele/roupa de plastico cromado) -> fosco
+  sc.traverse(o => { if (!o.isMesh) return; const m = o.material; m.metalness = 0; const n = m.name || '';
+    m.roughness = /hair/.test(n) ? 0.62 : /lips/.test(n) ? 0.55 : /Material\.0(03|10)/.test(n) ? 0.25 : /skin|lid/.test(n) ? 0.8 : 0.88; m.envMapIntensity = /Material\.0(03|10)/.test(n) ? 0.8 : 0.35; m.roughnessMap = null; m.needsUpdate = true; });   // mapa de brilho do spec-gloss virava pele/camisa de plastico
+}
 export const HEIGHT = { freddy: 2.1, bonnie: 2.2, chica: 1.98, foxy: 2.05, puppet: 2.35, wfoxy: 2.05, pfoxy: 1.95, nmarionne: 2.6, yenndo: 1.95, bb: 1.12, springtrap: 2.2, nfredbear: 2.55, pfreddy: 2.05, baby: 2.05, ennard: 2.25, mike: 1.78, endo: 2.0, afton: 1.86, tfreddy: 2.05, tbonnie: 2.05, tchica: 1.9, mangle: 1.25, fredbear: 2.2, sbonnie: 2.2, charlie: 1.3, gbonnie: 3.0, bonnie_broken: 3.0, monty: 2.95, gfreddy: 2.8, gchica: 2.65, gchica_lo: 2.65, roxy: 2.7, cassie: 1.8, nfoxy: 2.35, nbonnie: 2.35, nchica: 2.2, nfreddy: 2.3, mafton: 1.62, cchild: 1.22, fplush: 0.42 };
 export async function loadChar(n, base = '/assets/') {
   let g;
   if (n === 'wfoxy') g = autoRig(await loadGLB(base + 'wfoxy.glb'), bonesFor(WFOXY, { jaw: 1, ears: 1, lids: 1 }));
   else if (n === 'yenndo') g = autoRig(await loadGLB(base + 'yenndo.glb'), bonesFor(YENNDO, { jaw: 1, ears: 1 }));
-  else if (n === 'cchild') g = autoRig(await loadGLB(base + 'cchild.glb'), bonesFor(CCHILD));
+  else if (n === 'cchild') { g = await loadGLB(base + 'cchild2.glb'); rigifyChild(g.scene); }   // Crying Child novo (Rigify: dedos, palpebras, boca)
+  else if (n === 'cchild_old') g = autoRig(await loadGLB(base + 'cchild.glb'), bonesFor(CCHILD));
   else if (n === 'nmarionne') g = autoRig(await loadGLB(base + 'nmarionne.glb'), bonesFor(NMARI));
   else {
     g = await loadGLB(base + n + '.glb');
@@ -217,9 +330,10 @@ export async function loadChar(n, base = '/assets/') {
   if (n === 'nchica') opt.forward = V(0, 0, 1);   // sem ossos de olho
   if (n === 'baby') g.scene.traverse(o => { if (o.isMesh && (/^Mic/.test(o.name) || (/^Cube\d*_0$/.test(o.name) && o.material.name === 'Blue'))) o.visible = false; });   // pinos roxos soltos nas juntas
   const c = new Char(g, opt);
-  if (n === 'afton') c.props.forEach(o => (o.visible = true));   // mechas de cabelo presas no osso da cabeca
+  if (n === 'afton' || n === 'cchild') c.props.forEach(o => (o.visible = true));   // mechas de cabelo presas no osso da cabeca
   if (n === 'monty') c.palmFlip = true;   // garras: a heuristica da palma erra o lado (dedos dobravam pra tras)
   c.face = FACE[n] || { lids: [], brows: [], eyes: [] };
+  if (n === 'cchild') { c.face = { ...c.face, caps: g.scene.userData.caps || [] }; c.flatFeet = true; }   // tenis: pe plano no chao (o mocap nao gira o pe)
   c.clips = (g.animations || []).map(a => { a.tracks = a.tracks.filter(tr => !/^(Transform_Bn|C_World_jnt|Plane_Bn|EyePlane|_rootJoint|Root_Bn)/.test(tr.name));
     if (n === 'ennard') for (const tr of a.tracks) if (tr.name === 'bip_pelvis.position') {      // posicao do mundo do jogo -> relativa ao repouso
       const v = tr.values, p0 = [v[0], v[1], v[2]], r = c.bind.bip_pelvis.p; for (let i = 0; i < v.length; i += 3) { v[i] += r.x - p0[0]; v[i + 1] += r.y - p0[1]; v[i + 2] += r.z - p0[2]; } }

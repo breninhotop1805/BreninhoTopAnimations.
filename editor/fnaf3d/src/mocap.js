@@ -79,6 +79,21 @@ export function groundLift(c, floor = 0) {
   const b = c.bones['bip_pelvis']; b.parent.updateWorldMatrix(true, false); const inv = new THREE.Matrix4().copy(b.parent.matrixWorld).invert();
   b.position.add(V(0, floor + 0.006 - fy, 0).applyMatrix4(inv).sub(V().applyMatrix4(inv))); c.root.updateMatrixWorld(true);
 }
+// tenis (Crying Child): o pe segue a canela no ar e assenta plano quando chega perto do chao; o bico aponta pra onde o joelho aponta
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+export function flatFeet(c, floor = 0) {
+  const FV = footVerts(c), v = V();
+  for (const s of ['L', 'R']) { const b = c.bones['bip_foot_' + s]; if (!b || !b.userData.shoeUp) continue;
+    let fy = Infinity; for (const [o, i] of FV) { let p = o; while (p && p !== b) p = p.parent; if (!p) continue; (o.isSkinnedMesh ? o.getVertexPosition(i, v) : v.fromBufferAttribute(o.geometry.attributes.position, i)).applyMatrix4(o.matrixWorld); if (v.y < fy) fy = v.y; }
+    const h = fy === Infinity ? 0 : fy - floor; const w = 1 - Math.min(1, Math.max(0, (h - 0.015) / 0.09)); const ws = w * w * (3 - 2 * w);
+    b.getWorldQuaternion(_q1); const upW = b.userData.shoeUp.clone().applyQuaternion(_q1), fwW = b.userData.shoeFw.clone().applyQuaternion(_q1);
+    const tgtFw = V(fwW.x, 0, fwW.z); if (tgtFw.lengthSq() < 1e-6) continue; tgtFw.normalize();
+    // alvo: sola horizontal, bico na direcao horizontal atual
+    const m = new THREE.Matrix4().makeBasis(V().crossVectors(V(0, 1, 0), tgtFw), V(0, 1, 0), tgtFw), qT = new THREE.Quaternion().setFromRotationMatrix(m);
+    const m0 = new THREE.Matrix4().makeBasis(V().crossVectors(upW, fwW).normalize(), upW, fwW), qC = new THREE.Quaternion().setFromRotationMatrix(m0);
+    const d = qT.multiply(qC.invert()); const id = new THREE.Quaternion(); id.slerp(d, ws * 0.92 + 0.08);
+    const nw = id.multiply(_q1); b.parent.getWorldQuaternion(_q2); b.quaternion.copy(_q2.invert().multiply(nw)); b.updateMatrixWorld(true); }
+}
 // quanto a cabeca precisa subir (guarda da mandibula) ao longo de [tc0, tc1]: envelope maximo suavizado e cacheado,
 // aplicado como headUp continuo -> a cabeca sobe/desce macia em vez de 'pular' quadro a quadro
 function autoLift(c, m, tc, opts, [a, b]) {
@@ -119,7 +134,7 @@ export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, 
   if (!inPlace) c.root.position.add(V(d.x, 0, d.z).applyAxisAngle(V(0, 1, 0), yaw));
   const wq = new THREE.Quaternion();
   for (const [tb, sb] of MAP) {
-    if (!c.has(tb) || skip[tb]) continue;
+    if (!c.has(tb) || skip[tb] || (c.flatFeet && /^bip_(foot|toe)_/.test(tb))) continue;
     const src = m.B[sb]; if (!src) continue;
     src.getWorldQuaternion(wq);
     const q = H.clone().multiply(wq).multiply(fx.R[tb]);
@@ -131,6 +146,7 @@ export function mocap(c, m, tc, { pos = V(), yaw = 0, inPlace = false, ref = 0, 
   c.root.updateMatrixWorld(true);
   if (ground) {   // ponto mais baixo (pe OU dedos) na altura de repouso dele (corrige proporcao e dedo dobrado pra baixo)
     groundLift(c, pos.y + floor);
+    if (c.flatFeet) { flatFeet(c, pos.y + floor); groundLift(c, pos.y + floor); }
   }
   // REGRA RIGIDA: a mandibula nunca entra no peito (Nightmares de cabeca baixa): levanta a cabeca o necessario
   if (c.has('bip_jaw')) for (let k = 0; k < 2; k++) guardJaw(c, 0, () => {}, a => { c._lift = (c._lift || 0) + a; for (const n of ['bip_neck', 'bip_head']) { if (!c.has(n)) continue; const q0 = c.R[n] ? c.R[n].clone() : new THREE.Quaternion(); c.R[n] = q0.multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -a)); c.apply(n); } c.root.updateMatrixWorld(true); });

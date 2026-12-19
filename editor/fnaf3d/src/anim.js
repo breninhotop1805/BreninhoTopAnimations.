@@ -232,11 +232,19 @@ export function face(c, t, st = {}) {
   const bl = st.blinks === false ? 0 : blinkAt(c.name, t);
   const lid = clamp((st.lid ?? 0) + (1 - (st.lid ?? 0)) * bl, -0.35, 1);
   for (const [n, sgn] of F.lids) if (c.has(n)) c.add(n, qAxis(X, lid * (F.lidAng || 0.9) * sgn));
+  // palpebras por deslocamento (rig Rigify do Crying Child: ossos ao longo da borda da palpebra)
+  if (F.lidOff) for (const [n, d] of F.lidOff) if (c.has(n)) c.offset(n, V(0, (d < 0 ? Math.max(lid, 0) : lid) * d, 0));
   // sobrancelhas: sobe/desce e inclina (raiva = pontas internas pra baixo)
   const brow = st.brow ?? 0; const h = c.height;
-  F.brows.forEach((n, i) => { if (!c.has(n)) return; const side = c.cp(n).x >= 0 ? 1 : -1;
-    c.offset(n, V(0, 0.012 * h * brow + 0.002 * h * noise1(t * 0.6, i + 5), 0));
-    if (brow < 0) c.add(n, qAxis(Z, -0.28 * brow * side)); });
+  F.brows.forEach((n, i) => { if (!c.has(n)) return; const side = c.cp(n).x >= (F.cx || 0) ? 1 : -1;
+    const inner = Math.abs(c.cp(n).x - (F.cx || 0)) < 0.03 ? 1 : 0.4;   // sem rotacao (Rigify): ponta interna desce mais na raiva/tristeza
+    c.offset(n, V(0, (F.browAmp || 1) * (0.012 * h * brow * (brow < 0 && F.browNoRot ? inner : 1) + 0.002 * h * noise1(t * 0.6, i + 5)), 0));
+    if (brow < 0 && !F.browNoRot) c.add(n, qAxis(Z, -0.28 * brow * side)); });
+  if (F.caps) for (const p of F.caps) p.userData.set(lid);
+  // boca (Crying Child): abre (st.jaw) + cantos caidos no choro (st.frown 0..1) + tremidinha de soluco (st.sob 0..1)
+  if (F.mouth && c.has(F.mouth)) { const sob = (st.sob ?? 0) * (0.5 + 0.5 * Math.sin(t * 9.0)) * (0.6 + 0.4 * noise1(t * 2.1, 77));
+    c.add(F.mouth, qAxis(X, (F.mouthAng || 1) * ((st.jaw ?? 0) + 0.08 * sob))); }
+  if (F.corners) { const fr = st.frown ?? 0; F.corners.forEach(n => c.has(n) && c.offset(n, V(0, -0.006 * fr, 0.001 * fr))); }
   // olhos: microssacadas + direcao
   const sac = V(0.06 * stepNoise(t, c.name.length), 0.04 * stepNoise(t + 9.1, c.name.length + 1), 0);
   for (const n of F.eyes) if (c.has(n)) c.add(n, qAxis(Y, sac.x).multiply(qAxis(X, sac.y)));
@@ -259,7 +267,7 @@ function fingerRig(c) {
     const hb = c.bones[hn]; const keyOf = b => Object.keys(c.bones).find(k => c.bones[k] === b);
     const fingers = [];
     for (const ch of hb.children) { if (!ch.isBone) continue; const chain = []; let b = ch;
-      while (b && b.isBone && chain.length < 4) { const k = keyOf(b); if (!k || /end|WireBase/i.test(k)) break; chain.push(k); b = b.children.find(x => x.isBone); }
+      while (b && b.isBone && chain.length < 4) { const k = keyOf(b); if (!k || /end|WireBase|palm/i.test(k)) break; chain.push(k); b = b.children.find(x => x.isBone); }
       if (chain.length) fingers.push({ chain, thumb: /thumb|Finger0$/i.test(chain[0]) }); }
     if (!fingers.length) { out[s] = { fingers: [], hn }; continue; }
     const hp = c.cp(hn), bases = fingers.map(f => c.cp(f.chain[0]));
@@ -280,7 +288,7 @@ function fingerRig(c) {
   }
   c._fing = out; return out;
 }
-function hands(c, t, st) {
+export function hands(c, t, st) {
   if (typeof window !== "undefined" && window.__noHands) return;
   const R = fingerRig(c); const sd = c.name.length * 2.3, ex = st.expr ?? 1;
   for (const s of ['L', 'R']) {
@@ -383,3 +391,6 @@ function holdApply(c) {
     const loc = new THREE.Matrix4().copy(pb.parent.matrixWorld).invert().multiply(w);
     loc.decompose(pb.position, pb.quaternion, pb.scale); pb.updateMatrixWorld(true); }
 }
+
+// vida por cima do mocap (o mocap so gira o corpo): rosto + maos/dedos
+export function life(c, t, st = {}) { c.root.updateMatrixWorld(true); face(c, t, st); hands(c, t, st); c.root.updateMatrixWorld(true); }
