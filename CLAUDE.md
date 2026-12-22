@@ -452,7 +452,7 @@ Direção:
   demo (câmera atrás da parede na cena da porta).
 - Gestos por tipo de corpo: o quadradão (braços grossos) usa alvos mais abertos/à frente (poses15 ajusta sozinho) e "pensar"
   só com uma mão. Base de referência visual: `roblox_base/src/demo.js` (DEMO_NOVO_PADRAO).
-- **Decisões dele (depois da demo):** protagonista no **corpo masculino PADRÃO** (`heroStd()` em realbody.js: pele branca,
+- **Decisões dele (depois da demo) [corpo do protagonista REVOGADO em 22/12/2026, ver NOVO MANUAL no fim]:** protagonista no **corpo masculino PADRÃO** (`heroStd()` em realbody.js: pele branca,
   regata vermelha, calça/tênis pretos, cartola azul) — não mais o quadradão. **Cabelos = HAIR4 (v4)**; a tentativa HAIR5
   (cabelos de catálogo com textura de fios) foi REPROVADA ("pontas, tufos, calvícies, feio") — não usar HAIR5.
   Ele não quer testes/renders extras sem pedir: renderizar só o que ele pedir.
@@ -484,7 +484,7 @@ Direção:
 
 
 ## Correções pedidas depois do EP02 (REGRAS FIXAS do canal Roblox)
-1. **Legendas: TODAS BRANCAS.** Nenhuma palavra vermelha (subs.js sempre branco; `RED_WORDS` não é mais usado).
+1. **[REVOGADO em 22/12/2026: ver NOVO MANUAL no fim do arquivo]** **Legendas: TODAS BRANCAS.** Nenhuma palavra vermelha (subs.js sempre branco; `RED_WORDS` não é mais usado).
 2. **Música um pouco mais alta**: `volume=-5dB` na "Numbers slowed/underwater" (≈ −26,5 dB de média, ~12 dB abaixo da voz).
 3. **Janelas sem bug**: janela de casa fica NA FACE da parede (`z: 0.3` no `house()` do kit) — antes as persianas ficavam enterradas na
    parede e só apareciam os risquinhos das lâminas. Janela sobre parede maciça (escola, prefeitura) = `win({ opaque: true })` um pouco à
@@ -558,7 +558,7 @@ Análise completa com números em `roblox_base/ANALISE_REFERENCIAS_v3.md` (1.035
 10. **Sincronia:** continua a regra medida — corte ~1 quadro antes da palavra (mediana −0,04 s), plano mediano 1,4 s, conferir com áudio.
 
 ## Decisões dele no EP04 "Na minha escola" (REGRAS FIXAS)
-- **O protagonista NUNCA muda** (nada de cabelo, roupa ou acessório novo): sempre `heroStd()` original (pele branca, regata vermelha,
+- **[CORPO REVOGADO em 22/12/2026: ver NOVO MANUAL no fim do arquivo]** **O protagonista NUNCA muda** (nada de cabelo, roupa ou acessório novo): sempre `heroStd()` original (pele branca, regata vermelha,
   calça preta, cartola azul). "Só colocar uma roupa em vídeos que fazem sentido" — e só se ele pedir. Se o roteiro fala de algo no corpo
   dele (cabelo mudando de cor etc.), representar com a PRÓPRIA cartola (ex.: cartola fica verde e brilha = `hatGreen` em roblox_ep04/src/cast.js)
   ou com efeitos, nunca mudando o modelo. Detalhe de olho (cor) só nos closes do olho, quando a história exigir.
@@ -812,3 +812,24 @@ O que deu errado: câmera dentro do morro/casas, cenas que não ilustravam a fra
 - Pegou no QA completo e não nos stills de 50%: câmera dentro de poste/cadeira/parede só em parte do plano, copo batendo no braço
   quando o corpo inclina (tosse), alvo saindo do quadro no fim do push-in. Rodar `chk.sh` no vídeo inteiro SEMPRE.
 - Comida grande na carteira vista de frente vira "discos flutuando" — mostrar no balão/expressão em vez de prop esquisito.
+
+# ======================= NOVO MANUAL DE ESTILO (22/12/2026) — VALE MAIS QUE TUDO ACIMA QUANDO HOUVER CONFLITO =======================
+Ele mandou 13 referências e um manual: os vídeos estavam flopando e diferentes das referências. Auditoria com números em
+`roblox_base/ANALISE_REFERENCIAS_v4.md` (ler ANTES de qualquer vídeo Roblox). Estilo pode ser igual; personagens, nomes, logos e
+mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele).
+1. **Dois modelos base, sempre diferentes.** MASCULINO (o PROTAGONISTA usa este): quadrado, mais fino que o bloco original e sem virar
+   palito: tronco 1,50, braço 0,75, perna 0,75 (cabeça 1,24, altura de sempre), quina com chanfro leve. FEMININO: tronco 1,35 no ombro e
+   1,24 na cintura, braço 0,47 roliço, perna 0,66. Proibido o bloco largo original e proibido o corpo fino/musculoso antigo
+   (`heroStd` com body 'masc'). Identidade do herói continua: pele branca, regata vermelha, calça preta, cartola azul.
+2. **Material fosco**, sem brilho de plástico molhado na roupa/pele. **Sombra nunca preta** (pixels quase pretos < 1–2%, inclusive à noite),
+   sombra colorida, contraste menor, contorno de luz sutil separando o personagem do fundo.
+3. **Névoa em camadas** em todo cenário aberto; longe = claro e azulado (ou na cor do clima).
+4. **Paleta por vídeo:** 2–3 cores dominantes no mundo; cor forte reservada pro herói e pro objeto mágico. Não encher tudo de primárias
+   nem xadrez/amarelo/vermelho em todo cômodo. Alvo: saturação ~0,47, brilho ~0,56 de dia.
+5. **Um mundo original por vídeo**, low-poly estilizado e denso (prédios, árvore geométrica, props, névoa). Nada realista tipo milho detalhado.
+6. **Câmera:** ~60% push, ~20% pull, ~15% parado; push ~8%/s; mudar ângulo e tamanho a cada corte; ação no terço do meio.
+   Plano de 1,2 a 2 s (mediana ~1,5); até 4 s se a ação pedir. Tremor leve só em impacto.
+7. **Animação:** preparação, ação rápida, rebote; impacto com flash curto, anel, poeira e peças voando. Rosto troca na sílaba.
+8. **Criaturas** grandes com contraste de escala e olho emissivo permitido (a proibição de olho vermelho era do canal FNAF).
+9. **UI no mundo:** número de poder, placar, relógio, placa curta. **Legenda:** 1 palavra (máx. 2), minúscula, sans extra-bold branca
+   (Montserrat 900), contorno preto grosso; palavra de IMPACTO em vermelho (~10–15% das palavras; amarelo só se ele pedir).
