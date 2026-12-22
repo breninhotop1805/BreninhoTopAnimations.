@@ -917,3 +917,11 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - Pipeline de imagem novo aprovado na conferência: nativo 1080×1920 + MSAA + `enc.sh` 2 passadas a 5700k → 2:06 de vídeo = 94 MB por arquivo. Vídeo mais longo: baixar `BR` (~5000k pra 2:21).
 - Água/fundo do mar: superfície e cidade sempre com cor própria (azul-turquesa + casas creme/rosa) e uma luz quente perto do herói, senão tudo vira azul lavado.
 - Efeitos: pré-ganho 5,0 no `mux.sh` deu média −28,9 dB (14 dB abaixo da voz). Medir sempre.
+
+## Lições do EP28 "Andar cem" (aplicar sempre)
+- **Luz quente + parede laranja/vermelha = tudo da mesma cor.** Interior com luz quente pede parede fria (azul/teal) e o herói de vermelho se destaca. Conferir na folha geral, não cena por cena.
+- **Tampa de caixa/objeto claro embaixo de luz de teto estoura:** conferir em tamanho real antes do render (luz da cabine 36, não 90).
+- **Mão enorme de monstro segurando placa, caixa ou pizza tapa o que a cena precisa mostrar:** alvo da mão bem pra fora e abaixo do objeto (±3 un.), nunca no centro.
+- **Prédio/torre vista do alto:** no quadro 0 a névoa fica longe e sol/hemisfério 30% mais baixos, senão a imagem nasce lavada.
+- **Neve:** `tint(0.84, 0.95, 1.1)`, senão fica cinza-clara.
+- Parede atrás de porta de elevador precisa do vão recortado (cabine atrás dela).
