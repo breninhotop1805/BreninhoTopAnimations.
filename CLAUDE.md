@@ -855,3 +855,11 @@ mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele
 - **Pendurado em algo:** girar em volta da MÃO que segura (não do pé) e corpo de frente pra câmera; de perfil o rosto some atrás do braço.
 - **Carta com texto na mão:** o texto fica acima da linha da legenda (y 0,705), senão a palavra cobre a frase.
 - Poeira de impacto clara em cena escura vira "bola branca": `amt` 0,3 e tamanho pequeno.
+
+## NARRAÇÃO — VOZ NOVA (a partir do EP24, 22/12/2026) — REGRA FIXA (substitui os números anteriores)
+- Script pronto: `roblox_ep24/prep_voice.sh` + `cut_silence.py` (copiar pro episódio). Entrada `assets/voz_original.wav` → saída `assets/voz_final.wav`.
+- **Tirar TODOS os silêncios** (pausa ≥ 0,12 s vira 0,07 s, limiar −36 dB; esta voz tem mais pausas) e **velocidade `atempo=1.11`** (antes 1.12).
+- **Altura igual à da narração antiga, sem estourar:** média ≈ −14,4 dB, −14,1 LUFS, pico ≤ −1 dB. A voz nova oscila mais de volume e tem mais grave:
+  nivelar (dynaudnorm leve) e tirar um pouco de 130 Hz antes da cadeia de voz. Sempre medir contra `roblox_ep23/assets/voz_final.wav`.
+- Transcrever o áudio FINAL e conferir palavra por palavra com o roteiro (corte de silêncio não pode comer palavra).
+- Feedback do EP23: gostou bastante; pediu **formas e texturas ainda mais fiéis às referências** nos próximos.
