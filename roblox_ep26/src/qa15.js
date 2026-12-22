@@ -18,9 +18,9 @@ export function lensCheck(t, s, cam, o = {}) { const log = o.log || console.log;
   try {
     for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const nx = -0.94 + 1.88 * i / (cols - 1), ny = -0.94 + 1.88 * j / (rows - 1); _d.set(nx, ny, 0.5).unproject(cam).sub(cp).normalize();
       _rc.set(cp, _d); _rc.near = 0; _rc.far = o.far || 400; _rc.layers.mask = cam.layers.mask; tot++;
-      const hits = _rc.intersectObjects(T, false); const h = hits.find(x => !(x.object.userData.lensOk || o.ok?.has(ownerName(x.object)))); if (!h) continue;
+      const hits = _rc.intersectObjects(T, false); const h = hits.find(x => !(x.object.userData.lensOk || o.ok?.has(ownerName(x.object)))); if (!h) continue; const gnd = hits[0].object.userData.ground;
       const sd = sides[T.indexOf(h.object)];
-      if (h.face && sd === THREE.FrontSide && !h.object.isSkinnedMesh && !h.object.isInstancedMesh && !h.object.userData.open) { _m3.getNormalMatrix(h.object.matrixWorld); _n.copy(h.face.normal).applyMatrix3(_m3).normalize(); if (_n.dot(_d) > 0.08) { inside++; insideName = ownerName(h.object) + '/' + (h.object.name || h.object.geometry?.type); } }
+      if (!gnd && h.face && sd === THREE.FrontSide && !h.object.isSkinnedMesh && !h.object.isInstancedMesh && !h.object.userData.open) { _m3.getNormalMatrix(h.object.matrixWorld); _n.copy(h.face.normal).applyMatrix3(_m3).normalize(); if (_n.dot(_d) > 0.08) { inside++; insideName = ownerName(h.object) + '/' + (h.object.name || h.object.geometry?.type) + ' @' + h.point.toArray().map(v => v.toFixed(1)).join() + ' ' + (h.object.material.color?.getHexString?.() || '') + (h.object.material.map ? '+tex' : ''); } }
       if (h.distance < NEAR) { near++; nearName = ownerName(h.object); }
       if (h.distance < FG) { fg++; fgName = ownerName(h.object); } }
   } finally { T.forEach((m, k) => { if (sides[k] != null) m.material.side = sides[k]; }); }
