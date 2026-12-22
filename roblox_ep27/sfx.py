@@ -1,4 +1,4 @@
-"""EP25 "O fio" SFX timeline (rsfx only). Each sound marks ONE moment. Bells: 14.9 hand, 84.2 name, 121.9 thread."""
+"""EP27 "Tres e doze" SFX timeline (rsfx only). Each sound marks ONE moment. Tower bell: 16.95 and 93.4 only."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'roblox_base'))
 from rsfx import *
 import numpy as np
@@ -225,30 +225,58 @@ def chorus(d=0.7, f=130):  # many voices saying one syllable
     for k in range(9):
         g = f * (1 + 0.5 * (k % 3)) * (1 + 0.02 * r.standard_normal()); y += sum(osc(g * h, d) / h for h in range(1, 6))
     return norm(fade(bp(y, 350, 2200) * np.sin(np.pi * t / d) ** 0.7, 0.03, 0.15), 0.4)
-D = 130.1; T = Timeline(D); A = T.add
-# --- the town
-A(wind(1.6), 0.0, 0.034); A(whoosh(0.9, False, 0.8), 0.05, 0.036); A(birds(1.6), 1.0, 0.012); A(stepsoft(4, 0.26, 'stone', 2), 1.25, 0.018); A(twang(247), 1.62, 0.020); A(magic_rise(1.1), 2.45, 0.014); A(boing(210, 0.4), 3.82, 0.018); A(swish(), 4.35, 0.012)
-A(stepsoft(2, 0.3, 'stone', 5), 5.1, 0.012); A(twang(165), 6.28, 0.030); A(march(2, 0.42), 7.1, 0.024); A(run_steps(8, 0.2, 'stone', 3), 8.0, 0.016); A(cartoon_laugh(3, 480), 8.7, 0.010); A(swish(0.25), 10.05, 0.022); A(plop(), 10.25, 0.030); A(fail(0.55), 11.4, 0.010); A(rustle(0.4), 12.9, 0.012)
-A(hum(1.2, 90), 14.5, 0.012); A(chord_bell((523, 659, 784), 0.09), 14.9, 0.007); A(strain(0.9), 15.3, 0.018); A(breath_in(0.4), 16.3, 0.012); A(rope(0.6, 5), 17.95, 0.022); A(rope(0.3, 8), 18.8, 0.016); A(stepsoft(3, 0.27, 'stone', 6), 19.7, 0.014); A(plop(), 20.95, 0.016)
-A(snore_cartoon(0.9), 21.8, 0.012); A(rustle(0.4), 22.9, 0.014); A(fanwhir(0.6), 24.15, 0.014); A(heart(2, 0.35), 24.85, 0.022); A(breeze(2.0), 26.8, 0.012); A(wind(1.1), 27.95, 0.018)
-A(stepsoft(3, 0.3, 'stone', 9), 29.2, 0.016)
-# --- every string
-A(strings_snap(1.2), 30.13, 0.060); A(thud(0.4, 60), 30.15, 0.040); A(hum(1.4, 62), 30.9, 0.022); A(whoosh(0.6, False, 0.4), 31.75, 0.018); A(drip(620), 33.6, 0.014); A(strain(0.7, 80), 34.2, 0.018); A(squeak(420, 0.2), 35.32, 0.014); A(heart(2, 0.42), 35.9, 0.020); A(whoosh(0.22), 37.02, 0.030); A(thud(0.25, 85), 37.18, 0.030)
-A(chorus(0.55), 38.22, 0.034); A(murmur(1.4), 39.35, 0.034); A(chorus(0.35, 150), 40.86, 0.030)
-A(run_steps(3, 0.15, 'stone', 1), 41.14, 0.026); A(rumble(0.9), 41.66, 0.040); A(run_steps(6, 0.14, 'stone', 5), 41.7, 0.018); A(swish(0.3), 42.62, 0.022); A(plop(), 43.26, 0.024); A(whir(1.0), 43.36, 0.034); A(scrape(0.6), 43.6, 0.030); A(murmur(1.2), 44.7, 0.026); A(whoosh(1.0, True, 0.5), 45.98, 0.022)
-A(chorus(0.3, 140), 47.34, 0.030); A(chorus(0.32, 118), 47.69, 0.032); A(thud(0.3, 75), 48.17, 0.044); A(strain(0.6), 48.4, 0.018); A(rip(0.4), 49.31, 0.042); A(twang(330, 0.5), 49.33, 0.024); A(whoosh(0.8, True, 0.7), 49.5, 0.016); A(gulp() if 'gulp' in globals() else plop(), 50.35, 0.016); A(murmur(0.9), 50.65, 0.028)
-# --- the bridge and the climb
-A(water(1.3) if 'water' in globals() else breeze(1.3), 51.6, 0.020); A(run_steps(5, 0.15, 'stone', 7), 51.7, 0.020); A(breath_in(0.5), 52.8, 0.016); A(march(3, 0.29), 53.66, 0.030); A(splash(0.8), 54.75, 0.020); A(twang(131, 0.9), 55.95, 0.022); A(run_steps(3, 0.13, 'stone', 2), 56.8, 0.022); A(whoosh(0.5), 57.2, 0.034)
-A(twang(110, 0.8), 57.98, 0.040); A(rope(0.5, 9), 58.6, 0.022); A(sizzle(0.9), 59.55, 0.026); A(rope(0.4, 4), 60.1, 0.014); A(wind(1.8), 60.6, 0.030); A(breeze(1.0), 61.9, 0.016); A(whoosh(0.9, True, 0.9), 62.85, 0.034); A(thud(0.35, 70), 64.01, 0.036); A(swish(), 64.12, 0.014)
-A(fail(0.55), 65.35, 0.008); A(creak(1), 66.2, 0.020); A(strain(1.2, 70), 66.75, 0.018); A(snore_cartoon(0.8), 68.3, 0.010); A(rustle(0.3), 69.3, 0.018)
-# --- Nina
-A(heart(1, 0.5), 70.1, 0.016); A(rustle(0.5), 71.1, 0.016); A(sigh(0.6), 72.95, 0.014); A(boing(260, 0.25), 74.17, 0.008); A(swish(), 74.95, 0.012); A(strain(0.9, 75), 77.7, 0.022); A(sniff(), 79.2, 0.016); A(creak(1), 80.4, 0.022); A(whoosh(0.7, True, 0.4), 80.75, 0.014); A(scribble(0.8), 82.2, 0.020)
-A(celesta(1047, 1.2), 84.13, 0.010); A(rustle(0.3), 84.5, 0.012); A(magic_rise(1.2), 85.35, 0.018); A(crickets(2.0), 86.0, 0.010); A(stepsoft(3, 0.36, 'wood', 4), 87.0, 0.016); A(sob(1.2), 88.4, 0.026); A(cartoon_laugh(4, 640, 2), 90.7, 0.010); A(swish(0.25), 92.74, 0.012); A(twang(294, 0.6), 93.6, 0.018)
-A(clock_fast(2.2, 9), 94.25, 0.016); A(breeze(1.2), 96.55, 0.014); A(sniff(), 98.5, 0.014)
-# --- half each
-for i, q in enumerate((99.5, 99.85, 100.2, 100.55)): A(twang(330 - 40 * i, 0.4), q, 0.014)
-A(murmur(1.2), 101.2, 0.034); A(whoosh(0.5, False, 0.7), 102.45, 0.016); A(plop(), 102.92, 0.032); A(rope(0.5, 11), 103.5, 0.024); A(sizzle(0.5), 104.45, 0.026); A(strain(1.3, 65), 105.1, 0.030); A(strain(0.5, 80), 106.45, 0.016); A(sigh(1.1), 108.35, 0.034); A(rustle(0.4), 109.7, 0.014); A(snore_cartoon(0.9), 113.0, 0.008)
-A(breeze(1.6), 115.0, 0.014); A(rustle(0.25), 117.3, 0.010); A(heart(2, 0.55), 119.4, 0.024); A(shock(0.5), 120.05, 0.016); A(twang(880, 1.0), 121.9, 0.016); A(celesta(1760, 1.0), 123.1, 0.006); A(magic_rise(1.6), 124.3, 0.018); A(wind(2.0), 125.3, 0.026); A(hum(1.6, 55), 126.4, 0.018)
-A(strain(0.6, 60), 127.95, 0.026); A(creak(1), 128.3, 0.018); A(heart(2, 0.45), 128.9, 0.034); A(twang(98, 0.8), 129.4, 0.030)
+def chute(d=0.7): return norm(np.pad(whoosh(0.35, True, 0.7), (0, int(d * SR)))[:int(d * SR)] + 1.2 * np.pad(bang(0.3), (int(0.22 * SR), int(d * SR)))[:int(d * SR)] * 0.6, 0.6)
+
+# ---------------- EP27: the sea ----------------
+def bigwave(d=3.0):  # wall of water: deep body swelling + bright foam at the top
+    t = tt(d); e = np.clip(t / (0.55 * d), 0, 1) ** 1.6 * np.clip((d - t) / (0.4 * d), 0, 1) ** 0.8; y = lp(noise(d), 420)[:len(t)] / 0.25 * e + 0.5 * bp(noise(d), 900, 4500)[:len(t)] * e ** 2; return norm(y, 0.6)
+def drain(d=1.0): return norm(sweep_noise(d, 3000, 350, q=0.9) * np.linspace(1, 0.1, len(sweep_noise(d, 3000, 350, q=0.9))), 0.5)
+def drips(n=4, gap=0.27, seed=1):
+    r = np.random.default_rng(seed); out = np.zeros(int((n * gap + 0.3) * SR))
+    for k in range(n): y = drip(r.uniform(650, 1500)); i = int((k * gap + r.uniform(0, 0.1)) * SR); out[i:i + len(y)] += y * r.uniform(0.5, 1)
+    return out
+def bubbles(d=1.2, n=12, seed=2):  # rising underwater bubbles
+    r = np.random.default_rng(seed); out = np.zeros(int((d + 0.2) * SR))
+    for k in range(n):
+        bd = r.uniform(0.04, 0.1); t = tt(bd); f = r.uniform(260, 800); y = osc(f * (1 + 0.8 * t / bd), bd) * np.sin(np.pi * t / bd); i = int(r.random() * d * SR); out[i:i + len(y)] += y * r.uniform(0.3, 1)
+    return norm(out, 0.4)
+def under(d=3.0): t = tt(d); y = lp(noise(d), 260)[:len(t)] * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * t)); return norm(fade(y, 0.35, 0.45), 0.45)
+def tower(n=3, gap=0.62):  # bronze tower bell, far and soft
+    out = np.zeros(int((n * gap + 1.6) * SR))
+    for k in range(n):
+        t = tt(1.5); y = sum(a * osc(392 * m, 1.5) * np.exp(-t * q) for m, a, q in ((0.5, 0.5, 1.6), (1, 1, 2.2), (1.19, 0.5, 3), (2.0, 0.4, 4.5), (2.74, 0.2, 7))); i = int(k * gap * SR); out[i:i + len(y)] += y[:len(out) - i] * (1 - 0.15 * k)
+    return norm(lp(out, 2600), 0.5)
+def regbreath(d=0.9):  # diver regulator
+    t = tt(d); y = bp(noise(d), 700, 2600)[:len(t)] * np.sin(np.pi * t / d) ** 0.7 * (0.8 + 0.2 * np.sin(2 * np.pi * 31 * t)); return norm(y, 0.35)
+def glassy(): return norm(clank(2700, 0.3) + 0.7 * np.pad(clank(3500, 0.23), (int(0.07 * SR), 0))[:len(clank(2700, 0.3))], 0.4)
+def toyroll(d=0.8): t = tt(d); y = bp(noise(d), 500, 1800)[:len(t)] * (0.5 + 0.5 * (np.sin(2 * np.pi * 38 * t) > 0)); return norm(fade(y, 0.05, 0.25), 0.3)
+D = 126.0; T = Timeline(D); A = T.add
+# --- the sea leaves
+A(waves(2.6), 0.0, 0.040); A(whoosh(1.2, False, 0.4), 0.1, 0.028); A(marbles(0.7, 40, 3), 2.2, 0.010); A(bigwave(2.6), 3.0, 0.050); A(run_steps(6, 0.17, 'stone', 1), 3.2, 0.018); A(water(1.0), 4.95, 0.024)
+A(drain(1.0), 6.17, 0.044); A(plop(), 6.75, 0.018); A(stepsoft(5, 0.28, 'wood', 2), 7.3, 0.022); A(murmur(1.3), 7.3, 0.016); A(creak(1), 8.95, 0.034); A(hum(1.1, 60), 10.0, 0.022); A(coins(6, 0.09), 11.75, 0.022)
+A(rustle(0.4), 13.2, 0.020); A(pop(), 13.7, 0.018); A(toyroll(0.8), 14.3, 0.020); A(swish(), 14.72, 0.016); A(boing(260, 0.4), 15.75, 0.010)
+A(tower(2, 0.5), 16.95, 0.034); A(march(3, 0.22), 17.8, 0.030); A(swish(0.25), 18.6, 0.018); A(creak(1), 19.35, 0.024); A(plop(), 20.62, 0.022); A(drain(0.6), 21.62, 0.036); A(splash(0.7), 21.85, 0.030)
+A(run_steps(5, 0.15, 'stone', 5), 22.35, 0.020); A(whoosh(0.5, False, 0.7), 23.3, 0.018); A(heart(2, 0.45), 24.75, 0.026); A(thud(0.3, 90), 25.85, 0.034); A(sigh(0.7), 27.35, 0.020); A(swish(0.2), 28.15, 0.016); A(rustle(0.4), 29.2, 0.016)
+# --- the clock
+A(tick_tock(4, 0.6), 30.2, 0.022); A(tick(True), 32.65, 0.034); A(clank(900, 0.3), 32.95, 0.016); A(rustle(0.5), 33.5, 0.014); A(tick(False), 34.78, 0.036); A(hum(0.7, 58), 34.75, 0.022)
+A(drain(0.9), 35.5, 0.036); A(run_steps(9, 0.16, 'stone', 3), 36.55, 0.024); A(whoosh(0.35, True, 0.6), 38.35, 0.020); A(blah(0.5, 210), 39.0, 0.008); A(whoosh(0.45, True, 0.8), 40.12, 0.026); A(rattle(0.4, 12), 40.35, 0.014); A(thud(0.3, 85), 40.72, 0.034)
+A(creak(1, 1), 41.1, 0.030); A(run_steps(4, 0.17, 'stone', 6), 41.3, 0.018); A(drips(3, 0.2, 4), 42.4, 0.022); A(stepsoft(1, 0.3, 'stone', 3), 43.3, 0.030); A(magic_rise(0.7), 43.35, 0.008)
+# --- the dry man
+A(under(1.8), 43.95, 0.022); A(heart(2, 0.5), 44.75, 0.026); A(whoosh(0.8, False, 0.3), 45.7, 0.020); A(breeze(0.8), 46.6, 0.018); A(drips(7, 0.32, 8), 48.6, 0.030); A(drips(4, 0.2, 5), 50.1, 0.034)
+A(thud(0.35, 75), 51.95, 0.034); A(hum(1.0, 66), 52.8, 0.020); A(birds(1.0), 54.05, 0.012); A(clatter(5, 3), 55.42, 0.034); A(thud(0.3, 95), 55.5, 0.028); A(pop(300, 620), 56.45, 0.014); A(heart(2, 0.5), 57.6, 0.022)
+A(swish(0.25), 59.3, 0.018); A(sniff(), 60.95, 0.016); A(sob(0.6), 61.75, 0.020); A(waves(1.5), 63.2, 0.026); A(creak(1), 63.8, 0.018); A(pop(500, 800), 64.95, 0.014); A(swish(0.25), 65.7, 0.020); A(whoosh(0.6, True, 0.4), 66.65, 0.020)
+# --- the truth
+A(splash(0.6), 67.24, 0.024); A(under(5.6), 67.24, 0.030); A(bubbles(1.0, 10, 1), 67.5, 0.020); A(creak(1), 68.95, 0.024); A(bubbles(0.8, 8, 3), 70.0, 0.016); A(swish(0.3), 71.5, 0.012); A(bubbles(0.9, 12, 4), 72.95, 0.022)
+A(bigwave(3.4), 73.6, 0.064); A(tick(True), 75.35, 0.026); A(splash(1.0), 75.6, 0.040); A(slam(0.6), 76.2, 0.034); A(waves(2.4), 76.6, 0.030); A(breath_in(0.5), 77.4, 0.020); A(sob(0.8), 79.2, 0.016); A(hum(0.8, 50), 80.47, 0.030)
+A(under(8.8), 80.9, 0.024); A(regbreath(0.9), 81.5, 0.026); A(clank(1300, 0.25), 82.75, 0.018); A(tick_fast(0.7, 9), 82.95, 0.012); A(whoosh(0.5, False, 0.4), 83.75, 0.018); A(bubbles(0.7, 14, 6), 83.8, 0.022); A(sparkle(0.6), 84.4, 0.006)
+A(plop(), 85.5, 0.022); A(toyroll(0.5), 86.3, 0.016); A(bubbles(0.6, 6, 7), 87.2, 0.014); A(regbreath(1.0), 88.6, 0.024); A(clank(1700, 0.2), 89.75, 0.014); A(sob(0.8), 90.4, 0.018); A(birds(0.9), 91.45, 0.012); A(boing(230, 0.35), 92.6, 0.010)
+# --- one hour of air
+A(tower(2, 0.62), 93.42, 0.036); A(under(6.8), 94.86, 0.024); A(tick_fast(0.8, 7), 94.95, 0.016); A(steam_() if 'steam_' in globals() else sizzle(0.6), 95.3, 0.014); A(rustle(0.4), 96.4, 0.014); A(bubbles(0.8, 7, 9), 97.3, 0.014); A(sigh(0.8), 98.9, 0.016)
+A(sob(1.0), 100.4, 0.022); A(thud(0.3, 80), 102.25, 0.026); A(rustle(0.5), 102.25, 0.020); A(under(2.2), 103.1, 0.024); A(whoosh(1.4, True, 0.4), 103.2, 0.022); A(bubbles(1.6, 20, 10), 103.3, 0.024)
+A(splash(0.6), 105.67, 0.022); A(waves(2.0), 105.8, 0.026); A(drips(3, 0.25, 11), 106.5, 0.024); A(under(3.0), 107.9, 0.022); A(rustle(0.35), 108.4, 0.020); A(glassy(), 109.35, 0.026); A(toyroll(0.5), 110.65, 0.014)
+A(rustle(0.4), 111.55, 0.018); A(heart(2, 0.5), 112.1, 0.028); A(under(2.8), 112.96, 0.022); A(breath_in(0.7), 113.4, 0.018); A(heart(1, 0.5), 115.0, 0.026); A(bigwave(1.8), 115.4, 0.060); A(splash(0.9), 116.75, 0.036); A(under(1.1), 116.8, 0.034); A(bubbles(0.9, 14, 12), 116.95, 0.020)
+# --- today
+A(tick_tock(3, 0.6), 118.0, 0.022); A(tick(True), 119.7, 0.036); A(stepsoft(1, 0.3, 'wood', 3), 120.4, 0.022); A(rustle(0.35), 120.65, 0.022); A(hum(0.8, 60), 121.3, 0.026)
+A(waves(1.9), 121.75, 0.028); A(glassy(), 122.35, 0.016); A(under(2.3), 123.7, 0.024); A(bubbles(1.5, 12, 13), 124.0, 0.016)
 T.L *= 2.4; T.R *= 2.4
 print('peak', T.save('out/sfx.wav'))

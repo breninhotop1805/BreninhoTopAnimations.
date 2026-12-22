@@ -912,3 +912,8 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - **Quadros JPG 98 e vídeo final em 2 passadas no maior bitrate que couber em 100 MB** (~5,7 Mbps pra 2 min; `enc.sh`).
 - Conferir recorte 100% (sem reduzir) de um close, um plano médio e um plano aberto antes do render; folha reduzida esconde esse defeito.
 - Cena tosca: olhar cada corte e perguntar se tem vazio, objeto tosco em close ou pose sem sentido; se tiver, refazer antes do render.
+
+## Lições do EP27 "Três e doze" (aplicar sempre)
+- Pipeline de imagem novo aprovado na conferência: nativo 1080×1920 + MSAA + `enc.sh` 2 passadas a 5700k → 2:06 de vídeo = 94 MB por arquivo. Vídeo mais longo: baixar `BR` (~5000k pra 2:21).
+- Água/fundo do mar: superfície e cidade sempre com cor própria (azul-turquesa + casas creme/rosa) e uma luz quente perto do herói, senão tudo vira azul lavado.
+- Efeitos: pré-ganho 5,0 no `mux.sh` deu média −28,9 dB (14 dB abaixo da voz). Medir sempre.

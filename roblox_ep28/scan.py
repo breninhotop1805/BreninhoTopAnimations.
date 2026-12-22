@@ -1,6 +1,6 @@
 # isolated-frame scan: brightness differing a lot from BOTH neighbours -> list of suspicious frames
 import subprocess, numpy as np, sys
-f = sys.argv[1] if len(sys.argv) > 1 else 'out/O_FIO.mp4'
+f = sys.argv[1] if len(sys.argv) > 1 else 'out/TRES_E_DOZE.mp4'
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=54:96,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
 a = np.frombuffer(raw, np.uint8).reshape(-1, 96, 54).astype(float); m = a.mean((1, 2)); bad = []
 for i in range(1, len(m) - 1):

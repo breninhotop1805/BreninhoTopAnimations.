@@ -15,7 +15,7 @@ export function obst(s, obj, name, dyn = false) { (s.userData.obst ||= []).push(
 // box: (parent, w,h,d, material|color, x,y,z, {r, ry, obst:scene, name})
 export function bx(g, w, h, d, m, x, y, z, o = {}) { const me = new THREE.Mesh(o.r === 0 ? new THREE.BoxGeometry(w, h, d) : rb(w, h, d, o.r ?? 0.05), typeof m === 'string' ? mat(m) : m); me.position.set(x, y, z); if (o.ry) me.rotation.y = o.ry; me.castShadow = o.cast ?? true; me.receiveShadow = true; g.add(me); return me; }
 // ---------------- canvas textures ----------------
-export function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; return t; }
+export function canvasTex(w, h, draw, rep = [1, 1]) { const K = Math.min(w, h) >= 128 ? Math.max(1, Math.min(4, 2048 / Math.max(w, h), 2)) : 1; const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const cx = c.getContext('2d'); cx.scale(K, K); draw(cx, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 16; return t; }
 const rnd = seed => { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
 const shade = (hex, k) => '#' + new THREE.Color(hex).multiplyScalar(k).getHexString();
 export const TEX = {
