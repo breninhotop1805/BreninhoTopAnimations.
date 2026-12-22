@@ -15,7 +15,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ## ROBLOX
 
 ### Formato
-- Duração da narração: entre 1:40 e 2:00 no máximo (varia conforme o vídeo; nunca passar de 2:00 nem encher linguiça).
+- Duração da narração: entre 2:10 e 2:40, com narração um pouco acelerada (~3,2 a 3,3 palavras/segundo) = 430 a 520 palavras. Nunca encher linguiça.
 - Ideias: estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
 - Variar os títulos: não usar só "NÃO faça X".
 
@@ -39,13 +39,32 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 9. Frases curtas, linguagem de criança, cada frase = uma imagem.
 10. Alternar gêneros: terror, romance, comédia, fantasia, drama.
 
+### Fórmula 2.0 (análise de mais 13 virais, dez/2026) — TEM PRIORIDADE sobre a lista acima
+1. MUNDO FÍSICO E GRANDE, não só uma regra fofa: um lugar/mecânica que já é a imagem do vídeo (vila na boca de um dragão, tabuleiro gigante, vila sobre a neve).
+2. AMEAÇA COM ROSTO: vilão ou criatura que age e aperta o cerco. Perder tem consequência física.
+3. Protagonista FAZ coisas: escolhe, arrisca, quebra a regra. Nunca só percebe/entende.
+4. DIÁLOGO curto no meio da narração.
+5. FRASE-CHAVE de duplo sentido plantada no começo e paga no fim.
+6. TRAIÇÃO ou segredo de alguém próximo é a virada mais forte.
+7. VIRADA DUPLA: resolve o clímax e, nos últimos 10s, vira de novo.
+8. A solução usa uma regra já contada (nada cai do céu).
+9. Final variado: sombrio, épico, cômico ou gancho pra continuação.
+
+### PROIBIDO (vícios que deixaram os roteiros iguais)
+- Abrir com o trio "padeiro / prefeito / professor / merendeira".
+- Escalada "na segunda... na quarta... na sexta" em todo roteiro (só se o dia da semana fizer parte da regra).
+- Resolver tudo com avó/avô/mãe + abraço. Familiar pode, mas com papel ativo ou surpreendente.
+- Terminar sempre repetindo a primeira frase.
+- Cenário sempre escola + casa + praça.
+- Copiar mundo, nomes ou virada dos vídeos de referência. Extrair a técnica, criar o próprio.
+
 ---
 
 ## FNAF (canal principal)
 
 ### Formato
 - Tema: as melhores TEORIAS e CURIOSIDADES de FNAF.
-- Duração da narração: entre 50s e 1:10 (só FNAF; Roblox continua 1:40–2:00).
+- Duração da narração: entre 50s e 1:10 (só FNAF; Roblox é 2:10–2:40).
 - Às vezes o usuário já manda a ideia: aí é só o roteiro. Às vezes pede ideia + roteiro. O usuário pode variar a ideia.
 - Padrão de qualidade: melhor do que os vídeos de referência dele. Prender do primeiro segundo ao último, sem enrolar.
 - Fatos de lore precisam estar corretos (canal perde credibilidade se errar). Separar o que é fato do jogo e o que é teoria.
