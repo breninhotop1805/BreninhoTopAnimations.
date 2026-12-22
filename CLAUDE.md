@@ -20,6 +20,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Variar os títulos: não usar só "NÃO faça X".
 
 ### Protagonista (skin do canal) — NUNCA ERRAR
+- NOME: **NUKZI** (o canal de Roblox se chama Nukzi). O protagonista/narrador é sempre ele. NUNCA usar Breno/Breninho neste canal, nem pro protagonista nem pra outro personagem.
 - Cabeça branca com rosto clássico do Roblox (olhos pretos ovais + sorriso simples).
 - A CARTOLA é a marca do personagem: está sempre presente (padrão: azul com faixa vermelha). Pode mudar de cor ou de formato na história.
 - A roupa pode variar livremente (padrão: camisa vermelha).
