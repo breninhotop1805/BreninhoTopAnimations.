@@ -876,3 +876,21 @@ mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele
 - **Respingo de água:** tamanho, ângulo, altura e atraso de cada gota sorteados (`hsh`); espiral regular vira "cilindro de bolinhas".
 - Prop de mão perto do rosto (pipa, balde, espada): alvo do IK em y ≤ 1,9 e à frente; acima disso tapa a boca ou os olhos.
 - Mesa de jantar: câmera um pouco de cima (y 0,24–0,3), senão copo e prato tapam o rosto.
+
+## NOME DO CANAL (REGRA FIXA dele, 22/12/2026)
+- O canal se chama **NUKZI**. NUNCA escrever "Breninho" em nada do vídeo (placas, entalhes, telas, crachás, letreiros, nomes de arquivo novos).
+  Se a história mostrar o nome do protagonista, é NUKZI.
+- **Cordas, fios, cabelos, roupas, objetos pendurados: física de verdade em TODO vídeo.** Frouxo faz barriga e balança com atraso; esticado fica reto e
+  vibra; a ponta fica sempre presa no ponto certo (costas, mão, prego) e nunca atravessa rosto, corpo ou cenário; nada de corda "dura" ou cortada no ar.
+
+## Lições do EP25 "O fio" (aplicar sempre)
+- **Abertura espantosa (pedido dele):** começar de LONGE e do alto, com a imagem que explica o mundo inteiro (cidade vista pelo buraco das nuvens com milhares
+  de fios), e mergulhar num movimento só até a pessoa. O quadro 0 já tem que ser bonito: nunca branco/nuvem tapando mais de um terço, névoa afastada no começo.
+- **Movimento das referências (microquadros):** corpo inteiro dobra (tronco, quadril, joelho), passada larga, câmera que viaja junto, peças de roupa em 3D
+  (capuz, punho, barra, gola), dobras suaves e sombra de contato.
+- **Fios/cordas (`strings25.js`, `16_ep.js`):** o quadro roda 3 vezes (0,12 s atrás, câmera, final) e o atraso da base vira curva no fio; feixe preso na mão é
+  calculado DEPOIS da última pose (`BQ` em `strs()`); fio que passa pela borda do piso é dividido na borda; fio perto da câmera some ou é tirado da cena.
+- **Escalar corda:** a corda passa do lado de uma perna, e a coxa desse lado fica atrás dela (só o joelho dobra). O QA NÃO testa fio contra corpo: conferir em close.
+- **Quadro preto = NaN** no shader espalhado pelo bloom/AO: proteger divisão/normalize e usar as passadas `clean1()`.
+- **Casas vizinhas** têm escala com diferença mínima (`HN`) pra nunca dividir o mesmo plano na esquina.
+- `CAMERA_DENTRO_GEOM` com poucos raios num quadro só é fresta de malha: olhar o quadro antes de mexer (`insideMin` = 4).
