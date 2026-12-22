@@ -1,0 +1,7 @@
+import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');import fs from 'fs';import http from 'http';import path from 'path';
+const [m,out,times,tm,w,h]=process.argv.slice(2);const ts=JSON.parse(times);fs.mkdirSync(out,{recursive:true});
+const D=process.cwd(),srv=http.createServer((q,r)=>{const f=path.join(D,decodeURIComponent(q.url.split('?')[0]));try{const b=fs.readFileSync(f);r.setHeader('content-type',f.endsWith('js')?'text/javascript':f.endsWith('html')?'text/html':'image/png');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();p.on('console',x=>x.type()=='error'&&console.log(x.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(`window.TM=${tm||'{"rugir":2.2,"bote":3.4,"casa":4.8}'}`);await p.goto(`http://127.0.0.1:${srv.address().port}/cena.html?m=${m}&w=${w||1080}&h=${h||1920}`);await p.waitForFunction('window.ok',null,{timeout:40000});
+const t0=Date.now();for(const [i,t] of ts){const u=await p.evaluate(t=>shot(t),t);fs.writeFileSync(`${out}/${String(i).padStart(4,'0')}.${u.startsWith('data:image/png')?'png':'jpg'}`,Buffer.from(u.split(',')[1],'base64'))}
+console.log(m,ts.length,((Date.now()-t0)/ts.length).toFixed(0)+'ms/q');await b.close();srv.close();
