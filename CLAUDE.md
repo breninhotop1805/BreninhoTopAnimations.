@@ -833,3 +833,25 @@ mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele
 8. **Criaturas** grandes com contraste de escala e olho emissivo permitido (a proibição de olho vermelho era do canal FNAF).
 9. **UI no mundo:** número de poder, placar, relógio, placa curta. **Legenda:** 1 palavra (máx. 2), minúscula, sans extra-bold branca
    (Montserrat 900), contorno preto grosso; palavra de IMPACTO em vermelho (~10–15% das palavras; amarelo só se ele pedir).
+
+## DECISÕES DELE DEPOIS DO MANUAL (22/12/2026) — REGRAS FIXAS
+- **Legenda: TODA BRANCA, sempre** (ele não gosta de palavra importante vermelha; revoga o "vermelho de impacto" do item 9). Fonte = a MESMA das
+  referências: **Montserrat 900, minúscula**, contorno preto arredondado grosso (25% do corpo), tamanho 0,083 da largura, y 0,705. A animação
+  continua sendo o NOSSO pop/aproximar. "Não gosto de fonte quadradona." (`roblox_ep23/src/subs.js`)
+- **Narração de TODO vídeo:** cortar os silêncios (`roblox_ep01/cut_silence.py`, só silêncio de verdade) e depois **`atempo=1.12`** (mantém o tom) +
+  cadeia de voz; `alimiter` com `level=disabled`. Transcrever o áudio FINAL. (Revoga o "não cortar" do EP17.)
+- **O herói PODE trocar de roupa** conforme o mundo da história: cabeça branca + cartola azul ficam sempre. Se o vídeo envolver cabelo, o cabelo dele
+  fica EMBAIXO da cartola, sem bugar.
+- "Quero que CLONE o que esse canal faz e o estilo": o EP23 (`roblox_ep23`) é a nova base pra copiar (corpos moc/fem/forte/magro em realbody.js,
+  materiais foscos, sombra levantada, névoa, contorno de luz).
+
+## Lições do EP23 "O poço" (base nova; aplicar sempre)
+- **Cor da roupa pintada (outfit.js `hex()`)** é sRGB; o antigo gravava linear e toda roupa saía escura. Copiar sempre o `outfit.js` do EP23.
+- **Checagem do vídeo inteiro em ~45 s:** `chk.sh` liga o `window.USE_BVH()` (src/vendor/bvh.js, three-mesh-bvh) só no modo check: mesmos raios, muito
+  mais rápido. Rodar depois de TODA mudança. `scenechk.mjs . <set>` roda um cenário por processo, em paralelo.
+- **Cor sem estourar o herói:** a passada final tem "vibrance" (sobe só o que está lavado; o vermelho do herói fica igual). Pedra cinza-lilás ficou pálida
+  (sat 0,20): cenário precisa de cor própria já no hemisfério e na névoa.
+- **Plataforma redonda:** `put()` sobe o personagem sozinho no degrau (senão o pé afunda).
+- **Pendurado em algo:** girar em volta da MÃO que segura (não do pé) e corpo de frente pra câmera; de perfil o rosto some atrás do braço.
+- **Carta com texto na mão:** o texto fica acima da linha da legenda (y 0,705), senão a palavra cobre a frase.
+- Poeira de impacto clara em cena escura vira "bola branca": `amt` 0,3 e tamanho pequeno.
