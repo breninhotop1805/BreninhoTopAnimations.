@@ -894,3 +894,9 @@ mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele
 - **Quadro preto = NaN** no shader espalhado pelo bloom/AO: proteger divisão/normalize e usar as passadas `clean1()`.
 - **Casas vizinhas** têm escala com diferença mínima (`HN`) pra nunca dividir o mesmo plano na esquina.
 - `CAMERA_DENTRO_GEOM` com poucos raios num quadro só é fresta de malha: olhar o quadro antes de mexer (`insideMin` = 4).
+
+## Lições do EP26 "A queda" (aplicar sempre)
+- **Render em 3 processos** (`rall.sh`, retomável): ~2,3 quadros/s no total, 2 min de vídeo em ~28 min. Dá pra montar o próximo episódio enquanto ele roda.
+- **Queda livre:** corpo de cabeça pra baixo com braços abertos, cachecol/roupa puxados pra CIMA, linhas de vento, chão crescendo; a câmera cai junto.
+- **Multidão no ar ou na rua** = `people()` (instâncias com poses prontas), espaçada e em formação legível (V, anel), nunca um bolo de gente.
+- **Efeitos:** medir sempre a média do barramento; o pré-ganho do `mux.sh` muda por episódio (no EP26 ficou 5,6).

@@ -1,12 +1,22 @@
-  if (window.LAB) { SHOTS_.length = 0; const LN = [H, N, NB, HK, NK, ...T];
-    at(0, 'lab1', x => { const s = city(x, 0, V(0, 0, 0)); [H, N, NB, sorv, mulher].forEach((c, i) => { stand(x, s, c, -7 + i * 3.6, 6, 0); alive(c, 0); }); strs(x, s); camAt(x, V(0, 4.4, 22), V(0, 2.6, 6), 46); return s; });
-    at(1, 'lab2', x => { const s = city(x, 0, V(0, 0, 0)); [policia, execut, padeiro, vovo, jovem].forEach((c, i) => { stand(x, s, c, -7 + i * 3.6, 6, 0); alive(c, 0); }); strs(x, s); camAt(x, V(0, 4.4, 22), V(0, 2.6, 6), 46); return s; });
-    at(2, 'lab3', x => { const s = city(x, 0, V(0, 0, 0)); [loira, barba, ruiva, operario, menina, menino, HK, NK].forEach((c, i) => { stand(x, s, c, -7.7 + i * 2.2, 6 - (i % 2) * 2, 0); alive(c, 0); }); strs(x, s); camAt(x, V(0, 4.4, 22), V(0, 2.6, 6), 46); return s; });
-    at(3, 'lab4', x => { const s = city(x, 0, V(0, 0, 0)); [H, N, sorv, mulher, vovo].forEach((c, i) => { stand(x, s, c, -7 + i * 3.6, 6, PI + 0.4); }); strs(x, s); camAt(x, V(0, 4.4, 22), V(0, 2.6, 6), 46); return s; });
-    at(4, 'lab5', x => { const s = city(x, 0, V(0, 0, 0)); [H, N, execut, padeiro].forEach((c, i) => { stand(x, s, c, -6 + i * 4, 6, 1.1); run2(c, i * 0.25 + 0.05, 1); plant(c, 0); }); strs(x, s); camAt(x, V(0, 3.4, 20), V(0, 2.6, 6), 46); return s; });
-    at(5, 'lab6', x => { const s = city(x, 1, V(0, 0, 0)); H.str = false; stand(x, s, H, 0, 8, 0); run2(H, 0.05, 1); H.setFace(panic); horde(x, s, 0, 40); strs(x, s, { taut: 1 }); cityStr(200); camAt(x, V(3, 5, 22), V(0, 3.4, 4), 46); return s; });
-    at(6, 'lab7', x => { const s = roof(x, 0, V(0, 0, 2)); [H, N].forEach((c, i) => { stand(x, s, c, -2.2 + i * 4.4, 2, 0, 0); alive(c, 0); }); fake(x, s); cityStr(260, { y: -40, h: 160 }); strs(x, s); camAt(x, V(3, 6, 22), V(0, 4, 0), 50); return s; });
-    at(7, 'lab8', x => { const s = bridge(x, V(0, 0, 0)); stand(x, s, H, 0, 4, 0.4); cityStr(260); strs(x, s, { taut: 1 }); camAt(x, V(12, 9, 26), V(0, 2, 0), 52); return s; });
-    at(8, 'lab9', x => { const s = sky_(x, 2); inChair(x, NB, 0); alive(NB, 0); chairStr(x); strs(x, s); camAt(x, V(0, 9, 34), V(0, 8, 0), 52); return s; });
-    at(9, 'lab10', x => { const s = alley(x); stand(x, s, H, 0, 6, 0); cityStr(200); strs(x, s, { taut: 1 }); camAt(x, V(3, 5, 26), V(0, 4, 0), 52); return s; });
-    return { SHOTS: SHOTS_, DUR: 10 }; }
+  if (window.LAB) { SHOTS_.length = 0; const line = (x, s, L, z = 0, gap = 3.4, y) => L.forEach((c, i) => { stand(x, s, c, (i - (L.length - 1) / 2) * gap, z, 0, y); alive(c, 0); });
+    const F = (n, fn) => at(SHOTS_.length, 'lab' + n, fn); const FR = [0, 34, 24];
+    F(0, x => { const s = sea(x, 3, V(0, 0, 10), { dir: FR }); line(x, s, [BK, H, BA, FA], 10); fin(x, s); camAt(x, V(0, 4.4, 38), V(0, 2.8, 10), 42); return s; });
+    F(1, x => { const s = sea(x, 3, V(0, 0, 10), { dir: FR }); line(x, s, T.slice(0, 6), 10, 2.9); fin(x, s); camAt(x, V(0, 4.4, 30), V(0, 2.8, 10), 46); return s; });
+    F(2, x => { const s = sea(x, 3, V(0, 0, 10), { dir: FR }); line(x, s, T.slice(6), 10, 2.9); fin(x, s); camAt(x, V(0, 4.4, 30), V(0, 2.8, 10), 46); return s; });
+    F(3, x => { const s = sea(x, 3, V(0, 0, 10), { dir: FR }); [BA, FA, H].forEach((c, i) => stand(x, s, c, -3.6 + i * 3.6, 10, 2.6)); fin(x, s); camAt(x, V(0, 4.4, 26), V(0, 2.8, 10), 46); return s; });
+    F(4, x => { const s = sea(x, 0, V(0, 0, 0), { fn: 500, ff: 1700, glow: 1 }); fin(x, s); camAt(x, V(60, 330, -420), V(0, 20, 0), 50); return s; });
+    F(5, x => { const s = sea(x, 0, V(0, 0, 0)); fin(x, s); camAt(x, V(30, 40, -110), V(0, 10, 40), 60); return s; });
+    F(6, x => { const s = sea(x, 0, V(0, 0, 50)); stand(x, s, H, 0, 50, PI); fin(x, s); camAt(x, V(4, 5, 32), V(0, 9, 60), 56); return s; });
+    F(7, x => { const s = sea(x, 0, V(0, 0, -30)); stand(x, s, H, 0, -30, PI); fin(x, s); camAt(x, V(0, 5, 36), V(-3, 8, -60), 60); return s; });
+    F(8, x => { const s = sea(x, 0, V(0, 0, -92)); stand(x, s, H, 4.6, -90, 0.2); fin(x, s); camAt(x, V(3, 5, -74), V(1, 5, -92), 56); return s; });
+    F(9, x => { const s = sea(x, 1, V(0, 0, 60)); fin(x, s); camAt(x, V(0, 8, -20), V(0, 16, 80), 56); return s; });
+    F(10, x => { const s = sea(x, 0, V(23, 0, -14)); stand(x, s, H, 13, -4, 0.4); fin(x, s); camAt(x, V(8, 5, 26), V(20, 10, -14), 60); return s; });
+    F(11, x => { const s = sea(x, 0, V(13, 0, 14)); stand(x, s, H, 7, 20, 0.6); fin(x, s); camAt(x, V(9, 7, 36), V(12, 2, 14), 50); return s; });
+    F(12, x => { const s = room_(x); inSofa(x); lap(H); fin(x, s); camAt(x, V(0, 6, 9), V(0, 5, -8), 62); return s; });
+    F(13, x => { const s = room_(x); stand(x, s, H, 4, 0, 1.2); fin(x, s); camAt(x, V(-7, 6, 3), V(10, 5, 0), 60); return s; });
+    F(14, x => { const s = boat(x); stand(x, s, BA, 0, -1.4, 0, DECK - 0.6); fin(x, s); camAt(x, V(6, 6, 20), V(0, 3, 0), 46); return s; });
+    F(15, x => { const s = sea(x, 0, V(0, 0, 10)); wave_(s, x, V(0, 0, -20), 1); stand(x, s, BK, 0, 14, 0); fin(x, s); camAt(x, V(0, 3, 26), V(0, 14, -20), 60); return s; });
+    F(16, x => { const s = sea(x, 3, V(0, 0, 10), { dir: FR }); const L = [P.lamps[0], P.hour, P.car, P.car2, P.marble, P.gauge, P.fish[0], P.fish[1], P.bike, P.foto, P.swh, P.mask]; L.forEach((q, i) => { s.add(q); q.position.set(-5 + (i % 4) * 3.3, 7 - Math.floor(i / 4) * 2.9, 10); q.rotation.y = 0.6; if (q === P.marble) q.scale.setScalar(0.8); }); fin(x, s); camAt(x, V(0, 4, 26), V(0, 4, 10), 46); return s; });
+    F(17, x => { const s = sea(x, 3, V(0, 0, 10), { dir: FR }); stand(x, s, BK, -1.7, 10, 0.2); stand(x, s, BA, 1.7, 10, -0.2); fin(x, s); camAt(x, V(0, 4.0, 18), V(0, 3.9, 10), 40); return s; });
+    F(18, x => { const s = sea(x, 3, V(0, 12, 90), { closed: 1, y: 6 }); fin(x, s); camAt(x, V(30, 30, 10), V(0, 16, 90), 56); return s; });
+    return { SHOTS: SHOTS_, DUR: SHOTS_.length }; }

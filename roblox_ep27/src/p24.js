@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mt, put3, rb, merge, tube, mug, plate, apple } from './props24.js';
 import { canvasTex } from './kit.js';
-import { crownG } from './cast25.js';
+const crownG = () => new THREE.Group();
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z); const TAU = Math.PI * 2; const G = n => { const g = new THREE.Group(); g.name = n; return g; };
 export const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;

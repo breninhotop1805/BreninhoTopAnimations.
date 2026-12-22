@@ -1,7 +1,7 @@
 import sys, os, re, json
 from PIL import Image, ImageDraw, ImageFont
 d = sys.argv[1]; out = sys.argv[2]; per = int(sys.argv[3]) if len(sys.argv) > 3 else 40
-src = open('src/shots.js').read(); shots = [(float(a), b) for a, b in re.findall(r"at\((\d+\.\d+), '([a-z_0-9]+)'", src)]
+from shotlist import shots as _s; shots = _s()
 fs = sorted(os.listdir(d)); F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
 W, H = 200, 356; cols = 10
 for part in range(0, len(fs), per):
