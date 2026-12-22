@@ -900,3 +900,15 @@ mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele
 - **Queda livre:** corpo de cabeça pra baixo com braços abertos, cachecol/roupa puxados pra CIMA, linhas de vento, chão crescendo; a câmera cai junto.
 - **Multidão no ar ou na rua** = `people()` (instâncias com poses prontas), espaçada e em formação legível (V, anel), nunca um bolo de gente.
 - **Efeitos:** medir sempre a média do barramento; o pré-ganho do `mux.sh` muda por episódio (no EP26 ficou 5,6).
+
+## QUALIDADE DE IMAGEM (REGRA PROFISSIONAL FIXA, pedida depois do EP26, 22/12/2026)
+Ele apontou: "de longe ou de perto, as coisas perdem a qualidade; quando foca em um personagem, o resto fica feio, meio borrado". Também notou bugs e
+cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfocado/DOF:
+- **Sem desfoque de fundo, nunca** (`bokeh.enabled = false`). O personagem se destaca por luz, cor, contorno e névoa leve, não por borrão.
+- **Render em resolução cheia** (`RS=1`, 1080×1920 nativo), sem renderizar menor e ampliar. Prazo não justifica imagem mole.
+- **Bordas lisas de longe e de perto:** cena desenhada com MSAA 4x (`msRT` no main.js; o antialias do canvas NÃO vale dentro do composer) + nitidez leve
+  no passe final (com limite, pra não criar halo).
+- **Texturas** com o dobro da resolução (`canvasTex` do kit, K=2) e anisotropia 16. Textura esticada ou mole em close = refazer.
+- **Quadros JPG 98 e vídeo final em 2 passadas no maior bitrate que couber em 100 MB** (~5,7 Mbps pra 2 min; `enc.sh`).
+- Conferir recorte 100% (sem reduzir) de um close, um plano médio e um plano aberto antes do render; folha reduzida esconde esse defeito.
+- Cena tosca: olhar cada corte e perguntar se tem vazio, objeto tosco em close ou pose sem sentido; se tiver, refazer antes do render.

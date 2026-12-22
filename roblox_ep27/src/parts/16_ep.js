@@ -39,7 +39,7 @@
   const wave_ = (s, x, p, k = 1, sc = 1, ry = 0) => { s.add(P.wave); P.wave.position.copy(p); P.wave.rotation.y = ry; P.wave.scale.setScalar(sc); P.wave.set(x.t, k); };
   const handF = (c, side) => { const m = palm(c, side); return m; };
   const under = (x, k = 1) => { grade.tint.value.set(1 - 0.13 * k, 1 - 0.01 * k, 1 + 0.12 * k); };
-  const inSofa = (x, dx = 0, ry = 0) => { put(x, SA, H, SEAT.x + dx, SEAT.z + 0.55, ry, 0); H.gy = 0; sit15(H, 1.72, 1); H.allowObst = new Set(['sofa', 'encosto', 'braco']); return H; };
+  const inSofa = (x, dx = 0, ry = 0) => { put(x, SA, H, SEAT.x + dx, SEAT.z + 1.2, ry, 0); H.gy = 0; sit15(H, 1.72, 1); H.allowObst = new Set(['sofa', 'encosto', 'braco']); return H; };
   // float under water: body loose, coat and arms drifting
   const floatC = (c, t, w = 1, k = 0) => { c.root.position.y += (0.5 + 0.25 * Math.sin(t * 1.6 + k)) * w; c.noShadow = true; for (const [A, L, q] of [[c.armR, c.legR, -1], [c.armL, c.legL, 1]]) { A.piv.rotation.z += q * (0.85 + 0.2 * Math.sin(t * 1.9 + q + k)) * w; A.piv.rotation.x += (-0.35 + 0.18 * Math.sin(t * 1.5 + q)) * w; A.elbow.rotation.x += -0.45 * w; L.piv.rotation.x += (-0.2 + 0.2 * Math.sin(t * 1.8 + q * 1.6 + k)) * w; L.piv.rotation.z += q * 0.12 * w; L.knee.rotation.x += (0.45 + 0.2 * Math.sin(t * 1.8 + q + k)) * w; } c.torso.rotation.x += 0.05 * Math.sin(t * 1.3 + k) * w; c.head.rotation.x += -0.08 * w; };
   const FZ = [-16, 30, 24]; const cry_ = { eyes: 'sad', mouth: 'wavy', brow: -1, cry: 1 }, sad = { eyes: 'sad', mouth: 'frown', brow: -1 };
