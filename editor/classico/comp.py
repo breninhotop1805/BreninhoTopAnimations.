@@ -9,13 +9,26 @@ CAP=[(V0+a,w) for a,w in WD]+[(EXIT,None)]+[(V1+a,w) for a,w in W1]+[(V2,'BEM'),
 c01=lambda x:min(1,max(0,x)); sm=lambda a,b,x:(lambda k:k*k*(3-2*k))(c01((x-a)/(b-a))); eo=lambda x:1-(1-c01(x))**3
 def ela(x,o=.09,w=9.5): # 0->1 passando do ponto
     return 0 if x<=0 else 1-math.exp(-x/o)*math.cos(w*x)
-FT=ImageFont.truetype(RP+'fontes/KOMIKAX_.ttf',88); _c={}
-def capimg(w,col=(255,255,255)):
-    if (w,col) in _c: return _c[w,col]
-    f=FT; l,t,r,b=f.getbbox(w,stroke_width=10); im=Image.new('RGBA',(r-l+90,b-t+60),(0,0,0,0)); d=ImageDraw.Draw(im); x,y=30-l,20-t
-    for k in range(1,11): d.text((x+k*.8,y+k),w,font=f,fill=(0,0,0,255),stroke_width=10,stroke_fill=(0,0,0,255))
-    d.text((x,y),w,font=f,fill=col+(255,),stroke_width=9,stroke_fill=(0,0,0,255)); im=im.transform(im.size,Image.AFFINE,(1,.14,-.14*im.height/2,0,1,0),Image.BICUBIC)
-    a=pm(cv2.cvtColor(np.array(im),cv2.COLOR_RGBA2BGRA)); _c[w,col]=a; return a
+# legenda oficial do canal = a dos videos 3D (tools/legendar.py com DE_BAIXO=1): sempre branca, nasce de baixo com mola rapida
+from PIL import ImageFilter
+FT=ImageFont.truetype(RP+'fontes/KOMIKAX_.ttf',84); _c={}; CAPY=1395
+def capimg(w):
+    if w in _c: return _c[w]
+    l,t,r,b=FT.getbbox(w,stroke_width=14); p=40; sz=(r-l+2*p,b-t+2*p)
+    sh=Image.new('RGBA',sz,(0,0,0,0)); ImageDraw.Draw(sh).text((p-l+5,p-t+8),w,font=FT,fill=(0,0,0,150),stroke_width=14,stroke_fill=(0,0,0,150)); sh=sh.filter(ImageFilter.GaussianBlur(7))
+    im=Image.new('RGBA',sz,(0,0,0,0)); ImageDraw.Draw(im).text((p-l,p-t),w,font=FT,fill=(255,255,255,255),stroke_width=14,stroke_fill=(0,0,0,255)); sh.alpha_composite(im)
+    _c[w]=pm(cv2.cvtColor(np.array(sh),cv2.COLOR_RGBA2BGRA)); return _c[w]
+def mola(u,k=2600.,c=60.):
+    if u<=0: return 0.
+    w0=math.sqrt(k); z=c/(2*w0); wd=w0*math.sqrt(1-z*z); return 1-math.exp(-z*w0*u)*(math.cos(wd*u)+z*w0/wd*math.sin(wd*u))
+def junta(C): # palavra curtissima (<0,11 s) cola na seguinte pra nao piscar
+    o=[];i=0
+    while i<len(C):
+        a,w=C[i]
+        while w and i+1<len(C) and C[i+1][1] and len(C[i][1])<=2 and C[i+1][0]-C[i][0]<.11: i+=1; w+=' '+C[i][1]
+        o.append((a-2/F,w)); i+=1
+    return o
+CAP=junta(CAP)
 def pm(a): a=a.astype(np.float32)/255; a[...,:3]*=a[...,3:]; return a
 def warp(s,x,y,sc,rot=0,flip=False): # sprite premultiplicado -> camada
     h,w=s.shape[:2]; M=cv2.getRotationMatrix2D((w/2,h/2),rot,sc); M[0,2]+=x-w/2; M[1,2]+=y-h/2
@@ -127,7 +140,7 @@ def frame(n):
     b=leak(b,t); b=np.clip(b,0,1)
     j=max([k for k,(a,w) in enumerate(CAP) if t>=a-1e-6],default=None)
     if j is not None and CAP[j][1] and not(V1+.76<=t<V1+1.10):
-        a,w=CAP[j]; col={'HUMANO':(255,52,52),'WARDEN':(64,232,255)}.get(w,(255,255,255)); k=.84 if t-a<1/F else 1.; k*=1.18 if w=='HUMANO' else 1; b=over(b,warp(capimg(w,col),W/2,H*.68,k),1-sm(END-.32,END-.05,t))
+        a,w=CAP[j]; q=mola(t-a+1/F); b=over(b,warp(capimg(w),W/2,CAPY+30*(1-q),.62+.38*q),1-sm(END-.32,END-.05,t))
     return (np.clip(b,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='s':

@@ -81,11 +81,12 @@ as cenas e mandar os arquivos.
   azuis. Fala de personagem ganha outra cor (vermelho/rosa).
 - Avisos honestos na tela quando couber: "(imagem não oficial)", @ do criador, contador "1/3".
 
-## 6. Legenda (medida)
+## 6. Legenda (decisão do dono, 22/12/2026: é a dos vídeos 3D)
 
-- 1 palavra por vez, MAIÚSCULA, quadrinho itálico (Komika Axis), branca, contorno preto grosso e sombra dura.
-- Letra com ~3,9% da altura da tela (~75 px em 1080x1920). Centro a ~68% da altura.
-- Entrada: 1º quadro a ~84% do tamanho, 2º quadro já em 100%. Sem animação de saída.
+- **Usar sempre a legenda dos vídeos 3D.** O dono rejeitou a versão inclinada do teste. É a única coisa que muda em relação ao estilo antigo.
+- 1 palavra por vez, MAIÚSCULA, Komika Axis 84 px, **sempre branca**, contorno preto de 14 px, sombra suave. Centro em y=1395.
+- Entrada: nasce um pouco abaixo e sobe com mola rápida, sem desfoque. Palavras curtíssimas colam na seguinte.
+- Ferramenta: `DE_BAIXO=1 python3 editor/tools/legendar.py <video> <palavras.json> <saida>`.
 
 ## 7. Som
 
@@ -102,7 +103,13 @@ as cenas e mandar os arquivos.
 - **FNAF:** grade roxo Afton, amarelo Golden/Springtrap, azul noite, vermelho alerta, cinza VHS. Estática de câmera, mapa das
   câmeras, relógio 12 AM a 6 AM, bateria, círculo vermelho na câmera, telefone.
 
-## 9. Registro anti-repetição
+## 9. Combinado de arquivos (22/12/2026)
+
+- O dono baixa os clipes: passar **link + título exato + canal** de cada um, já conferidos pela capa e pelos 3 quadros públicos
+  (`https://i.ytimg.com/vi/<id>/hq1.jpg`, hq2, hq3). Descartar facecam, texto na tela e marca d'água.
+- As fotos dos personagens animados o dono manda. Claude recorta e edita quando precisar.
+
+## 10. Registro anti-repetição
 
 Consultar **antes** de cada storyboard e atualizar **depois** de cada entrega.
 
