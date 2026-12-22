@@ -17,7 +17,7 @@
   const cry_ = { eyes: 'sad', mouth: 'wavy', brow: -1, cry: 1 }, sad = { eyes: 'sad', mouth: 'frown', brow: -1 }, scare = { eyes: 'circle', mouth: 'scream', brow: -1 }, cold = t => ({ eyes: 'squeeze', mouth: Math.sin(t * 38) > 0 ? 'grimace' : 'wavy', brow: -0.8 });
   // ---- worlds: every one sets its own mood, haze and focus
   const W_ = (s, m, fn, ff) => (x, p = V(0, 0, 0), o = {}) => { const U = s.userData; U.mood(m, p, o.dir); s.fog.near = o.fn ?? fn; s.fog.far = o.ff ?? ff; x.set = s; return s; };
-  const tor = W_(TO, 0, 260, 2300), sea = W_(SE, 5, 24, 120), dino = W_(DI, 7, 50, 270), desr = W_(DE, 6, 70, 430), pira = W_(PI_, 9, 160, 950), ant = W_(FO, 10, 45, 260), snow0 = W_(NV, 8, 36, 300), snow = (x, p, o) => { P.box.temp(42); return snow0(x, p, o); };
+  const tor = W_(TO, 0, 260, 2300), sea = W_(SE, 5, 24, 120), dino = W_(DI, 7, 50, 270), desr = W_(DE, 6, 70, 430), pira = W_(PI_, 9, 160, 950), ant = W_(FO, 10, 45, 260), snow0 = W_(NV, 8, 36, 300), snow = (x, p, o) => { P.box.temp(42); tint(0.84, 0.95, 1.1); return snow0(x, p, o); };
   const IN = s => x => { x.set = s; x.indoor = true; SU.uFog.value.copy(s.fog.color); return s; }; const coz = x => { bloom.strength = 0.06; return IN(KZ)(x); }, lif = IN(LI), esc = IN(ES), g12 = IN(GR), cem = IN(CM);
   const gy = (s, x, z) => s === SE ? gM(x, z) : s === DI ? gD(x, z) : s === DE ? gDes(x, z) : s === NV ? gN(x, z) : 0;
   const stand = (x, s, c, px, pz, ry = 0, y) => { const g = y ?? gy(s, px, pz); put(x, s, c, px, pz, ry, g); c.gy = g; return c; };
