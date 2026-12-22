@@ -1,4 +1,4 @@
-"""EP24 "O poco" SFX timeline (rsfx only). Each sound marks ONE moment. Bells (3): 15.25, 108.95, 134.9."""
+"""EP24 "O monstro da montanha" SFX timeline (rsfx only). Each sound marks ONE moment. Bells (3): 40.0 cake, 93.5 clock ding, 131.8 same crown."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'roblox_base'))
 from rsfx import *
 import numpy as np
@@ -191,42 +191,48 @@ def drip(f=900): d = 0.16; t = tt(d); return norm(osc(f + 900 * t / d, d) * np.e
 def wind(d=2.0): t = tt(d); y = sweep_noise(d, 260, 620, q=2.2)[:len(t)]; return norm(fade(y, 0.4, 0.5), 0.4)
 def stepsoft(n, gap, k='stone', s=0): return run_steps(n, gap, k, s)
 
+# ---------------- EP24 extra sounds ----------------
+def growl(d=1.0, f=62):  # big friendly beast: low throat rumble (soft, no scream)
+    t = tt(d); fr = f * (1 + 0.12 * np.sin(np.pi * t / d)); y = sum(osc(fr * k, d) / k for k in range(1, 9)) * (0.65 + 0.35 * np.sin(2 * np.pi * 27 * t)); return norm(fade(bp(y, 70, 900) * np.sin(np.pi * t / d) ** 0.6, 0.05, 0.2), 0.45)
+def bigstep(): t = tt(0.4); return norm(osc(48 * (1 + 0.5 * np.exp(-t / 0.03)), 0.4) * np.exp(-t / 0.09) + 0.25 * lp(noise(0.4), 500)[:len(t)] * np.exp(-t / 0.06), 0.6)
+def burp(d=0.65): t = tt(d); fr = 95 * (1 - 0.35 * t / d) * (1 + 0.1 * np.sin(2 * np.pi * 17 * t)); y = sum(osc(fr * k, d) / k ** 0.8 for k in range(1, 14)) * (0.55 + 0.45 * np.sin(2 * np.pi * 33 * t)); return norm(fade(bp(y, 90, 1400), 0.02, 0.18), 0.6)
+def slam(d=0.7): t = tt(d); return norm(osc(52 * (1 + 0.7 * np.exp(-t / 0.03)), d) * np.exp(-t / 0.13) + 0.5 * lp(noise(d), 1200)[:len(t)] * np.exp(-t / 0.09), 0.65)
+def cannon(): t = tt(0.45); return norm(osc(110 * (1 + 1.2 * np.exp(-t / 0.03)), 0.45) * np.exp(-t / 0.07) + 0.5 * bp(noise(0.45), 300, 2500)[:len(t)] * np.exp(-t / 0.05), 0.6)
+def marbles(d=1.9, n=60, seed=5):  # steel balls pouring over wood
+    r = np.random.default_rng(seed); out = 0.25 * bp(noise(d), 150, 700)[:int(d * SR)] * np.sin(np.pi * tt(d)[:int(d * SR)] / d)
+    for k in range(n): s = 0.5 * clank(r.uniform(900, 2300), 0.1) + thud(0.1, r.uniform(120, 220)); i = int((k / n) ** 1.1 * (d - 0.15) * SR); out[i:i + len(s)] += s[:len(out) - i] * r.uniform(0.3, 1)
+    return norm(fade(out, 0.02, 0.25), 0.5)
+def march(n=6, gap=0.36):  # soft marching feet (many)
+    out = np.zeros(int((n * gap + 0.4) * SR))
+    for k in range(n):
+        for j in range(5): s = step('stone', k * 7 + j); i = int((k * gap + R.uniform(0, 0.05)) * SR); out[i:i + len(s)] += s * R.uniform(0.5, 1)
+    return norm(lp(out, 2600), 0.5)
+def pinball(d=0.8): out = np.zeros(int((d + 0.3) * SR)); [out.__iadd__(np.pad(clank(f, 0.14), (int(k * d / 6 * SR), 0))[:len(out)] if len(np.pad(clank(f, 0.14), (int(k * d / 6 * SR), 0))) >= len(out) else np.pad(np.pad(clank(f, 0.14), (int(k * d / 6 * SR), 0)), (0, len(out) - int(k * d / 6 * SR) - len(clank(f, 0.14))))) for k, f in enumerate([900, 1300, 1100, 1700, 1200, 2000])]; return norm(out, 0.4)
+def slide_(d=0.9): return norm(whoosh(d, False, 0.9) + 0.3 * np.resize(squeak(500, 0.4), int(d * SR))[:len(whoosh(d, False, 0.9))], 0.5)
+def sizzle(d=0.9): t = tt(d); return norm(fade(bp(noise(d), 3000, 9000)[:len(t)] * (0.7 + 0.3 * R.random(len(t))), 0.03, 0.3), 0.3)
+
 D = 139.95; T = Timeline(D); A = T.add
-# ambience beds: cave air in well 1 / fireplace house / big empty well 2 / sky
-for a, b in [(0, 24.59), (34.56, 38.05), (39.5, 41.2), (47.83, 61.5)]: A(room_tone(b - a, 90, 520), a, 0.008)
-for a, b in [(24.59, 34.56), (98.76, 101.95)]: A(room_tone(b - a, 150, 700), a, 0.006)
-for a, b in [(38.05, 39.5), (41.2, 46.9)]: A(fire(b - a, int(a)), a, 0.014)
-for a, b in [(66.7, 98.76), (101.95, D)]: A(wind(b - a), a, 0.006)
-for a, p in [(9.2, -0.6), (18.1, 0.5), (49.0, 0.7), (72.0, -0.5), (95.2, 0.6), (108.2, -0.4), (130.2, 0.5)]: A(drip(800 + 60 * (int(a) % 5)), a, 0.012, p)
-# strong start: whoosh + arms out, dive into the well, bucket on the rope
-A(whoosh(0.6), 0.0, 0.07); A(pop(380, 900), 0.22, 0.03); A(stepsoft(2, 0.3, 'stone', 1), 0.35, 0.012); A(whoosh(0.9, False, 0.5), 1.38, 0.05); A(wind(1.0), 1.5, 0.02)
-A(rope(1.1, 1), 2.42, 0.028); A(thud(0.35, 85), 3.56, 0.035); A(plop(), 3.75, 0.02); A(murmur(1.4), 4.3, 0.010); A(rope(0.9, 2), 5.05, 0.022); A(whoosh(0.8, True, 0.5), 5.9, 0.035)
-for t0 in (7.65, 8.35): A(clank(1500, 0.18), t0, 0.022); A(crunch(0.2), t0 + 0.02, 0.012)
-A(magic_rise(0.7), 8.9, 0.020); A(clock_fast(1.0, 9), 9.6, 0.016); A(swish(), 10.68, 0.016); A(scrape(0.4), 11.2, 0.010); A(scrape(0.35), 11.8, 0.008); A(whoosh(0.5, True, 0.6), 13.42, 0.022)
-A(chord_bell((523, 659, 784), 0.10), 15.25, 0.009)  # BELL 1: the dot of light
-A(rope(0.9, 3), 16.45, 0.018); A(flutter(1.3, 9, seed=2), 17.9, 0.018); A(crinkle(0.4), 19.3, 0.014); A(swish(), 19.9, 0.012); A(scribble(1.1), 21.05, 0.014); A(page_flip(), 22.8, 0.012); A(thud(0.3, 80), 23.48, 0.022); A(shock(0.5), 24.05, 0.012)
-# dinner
-A(whoosh(0.45, False, 0.5), 24.57, 0.022); A(clank(2300, 0.16), 25.0, 0.012); A(crunch(0.3), 25.5, 0.020); A(crunch(0.25), 26.3, 0.012); A(plop(), 26.6, 0.012); A(chew(4), 28.9, 0.010); A(clank(2700, 0.14), 29.5, 0.012); A(swish(), 30.72, 0.012); A(pop(520, 1200), 31.35, 0.016); A(scribble(1.1, 5), 33.35, 0.018)
-# the letter
-A(flutter(0.9, 10, seed=5), 34.6, 0.018); A(crinkle(0.35, 3), 35.1, 0.014); A(whoosh(0.4), 37.3, 0.028); A(heart(2, 0.5), 37.5, 0.016)
-A(stepsoft(2, 0.32, 'wood', 3), 38.1, 0.010); A(rope(1.1, 5), 39.6, 0.016); A(crinkle(0.4, 4), 41.3, 0.014); A(page_flip(), 41.88, 0.022); A(page_flip(0.25, 4), 42.1, 0.018); A(whoosh(0.5, False, 0.6), 42.4, 0.026); A(fire(0.9, 9), 42.7, 0.034); A(heart(3, 0.5), 43.4, 0.012); A(blip((440, 370), 0.09), 44.95, 0.010)
-A(bang(0.4), 45.86, 0.034); A(clank(900, 0.25), 45.88, 0.020); A(shock(0.45), 46.4, 0.012)
-# escape
-A(whoosh(0.5), 46.95, 0.045); A(thud(0.3, 90), 47.65, 0.022); A(stepsoft(5, 0.26, 'stone', 2), 47.9, 0.016); A(rattle(0.6, 9), 48.7, 0.010); A(blah(0.7, 120), 49.4, 0.010); A(stepsoft(4, 0.22, 'stone', 6), 50.15, 0.018); A(stepsoft(4, 0.22, 'stone', 8), 51.1, 0.020); A(stepsoft(4, 0.21, 'wood', 9), 52.1, 0.022); A(creak(1), 52.5, 0.012); A(whoosh(0.4, False), 52.98, 0.020); A(stepsoft(3, 0.21, 'stone', 4), 53.05, 0.018)
-A(rope(1.2, 7), 53.7, 0.028); A(boing(240, 0.35), 55.15, 0.010); A(whoosh(0.5), 55.15, 0.05); A(bang(0.35), 55.87, 0.030); A(creak(1), 56.1, 0.018); A(rope(1.0, 8), 56.6, 0.020); A(whoosh(0.7, False, 0.4), 57.42, 0.028); A(sigh(0.8), 60.35, 0.014)
-# going up, the dream, the truth
-A(rope(1.4, 9), 61.6, 0.022); A(magic_rise(1.5), 63.1, 0.024); A(birds(1.9, 3), 64.8, 0.020); A(breeze(1.9), 64.8, 0.016); A(splash_soft(0.8), 65.45, 0.012) if 'splash_soft' in globals() else A(sweep_noise(0.8, 500, 1600, q=0.6), 65.4, 0.010); A(swish(), 66.1, 0.012)
-A(scrape(0.4), 67.1, 0.014); A(shock(0.8), 67.86, 0.024); A(bang(0.5), 67.86, 0.026); A(whoosh(0.6, False, 0.5), 68.55, 0.018); A(whoosh(1.2, False, 0.4), 70.3, 0.036); A(wind(1.4), 71.5, 0.016); A(whoosh(1.1, True, 0.4), 73.2, 0.030)
-A(rope(2.4, 11), 74.75, 0.026); A(stepsoft(4, 0.5, 'stone', 7), 75.0, 0.010); A(sigh(0.8), 77.45, 0.014); A(rope(0.9, 12), 78.3, 0.018); A(rope(0.7, 13), 79.35, 0.030); A(thud(0.3, 75), 79.45, 0.018); A(swish(), 79.97, 0.010)
-A(thud(0.35, 90), 81.7, 0.026); A(breath_in(0.6), 82.5, 0.012); A(heart(2, 0.55), 83.1, 0.012); A(swish(), 85.03, 0.010); A(sigh(0.7), 86.7, 0.012)
-A(scrape(0.4), 88.4, 0.014); A(plop(), 90.1, 0.014); A(plop(), 90.7, 0.016); A(thud(0.25, 110), 92.0, 0.018); A(plop(), 92.25, 0.014); A(crunch(0.2), 93.4, 0.008); A(sniff(), 94.9, 0.010)
-A(whoosh(0.7, False, 0.6), 98.72, 0.030); A(clank(2700, 0.14), 100.4, 0.014); A(blip((520, 440), 0.1), 101.2, 0.008); A(sniff(0.3), 102.3, 0.014); A(heart(2, 0.5), 102.2, 0.010)
-A(stepsoft(3, 0.38, 'stone', 5), 102.95, 0.012); A(whoosh(0.4), 104.98, 0.018); A(whoosh(0.6, True, 0.6), 106.95, 0.024); A(whoosh(1.0, True, 0.4), 107.97, 0.024)
-A(chord_bell((523, 659, 784), 0.10), 108.95, 0.008)  # BELL 2: the other dot of light
-A(flutter(0.8, 10, seed=8), 112.1, 0.018); A(rope(0.9, 15), 114.2, 0.034); A(rumble(0.8), 114.55, 0.020); A(rope(1.1, 16), 115.2, 0.024); A(stepsoft(6, 0.2, 'stone', 3), 116.5, 0.018); A(stepsoft(6, 0.21, 'stone', 12), 116.58, 0.014, 0.5); A(thud(0.4, 75), 116.9, 0.024)
-A(shock(0.7), 117.96, 0.022); A(wind(1.6), 118.5, 0.014); A(heart(2, 0.5), 119.7, 0.012); A(whoosh(0.5, False, 0.5), 120.47, 0.018); A(crinkle(0.5, 5), 122.3, 0.020); A(breath_in(0.7), 122.85, 0.014); A(shock(0.6), 123.2, 0.014); A(heart(3, 0.5), 124.0, 0.012)
-A(page_flip(), 125.7, 0.012); A(scribble(0.7, 7), 127.0, 0.012); A(rope(1.3, 18), 128.3, 0.028); A(whoosh(0.5), 130.9, 0.034); A(thud(0.35, 85), 131.45, 0.028); A(bang(0.25), 132.34, 0.016); A(creak(1), 132.5, 0.012)
-A(celesta(784, 0.9), 134.9, 0.010)  # BELL 3: the fish promise
-A(heart(2, 0.55), 135.35, 0.010); A(scrape(0.35), 136.2, 0.016); A(scrape(0.3), 136.55, 0.014); A(scrape(0.3), 136.9, 0.014); A(whoosh(0.9, False, 0.4), 137.55, 0.026); A(wind(2.0), 138.5, 0.016); A(scribble(0.4, 9), 139.2, 0.010); A(heart(2, 0.6), 139.4, 0.012)
+# --- the raffle and the cave
+A(whoosh(0.5), 0.0, 0.030); A(murmur(1.2), 0.1, 0.012); A(wind(2.0), 1.25, 0.022); A(growl(0.9), 2.0, 0.030); A(page_flip(), 3.36, 0.020); A(shock(0.6), 3.88, 0.020); A(stepsoft(3, 0.3, 'stone', 2), 4.45, 0.018)
+A(growl(0.6), 5.5, 0.018); A(boing(240, 0.35), 7.1, 0.010); A(boing(170, 0.35), 8.3, 0.010); A(rattle(0.6, 26), 8.95, 0.012); A(gears(1.2), 9.65, 0.026); A(murmur(0.9), 11.05, 0.014); A(crinkle(0.35, 3), 12.7, 0.018); A(swish(), 13.1, 0.012); A(slurp(0.35), 13.8, 0.008)
+A(rustle(0.5), 14.75, 0.018); A(plop(), 15.75, 0.018); A(whoosh(0.4), 16.42, 0.026); A(scrape(0.6), 18.25, 0.026); A(slam(), 18.80, 0.050); A(drip(700), 19.45, 0.010); A(heart(2, 0.5), 19.3, 0.018)
+A(click(1500), 20.45, 0.018); A(growl(1.0, 55), 20.5, 0.040); A(bigstep(), 21.6, 0.040); A(whoosh(0.8, True, 0.5), 22.0, 0.020); A(swish(), 23.4, 0.012); A(growl(0.7, 70), 24.2, 0.028); A(rope(0.6, 5), 25.95, 0.020); A(bigstep(), 26.6, 0.030); A(breath_in(0.6), 27.1, 0.014); A(heart(1, 0.5), 27.95, 0.014)
+A(pop(), 28.35, 0.014); A(pop(320, 800), 28.98, 0.014); A(whoosh(0.4, True, 0.6), 29.5, 0.014); A(click(1300), 30.62, 0.020); A(hum(0.6, 120), 30.65, 0.010)
+# --- paradise
+A(splash(0.8), 31.5, 0.030); A(pinball(0.7), 32.42, 0.018); A(slide_(1.0), 33.25, 0.024); A(run_steps(9, 0.13, 'wood'), 34.7, 0.016); A(crowd_laugh(1.4), 35.3, 0.012); A(cheer(1.1), 36.8, 0.034); A(rustle(0.4), 38.05, 0.012); A(chord_bell((784, 988, 1175), 0.06), 39.85, 0.008)
+A(sizzle(0.9), 41.1, 0.020); A(swish(0.3), 41.45, 0.016); A(plop(), 42.22, 0.016); A(page_flip(), 42.4, 0.018); A(sob(0.9), 43.05, 0.018); A(woof(), 43.98, 0.018); A(murmur(0.9), 44.4, 0.010); A(clank(2300, 0.12), 44.75, 0.010); A(squeak(500, 0.14), 45.5, 0.010); A(clank(1800, 0.14), 48.18, 0.018)
+A(heart(1, 0.5), 49.0, 0.014); A(growl(0.7, 52), 49.8, 0.018); A(crowd_laugh(1.0), 51.7, 0.026); A(cartoon_laugh(3, 480), 52.7, 0.016); A(tick(), 53.3, 0.014); A(slide_(0.5), 53.6, 0.022); A(splash(1.0), 54.53, 0.040)
+A(wind(2.0), 55.25, 0.016); A(flap(1.4), 55.5, 0.018); A(zip_(0.35), 57.2, 0.012); A(click(1700), 57.86, 0.014); A(rumble(1.0), 58.95, 0.050); A(rattle(0.8, 18), 59.1, 0.020); A(pop(), 60.1, 0.016); A(shock(0.7), 60.55, 0.016); A(march(4, 0.36), 60.9, 0.030); A(march(4, 0.45), 62.1, 0.022); A(plop(), 63.42, 0.020); A(whoosh(0.4), 64.55, 0.026)
+A(clank(2600, 0.3), 65.5, 0.018); A(swish(), 66.3, 0.014); A(whoosh(0.6, False, 0.5), 67.9, 0.018); A(scrape(0.9), 68.6, 0.014); A(drip(800), 69.3, 0.008); A(rustle(0.3), 69.95, 0.014); A(crinkle(0.3, 8), 71.1, 0.012); A(gears(0.6), 73.9, 0.020); A(flock(1.1, 5, 2), 74.05, 0.020)
+# --- siege
+A(bigstep(), 75.4, 0.040); A(growl(0.8, 55), 75.55, 0.034); A(rip(0.4), 76.42, 0.022); A(whoosh(0.4), 77.15, 0.018); A(snapwood(0.3), 78.1, 0.018); A(swish(), 78.65, 0.008); A(plop(), 79.58, 0.020); A(rumble(0.5), 80.1, 0.026); A(slam(0.9), 80.75, 0.060); A(crumbs(0.6), 80.95, 0.018)
+A(stepsoft(3, 0.12, 'stone', 4), 81.18, 0.018); A(boing(300, 0.35), 81.6, 0.010); A(slurp(0.8), 83.0, 0.022); A(slide_(1.3), 84.0, 0.032); A(plop(), 85.42, 0.026); A(splash(0.9), 86.16, 0.045); A(splash(0.7), 86.45, 0.028); A(cannon(), 87.32, 0.050); A(rain_things(0.9, 18, 5), 87.8, 0.030)
+A(stepsoft(4, 0.22, 'wood', 9), 88.75, 0.012); A(sigh(0.6), 89.5, 0.012); A(pinball(0.8), 90.05, 0.022); A(snapwood(0.4), 90.94, 0.026); A(marbles(2.0), 91.2, 0.055); A(tick_fast(0.6, 12), 93.5, 0.014); A(celesta(1568, 0.6), 94.0, 0.006); A(marbles(2.2, 40, 9), 94.4, 0.034); A(rumble(1.4), 94.6, 0.024)
+A(slurp(0.5), 96.85, 0.024); A(sob(0.9), 97.5, 0.022); A(wind(1.0), 98.45, 0.012); A(stepsoft(3, 0.33, 'wood', 3), 99.45, 0.018); A(clank(2400, 0.35), 100.72, 0.022); A(swish(), 103.2, 0.010); A(rope(0.6, 7), 104.35, 0.016); A(swish(0.3), 105.75, 0.012); A(stepsoft(3, 0.1, 'wood', 6), 105.95, 0.014)
+A(rustle(0.6), 106.65, 0.024); A(rope(0.4, 9), 107.75, 0.014); A(zip_(0.25), 108.25, 0.014); A(growl(1.2, 50), 109.4, 0.024); A(whoosh(0.35), 111.6, 0.018); A(crunch(0.3), 111.85, 0.016); A(burp(), 112.12, 0.060); A(scrape(1.0), 112.75, 0.010); A(clank(1700, 0.4), 113.95, 0.024); A(clank(1500, 0.3), 114.15, 0.014)
+# --- after
+A(snapwood(0.5), 114.95, 0.024); A(cheer(1.0), 115.1, 0.018); A(birds(1.8), 116.15, 0.012); A(squeak(700, 0.16), 116.6, 0.010); A(splash(0.8), 118.25, 0.028); A(crowd_laugh(0.9), 118.3, 0.010); A(fire(3.0), 119.2, 0.022); A(clank(2300, 0.12), 119.7, 0.010); A(tick_tock(2, 0.25), 120.6, 0.012)
+A(tick_fast(1.6, 14), 121.2, 0.012); A(whoosh(0.4), 123.0, 0.012); A(tick_fast(1.3, 16), 123.78, 0.014); A(pop(), 125.2, 0.014); A(heart(2, 0.5), 126.0, 0.018); A(clank(1500, 0.3), 127.62, 0.026); A(heart(2, 0.45), 128.05, 0.016); A(rope(0.5, 12), 128.85, 0.014); A(whoosh(0.7, False, 0.5), 129.65, 0.020); A(whoosh(0.35), 130.8, 0.014); A(chord_bell((523, 622, 784), 0.08), 131.85, 0.007)
+A(wind(1.6), 132.85, 0.022); A(stepsoft(2, 0.2, 'stone', 8), 134.45, 0.014); A(growl(0.8, 52), 135.75, 0.026); A(sigh(1.1), 136.9, 0.032); A(growl(0.7, 58), 138.3, 0.014); A(slurp(0.4), 139.2, 0.016)
 T.L *= 2.4; T.R *= 2.4
 print('peak', T.save('out/sfx.wav'))

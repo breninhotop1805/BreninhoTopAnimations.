@@ -863,3 +863,16 @@ mundos são sempre nossos (não copiar o boneco de chapéu verde nem o nome dele
   nivelar (dynaudnorm leve) e tirar um pouco de 130 Hz antes da cadeia de voz. Sempre medir contra `roblox_ep23/assets/voz_final.wav`.
 - Transcrever o áudio FINAL e conferir palavra por palavra com o roteiro (corte de silêncio não pode comer palavra).
 - Feedback do EP23: gostou bastante; pediu **formas e texturas ainda mais fiéis às referências** nos próximos.
+
+## Lições do EP24 "O monstro da montanha" (aplicar sempre)
+- **Criaturas (ele reprovou a v1: "lixo", "gordo", dentes feios):** monstro = malha contínua ESCULPIDA (SDF offline → SkinnedMesh, `bake_monster.mjs` +
+  `src/monster24.js`), corpo musculoso de monstro (ombros largos, cintura fina, garras), nunca gordo nem feito de peças soltas. Dentes grossos em cone com
+  degradê saindo da gengiva, olhos de fogo com pupila em fenda, sobrancelha pesada, espinhos com ponta clara. Referência de nível: o vídeo do dragão dele.
+  Mostrar o lab da criatura (frente, 3/4, perfil, boca aberta) antes das cenas.
+- **Checagem do vídeo inteiro em ~45 s:** pele com ossos (SkinnedMesh) e multidões/bolinhas instanciadas fora dos raios do QA (`raycast = () => {}`); o monstro
+  é testado por esferas (`monQA`). Sem isso, cenas com o monstro custavam 380 ms/quadro só na checagem.
+- **Mureta/varanda alta dentro de um salão:** câmera a mais de ~14 un. do grupo entra na parede da mureta. Puxar o grupo pra longe da parede em vez de cortar distância.
+- **Bandeirinhas e varal de luz** entre a câmera e um personagem alto passam em cima dos olhos: pendurar ATRÁS dele.
+- **Respingo de água:** tamanho, ângulo, altura e atraso de cada gota sorteados (`hsh`); espiral regular vira "cilindro de bolinhas".
+- Prop de mão perto do rosto (pipa, balde, espada): alvo do IK em y ≤ 1,9 e à frente; acima disso tapa a boca ou os olhos.
+- Mesa de jantar: câmera um pouco de cima (y 0,24–0,3), senão copo e prato tapam o rosto.
