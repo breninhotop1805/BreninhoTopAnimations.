@@ -26,24 +26,26 @@ def roar(d,a=62):
     x=s+.7*s2+n*.9; y=f(x,90,420)*1.4+f(x,500,1100)*.9+f(n,1500,4200)*.35; e=np.minimum(1,t/.05)*np.minimum(1,(d-t)/.3); return norm(np.tanh(3*norm(y)))*e
 def rev(x,d=1.2): t=tt(d);h=rng.standard_normal(len(t))*np.exp(-t*5);y=np.fft.irfft(np.fft.rfft(x,len(x)+len(h))*np.fft.rfft(h,len(x)+len(h)));return norm(y)
 def wav(p): x,r=sf.read(p);x=x.mean(1) if x.ndim>1 else x;return norm(resample_poly(x,S,r))
+O=lambda n,d=None:(lambda x:x if d is None else x[:int(d*S)]*np.minimum(1,(d-tt(d)[:len(x[:int(d*S)])])/.15))(wav(f'ogg/{n}.wav'))
 # --- efeitos
+put(fx,O('stare',1.5),.35,.38); put(fx,O('portal'),1.08,.5)
 put(fx,whoosh(.6,.6),.0,.35); put(fx,whoosh(.5,.6),.86,.75,.4); put(fx,thud(),1.22,.6)
 put(fx,whoosh(.3,.5,800,7000),V0+1.02,.5,-.5); put(fx,pop(),V0+1.24,.6); put(fx,whoosh(.25,.5,900,7000),V0+1.86,.35,-.5)
 put(fx,riser(.9),HUM-1.02,.42); put(fx,whoosh(.28,.6),V0+2.10,.5); put(fx,boom(.6,150,50),V0+2.25,.7)
 for p,g in ((HUM-.15,.55),(HUM-.03,.7),(HUM+.08,.5)): put(fx,glitch(),p,g*.7)
-b=boom(1.5,170,34); put(fx,b,HUM+.02,1.1); put(fx,rev(b),HUM+.05,.22); put(fx,roar(.8,95),HUM,.3)
-put(fx,whoosh(.4,.55),LOGO-.14,.65); put(fx,thud(),LOGO+.13,.7); put(fx,wav(RP+'sfx/corte_dano_limpo.wav'),LOGO+.13,.35)
+b=boom(1.5,170,34); put(fx,b,HUM+.02,1.1); put(fx,rev(b),HUM+.05,.22); put(fx,O('scream1'),HUM,.6); put(fx,O('glass1'),HUM-.01,.35)
+put(fx,whoosh(.4,.55),LOGO-.14,.65); put(fx,thud(),LOGO+.13,.7); put(fx,O('anvil_land'),LOGO+.13,.28)
 put(fx,riser(.55),EXIT-.55,.5); put(fx,whoosh(.55,.55),EXIT-.32,.9); put(fx,boom(1.),EXIT,.95)
 step=math.pi/7.2
-for k in range(5): put(fx,thud(),EXIT+.22+k*step,.55+.07*k,(-1)**k*.25)
+for k in range(5): put(fx,thud(),EXIT+.22+k*step,.3+.05*k,(-1)**k*.25); put(fx,O(f'step_{k%3+1}',.6),EXIT+.2+k*step,.6+.07*k,(-1)**k*.25)
 a=EXIT
 while a<LEAK-.2: # coracao do Warden
-    put(fx,f(thud(),None,160),a,.3);put(fx,f(thud(),None,160),a+.14,.2); a+=.62 if a<V1+3.3 else .36
-put(fx,wav(RP+'sfx/xp_inicio.wav'),V1+1.72,.32)
-r=roar(.85,70); put(fx,r,V1+2.36,.42); put(fx,boom(.6),V1+2.36,.6)
-r=roar(1.5,58); put(fx,r,V1+3.42,.5); put(fx,rev(r),V1+3.45,.12); put(fx,boom(1.2,170,36),V1+3.42,1.0); put(fx,whoosh(.4,.7),V1+3.12,.8)
-put(fx,roar(.7,80),V1+4.5,.42); put(fx,boom(.7),V1+4.5,.8)
-put(fx,riser(.35),LEAK-.35,.4); put(fx,wav(RP+'sfx/flash_1.wav'),LEAK-.06,.8); put(fx,whoosh(.6,.45),LEAK-.2,.6); put(fx,boom(.8),LEAK,.6)
+    put(fx,O('heartbeat_1',.6),a,.45); a+=.62 if a<V1+3.3 else .36
+put(fx,O('orb'),V1+1.72,.4)
+put(fx,O('sonic_charge1',1.05),V1+2.36,.55); put(fx,boom(.6),V1+2.36,.6)
+r=O('roar_1',1.75); put(fx,r,V1+3.36,.85); put(fx,rev(r),V1+3.45,.12); put(fx,boom(1.2,170,36),V1+3.42,1.0); put(fx,whoosh(.4,.7),V1+3.12,.8)
+put(fx,O('attack_impact_1'),V1+4.46,.8); put(fx,O('sonic_boom1',.8),V1+4.5,.6); put(fx,boom(.7),V1+4.5,.8)
+put(fx,riser(.35),LEAK-.35,.4); put(fx,wav(RP+'sfx/flash_1.wav'),LEAK-.06,.8); put(fx,whoosh(.6,.45),LEAK-.2,.6); put(fx,boom(.8),LEAK,.6); put(fx,O('portal'),LEAK+.35,.3)
 # --- musica: misterio em re menor, 100 bpm
 B=.6;nt=lambda m:440*2**((m-69)/12)
 def bell(m,d=1.4): t=tt(d);w=nt(m);return (np.sin(2*np.pi*w*t+1.6*np.sin(2*np.pi*w*2.01*t)*np.exp(-t*7)))*np.exp(-t*3.6)

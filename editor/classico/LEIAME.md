@@ -6,3 +6,4 @@
 - Texturas (não versionadas) em `tex/`: github InventivetalentDev/minecraft-assets, versão 1.21.4. Em `enderman.png`, apagar os pixels
   dos olhos (os de `enderman_eyes.png`), senão eles saem brancos. Precisa de `npm i three@0.170.0`.
 - A voz do teste era guia (Piper). No vídeo de verdade é sempre a narração do dono.
+- `dl.py`: baixa os sons oficiais do jogo pra `ogg/` (converter pra wav 48 kHz mono antes do `som.py`).
