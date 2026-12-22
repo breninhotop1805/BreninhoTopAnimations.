@@ -1,4 +1,4 @@
-"""EP27 "Tres e doze" SFX timeline (rsfx only). Each sound marks ONE moment. Tower bell: 16.95 and 93.4 only."""
+"""EP28 "Andar cem" SFX timeline (rsfx only). Each sound marks ONE moment. Lift ding: 38.81 and 127.85 only."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'roblox_base'))
 from rsfx import *
 import numpy as np
@@ -250,33 +250,44 @@ def regbreath(d=0.9):  # diver regulator
     t = tt(d); y = bp(noise(d), 700, 2600)[:len(t)] * np.sin(np.pi * t / d) ** 0.7 * (0.8 + 0.2 * np.sin(2 * np.pi * 31 * t)); return norm(y, 0.35)
 def glassy(): return norm(clank(2700, 0.3) + 0.7 * np.pad(clank(3500, 0.23), (int(0.07 * SR), 0))[:len(clank(2700, 0.3))], 0.4)
 def toyroll(d=0.8): t = tt(d); y = bp(noise(d), 500, 1800)[:len(t)] * (0.5 + 0.5 * (np.sin(2 * np.pi * 38 * t) > 0)); return norm(fade(y, 0.05, 0.25), 0.3)
-D = 126.0; T = Timeline(D); A = T.add
-# --- the sea leaves
-A(waves(2.6), 0.0, 0.040); A(whoosh(1.2, False, 0.4), 0.1, 0.028); A(marbles(0.7, 40, 3), 2.2, 0.010); A(bigwave(2.6), 3.0, 0.050); A(run_steps(6, 0.17, 'stone', 1), 3.2, 0.018); A(water(1.0), 4.95, 0.024)
-A(drain(1.0), 6.17, 0.044); A(plop(), 6.75, 0.018); A(stepsoft(5, 0.28, 'wood', 2), 7.3, 0.022); A(murmur(1.3), 7.3, 0.016); A(creak(1), 8.95, 0.034); A(hum(1.1, 60), 10.0, 0.022); A(coins(6, 0.09), 11.75, 0.022)
-A(rustle(0.4), 13.2, 0.020); A(pop(), 13.7, 0.018); A(toyroll(0.8), 14.3, 0.020); A(swish(), 14.72, 0.016); A(boing(260, 0.4), 15.75, 0.010)
-A(tower(2, 0.5), 16.95, 0.034); A(march(3, 0.22), 17.8, 0.030); A(swish(0.25), 18.6, 0.018); A(creak(1), 19.35, 0.024); A(plop(), 20.62, 0.022); A(drain(0.6), 21.62, 0.036); A(splash(0.7), 21.85, 0.030)
-A(run_steps(5, 0.15, 'stone', 5), 22.35, 0.020); A(whoosh(0.5, False, 0.7), 23.3, 0.018); A(heart(2, 0.45), 24.75, 0.026); A(thud(0.3, 90), 25.85, 0.034); A(sigh(0.7), 27.35, 0.020); A(swish(0.2), 28.15, 0.016); A(rustle(0.4), 29.2, 0.016)
-# --- the clock
-A(tick_tock(4, 0.6), 30.2, 0.022); A(tick(True), 32.65, 0.034); A(clank(900, 0.3), 32.95, 0.016); A(rustle(0.5), 33.5, 0.014); A(tick(False), 34.78, 0.036); A(hum(0.7, 58), 34.75, 0.022)
-A(drain(0.9), 35.5, 0.036); A(run_steps(9, 0.16, 'stone', 3), 36.55, 0.024); A(whoosh(0.35, True, 0.6), 38.35, 0.020); A(blah(0.5, 210), 39.0, 0.008); A(whoosh(0.45, True, 0.8), 40.12, 0.026); A(rattle(0.4, 12), 40.35, 0.014); A(thud(0.3, 85), 40.72, 0.034)
-A(creak(1, 1), 41.1, 0.030); A(run_steps(4, 0.17, 'stone', 6), 41.3, 0.018); A(drips(3, 0.2, 4), 42.4, 0.022); A(stepsoft(1, 0.3, 'stone', 3), 43.3, 0.030); A(magic_rise(0.7), 43.35, 0.008)
-# --- the dry man
-A(under(1.8), 43.95, 0.022); A(heart(2, 0.5), 44.75, 0.026); A(whoosh(0.8, False, 0.3), 45.7, 0.020); A(breeze(0.8), 46.6, 0.018); A(drips(7, 0.32, 8), 48.6, 0.030); A(drips(4, 0.2, 5), 50.1, 0.034)
-A(thud(0.35, 75), 51.95, 0.034); A(hum(1.0, 66), 52.8, 0.020); A(birds(1.0), 54.05, 0.012); A(clatter(5, 3), 55.42, 0.034); A(thud(0.3, 95), 55.5, 0.028); A(pop(300, 620), 56.45, 0.014); A(heart(2, 0.5), 57.6, 0.022)
-A(swish(0.25), 59.3, 0.018); A(sniff(), 60.95, 0.016); A(sob(0.6), 61.75, 0.020); A(waves(1.5), 63.2, 0.026); A(creak(1), 63.8, 0.018); A(pop(500, 800), 64.95, 0.014); A(swish(0.25), 65.7, 0.020); A(whoosh(0.6, True, 0.4), 66.65, 0.020)
-# --- the truth
-A(splash(0.6), 67.24, 0.024); A(under(5.6), 67.24, 0.030); A(bubbles(1.0, 10, 1), 67.5, 0.020); A(creak(1), 68.95, 0.024); A(bubbles(0.8, 8, 3), 70.0, 0.016); A(swish(0.3), 71.5, 0.012); A(bubbles(0.9, 12, 4), 72.95, 0.022)
-A(bigwave(3.4), 73.6, 0.064); A(tick(True), 75.35, 0.026); A(splash(1.0), 75.6, 0.040); A(slam(0.6), 76.2, 0.034); A(waves(2.4), 76.6, 0.030); A(breath_in(0.5), 77.4, 0.020); A(sob(0.8), 79.2, 0.016); A(hum(0.8, 50), 80.47, 0.030)
-A(under(8.8), 80.9, 0.024); A(regbreath(0.9), 81.5, 0.026); A(clank(1300, 0.25), 82.75, 0.018); A(tick_fast(0.7, 9), 82.95, 0.012); A(whoosh(0.5, False, 0.4), 83.75, 0.018); A(bubbles(0.7, 14, 6), 83.8, 0.022); A(sparkle(0.6), 84.4, 0.006)
-A(plop(), 85.5, 0.022); A(toyroll(0.5), 86.3, 0.016); A(bubbles(0.6, 6, 7), 87.2, 0.014); A(regbreath(1.0), 88.6, 0.024); A(clank(1700, 0.2), 89.75, 0.014); A(sob(0.8), 90.4, 0.018); A(birds(0.9), 91.45, 0.012); A(boing(230, 0.35), 92.6, 0.010)
-# --- one hour of air
-A(tower(2, 0.62), 93.42, 0.036); A(under(6.8), 94.86, 0.024); A(tick_fast(0.8, 7), 94.95, 0.016); A(steam_() if 'steam_' in globals() else sizzle(0.6), 95.3, 0.014); A(rustle(0.4), 96.4, 0.014); A(bubbles(0.8, 7, 9), 97.3, 0.014); A(sigh(0.8), 98.9, 0.016)
-A(sob(1.0), 100.4, 0.022); A(thud(0.3, 80), 102.25, 0.026); A(rustle(0.5), 102.25, 0.020); A(under(2.2), 103.1, 0.024); A(whoosh(1.4, True, 0.4), 103.2, 0.022); A(bubbles(1.6, 20, 10), 103.3, 0.024)
-A(splash(0.6), 105.67, 0.022); A(waves(2.0), 105.8, 0.026); A(drips(3, 0.25, 11), 106.5, 0.024); A(under(3.0), 107.9, 0.022); A(rustle(0.35), 108.4, 0.020); A(glassy(), 109.35, 0.026); A(toyroll(0.5), 110.65, 0.014)
-A(rustle(0.4), 111.55, 0.018); A(heart(2, 0.5), 112.1, 0.028); A(under(2.8), 112.96, 0.022); A(breath_in(0.7), 113.4, 0.018); A(heart(1, 0.5), 115.0, 0.026); A(bigwave(1.8), 115.4, 0.060); A(splash(0.9), 116.75, 0.036); A(under(1.1), 116.8, 0.034); A(bubbles(0.9, 14, 12), 116.95, 0.020)
-# --- today
-A(tick_tock(3, 0.6), 118.0, 0.022); A(tick(True), 119.7, 0.036); A(stepsoft(1, 0.3, 'wood', 3), 120.4, 0.022); A(rustle(0.35), 120.65, 0.022); A(hum(0.8, 60), 121.3, 0.026)
-A(waves(1.9), 121.75, 0.028); A(glassy(), 122.35, 0.016); A(under(2.3), 123.7, 0.024); A(bubbles(1.5, 12, 13), 124.0, 0.016)
+# ---------------- EP28: the pizza tower ----------------
+def ring_(d=0.95):  # old desk phone, muffled
+    t = tt(d); y = (osc(1150, d) + 0.8 * osc(1420, d)) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 22 * t))) * np.minimum(1, t / 0.01) * np.clip((d - t) / 0.25, 0, 1); return norm(lp(y, 3200), 0.4)
+def ding_(): return norm(celesta(1318, 1.0), 0.4)
+def liftmotor(d=2.6): t = tt(d); return norm(fade(osc(74 + 14 * np.minimum(1, t / d), d) + 0.5 * lp(noise(d), 400)[:len(t)], 0.2, 0.2), 0.35)
+def slidedoor(d=0.6): return norm(np.pad(sweep_noise(d, 500, 1300, q=1.4)[:int(d * SR)], (0, int(0.25 * SR))) + 0.7 * np.pad(thud(0.25, 120), (int(d * SR), int(0.1 * SR)))[:int(d * SR) + int(0.25 * SR)], 0.45)
+def beep_(f=880): return norm(fade(osc(f, 0.09), 0.005, 0.03), 0.3)
+def antfeet(d=2.0): r = np.random.default_rng(9); out = np.zeros(int((d + 0.1) * SR)); [out.__iadd__(np.pad(clank(1500 + 900 * r.random(), 0.03) * r.uniform(0.2, 1), (int(r.random() * d * SR), len(out)))[:len(out)]) for _ in range(int(d * 45))]; return norm(fade(lp(out, 3000), 0.2, 0.3), 0.25)
+def teeth(d=0.6): t = tt(d); return norm(sum(np.pad(clank(1500, 0.03), (int(k * 0.055 * SR), len(t)))[:len(t)] for k in range(int(d / 0.055))), 0.3)
+def lick_(d=0.8): return norm(slurp(d) + 0.4 * sweep_noise(d, 400, 1200, q=2.0)[:len(slurp(d))], 0.4)
+D = 141.5; T = Timeline(D); A = T.add
+# --- the tower and its floors
+A(whoosh(1.6, False, 0.5), 0.0, 0.040); A(breeze(1.4), 0.0, 0.020); A(stepsoft(3, 0.24, 'stone', 1), 1.45, 0.020); A(whoosh(1.5, True, 0.5), 2.08, 0.030); A(tick_fast(1.4, 10), 2.15, 0.012); A(beep_(700), 4.85, 0.016)
+A(growl(0.6), 5.25, 0.024); A(roar(0.8), 5.95, 0.026); A(slam(0.5), 6.72, 0.030); A(stepsoft(4, 0.24, 'wood', 2), 7.0, 0.018); A(boing(300, 0.4), 7.95, 0.012); A(swish(0.25), 8.75, 0.018); A(plop(), 9.1, 0.020); A(coins(7, 0.07), 10.1, 0.024)
+A(under(3.0), 10.73, 0.030); A(bubbles(1.1, 12, 1), 10.8, 0.020); A(rustle(0.3), 12.75, 0.018); A(tick(False), 13.25, 0.026); A(birds(1.6), 13.75, 0.012); A(growl(0.7, 74), 15.95, 0.018); A(sniff(), 17.0, 0.014); A(sob(0.8), 18.2, 0.018)
+# --- the kitchen
+A(simmer(3.6), 19.23, 0.014); A(plop(), 19.6, 0.020); A(plop(), 19.95, 0.018); A(whistle(0.6), 21.0, 0.008); A(thud(0.25, 110), 22.0, 0.024); A(swish(0.22), 23.6, 0.014); A(scrape(0.8), 25.0, 0.014); A(sigh(0.6), 26.3, 0.014)
+A(ring_(0.95), 26.95, 0.026); A(clank(900, 0.2), 28.0, 0.016); A(rip(0.35), 28.8, 0.018); A(thud(0.3, 85), 29.75, 0.026); A(clatter(4, 3), 30.45, 0.022); A(hum(1.6, 58), 31.0, 0.024); A(heart(2, 0.5), 31.9, 0.022)
+A(swish(0.2), 33.3, 0.016); A(slurp(0.4), 34.6, 0.008); A(scrape(0.4), 35.8, 0.014); A(sizzle(0.7), 36.1, 0.010); A(rustle(0.3), 37.4, 0.012)
+# --- going up
+A(slidedoor(0.5), 37.98, 0.030); A(liftmotor(1.3), 38.55, 0.026); A(ding_(), 38.83, 0.012); A(tick_fast(0.9, 12), 38.9, 0.012); A(slam(0.6), 40.5, 0.036); A(rattle(0.5, 14), 40.55, 0.016); A(drain(0.5), 41.15, 0.018); A(whoosh(0.9, True, 0.3), 41.65, 0.018)
+A(beep_(880), 43.6, 0.018); A(run_steps(4, 0.12, 'wood', 3), 44.3, 0.024); A(wind(1.3), 44.66, 0.018); A(run_steps(6, 0.17, 'grass', 4), 44.8, 0.016); A(growl(0.6, 95), 46.4, 0.018); A(swish(0.2), 47.5, 0.014); A(march(4, 0.2), 47.9, 0.024)
+A(waves(2.4), 48.78, 0.022); A(creak(1), 49.2, 0.022); A(cheer(0.8), 49.35, 0.012); A(sizzle(0.9), 50.1, 0.018); A(cannon(), 51.1, 0.042); A(whoosh(0.5, True, 0.8), 51.18, 0.024); A(antfeet(4.6), 51.7, 0.020); A(swish(0.25), 54.0, 0.014)
+A(plop(), 55.8, 0.016); A(beep_(780), 57.35, 0.018); A(run_steps(8, 0.13, 'wood', 6), 57.0, 0.016); A(beep_(660), 58.2, 0.018)
+# --- floor 99: the cold
+A(door_open(0.8), 58.75, 0.030); A(wind(3.0), 59.2, 0.028); A(plop(), 60.05, 0.022); A(wind(3.2), 61.6, 0.032); A(beep_(560), 64.55, 0.018); A(zip_(0.3), 65.1, 0.018); A(rustle(0.6), 65.9, 0.022); A(rustle(0.35), 66.95, 0.018); A(rustle(0.4), 67.5, 0.018)
+A(wind(4.6), 66.8, 0.024); A(stepsoft(2, 0.26, 'grass', 2), 67.92, 0.018); A(teeth(0.7), 69.4, 0.018); A(frost(0.8), 68.4, 0.016); A(squeak(620, 0.12), 70.4, 0.008); A(march(5, 0.22), 70.5, 0.016); A(swish(0.3), 71.35, 0.012)
+# --- floor 100
+A(hum(3.6, 52), 71.95, 0.026); A(teeth(0.8), 72.6, 0.018); A(stepsoft(4, 0.34, 'stone', 5), 73.0, 0.022); A(fire(2.6), 74.0, 0.010); A(whoosh(0.6, False, 0.3), 75.0, 0.018); A(knock(2, 0.2), 75.68, 0.034)
+A(creak(1), 76.12, 0.034); A(slam(0.5), 76.45, 0.024); A(growl(1.0), 76.6, 0.030); A(whoosh(0.4, True, 0.5), 77.1, 0.020); A(teeth(0.5), 78.65, 0.018); A(beep_(880), 79.7, 0.016); A(boing(260, 0.35), 81.3, 0.008); A(sob(0.5), 82.2, 0.014)
+A(plop(), 83.15, 0.018); A(whoosh(0.4, True, 0.9), 84.15, 0.022); A(clank(520, 0.4), 84.62, 0.030); A(growl(0.7), 84.95, 0.028); A(page_flip(0.35), 86.2, 0.026); A(heart(2, 0.5), 88.95, 0.026); A(bang(0.3), 89.8, 0.018); A(breath_in(0.4), 90.25, 0.020)
+A(slam(0.8), 91.28, 0.044); A(rattle(0.4, 12), 91.4, 0.018); A(growl(1.3, 66), 92.6, 0.022); A(creak(1), 94.4, 0.016)
+A(whoosh(0.9, True, 0.4), 96.1, 0.026); A(roar(1.0), 97.9, 0.028); A(breath_in(0.9), 99.05, 0.024); A(under(2.5), 100.28, 0.026); A(glassy(), 100.9, 0.014); A(glassy(), 101.9, 0.012); A(heart(3, 0.55), 100.9, 0.022)
+A(lick_(0.8), 103.05, 0.030); A(tick(False), 104.25, 0.026); A(rumble(0.7), 104.9, 0.022); A(sweep_noise(0.4, 900, 2500, q=1.2), 105.75, 0.012); A(teeth(0.5), 106.6, 0.014)
+A(frost(0.8), 108.55, 0.022); A(squeak(700, 0.14), 109.6, 0.016); A(squeak(820, 0.12), 110.15, 0.012); A(cartoon_laugh(4, 520, 1), 111.35, 0.014); A(growl(1.0, 58), 112.1, 0.032); A(roar(0.5), 113.1, 0.018); A(swish(0.25), 113.75, 0.018)
+A(scrape(0.35), 116.7, 0.018); A(creak(1), 117.6, 0.014); A(thud(0.3, 75), 119.85, 0.032); A(crickets(0.5), 121.15, 0.012); A(thud(0.25, 90), 122.6, 0.024); A(clank(900, 0.2), 123.45, 0.018); A(whir(0.35), 123.75, 0.014); A(growl(0.6, 88), 125.0, 0.014)
+# --- Gilda comes up
+A(tick_tock(2, 0.5), 126.15, 0.026); A(liftmotor(0.6), 127.2, 0.022); A(ding_(), 127.83, 0.022); A(slidedoor(0.55), 130.08, 0.032); A(tick(True), 131.6, 0.012); A(rustle(0.5), 133.9, 0.024); A(rope(0.5), 134.15, 0.014); A(growl(0.6, 60), 134.4, 0.020)
+A(stepsoft(3, 0.24, 'stone', 4), 134.88, 0.024); A(click(1300), 136.12, 0.034); A(slidedoor(1.4), 136.45, 0.026); A(roar(0.8), 138.3, 0.018); A(breath_in(0.4), 138.35, 0.012); A(slam(0.35), 140.45, 0.020); A(swish(0.22), 140.72, 0.022); A(twinkle(1760), 141.0, 0.008)
 T.L *= 2.4; T.R *= 2.4
 print('peak', T.save('out/sfx.wav'))
