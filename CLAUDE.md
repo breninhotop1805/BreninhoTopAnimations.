@@ -941,3 +941,13 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - **Nunca somar em posição de junta** (`head.position.y += ...`): a cabeça foi subindo e flutuou acima do corpo depois de 88 s. O `reset()` agora devolve as juntas
   (`joints0` em realbody.js) e a checagem acusa `LOG JUNTA_SOLTA`. O still isolado não mostra; a folha final do vídeo mostra. Olhar a folha final inteira antes de entregar.
 - **Corrigir só o trecho:** re-render dos quadros afetados (lista em JSON) e depois `post.sh` de novo.
+
+## Lições do EP33 "O dublê" e do EP34 "O trem que volta" (aplicar sempre)
+- **Gigante + humano no mesmo quadro:** câmera aberta e baixa, os dois em lados opostos, e a mão do gigante nunca entre eles.
+- **Brilho/estrelinha** = estrela de 4 pontas fina (`twk`), nunca bolinha branca.
+- **Faísca de freio** = lascas finas e compridas (octaedro 0,34 de largura por 2,9 de comprimento), escala perto de 1; grandes demais viram "palha". Saem para FORA da roda, na frente do para-choque.
+- **Banco de vagão/ônibus:** a câmera cabe entre o personagem e o banco da frente (dist ~4,7 com fov 55 a 58); mais longe que isso entra no encosto.
+- **Neblina ou parede crescendo na frente do trem:** câmera em cima do teto, olhando pra frente; de lado o trem sai do quadro vertical.
+- **Vagão "cheio":** pôr gente também em pé no corredor; só as cabeças atrás dos bancos parecem vagão vazio.
+- **Espera de render em segundo plano:** o `post.sh` precisa de `timeout` 7200000; com o padrão de 30 min ele é encerrado antes do render acabar.
+- **Checagem de poucas cenas:** `ck.sh "cena1 cena2"` roda o QA contínuo só nelas.
