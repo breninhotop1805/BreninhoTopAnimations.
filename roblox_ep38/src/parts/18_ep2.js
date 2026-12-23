@@ -1,0 +1,13 @@
+  const mix3 = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+  // the cloud chases the hero. kit pieces for the outdoor scenes
+  const trail = (x, s, f, n = 26, R = 1.25) => { const L = []; for (let i = 0; i < n; i++) { const t = x.L - i * 0.07; const p = f(t); const j = Math.floor((x.t - i * 0.07) / 0.07); L.push([p.x + (hsh(j, 1) - 0.5) * 0.7, 0.075 + 0.002 * (i % 8), p.z + (hsh(j, 2) - 0.5) * 0.7, R * (0.75 + 0.5 * hsh(j, 3))]); } P.poc.set(L); s.add(P.poc); };
+  const splash = (x, s, p, o = {}) => { const L = []; const n = o.n ?? 26; for (let i = 0; i < n; i++) { const cy = x.t * (o.hz ?? 2.4) + i / n * 3.7, k = cy % 1, id = i + Math.floor(cy) * 37; const a = hsh(id, 1) * TAU, v = (o.v ?? 2.4) * (0.5 + 0.8 * hsh(id, 2)), up = (o.up ?? 3.6) * (0.6 + 0.6 * hsh(id, 3)), T = k * 0.42; L.push({ p: V(p.x + Math.cos(a) * v * T, p.y + 0.1 + up * T - 15 * T * T, p.z + Math.sin(a) * v * T), s: (o.sz ?? 0.12) * (0.6 + 0.8 * hsh(id, 4)) * (1 - k * 0.5), v: V(Math.cos(a) * v, up - 30 * T, Math.sin(a) * v) }); } return L; };
+  const drops = (x, s, L) => { s.add(P.ago); P.ago.setL(L); };
+  const handC = (n, side, p, w = 1) => { n.updateMatrixWorld(true); const q = n.S.body.worldToLocal(p.clone()); const h = n.S[side === 'R' ? 'hR' : 'hL']; h.position.lerp(q, w); };
+  const carr = (x, s, o = {}) => { s.add(P.car); setP(P.car, o.p || V(-24.5, 0, 6), 0, o.ry ?? PI / 2 + 0.25); };
+  const soot = f => ({ ...f, soot: 1 });
+  // table/bottle/Baron
+  const GS = 1.25; const inB = (x, s, p, o = {}) => { s.add(P.gar); P.gar.position.copy(p); P.gar.rotation.set(o.brx || 0, o.bry || 0, o.brz || 0); const k = o.gs ?? GS; P.gar.scale.setScalar(k); P.gar.fill(o.fill ?? 0.3); const w = x.t * 5.2; const jx = (o.bang ?? 1) * 0.1 * k * Math.sin(w), up = V(0, 0.06 * k + 0.05 * k * Math.sin(w * 2), 0).applyEuler(P.gar.rotation); cloudAt(x, s, p.clone().add(V(jx, 0, 0)).add(up), { still: 1, sc: 1, ry: o.ry ?? 0, rx: o.brx || 0, rz: o.brz || 0, ...o, hR: [-1.05, 0.1 + 0.55 * Math.max(0, Math.sin(w)), 1.35], hL: [1.05, 0.1 + 0.55 * Math.max(0, -Math.sin(w)), 1.35] }); nu.scale.set(0.4 * k, 0.46 * k, 0.4 * k); return P.gar; };
+  const bubB = (x, s, p, k) => { s.add(P.gar); setP(P.gar, p, 0, 0, 0, k); P.gar.fill(0); };
+  // fiery burst: embers flying out in parabolas
+  const brasaB = (x, s, p, u, o = {}) => { if (u < 0) return; const I = P.brs; s.add(I); const L = []; const n = o.n ?? 80; for (let i = 0; i < n; i++) { const a = hsh(i, 1) * TAU, e = hsh(i, 2) * 2.6 - 1.0, v = (o.v ?? 9) * (0.4 + 0.9 * hsh(i, 3)); const k = 1 - u / (0.5 + 0.6 * hsh(i, 4)); if (k <= 0) continue; L.push([p.x + Math.cos(a) * Math.cos(e) * v * u, p.y + Math.sin(e) * v * u - 7 * u * u, p.z + Math.sin(a) * Math.cos(e) * v * u, (o.sz ?? 0.18) * k, u * 9 + i, i, 0]); } I.set(L); };
