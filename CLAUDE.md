@@ -969,3 +969,18 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 7. **Rostos novos (`face35.js`):** cada expressão é um desenho inteiro no estilo Roblox das referências. Olhos ovais pequenos, traço de tinta com espessura variável,
    boca "O" vazada, sorrisão branco contornado, meia-lua com dentes. **Choro = gota de verdade escorrendo + rosto triste + gotas 3D no choro forte.** Proibido rio azul
    chapado, bolinha azul e o vocabulário antigo. Rosto troca seco na palavra, 1 a 3 vezes por plano, com a cabeça mexendo junto.
+
+## Lições do EP35 "A nuvem" e do EP36 "Escola de vilões" (base nova: copiar o EP36)
+- **Bug grave da multidão (corrigido em `kitcast.js`):** a pose de figurante era "assada" no meio da cena usando o MESMO boneco que estava atuando e zerava a
+  posição dele por um quadro (câmera pulava). Agora a pose é guardada e devolvida. Copiar sempre o `kitcast.js` do EP36.
+- **Conferir objeto grande por dentro e por fora:** casco de barco e tampa feitos com uma face só somem de um lado. Malha com frente e verso (ou casca dupla) e close antes do render.
+- **Shader próprio** precisa de `customProgramCacheKey`, senão a água "vaza" para o chão.
+- **Bigode, barba e óculos nunca escondem a boca:** a boca desce no desenho (`mdy`) e o bigode sobe quando o personagem sorri.
+- **Mão, caixa ou carteira nunca na frente do rosto** (alvo do IK em y ≤ 1,4 quando o objeto é largo). Quem anda de perfil vira a cabeça para a câmera.
+- **Se a fala cita um texto (etiqueta, placa), o texto aparece legível e acima da legenda.**
+- **Olho de criatura feliz fica aberto** (pupila grande); pálpebra fechada em ciclope parece olho faltando.
+- **Porta "encostada":** câmera do lado da maçaneta, para ver a fresta; quem espera atrás fica a mais de um raio da folha.
+- **Grade, poste e mastro** nunca no eixo central do quadro.
+- **Nomes de cena só em minúsculas** (senão a checagem pula a cena). `push` do `shot()` é por segundo. Ler `scenechk` com `grep -a`.
+- **Sons:** biblioteca `roblox_base/rsfx2.py` + `assets/sfx_cc0` (domínio público). Falas ficam em `Q` e acusam `LOG SOM_NA_FALA`. Sinal de escola = campainha elétrica grave, nunca "ding".
+- **Folha final com 3 momentos por cena (3%, 50%, 93%)** antes do render: `fast.sh` com `NP=4` faz o vídeo inteiro em ~7 min.
