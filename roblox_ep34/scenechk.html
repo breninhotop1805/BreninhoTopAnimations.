@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { loadFonts, sceneCheck } from '/src/kit.js';
 import { loadBodies } from '/src/realbody.js';
 import { SU } from '/src/strings25.js';
-import { buildSets } from '/src/sets31.js';
+import { buildSets } from '/src/sets34.js';
 const Q = new URLSearchParams(location.search).get('set'); window.NOMERGE = true; await loadFonts(); await loadBodies();
 const S = buildSets(SU, { rim: { value: new THREE.Color() }, rimK: { value: 0 } }); let tot = 0;
 for (const [k, s] of Object.entries(S)) { if (!s || !s.isScene || (Q && k !== Q)) continue; const t0 = performance.now(); const n = sceneCheck(s, { tag: k }); tot += n; console.log(`LOG SET ${k}: ${n} problemas (${Math.round(performance.now() - t0)} ms)`); }

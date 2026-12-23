@@ -1,6 +1,6 @@
 // EP31 props: shovel, coal, eggs, fridge, bed, sofa, table, chairs, comics, axe, tap water, falling pines, smoke heart, bucket and sponge, porch planks
 import * as THREE from 'three'; import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { canvasTex } from './kit.js'; import { mt, put3, rb, merge } from './props24.js'; import * as K from './p24.js'; import { tmat, paint, VC, hx } from './lib.js'; import { boardTex, CREAM, flowerGeo } from './houses31.js'; import { pineGeo } from './sets31.js';
+import { canvasTex } from './kit.js'; import { mt, put3, rb, merge } from './props24.js'; import * as K from './p24.js'; import { tmat, paint, VC, hx } from './lib.js'; import { boardTex, CREAM, flowerGeo } from './town32.js'; import { pineGeo } from './town32.js';
 export * from './props30.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2, PI = Math.PI; const { cyl, sph } = K; const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); const hsh = (i, k = 0) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 const G = n => { const g = new THREE.Group(); g.name = n; return g; };

@@ -1,5 +1,5 @@
-  // ======================= EP31 helpers =======================
-  const { nuk, pai, pj } = C; const { flo: FL, pen: PN, nev: NV, pra: PD, cid: CD, int: IT, cor: CO } = S; const { CA, MA, CX: CXA, BB } = ctx.B; const TAU = Math.PI * 2; const PI = Math.PI;
+  // ======================= EP34 helpers =======================
+  const { nuk, cla, beb, mae, ter, vov, men, town } = C; const { ext: EX, vag: VA, cab: CA } = S; const TAU = Math.PI * 2; const PI = Math.PI;
   const hsh = (i, k = 0) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
   const happy = { eyes: 'happy', mouth: 'grin' }, calm = { eyes: 'normal', mouth: 'smile' };
   const reachT = (c, side, tp, w = 1, o = {}) => { c.root.updateMatrixWorld(true); reach(c, c['arm' + side], c.torso.localToWorld(tp.clone()), w, o); };
@@ -11,8 +11,8 @@
   const lag = (k, p) => { LAG.now[k] = p.clone(); const o = LAG.old[k]; if (!LAG.k || !o || o.distanceTo(p) > 3) return V(0, 0, 0); return o.clone().sub(p).multiplyScalar(LAG.k).clampLength(0, 1.4); };
   const twoHand = (c, a, b, w = 1, o) => { c.root.updateMatrixWorld(true); reach(c, c.armR, a, w, o); reach(c, c.armL, b, w, o); };
   const cry_ = { eyes: 'sad', mouth: 'wavy', brow: -1, cry: 1 }, sad = { eyes: 'sad', mouth: 'frown', brow: -1 }, scare = { eyes: 'circle', mouth: 'scream', brow: -1 }, cold = t => ({ eyes: 'squeeze', mouth: Math.sin(t * 38) > 0 ? 'grimace' : 'wavy', brow: -0.8 });
-  const IN = s => x => { x.set = s; if (s === IT || s === CO) x.indoor = true; if (s.fog) SU.uFog.value.copy(s.fog.color); s.userData.reset(); return s; };
-  const flo = IN(FL), pen = IN(PN), nev = IN(NV), prd = IN(PD), cid = IN(CD), cor = IN(CO);
+  const IN = s => x => { x.set = s; if (s !== EX) x.indoor = true; if (s.fog) SU.uFog.value.copy(s.fog.color); s.userData.reset(); return s; };
+  const ext = (x, h, o = {}) => { const s = IN(EX)(x); s.userData.train.set(h, o); return s; };
   const stand = (x, s, c, px, pz, ry = 0, y = 0) => { put(x, s, c, px, pz, ry, y); c.gy = y; return c; };
   const goG = (x, s, c, t0, t1, a, b, o = {}) => { stand(x, s, c, a[0], a[1]); const sp = go(c, x.L, t0, t1, a, b, o); plant(c, 0); return sp; };
   const runG = (x, s, c, p, ry, o = {}) => { stand(x, s, c, p.x, p.z, ry, 0); run2(c, x.t * (o.f || 2.0), o.a ?? 1, { lean: 0.22, ...o }); plant(c, 0); return c; };

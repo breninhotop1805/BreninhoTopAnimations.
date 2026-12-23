@@ -24,6 +24,8 @@ function headGeo(r = 0.62, h = 1.22, e = 0.2) { const pts = [new THREE.Vector2(0
 export function drawFace(g, f, S = 512) { g.clearRect(0, 0, S, S); const cx = S / 2, ey = S * 0.47, ex = S * 0.13; const k = '#111';
   const lx = (f.look?.[0] || 0) * S * 0.02, ly = (f.look?.[1] || 0) * S * 0.015; const bl = Math.min(1, f.blink || 0);
   g.lineCap = 'round'; g.lineJoin = 'round';
+  // hero eye mask (drawn under the eyes; the eyes sit in lighter lenses)
+  if (f.mask) { const y = ey + S * 0.004; g.fillStyle = f.mask; g.beginPath(); g.moveTo(-4, y - S * 0.1); g.quadraticCurveTo(cx - ex * 1.6, y - S * 0.17, cx - ex, y - S * 0.15); g.quadraticCurveTo(cx - S * 0.03, y - S * 0.13, cx, y - S * 0.075); g.quadraticCurveTo(cx + S * 0.03, y - S * 0.13, cx + ex, y - S * 0.15); g.quadraticCurveTo(cx + ex * 1.6, y - S * 0.17, S + 4, y - S * 0.1); g.lineTo(S + 4, y + S * 0.1); g.quadraticCurveTo(cx + ex * 1.9, y + S * 0.12, cx + ex, y + S * 0.115); g.quadraticCurveTo(cx + S * 0.04, y + S * 0.1, cx, y + S * 0.03); g.quadraticCurveTo(cx - S * 0.04, y + S * 0.1, cx - ex, y + S * 0.115); g.quadraticCurveTo(cx - ex * 1.9, y + S * 0.12, -4, y + S * 0.1); g.fill(); if (!['circle', 'shock', 'roll', 'blank'].includes(f.eyes)) for (const s of [-1, 1]) { g.fillStyle = '#fffaf0'; g.beginPath(); g.ellipse(cx + s * ex + lx * 0.4, y - S * 0.005, S * 0.074, S * 0.082, 0, 0, 7); g.fill(); } }
   // blush
   if (f.blush) { g.fillStyle = `rgba(255,120,140,${0.45 * f.blush})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * S * 0.2, S * 0.61, S * 0.07, S * 0.035, 0, 0, 7); g.fill(); } }
   // eyes
@@ -66,6 +68,7 @@ export function drawFace(g, f, S = 512) { g.clearRect(0, 0, S, S); const cx = S 
   if (f.drops != null) { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const ph = ((f.drops * 1.6 + i / 3 + (s > 0 ? 0.17 : 0)) % 1); const x0 = cx + s * (ex + S * 0.035 + ph * S * 0.06), y0 = ey + S * 0.07 + ph * S * 0.32; const r = S * 0.032;
       g.fillStyle = `rgba(40,140,255,${0.98 * (1 - ph * 0.5)})`; g.beginPath(); g.moveTo(x0, y0 - r * 2.2); g.quadraticCurveTo(x0 + r * 1.3, y0 - r * 0.2, x0, y0 + r); g.quadraticCurveTo(x0 - r * 1.3, y0 - r * 0.2, x0, y0 - r * 2.2); g.fill();
       g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(x0 - r * 0.35, y0 - r * 0.2, r * 0.28, 0, 7); g.fill(); } }
+  if (f.meltE) { g.fillStyle = '#111'; for (const s of [-1, 1]) { const x0 = cx + s * ex, L = S * 0.36 * f.meltE * (s < 0 ? 1 : 0.8), y0 = ey; g.beginPath(); g.moveTo(x0 - S * 0.03, y0); g.bezierCurveTo(x0 - S * 0.026, y0 + L * 0.5, x0 - S * 0.008, y0 + L * 0.6, x0 - S * 0.016, y0 + L); g.arc(x0, y0 + L, S * 0.018, Math.PI, 0, true); g.bezierCurveTo(x0 + S * 0.01, y0 + L * 0.55, x0 + S * 0.028, y0 + L * 0.45, x0 + S * 0.03, y0); g.fill(); } }
   // tears
   if (f.tears) { g.fillStyle = `rgba(80,160,255,${0.9 * f.tears})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * ex + s * S * 0.01, ey + S * 0.1, S * 0.018, S * 0.04 * f.tears, 0, 0, 7); g.fill(); } }
   // mouth
@@ -73,7 +76,9 @@ export function drawFace(g, f, S = 512) { g.clearRect(0, 0, S, S); const cx = S 
   if (t > 0.05 && (m === 'smile' || m === 'flat' || m === 'frown')) { // talking: an open rounded mouth whose height follows t
     g.beginPath(); g.ellipse(cx, my, S * 0.07, S * 0.012 + S * 0.05 * t, 0, 0, 7); g.fill(); g.fillStyle = '#c0394a'; g.beginPath(); g.ellipse(cx, my + S * 0.03 * t, S * 0.04, S * 0.02 * t, 0, 0, 7); g.fill(); return; }
   g.beginPath();
-  if (m === 'smile') { g.arc(cx, my - S * 0.1, S * 0.13, 0.22 * Math.PI, 0.78 * Math.PI); g.stroke(); }
+  if (m === 'none') { }
+  else if (m === 'draw') { const q = Math.max(0.001, Math.min(1, f.dk || 0)); g.arc(cx, my - S * 0.1, S * 0.13, (0.78 - 0.56 * q) * Math.PI, 0.78 * Math.PI); g.stroke(); }
+  else if (m === 'smile') { g.arc(cx, my - S * 0.1, S * 0.13, 0.22 * Math.PI, 0.78 * Math.PI); g.stroke(); }
   else if (m === 'smirk') { g.moveTo(cx - S * 0.08, my); g.quadraticCurveTo(cx + S * 0.03, my + S * 0.03, cx + S * 0.1, my - S * 0.04); g.stroke(); }
   else if (m === 'frown') { g.arc(cx, my + S * 0.11, S * 0.1, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke(); }
   else if (m === 'flat') { g.moveTo(cx - S * 0.07, my); g.lineTo(cx + S * 0.07, my); g.stroke(); }
@@ -131,7 +136,7 @@ export class Rbx {
   reset() { for (const o of [this.hip, this.torso, this.neck, this.head, this.armR.piv, this.armL.piv, this.legR.piv, this.legL.piv]) o.rotation.set(0, 0, 0);
     this.hip.position.set(0, 2, 0); this.root.scale.setScalar(this.baseScale || 1); this.face = Object.assign({ eyes: 'normal', mouth: 'smile', brow: null }, this.o.faceDefault || {}); }
   setFace(f) { Object.assign(this.face, f); }
-  applyFace() { const f = this.face; const key = JSON.stringify(f); if (key === this._fk) return; this._fk = key; drawFace(this.faceG, f); this.faceTex.needsUpdate = true; }
+  applyFace() { const f = this.maskC ? { mask: this.maskC, ...this.face } : this.face; const key = JSON.stringify(f); if (key === this._fk) return; this._fk = key; drawFace(this.faceG, f); this.faceTex.needsUpdate = true; }
 }
 
 // ---------------- accessories ----------------
