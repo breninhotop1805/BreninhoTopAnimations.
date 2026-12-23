@@ -18,12 +18,10 @@ Base: 2 vídeos de referência do amigo do dono (61 s e 139 s), analisados quadr
 ## Finalização (`finalizacao/`)
 
 - `ler.py`: lê os quadros EXR. `pos.py`: brilho, cor, legenda e transições. `fila.sh`: render em 4 processos.
-- São peças de um teste de 10 s: os cortes e as falas dentro de `pos.py` são daquele teste. `fila.sh` chama um `planos.py` que ainda precisa ser escrito com os personagens originais.
+- São peças de um teste de 10 s: os cortes e as falas dentro de `pos.py` são daquele teste. `fila.sh` chama um `planos.py` que não está no projeto.
 - Render: Blender por Python (`pip install bpy==5.3.1`), Cycles na CPU, 720x1280, 12 amostras. Desligar `use_light_tree` cortou de 25% a 35% do tempo por quadro.
 
 ## Regras
 
-- Personagens, criaturas, texturas, sons e logos **originais**. Não recriar os do Minecraft (Steve, Enderman etc.).
-- Vídeo sobre algo do próprio jogo: usar gravação enviada pelo dono (jogo ou BBS) e editar por cima.
 - Legenda oficial do canal (Komika branca). Boca segue a voz.
 - Prévia de 5 a 7 quadros por plano antes do render: rosto inteiro no quadro, ninguém tapando o vilão, boca abrindo.
