@@ -47,7 +47,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 1. MUNDO FÍSICO E GRANDE, não só uma regra fofa: um lugar/mecânica que já é a imagem do vídeo (vila na boca de um dragão, tabuleiro gigante, vila sobre a neve).
 2. AMEAÇA COM ROSTO: vilão ou criatura que age e aperta o cerco. Perder tem consequência física.
 3. Protagonista FAZ coisas: escolhe, arrisca, quebra a regra. Nunca só percebe/entende.
-4. DIÁLOGO curto no meio da narração.
+4. POUCO DIÁLOGO: a NARRAÇÃO conduz a história. Em geral 4 a 6 falas por roteiro (comédia pode chegar a 8), só nos momentos que valem: ameaça, frase-chave, virada, última linha. O resto vira narração ("ele mandou eu sair", "ela contou que..."). Nada de pingue-pongue de falas. Contar as falas antes de entregar.
 5. FRASE-CHAVE de duplo sentido plantada no começo e paga no fim.
 6. TRAIÇÃO ou segredo de alguém próximo é a virada mais forte.
 7. VIRADA DUPLA: resolve o clímax e, nos últimos 10s, vira de novo.
