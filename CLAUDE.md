@@ -89,3 +89,12 @@ O que falhou (ganchos fracos):
 - Ideias de FNAF que ele já reprovou por serem óbvias: humanos dentro dos animatrônicos, animatrônicos que não matam, código 1/9/8/7, sons de aviso, Foxy e a máscara, Digital Circus em passos de tutorial.
 - Lista só funciona com mecânica/segredo surpreendente, um item por jogo. Lore manjado em lista não serve.
 - Nomes certos: Henry (não "Harry"); Ultimate Custom Night; L.E.F.T.E. = Lure, Encapsulate, Fuse, Transport & Extract.
+
+### Estilo de edição atual (visto nos vídeos dele, dez/2026)
+NÃO é mais animação 3D. É montagem rápida com material real do jogo:
+- Legenda de UMA palavra por vez, no centro da tela.
+- Troca de imagem a cada poucos segundos: gameplay, renders, trailers, cenas de filme.
+- Personagem recortado sobre fundo quadriculado; capa/logo do jogo entra inclinada quando o jogo é citado (listas).
+- Mistério escondido por pixelização ou silhueta, revelado depois. Círculo vermelho no detalhe.
+- Memes curtos, print de canal/documento, fundo borrado, transição com movimento.
+O roteiro deve citar coisas concretas que existem pra mostrar na tela, a cada frase, e ter algo pra esconder no começo e revelar no fim.
