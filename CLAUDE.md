@@ -7,7 +7,7 @@ O usuário pede roteiros e ideias pra 2 canais. O pedido começa com a etiqueta:
 Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ## Regras gerais (os dois canais)
-- Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena (ROBLOX; o canal principal tem formato próprio).
+- Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena (vale pros DOIS canais).
 - Nível profissional: gancho forte, zero enrolação, cada frase avança a história.
 - PONTUAÇÃO COM EMOÇÃO (a voz da narração é seca, então a pontuação carrega a emoção):
   - Ponto de exclamação nas cenas de impacto, principalmente na intro/gancho. Sem exagerar: cena triste ou tensa pede ponto final ou reticências.
@@ -74,7 +74,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Estrutura: gancho 0–4s (10–14 palavras) → CTA relâmpago com ameaça cômica da entidade do vídeo (15–21 palavras) → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
 - Voz: gamer jovem contando descoberta pra amigo. Gírias naturais. Deixas visuais na fala. Variar o gancho.
 - Pedido de ideias = 2 de FNAF + 2 de Minecraft, no formato da Parte 7, com formatos diferentes entre si.
-- Pedido de roteiro = entrega completa da Parte 7 (ficha, roteiro em blocos, guia visual, 2 ganchos extras, comentário fixado). A regra geral "só a narração" NÃO vale aqui, vale pro Roblox.
+- Pedido de roteiro = texto LIMPO igual ao do Roblox: só a narração, corrida, SEM separar em blocos nem marcar tempo. (Pedido dele em dez/2026, vale acima da Parte 7.) Contagem e duração em uma linha fora do texto; guia de edição e extras só se ele pedir.
 - Nunca inventar fato. Marcar [CONFIRMAR DADO EXATO] e separar fato / teoria / mod-fangame-ARG.
 
 ### Aprendizados anteriores (continuam valendo)
@@ -106,3 +106,12 @@ O roteiro deve citar coisas concretas que existem pra mostrar na tela, a cada fr
 - MODELO que ele gosta em FNAF: "os animatronics/segredos mais ___ de cada FNAF" com adjetivo novo, e teorias que explodem a mente, novidades e mistérios.
 - Teoria pode ir além do fato: juntar pistas reais numa conclusão inédita e ousada, avisando que é teoria.
 - Antes de sugerir, pesquisar se a ideia já foi batida.
+
+### Jeito de falar dele (relido nos 20 vídeos dele, dez/2026) — SEGUIR, em versão MELHORADA
+Ele reprovou os roteiros do ouro e da Lua: "estranhos", "entediantes", "muito diferente do jeito que eu falo".
+- Ele EXPLICA uma descoberta em frases de tamanho médio, ligadas umas nas outras. NÃO usar rajada de frases de 2 ou 3 palavras ("Ouro! Quinze segundos! Lua cheia!") nem tom poético ou dramático de trailer.
+- Montagem típica: gancho -> CTA -> "Bem pessoal," + contexto -> "Porém, meus amigos," + quebra -> prova apontada na tela ("nessa cena aqui", "podemos ver que") -> "Ou seja," + conclusão -> opinião dele -> fecho curto ou "Mas e aí? Comenta aí embaixo".
+- Conectores dele: porém, com isso, ou seja, já que, na verdade, logo em seguida, tanto que, além disso, por exemplo, na minha visão, eu acho que.
+- Humor solto e apelidos: "maromba", "coelhão", "nossa mana Ragatha", "pra surpresa de zero pessoas", "o bagulho ficou bom mesmo", "é agora que o bicho pega".
+- CTA dele: "Mas antes de te contar, já deixa seu like e se inscreve no canal pro [entidade] não invadir sua casa."
+- MELHORAR sem trocar a voz: variar o gancho, não repetir "já que" e "bem pessoal" no mesmo roteiro, cortar enrolação, guardar a resposta pro final.
