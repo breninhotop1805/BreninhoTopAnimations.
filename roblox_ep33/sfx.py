@@ -1,4 +1,4 @@
-"""EP32 "Museu de cera" SFX timeline (rsfx only). Each sound marks ONE moment."""
+"""EP33 "Duble do Capitao" SFX timeline (rsfx only). Each sound marks ONE moment."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'roblox_base'))
 from rsfx import *
 import numpy as np
@@ -277,33 +277,43 @@ def goo(d=0.9, seed=2):  # soft wax: slow wet glide with bubbles
     return norm(fade(y, 0.05, 0.15), 0.4)
 def stiff(d=0.4):  # wax statue turning: dry waxy creak
     return norm(lp(creak(1), 1100)[:int(d * SR)], 0.35)
+def punch(big=1.0): t = tt(0.4); return norm(osc(72 * (1 + 0.9 * np.exp(-t / 0.02)), 0.4) * np.exp(-t / 0.08) + 0.6 * bp(noise(0.4), 300, 2600)[:len(t)] * np.exp(-t / 0.03), 0.6 * big)
+def crowd(d=2.0, lo=300, hi=1800, seed=3):  # stadium bed: many overlapping filtered voices
+    r = np.random.default_rng(seed); t = tt(d); y = sum(bp(r.standard_normal(len(t)), lo + 90 * k, hi + 150 * k) * (0.6 + 0.4 * np.sin(2 * np.pi * (1.1 + 0.5 * k) * t + r.random() * 6)) for k in range(5)); return norm(fade(y, 0.2, 0.4), 0.45)
+def boo(d=1.6):  # crowd "uuuh": low falling voices
+    t = tt(d); r = np.random.default_rng(6); y = sum(sum(osc((150 + 22 * v + 8 * r.random()) * (1.08 - 0.16 * t / d) * k, d) / k for k in (1, 2, 3)) for v in range(6)); return norm(fade(lp(y + 0.8 * norm(crowd(d), 2), 900), 0.12, 0.4), 0.5)
+def poofs(d=0.8): t = tt(d); return norm(bp(noise(d), 250, 1600)[:len(t)] * np.minimum(1, t / 0.03) * np.exp(-t / 0.28), 0.45)
+def tramb(): return norm(np.concatenate([clank(1250, 0.22), clank(1250, 0.4)]), 0.4)
+def capew(d=0.6): return norm(flap(d) * np.sin(np.pi * tt(d) / d), 0.3)
+def helm(): return norm(clank(620, 0.6) + 0.7 * clank(940, 0.6), 0.5)
 D = 137.2; T = Timeline(D); A = T.add
-# --- the museum
-A(whoosh(0.9, False, 0.6), 0.0, 0.034); A(room_tone(2.6, 120, 500), 0.0, 0.012); A(tick_tock(3, 0.5), 0.15, 0.022); A(stepsoft(4, 0.26, 'stone'), 0.9, 0.030)
-A(swish(0.2), 2.0, 0.020); A(hum(1.3, 62), 2.9, 0.030); A(blip((660, 520)), 3.5, 0.016)
-A(slide_(0.4), 5.95, 0.014); A(goo(0.7), 6.3, 0.028); A(pop(300, 700), 8.95, 0.018); A(sparkle(0.5, 1568, 5), 10.5, 0.010)
-A(wind(1.6), 11.75, 0.026); A(slam(0.5), 12.55, 0.040); A(latch(), 12.7, 0.030); A(swish(0.25), 14.05, 0.018); A(clank(2100, 0.3), 14.35, 0.022); A(bong(), 15.16, 0.044); A(bong(), 15.75, 0.030)
-A(stiff(), 16.2, 0.034); A(thud(0.35, 80), 16.7, 0.040); A(thud(0.35, 70), 17.0, 0.036); A(bigstep(), 17.55, 0.030); A(clank(1500, 0.2), 17.9, 0.020); A(rustle(0.4), 18.35, 0.022); A(thud(0.25, 110), 19.1, 0.030); A(thud(0.25, 120), 19.35, 0.030)
-A(whoosh(0.4, True, 0.8), 21.55, 0.024); A(goo(1.3, 5), 22.7, 0.036); A(frost(0.6), 25.0, 0.012); A(plop(0.2), 26.05, 0.014)
-A(stepsoft(3, 0.27, 'stone', 3), 26.2, 0.026); A(slide_(0.3), 27.3, 0.014); A(stepsoft(4, 0.3, 'stone', 6), 28.2, 0.028); A(rustle(0.5), 29.35, 0.022); A(slide_(0.45), 29.95, 0.028); A(pop(500, 900), 30.7, 0.016); A(rustle(0.3), 31.8, 0.014); A(sniff(), 34.3, 0.014)
-# --- midnight
-A(bong(), 34.84, 0.050); A(bong(), 35.36, 0.046); A(bong(), 35.88, 0.034); A(stiff(0.4), 36.75, 0.044); A(stiff(0.3), 37.05, 0.034); A(whoosh(0.3, True, 1.0), 37.65, 0.030)
-A(run_steps(6, 0.17, 'stone', 2), 38.5, 0.032); A(swish(0.3), 40.0, 0.030); A(rustle(0.4), 40.2, 0.018); A(thud(0.4, 74), 40.65, 0.040); A(slam(0.7), 41.82, 0.050); A(rain_things(0.9, 10), 42.0, 0.024)
-A(scrape(0.3), 43.05, 0.024); A(slam(0.4), 43.41, 0.044); A(bang(0.4), 43.83, 0.034); A(bang(0.4), 44.2, 0.030)
-A(rustle(0.4), 45.05, 0.016); A(hum(6.0, 56), 45.3, 0.014); A(drip(700), 47.1, 0.014); A(drip(820), 49.8, 0.012); A(wind(1.2), 51.9, 0.020)
-A(snapwood(0.3), 53.76, 0.036); A(snapwood(0.35), 54.02, 0.038); A(snapwood(0.4), 54.28, 0.042); A(snapwood(0.4), 54.54, 0.040); A(swish(0.2), 55.2, 0.018); A(hum(0.7, 70), 56.6, 0.026)
-A(whoosh(0.3, True, 1.0), 57.4, 0.028); A(slam(0.4), 57.69, 0.046); A(blip((520, 780)), 57.8, 0.020); A(simmer(1.4), 58.3, 0.034); A(steam_(0.8), 58.45, 0.024)
-A(slam(0.7), 59.42, 0.050); A(snapwood(0.5), 59.45, 0.040); A(goo(1.2, 3), 60.35, 0.040); A(goo(1.3, 8), 61.6, 0.044); A(clank(1700, 0.35), 62.5, 0.026); A(plop(0.3), 62.75, 0.024)
-# --- the hand
-A(boing(330, 0.3), 63.45, 0.018); A(cartoon_laugh(4, 600, 2), 63.6, 0.016); A(boing(360, 0.3), 64.05, 0.014); A(fail(0.5), 66.5, 0.014)
-A(drip(900), 69.23, 0.044); A(drip(760), 69.47, 0.046); A(goo(1.2, 6), 69.8, 0.032); A(whoosh(0.5, False, 0.6), 71.12, 0.020); A(slide_(0.6), 71.45, 0.012); A(thud(0.4, 70), 74.15, 0.026); A(breath_in(0.6), 74.8, 0.020); A(sigh(0.6), 75.5, 0.020)
-A(goo(0.9, 9), 76.5, 0.034); A(simmer(1.1), 77.65, 0.034); A(steam_(0.7), 77.8, 0.020); A(stepsoft(1, 0.3, 'stone', 1), 80.4, 0.030); A(slide_(0.25), 80.65, 0.018); A(stepsoft(1, 0.3, 'stone', 4), 80.95, 0.030)
-A(rattle(0.6, 18), 81.6, 0.030); A(snore_cartoon(1.0), 82.5, 0.022); A(knock(3, 0.2), 83.65, 0.046); A(sob(0.6), 84.95, 0.020); A(wind(1.9), 85.35, 0.034); A(wind(1.1), 87.1, 0.030)
-# --- the key
-A(pop(400, 1000), 89.4, 0.022); A(pop(500, 1200), 89.8, 0.022); A(clank(2300, 0.3), 90.2, 0.020); A(goo(1.0, 4), 90.75, 0.030); A(goo(0.7, 7), 92.25, 0.032); A(tick(True), 92.4, 0.024); A(tick(False), 92.55, 0.024); A(tick(True), 92.7, 0.024)
-A(wind(1.0), 93.05, 0.040); A(frost(0.8), 93.95, 0.028); A(creak(1), 94.7, 0.030); A(latch(), 95.05, 0.056); A(thud(0.2, 130), 95.08, 0.040); A(door_open(0.8), 95.42, 0.034); A(wind(2.4), 95.7, 0.036)
-A(swish(0.25), 97.72, 0.022); A(rustle(0.5), 101.05, 0.026); A(rustle(0.5), 101.8, 0.028); A(run_steps(9, 0.2, 'grass', 1), 102.9, 0.030); A(run_steps(6, 0.22, 'grass', 5), 104.0, 0.012); A(wind(2.6), 104.0, 0.022); A(drip(620), 106.6, 0.018); A(drip(560), 107.1, 0.016); A(whoosh(1.0, False, 0.3), 107.3, 0.024)
-# --- fifteen years
-A(clock_fast(0.95, 10), 108.45, 0.026); A(room_tone(1.4, 100, 400), 109.4, 0.012); A(slide_(0.4), 110.5, 0.012); A(slide_(1.0), 111.4, 0.018); A(twinkle(1760), 112.95, 0.016); A(goo(0.7, 1), 115.5, 0.024); A(rustle(0.4), 117.5, 0.018); A(sniff(), 119.55, 0.014); A(sparkle(0.9, 1318, 7), 121.2, 0.012); A(tick_tock(2, 0.5), 121.3, 0.010)
+# --- the invincible one
+A(whoosh(1.5, False, 0.8), 0.0, 0.050); A(breeze(1.6), 0.0, 0.024); A(cheer(1.4), 0.7, 0.030); A(twinkle(2093), 2.24, 0.018); A(fail(), 2.85, 0.018)
+A(swish(0.2), 3.86, 0.030); A(punch(), 4.05, 0.056); A(whoosh(0.7, True, 0.9), 4.12, 0.034); A(clank(1900, 0.12), 5.2, 0.012); A(bigstep(), 5.9, 0.028); A(bigstep(), 6.2, 0.030); A(bigstep(), 6.5, 0.032)
+A(click(1700), 6.98, 0.034); A(poofs(0.9), 7.05, 0.040); A(run_steps(5, 0.16, 'stone', 1), 7.95, 0.028); A(capew(0.6), 8.95, 0.030); A(slide_(0.25), 9.8, 0.014)
+A(snapwood(0.5), 10.6, 0.030); A(whoosh(0.8, False, 0.7), 10.7, 0.040); A(slam(0.8), 11.42, 0.056); A(rain_things(0.8, 10), 11.5, 0.026); A(poofs(1.0), 12.0, 0.018); A(capew(0.5), 13.4, 0.016); A(scribble(0.6), 14.85, 0.024)
+A(flutter(1.1, 9, 300, 1800), 15.6, 0.036); A(crunch(0.3), 16.22, 0.046); A(squeak(700, 0.25), 16.4, 0.014); A(tramb(), 17.6, 0.034); A(slam(0.5), 18.25, 0.056); A(clatter(5), 18.32, 0.022)
+A(water(1.4), 18.95, 0.030); A(squeak(520, 0.16), 19.7, 0.010); A(blip((880, 880)), 20.7, 0.014); A(blip((880, 880)), 21.5, 0.012); A(stepsoft(3, 0.36, 'wood', 1), 22.55, 0.026); A(rustle(0.25), 23.8, 0.014); A(pop(420, 900), 24.5, 0.026)
+# --- the base
+A(swish(0.18), 25.3, 0.018); A(boing(260, 0.3), 26.6, 0.012); A(sigh(0.5), 27.4, 0.014); A(breath_in(0.4), 29.05, 0.022); A(steam_(0.3), 29.42, 0.022); A(stepsoft(3, 0.3, 'wood', 5), 30.05, 0.024); A(rustle(0.4), 32.65, 0.016)
+A(whoosh(0.6, False, 1.1), 33.85, 0.032); A(slam(0.6), 34.37, 0.056); A(glass(0.6), 34.42, 0.022); A(rustle(0.4), 34.95, 0.020); A(squeak(600, 0.2), 35.25, 0.012); A(swish(0.2), 36.85, 0.018); A(thud(0.3, 110), 37.75, 0.042); A(crinkle(0.4), 37.8, 0.022)
+for k in range(5): A(bigstep(), 39.15 + 0.435 * k, 0.042 + 0.003 * k)
+A(slide_(0.35), 41.3, 0.018); A(thud(0.2, 130), 41.55, 0.026); A(helm(), 42.75, 0.022); A(whoosh(0.4, True, 0.7), 43.7, 0.030); A(crack(1.0), 44.11, 0.062); A(rain_things(0.8, 12, 5), 44.25, 0.030); A(punch(), 45.73, 0.056); A(slide_(0.6), 45.8, 0.022)
+# --- the stadium
+A(crowd(3.2), 46.31, 0.034); A(cheer(1.8), 47.3, 0.040); A(crowd(2.2, 250, 1200), 49.0, 0.014); A(tick_tock(3, 0.36), 48.0, 0.018); A(crickets(0.9), 49.3, 0.010); A(hum(0.7, 70), 50.5, 0.030); A(blip((660, 990)), 50.56, 0.018)
+A(murmur(1.8), 51.2, 0.018); A(squeak(1500, 0.3), 53.65, 0.012); A(crowd(2.0, 250, 1100, 8), 54.3, 0.014); A(whoosh(0.3, True, 1.0), 55.9, 0.020); A(hum(1.6, 52), 57.0, 0.026); A(heart(3, 0.55), 57.3, 0.026); A(swish(0.2), 59.35, 0.014)
+A(boo(1.7), 60.5, 0.050); A(flutter(0.8, 7), 61.0, 0.014); A(fire(2.0), 62.2, 0.036); A(stepsoft(5, 0.33, 'stone', 2), 62.3, 0.022); A(rattle(0.35, 24), 64.25, 0.026); A(slam(0.6), 64.54, 0.050); A(clank(700, 0.4), 64.56, 0.022); A(crack(1.2), 65.45, 0.044)
+A(bigstep(), 66.5, 0.044); A(bigstep(), 66.97, 0.046); A(bigstep(), 67.45, 0.048); A(bigstep(), 67.92, 0.050); A(whir(1.8), 66.6, 0.030); A(growl(0.9, 70), 68.7, 0.022); A(heart(2, 0.45), 70.35, 0.026); A(chew(4, 0.2), 71.4, 0.034)
+# --- the hits
+A(whoosh(0.45, True, 0.7), 72.55, 0.036); A(punch(), 72.98, 0.070); A(shock(1.5), 73.02, 0.054); A(wind(1.2), 73.6, 0.034); A(shock(1.2), 74.45, 0.048); A(glass(1.0), 75.93, 0.050); A(hum(0.8, 60), 76.2, 0.018); A(wind(1.9), 77.05, 0.044); A(clatter(16, 3), 77.4, 0.036)
+A(rustle(0.4), 79.2, 0.010); A(squeak(480, 0.12), 81.2, 0.014); A(squeak(520, 0.12), 81.55, 0.014); A(squeak(500, 0.12), 81.9, 0.012); A(boing(200, 0.4), 82.5, 0.022); A(helm(), 83.42, 0.018)
+A(punch(), 84.04, 0.054); A(thud(0.35, 90), 84.6, 0.054); A(helm(), 85.23, 0.046); A(whoosh(0.35, True, 0.8), 85.95, 0.030); A(clank(480, 0.9), 86.26, 0.040); A(boing(150, 0.7), 86.6, 0.034); A(crickets(1.0), 87.5, 0.009)
+A(magic_rise(1.4), 88.7, 0.026); A(punch(), 90.77, 0.044); A(tramb(), 91.3, 0.018); A(slam(0.4), 91.5, 0.044); A(blip((880, 880)), 92.05, 0.012); A(whoosh(0.6, False, 0.7), 92.65, 0.030); A(slam(0.4), 93.25, 0.040); A(rattle(0.9, 26), 93.5, 0.016); A(magic_rise(1.2), 95.3, 0.022); A(shock(1.0), 96.2, 0.026)
+# --- the old man
+A(bigstep(), 97.4, 0.036); A(bigstep(), 97.8, 0.036); A(bigstep(), 98.2, 0.034); A(capew(0.5), 100.2, 0.020); A(pop(400, 900), 101.65, 0.022); A(helm(), 102.48, 0.026); A(slide_(0.5), 102.55, 0.014); A(steam_(0.5), 102.7, 0.020); A(twinkle(1568), 103.35, 0.016)
+A(rustle(0.25), 106.0, 0.014); A(whoosh(0.4, False, 0.6), 108.05, 0.022); A(birds(1.2), 108.2, 0.012); A(swish(0.2), 110.3, 0.022); A(boo(1.2), 111.3, 0.026); A(stepsoft(3, 0.4, 'stone', 4), 111.3, 0.020); A(stiff(0.3), 112.7, 0.012); A(bigstep(), 114.1, 0.030); A(bigstep(), 114.5, 0.030); A(hum(1.2, 50), 114.6, 0.024)
+A(rattle(0.6, 24), 115.65, 0.014); A(plop(0.25), 116.45, 0.036); A(rain_things(0.6, 14, 9), 116.45, 0.024); A(squeak(800, 0.2), 117.0, 0.012); A(whoosh(0.4, True, 1.0), 118.72, 0.030); A(slide_(0.6), 119.2, 0.022); A(thud(0.5, 64), 119.83, 0.062)
+A(rope(1.6), 120.2, 0.032); A(stepsoft(4, 0.33, 'grass', 2), 122.35, 0.030); A(rattle(1.0, 20), 122.5, 0.012); A(crickets(1.0), 123.8, 0.010); A(snapwood(0.25), 125.61, 0.040); A(snapwood(0.2), 125.78, 0.028)
+A(click(1700), 127.12, 0.034); A(poofs(1.2), 127.2, 0.042); A(crunch(0.2), 129.3, 0.010); A(room_tone(1.8, 200, 900), 131.1, 0.014); A(fail(), 133.3, 0.016); A(crowd(1.8, 250, 1100, 5), 133.8, 0.012); A(crunch(0.32), 135.6, 0.044); A(chew(5, 0.17), 135.95, 0.026); A(twinkle(2093), 136.6, 0.012)
 T.L *= 2.4; T.R *= 2.4
 print('peak', T.save('out/sfx.wav'))
