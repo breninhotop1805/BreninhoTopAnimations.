@@ -984,3 +984,5 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 - **Nomes de cena só em minúsculas** (senão a checagem pula a cena). `push` do `shot()` é por segundo. Ler `scenechk` com `grep -a`.
 - **Sons:** biblioteca `roblox_base/rsfx2.py` + `assets/sfx_cc0` (domínio público). Falas ficam em `Q` e acusam `LOG SOM_NA_FALA`. Sinal de escola = campainha elétrica grave, nunca "ding".
 - **Folha final com 3 momentos por cena (3%, 50%, 93%)** antes do render: `fast.sh` com `NP=4` faz o vídeo inteiro em ~7 min.
+- **Peça escondida numa cena continua escondida nas seguintes** (`visible = false` em parte de prop): todo prop com partes precisa de `reset_` que devolve tudo.
+  A foto isolada NÃO mostra isso. Depois do render, comparar os quadros do vídeo com as fotos aprovadas (diferença por cena) antes de entregar.
