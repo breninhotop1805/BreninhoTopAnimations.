@@ -3,11 +3,11 @@
 ## Dois canais — como saber qual é
 O usuário pede roteiros e ideias pra 2 canais. O pedido começa com a etiqueta:
 - **(ROBLOX):** canal de histórias do Roblox → seguir a seção ROBLOX.
-- **(FNAF):** canal PRINCIPAL, de teorias e curiosidades de FNAF → seguir a seção FNAF.
+- **(FNAF)**, **(MINECRAFT)** ou pedido de ideias de FNAF/Minecraft: canal PRINCIPAL → seguir a seção CANAL PRINCIPAL.
 Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ## Regras gerais (os dois canais)
-- Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena.
+- Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena (ROBLOX; o canal principal tem formato próprio).
 - Nível profissional: gancho forte, zero enrolação, cada frase avança a história.
 - PONTUAÇÃO COM EMOÇÃO (a voz da narração é seca, então a pontuação carrega a emoção):
   - Ponto de exclamação nas cenas de impacto, principalmente na intro/gancho. Sem exagerar: cena triste ou tensa pede ponto final ou reticências.
@@ -64,19 +64,20 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ---
 
-## FNAF (canal principal)
+## CANAL PRINCIPAL — MINECRAFT + FNAF
 
-### Formato
-- Tema: as melhores TEORIAS e CURIOSIDADES de FNAF.
-- Duração da narração: entre 50s e 1:10 (só FNAF; Roblox é 2:10–2:40).
-- Às vezes o usuário já manda a ideia: aí é só o roteiro. Às vezes pede ideia + roteiro. O usuário pode variar a ideia.
-- Padrão de qualidade: melhor do que os vídeos de referência dele. Prender do primeiro segundo ao último, sem enrolar.
-- Fatos de lore precisam estar corretos (canal perde credibilidade se errar). Separar o que é fato do jogo e o que é teoria.
-- Poppy Playtime e The Amazing Digital Circus: SÓ quando o usuário pedir. Por enquanto, só FNAF.
+**Regras completas em `regras/canal-principal.md` (enviadas pelo usuário em dez/2026). LER ANTES de qualquer ideia ou roteiro deste canal. Se algo aqui divergir, aquele arquivo vale.** O que está abaixo é só o resumo e o que já foi aprendido.
 
-### Fórmula (análise de 18 shorts do canal)
-Ritmo real do narrador: ~3,3 palavras/segundo → 50s–1:10 = 170 a 220 palavras.
+### Resumo
+- MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
+- Ritmo: 2,94 palavras/segundo. Faixa: 45s a 1:25 (125 a 255 palavras), conforme a ideia. SEMPRE contar as palavras com comando e informar contagem + duração.
+- Estrutura: gancho 0–4s (10–14 palavras) → CTA relâmpago com ameaça cômica da entidade do vídeo (15–21 palavras) → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
+- Voz: gamer jovem contando descoberta pra amigo. Gírias naturais. Deixas visuais na fala. Variar o gancho.
+- Pedido de ideias = 2 de FNAF + 2 de Minecraft, no formato da Parte 7, com formatos diferentes entre si.
+- Pedido de roteiro = entrega completa da Parte 7 (ficha, roteiro em blocos, guia visual, 2 ganchos extras, comentário fixado). A regra geral "só a narração" NÃO vale aqui, vale pro Roblox.
+- Nunca inventar fato. Marcar [CONFIRMAR DADO EXATO] e separar fato / teoria / mod-fangame-ARG.
 
+### Aprendizados anteriores (continuam valendo)
 O que funcionou melhor (listas "mais rápidos" / "secretos de cada FNAF"): promessa clara + loop aberto pro final ("o último é tão rápido que te mata em menos de um segundo") + um item por jogo, escalando + o fã reconhece cada jogo + final que gera debate ("faltou algum?").
 
 O que falhou (ganchos fracos):
@@ -85,14 +86,6 @@ O que falhou (ganchos fracos):
 - Frases de transição repetidas em todo vídeo ("o buraco é mais embaixo", "detalhe que quase ninguém notou", "a verdade é bem mais sombria").
 - Continuar falando depois da revelação (dilui o impacto).
 
-Estrutura padrão:
-1. 0–3s: AFIRMAÇÃO forte que contradiz o que o fã acredita, ou imagem concreta chocante. Nunca pergunta-título.
-2. 3–8s: a crença comum em 1 frase ("Todo mundo acha que...") + loop aberto ("a prova tá num lugar que você já viu e não percebeu").
-3. Pistas concretas e visuais, uma a cada 5–7s, com verbo de apontar ("olha pro peito dele", "repara na mão esquerda").
-4. Revelação perto de 80–85% do vídeo, numa frase curta.
-5. Frase de impacto final (1 linha, de preferência callback do gancho).
-6. CTA com pergunta binária que gera debate + "comenta aí e me segue pra mais mistérios" (marca do canal).
-
-Formato visual: os vídeos são ANIMAÇÃO 3D (estilo do vídeo "Animatronics mais rápidos"). A animação foca nos animatrônicos e nas histórias. Evitar ideias que dependem de jornal, texto na tela, cartas ou minigame 2D (não rendem bem em 3D). Preferir coisas que dá pra MOSTRAR com os animatrônicos: comportamento, aparência, cenas de história. Mesmo assim, não se limitar ao básico: ideias diferentes, inteligentes e que prendem.
-
-Ideias: só coisas que quase ninguém sabe, inteligentes, com prova no próprio jogo (minigame, arquivo, fala, detalhe visual). Nada de curiosidade óbvia. Conferir os fatos antes (nomes certos: Henry, não "Harry"; Ultimate Custom Night; L.E.F.T.E. = Lure, Encapsulate, Fuse, Transport & Extract).
+- Ideias de FNAF que ele já reprovou por serem óbvias: humanos dentro dos animatrônicos, animatrônicos que não matam, código 1/9/8/7, sons de aviso, Foxy e a máscara, Digital Circus em passos de tutorial.
+- Lista só funciona com mecânica/segredo surpreendente, um item por jogo. Lore manjado em lista não serve.
+- Nomes certos: Henry (não "Harry"); Ultimate Custom Night; L.E.F.T.E. = Lure, Encapsulate, Fuse, Transport & Extract.
