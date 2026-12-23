@@ -952,3 +952,20 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - **Espera de render em segundo plano:** o `post.sh` precisa de `timeout` 7200000; com o padrão de 30 min ele é encerrado antes do render acabar.
 - **Checagem de poucas cenas:** `ck.sh "cena1 cena2"` roda o QA contínuo só nelas.
 - **Pessoa carregada no colo:** os braços dela ficam sobre a barriga e o corpo abaixo do queixo do herói; o braço de cima tapou o rosto dele e o QA não acusou. Olhar a folha final sempre.
+
+# ======================= REGRAS FIXAS DEPOIS DAS 6 REFERÊNCIAS DE 23/12/2026 (valem mais que tudo acima em caso de conflito) =======================
+Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERENCIAS_v5.md` (ler antes de qualquer vídeo).
+1. **NENHUMA animação para no fim do plano.** Quem cai continua caindo até o corte (ou bate, esmaga, quica e reage); quem corre continua correndo; quem voa
+   continua voando. Proibido congelar pose. A checagem automática acusa `LOG FIM_PARADO`, `LOG PAROU_NO_AR` e `LOG CONGELOU`: só renderiza com zero.
+2. **Corrida lisa:** no máximo 2,5 ciclos/s, curvas de seno suave (`run3`/`walk3`), câmera acompanhando na mesma velocidade. `LOG TRANCO` acusa salto de junta entre quadros.
+3. **Nada atravessa, nem o próprio corpo:** braço, mão, perna e pé do MESMO personagem são testados contra tronco, cabeça e coxas (`LOG SE_ATRAVESSA`), inclusive
+   poses de figurante e gente sentada (mão em cima da coxa, nunca dentro).
+4. **Abertura profissional:** quadro 0 no meio da ação, com o elemento fantástico na tela; 4 a 6 planos nos primeiros 4 s, cada um com causa e efeito.
+   Proibido: lugar comum com câmera normal, anel/onda branca genérica, efeito de rebobinar barato.
+5. **Som:** PROIBIDO bling, ding, sininho, celesta, twinkle, sparkle, chime, bip agudo, risadinha sintetizada e qualquer som de fala/murmúrio. **Nada de efeito em cima
+   de fala.** Usar ar, impacto, tecido, madeira, metal grave, água, vento, trovão, multidão real. Preferir gravação real de domínio público (CC0/PD).
+6. **Menos repetição:** cada vídeo tem mundo NOVO (arquitetura, chão, vegetação, céu e paleta próprios) e criatura NOVA (silhueta, cor, boca). O monstro esculpido do
+   EP24 está aposentado. Antes de começar, comparar com os 3 últimos vídeos: se a cidade lembra a anterior, trocar.
+7. **Rostos novos (`face35.js`):** cada expressão é um desenho inteiro no estilo Roblox das referências. Olhos ovais pequenos, traço de tinta com espessura variável,
+   boca "O" vazada, sorrisão branco contornado, meia-lua com dentes. **Choro = gota de verdade escorrendo + rosto triste + gotas 3D no choro forte.** Proibido rio azul
+   chapado, bolinha azul e o vocabulário antigo. Rosto troca seco na palavra, 1 a 3 vezes por plano, com a cabeça mexendo junto.
