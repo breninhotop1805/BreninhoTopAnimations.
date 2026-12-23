@@ -98,3 +98,11 @@ NÃO é mais animação 3D. É montagem rápida com material real do jogo:
 - Mistério escondido por pixelização ou silhueta, revelado depois. Círculo vermelho no detalhe.
 - Memes curtos, print de canal/documento, fundo borrado, transição com movimento.
 O roteiro deve citar coisas concretas que existem pra mostrar na tela, a cada frase, e ter algo pra esconder no começo e revelar no fim.
+
+### Reprovações e referências de ideias (dez/2026)
+- REPROVADAS (óbvias ou fracas): The Sift/portal da Cidade Ancestral, mob mais raro 1 em 948 trilhões, Old Man Consequences e o save do FNaF World. Golden Freddy sempre na sala: "boinha só".
+- Notícia oficial que todo mundo já viu NÃO é ideia. Curiosidade solta de wiki também não.
+- MODELO que ele gosta em Minecraft: partir de algo que todo jogador vê todo dia e mostrar um PADRÃO que ninguém juntou (ex.: uma madeira pra cada cor de lã), ou defender um SUPERLATIVO com opinião e humor (item mais inútil = espada de ouro), ou a disputa do mais difícil/extremo com escalada.
+- MODELO que ele gosta em FNAF: "os animatronics/segredos mais ___ de cada FNAF" com adjetivo novo, e teorias que explodem a mente, novidades e mistérios.
+- Teoria pode ir além do fato: juntar pistas reais numa conclusão inédita e ousada, avisando que é teoria.
+- Antes de sugerir, pesquisar se a ideia já foi batida.
