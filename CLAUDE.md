@@ -951,3 +951,4 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - **Vagão "cheio":** pôr gente também em pé no corredor; só as cabeças atrás dos bancos parecem vagão vazio.
 - **Espera de render em segundo plano:** o `post.sh` precisa de `timeout` 7200000; com o padrão de 30 min ele é encerrado antes do render acabar.
 - **Checagem de poucas cenas:** `ck.sh "cena1 cena2"` roda o QA contínuo só nelas.
+- **Pessoa carregada no colo:** os braços dela ficam sobre a barriga e o corpo abaixo do queixo do herói; o braço de cima tapou o rosto dele e o QA não acusou. Olhar a folha final sempre.
