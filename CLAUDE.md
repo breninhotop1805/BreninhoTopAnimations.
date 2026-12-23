@@ -936,3 +936,8 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - **Cômodo:** deixar ~7 un. a mais atrás da câmera e nenhum móvel na parede que ela usa; assim cabem dois personagens no quadro vertical.
 - **Casa ou objeto vivo** (`houses31.js`): corpo inclina, pernas com passada própria, fumaça que fica para trás, janelas que "olham". Dois tamanhos muito diferentes no mesmo quadro = câmera baixa com lente aberta (70 a 76).
 - **Neve ou partícula perto da lente** vira bola branca: `farOnly()` esconde o que está a menos de 7 un.
+
+## Lições do EP32 "O museu de cera" (aplicar sempre)
+- **Nunca somar em posição de junta** (`head.position.y += ...`): a cabeça foi subindo e flutuou acima do corpo depois de 88 s. O `reset()` agora devolve as juntas
+  (`joints0` em realbody.js) e a checagem acusa `LOG JUNTA_SOLTA`. O still isolado não mostra; a folha final do vídeo mostra. Olhar a folha final inteira antes de entregar.
+- **Corrigir só o trecho:** re-render dos quadros afetados (lista em JSON) e depois `post.sh` de novo.
