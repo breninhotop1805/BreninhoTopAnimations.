@@ -9,6 +9,9 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ## Regras gerais (os dois canais)
 - Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena.
 - Nível profissional: gancho forte, zero enrolação, cada frase avança a história.
+- PONTUAÇÃO COM EMOÇÃO (a voz da narração é seca, então a pontuação carrega a emoção):
+  - Ponto de exclamação nas cenas de impacto, principalmente na intro/gancho. Sem exagerar: cena triste ou tensa pede ponto final ou reticências.
+  - Diálogo SEMPRE marcado com dois-pontos e aspas. Ex.: Ele gritou: "Corre!"
 
 ---
 
