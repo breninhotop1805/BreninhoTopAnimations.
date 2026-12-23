@@ -18,7 +18,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ## ROBLOX
 
 ### Formato
-- Duração da narração: entre 2:10 e 2:40, com narração um pouco acelerada (~3,2 a 3,3 palavras/segundo) = 430 a 520 palavras. Nunca encher linguiça.
+- Duração da narração: entre 2:10 e 2:40, CONSISTENTE entre os vídeos. Alvo: 430 a 460 palavras (diálogo e exclamação criam pausas, então mais que isso estoura). SEMPRE contar as palavras com um comando antes de entregar, nunca estimar no olho. Nunca encher linguiça.
 - Ideias: estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
 - Variar os títulos: não usar só "NÃO faça X".
 
