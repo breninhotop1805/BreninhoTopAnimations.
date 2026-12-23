@@ -925,3 +925,14 @@ cenas toscas. Vale pra TODO vídeo e revoga qualquer regra antiga de fundo desfo
 - **Prédio/torre vista do alto:** no quadro 0 a névoa fica longe e sol/hemisfério 30% mais baixos, senão a imagem nasce lavada.
 - **Neve:** `tint(0.84, 0.95, 1.1)`, senão fica cinza-clara.
 - Parede atrás de porta de elevador precisa do vão recortado (cabine atrás dela).
+
+## Lições do EP29 "Seis na nave", EP30 "A tampa do reino" e EP31 "A casa com pernas" (aplicar sempre)
+- **Abertura aérea que desce:** o caminho da câmera passa por CIMA de casas, arcos e árvores e só desce em pé no vão da rua. `chk.sh` acusa `CAMERA_DENTRO_GEOM` no trecho.
+- **Resumo da checagem:** `python3 logsum.py` depois do `chk.sh` mostra uma linha por cena com o trecho e a posição na tela do erro. Corrigir tudo de uma vez e rodar de novo.
+- **Quem anda na direção da câmera** que olha para +z precisa de `ry = PI`; senão a multidão anda de costas.
+- **Nunca somar em propriedade que o quadro não zera** (`torso.position`, `flor.scale`): o valor acumula e o personagem sobe a cada quadro. Usar `hip.position` ou zerar no `resetWorld`. O still isolado NÃO mostra isso; só a checagem em sequência.
+- **Corda, varal ou cortina nunca passa na frente do personagem principal.** Barba, gola e joia do mesmo personagem: conferir em recorte 100% (gola furando a barba só aparece em close).
+- **Interior com luz quente e parede azul/teal** (lâmpada fraca, 60) deixa o herói vermelho destacado; luz forte perto do rosto branco apaga a expressão.
+- **Cômodo:** deixar ~7 un. a mais atrás da câmera e nenhum móvel na parede que ela usa; assim cabem dois personagens no quadro vertical.
+- **Casa ou objeto vivo** (`houses31.js`): corpo inclina, pernas com passada própria, fumaça que fica para trás, janelas que "olham". Dois tamanhos muito diferentes no mesmo quadro = câmera baixa com lente aberta (70 a 76).
+- **Neve ou partícula perto da lente** vira bola branca: `farOnly()` esconde o que está a menos de 7 un.
