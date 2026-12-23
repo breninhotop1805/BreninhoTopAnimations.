@@ -29,9 +29,10 @@ def wav(p): x,r=sf.read(p);x=x.mean(1) if x.ndim>1 else x;return norm(resample_p
 O=lambda n,d=None:(lambda x:x if d is None else x[:int(d*S)]*np.minimum(1,(d-tt(d)[:len(x[:int(d*S)])])/.15))(wav(f'ogg/{n}.wav'))
 # --- efeitos
 put(fx,O('stare',1.5),.35,.38); put(fx,O('portal'),1.08,.5)
-put(fx,whoosh(.6,.6),.0,.35); put(fx,whoosh(.5,.6),.86,.75,.4); put(fx,thud(),1.22,.6)
-put(fx,whoosh(.3,.5,800,7000),V0+1.02,.5,-.5); put(fx,pop(),V0+1.24,.6); put(fx,whoosh(.25,.5,900,7000),V0+1.86,.35,-.5)
-put(fx,riser(.9),HUM-1.02,.42); put(fx,whoosh(.28,.6),V0+2.10,.5); put(fx,boom(.6,150,50),V0+2.25,.7)
+put(fx,whoosh(.6,.6),.0,.35); put(fx,whoosh(.42,.45),1.02,.85,.4); put(fx,thud(),1.30,.7)
+put(fx,whoosh(.28,.5,800,7000),V0+1.10,.5,-.5); put(fx,pop(),V0+1.42,.55)
+put(fx,whoosh(.32,.6),1.56,.6,-.2); put(fx,thud(),1.84,.6); put(fx,whoosh(.25,.5,900,7000),V0+1.90,.35,-.5)
+put(fx,riser(.9),HUM-1.02,.42); put(fx,whoosh(.32,.65),V0+2.06,.75); put(fx,boom(.6,150,50),V0+2.30,.8); put(fx,whoosh(.3,.6),HUM+.32,.6,.2); put(fx,thud(),HUM+.60,.5)
 for p,g in ((HUM-.15,.55),(HUM-.03,.7),(HUM+.08,.5)): put(fx,glitch(),p,g*.7)
 b=boom(1.5,170,34); put(fx,b,HUM+.02,1.1); put(fx,rev(b),HUM+.05,.22); put(fx,O('scream1'),HUM,.6); put(fx,O('glass1'),HUM-.01,.35)
 put(fx,whoosh(.4,.55),LOGO-.14,.65); put(fx,thud(),LOGO+.13,.7); put(fx,O('anvil_land'),LOGO+.13,.28)

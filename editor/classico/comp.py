@@ -44,13 +44,14 @@ def shadow(l,dx=16,dy=20,k=.55):
     a=cv2.resize(l[...,3],(W//4,H//4)); a=cv2.GaussianBlur(a,(0,0),4); a=cv2.warpAffine(a,np.float32([[1,0,dx/4],[0,1,dy/4]]),(W//4,H//4)); return cv2.resize(a,(W,H))[...,None]*k
 def outline(s,r=7): # contorno branco de figurinha
     a=cv2.dilate(s[...,3],cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))); a=cv2.GaussianBlur(a,(0,0),1.2); o=np.dstack([a]*4); return s+o*(1-s[...,3:])
-def grid(c1,c2,cx,cy,sc,rot,lw=3,la=.75):
+# grade medida nos videos do dono: SEMPRE reta (0,0 grau), ~3 quadrados na largura; nasce ampliada e vai se afastando
+_ga=[0,.1,.2,.3,.4,.5,.6,.8,1.,1.2,1.5,1.8,2.2,3.]; _gs=[.56,.45,.415,.39,.372,.361,.351,.335,.324,.316,.306,.298,.291,.283]
+def linhas(sp,la,lw):
+    def m1(n): x=np.arange(n,dtype=np.float32)-n/2+sp/2; d=np.abs((x+sp/2)%sp-sp/2); return np.clip(lw/2+.5-d,0,1)
+    return np.maximum(m1(W)[None,:],m1(H)[:,None])[...,None]*la
+def grid(c1,c2,a,la=.8,lw=4.2):
     y=np.linspace(0,1,H,dtype=np.float32)[:,None,None]; b=np.repeat(np.float32(c1)*(1-y)+np.float32(c2)*y,W,1)
-    g=np.zeros((1200,1200),np.float32); 
-    for k in range(0,1200,200): g[:,k:k+lw]=la; g[k:k+lw]=la
-    M=cv2.getRotationMatrix2D((600,600),rot,sc); M[0,2]+=W/2-600+cx; M[1,2]+=H/2-600+cy
-    m=cv2.warpAffine(g,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
-    return b*(1-m[...,None])+m[...,None]
+    m=linhas(np.interp(a,_ga,_gs)*W,la,lw); return b*(1-m)+m
 def grade(b,c=1.18,s=1.28,sh=.5,bl=.22):
     sm_=cv2.resize(b,(W//4,H//4),interpolation=cv2.INTER_AREA); br=np.clip(sm_-.6,0,1); br=cv2.resize(cv2.GaussianBlur(br,(0,0),9),(W,H)); b=b+br*bl*3
     b=b+(b-cv2.GaussianBlur(b,(0,0),2))*sh; g=b@np.float32([.114,.587,.299]); b=g[...,None]+(b-g[...,None])*s; return np.clip((b-.42)*c+.42,0,None)
@@ -67,50 +68,72 @@ def rgb(b,d):
 def fr(d,i,ext='jpg',a=False):
     im=cv2.imread(f'r_{d}/{max(0,i):04d}.{ext}',-1); return pm(im) if a else im.astype(np.float32)/255
 _s={}
-def sp(d,t):
-    i=int(t*F/1.0)%40
+def big(d,p):
+    i=int(round(min(2,max(0,p))*24))
     if (d,i) not in _s:
-        if len(_s)>6:_s.clear()
-        s=fr(d,i,'png',True); s[...,:3]=np.minimum(s[...,:3]*(1.45 if d=='png1' else 1.12),s[...,3:]); _s[d,i]=outline(s)
+        if len(_s)>4:_s.clear()
+        q=fr(d,i,'png',True); q=cv2.copyMakeBorder(q,0,0,40,40,cv2.BORDER_CONSTANT); al=q[...,3:]; c=q[...,:3]*(1.38 if d=='big1' else 1.12); c=c+(c-cv2.GaussianBlur(c,(0,0),3))*.6; q=np.dstack([np.clip(c,0,al),al]); _s[d,i]=q.astype(np.float32)
     return _s[d,i]
-lg=cv2.imread(RP+'assets/minecraft_logo.png',-1); ys,xs=np.where(lg[...,3]>20); lg=lg[ys.min():ys.max()+1,xs.min():xs.max()+1]; k=960/lg.shape[1]; lg=pm(cv2.resize(lg,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC)); lg=cv2.copyMakeBorder(lg,60,60,60,60,cv2.BORDER_CONSTANT); lg=np.clip(outline(np.clip(lg,0,1),9),0,1)
+def pop(a,sob=.24,vol=.34,passa=.20): # medido: ~14 quadros acelerando borrado, passa do ponto nitido, ~20 voltando
+    if a<=0: return 0.
+    if a<sob: k=a/sob; return (1+passa)*k*k*(3-2*k)
+    return 1+passa*(1-sm(0,vol,a-sob))
+def pose(K,t): # K=[(inicio,x,y,escala,giro,pose3d)]; cada troca e um pop
+    v=np.array(K[0][1:],float)
+    for a,b in zip(K,K[1:]): v=v+(np.array(b[1:],float)-np.array(a[1:],float))*pop(t-b[0])
+    return v
+def sombra(l): # sombra escura e macia colada no boneco
+    a=cv2.resize(l[...,3],(W//4,H//4)); f=cv2.warpAffine(cv2.GaussianBlur(a,(0,0),6),np.float32([[1,0,5],[0,1,6]]),(W//4,H//4)); g=cv2.warpAffine(cv2.GaussianBlur(a,(0,0),2.2),np.float32([[1,0,2],[0,1,3]]),(W//4,H//4))
+    return cv2.resize(np.clip(f*.7+g*.35,0,.85),(W,H))[...,None]
+def boneco(b,d,fn,t):
+    v0,v1=fn(t-.6/F),fn(t+.6/F); vel=abs(v0[0]-v1[0])+abs(v0[1]-v1[1])+1300*abs(v0[2]-v1[2])+14*abs(v0[3]-v1[3]); im=big(d,fn(t)[4])
+    n=1 if vel<5 else int(min(17,max(5,vel/9))); l=0
+    for i in range(n): q=fn(t+((i/(n-1)-.5)*1.25/F if n>1 else 0)); l=l+warp(im,*q[:4])
+    l=l/n
+    if vel>9: l=cv2.GaussianBlur(l,(0,0),min(7,vel/9)) # leve desfoque no meio do pop
+    return over(b*(1-sombra(l)),l)
+lg=cv2.imread(RP+'assets/minecraft_logo.png',-1); ys,xs=np.where(lg[...,3]>20); lg=lg[ys.min():ys.max()+1,xs.min():xs.max()+1]; k=1060/lg.shape[1]; lg=pm(cv2.resize(lg,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC)); lg=cv2.copyMakeBorder(lg,60,60,60,60,cv2.BORDER_CONSTANT); lg=np.clip(lg,0,1)
 def lupa(b,x,y,R,z):
     m=np.hypot(XX-x,YY-y); I=m<R; q=cv2.remap(b,(XX-x)/z*(.9+.1*(m/R)**2)+x,(YY-y)/z*(.9+.1*(m/R)**2)+y,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     s=np.zeros((H,W,4),np.float32); a=math.radians(48); p=lambda r:(int(x+math.cos(a)*r),int(y+math.sin(a)*r))
     cv2.line(s,p(R),p(R*2.05),(.05,.05,.06,1),62,cv2.LINE_AA); cv2.line(s,p(R*1.18),p(R*2.02),(.18,.16,.2,1),36,cv2.LINE_AA); cv2.line(s,p(R),p(R*1.2),(.75,.75,.78,1),44,cv2.LINE_AA)
     b=b*(1-shadow(s)); b=np.where(I[...,None],q*1.1+.04,b); r=np.clip(3-abs(m-R)/9,0,1)[...,None]; ang=np.arctan2(YY-y,XX-x); c=(.62+.33*np.cos(ang*2+1))[...,None]; b=over(b,s); return b*(1-r)+c*r
 pulses=[(HUM-.13,.05),(HUM-.02,.055),(HUM+.09,.045)]
+T0=1.0 # a grade comeca a surgir por cima do clipe
+YB=1330
+K1=[(0,W*.52,YB-40,1.0,-3,0),(T0+.60,W*.46,YB,1.13,8,1),(V0+2.10,W*.50,YB+150,1.38,-7,2)]
+def end1(t):
+    x,y,s_,r,p=pose(K1,t); a=t-(T0+.12); s_*=1+.07*math.exp(-max(0,a)/.5)-.022*a
+    e=0 if a>.46 else ((1-sm(0,.17,a))*1500-(sm(0,.17,a)*(1-sm(.17,.46,a)))*430) # entra pela direita, passa do ponto e volta
+    return (x+e,y,s_,r-.5*a,p)
+K2=[(0,W*.5,YB+10,1.12,4,0),(HUM+.36,W*.52,YB+60,1.24,-6,1)]
+def hum1(t):
+    x,y,s_,r,p=pose(K2,t); a=t-HUM; q=math.exp(-max(0,a-.06)/.075)*math.cos(9*max(0,a-.06)); return (x,y+330*q,s_*(1+.55*q)-.02*a,r+7*q,p)
 def gancho(t):
     alt=t>=HUM-.01
-    # camera: recua, golpe no ENDERMAN, assenta; aterrissagem depois da troca
-    tE=V0+2.24; z=1+.05*ela(t-1.12,.12,7)-.05*sm(1.7,tE,t)+.92*(ela(t-tE,.075,12) if t<HUM+.1 else 0)
-    if t>=HUM+.1: z=1+.92*math.exp(-(t-HUM-.1)/.07)*math.cos(11*(t-HUM-.1))+.045*c01((t-HUM)/1.6)
-    fy=640*(z-1) if t>1.9 else 0
-    def P(tt):
-        a=tt-1.10; e=ela(a,.10,10.5); q=lambda v:v
-        zz=z; return (W/2+(1-e)*1150,H*.53+fy*1.25+(1-e)*420,.98*zz,-16*(1-e)+1.6*math.sin(tt*2.2))
-    if not alt: b=grid((.86,.10,.60),(.42,.02,.16),18*t,-22*t+fy*.6,1+.5*(z-1),2*math.sin(t*.8))
-    else: b=grid((.10,.05,.42),(.02,.01,.05),18*t,-22*t,1+.5*(z-1),2*math.sin(t*.8)+2,la=.55); b=rgb(b,3)
-    if t<1.42: # clipe real -> grade
-        i=min(83,int(t*F)); c=zoom(grade(fr('floresta',i),1.12,1.25),1.05+.05*t); c=c*sm(0,.4,t); g=sm(.98,1.36,t)
-        if g>0: l=grid((0,0,0),(0,0,0),18*t,-22*t,1,2*math.sin(t*.8)); c=np.maximum(c,l*min(1,g*2.2)); c=c*(1-g*.35)+np.float32((.75,.06,.5))*g*.35
-        b=c*(1-g)+b*g
-    if t>1.06:
-        f=P
-        if alt: f=lambda tt:(W/2+30+3*math.sin(tt*70)*math.exp(-(tt-HUM)*4),H*.53+fy*1.25,1.0*z,1.5*math.sin(tt*2.2)-2)
-        l=spr(sp('png2' if alt else 'png1',t),f,t); b=over(b*(1-shadow(l)),l)
-        if alt and t<HUM+.5: b=rgb(b,14*math.exp(-(t-HUM)*7))
-    a=t-(V0+1.02)
-    if 0<a<1.05: # lupa em PROVAS
-        e=ela(a-.12,.09,10); o=sm(.82,1.0,a); b=lupa(b,470+(1-e)*-900-o*1200+70*a,470+(1-e)*600+20*math.sin(a*5),215,1.9)
-    # troca: 3 pulsos
+    if t<T0+.36:
+        i=min(83,int(t*F)); c=zoom(np.clip(grade(fr('floresta',i)*1.55,1.12,1.3),0,1),1.02+.07*t); c=c*sm(0,.30,t); g=sm(T0,T0+.34,t)
+        if g>0:
+            m=linhas(np.interp(t-T0,_ga,_gs)*W,.8*min(1,g*2.4),4.2); c=c*(1-m)+m; b=c*(1-g)+grid((.86,.03,.36),(.34,.0,.13),t-T0)*g
+        else: b=c
+    elif not alt: b=grid((.86,.03,.36),(.34,.0,.13),t-T0)
+    else: b=grid((.22,.20,.21),(.015,.012,.014),.25+t-HUM,la=.42)
+    if alt: b=boneco(b,'big2',hum1,t); b=rgb(b,5+16*math.exp(-(t-HUM)*7))
+    elif t>T0+.10: b=boneco(b,'big1',end1,t)
+    a=t-(V0+1.12)
+    if 0<a<1.0: # lupa: entra borrada, passa do ponto embaixo, sobe em curva e assenta no olho
+        def L(a): e=sm(0,.13,a); u=pop(a-.10,.26,.25,.10); o=sm(.80,.98,a); return (-420+1230*e-400*u-1100*o, 420+560*e-305*u+260*o)
+        x,y=L(a); x0,y0=L(a-.8/F); v=math.hypot(x-x0,y-y0); q=b.copy(); R=235
+        if v<8: b=lupa(b,x,y,R,1.45)
+        else: n=int(min(11,3+v/14)); b=sum(lupa(q,*L(a+(i/(n-1)-.5)*1.1/F),R,1.45) for i in range(n))/n
     for p,w in pulses:
         k=math.exp(-((t-p)/w*1.7)**2)
         if k>.02: g=cv2.GaussianBlur(cv2.resize(b,(W//4,H//4)),(0,0),7); b=b*(1+2.6*k)+cv2.resize(g,(W,H))*2.2*k+np.float32((.16,.34,.20))*k
     a=t-LOGO
-    if a>0:
-        d=sm(0,.35,a); b=cv2.GaussianBlur(b,(0,0),.1+9*d)*(1-.45*d)
-        l=spr(lg,lambda tt:(W/2,H*.50+(1-ela(tt-LOGO,.085,8.5))*1250,1+.06*c01((tt-LOGO)/1.4)+.10*math.exp(-abs(tt-LOGO-.62)*14),1.2*math.sin(tt*3)-1),t); b=over(b*(1-shadow(l,14,26,.7)),l)
+    if a>0: # logo sobe com borrao vertical; so sombra
+        d=sm(0,.3,a); b=cv2.GaussianBlur(b,(0,0),.1+7*d)*(1-.38*d)
+        f=lambda tt:(W/2,H*.47+(1-pop(tt-LOGO,.20,.28,.07))*1150,1-.03*c01((tt-LOGO)/1.4),0)
+        l=spr(lg,f,t); b=over(b*(1-sombra(l)),l)
     return b
 def warden(t):
     a=t-EXIT; i=min(323,int(round(a*F))); b=fr('warden',i); I,C,WA=V1+2.36-EXIT,V1+4.5-EXIT,V1+3.4-EXIT

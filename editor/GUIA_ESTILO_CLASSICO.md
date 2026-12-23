@@ -11,7 +11,7 @@ as cenas e mandar os arquivos.
 
 1. **Raio-X do roteiro:** gancho, CTA, final, picos de emoção, pontos que seguram a atenção, partes repetitivas.
 2. **Storyboard segundo a segundo**, em blocos de 1,0 a 2,5 s: tempo + fala, camada principal, camadas por cima,
-   câmera/transição, função do meme + 2 opções novas, SFX + música.
+   câmera/transição, meme da lista do dono + por que naquela hora, SFX + música.
 3. **Checklist numerado de arquivos** em 7 categorias (áudio, gameplays, prints, PNGs, clipe do CTA, memes com
    opção B, música/SFX). Cada item com [ID], momento, especificação e Plano B.
 
@@ -41,9 +41,14 @@ as cenas e mandar os arquivos.
 
 ## 4. Receitas quadro a quadro (60 fps)
 
-1. **Abertura:** fade do preto em ~0,4 s num clipe real. Perto de 1,1 s as linhas da grade surgem por cima, e em ~14
-   quadros o clipe vira a grade colorida. O PNG entra pela lateral com borrão direcional pesado, passa do ponto e volta
-   (elástico, ~24 quadros).
+1. **Abertura (medida quadro a quadro):** fade do preto em ~0,4 s num clipe real. Perto de 1 s a grade surge por cima e em
+   ~0,3 s toma a tela. **Grade SEMPRE reta (0°), nunca balança.** Quadrados grandes: ~2 na largura quando nasce e ~3 a 3,5
+   depois, porque o fundo começa perto e vai se afastando devagar. Linha branca fina; cor viva em cima, escura embaixo.
+   - **Boneco enorme**, cortado na cintura/joelho, rosto na metade de cima. **Sem borda branca, só sombra. Logo também.**
+   - Entra pela lateral com borrão pesado, passa bem do ponto e volta em ~17 quadros.
+   - **Pop a cada pedaço da frase** (~0,5 a 0,8 s): ~14 quadros crescendo e girando (até ~12°) levemente desfocado, nítido no
+     pico, ~20 assentando. Quem inclina é o boneco; o fundo fica reto. Pose nova em cada pop.
+   - Lupa entra borrada, passa do ponto embaixo, volta em curva e assenta no olho.
 2. **Segundo PNG:** entra inclinado ~+12°, passa pra ~−12° e assenta reto em ~26 quadros.
 3. **Golpe de zoom na palavra:** ~30 quadros recuando de leve (antecipação), depois ~12 quadros entrando a até 8% por
    quadro, e assenta com pequeno retorno.
@@ -127,8 +132,9 @@ Consultar **antes** de cada storyboard e atualizar **depois** de cada entrega.
 
 Outros vilões de CTA: Jax (3), Yarnaby (2), Caine (2), Freddy (2), ovelha rosa (2).
 
-**Regra:** manter a função e o tempo do meme, trocar o clipe. Nenhum meme, vilão de CTA ou cor de grade igual ao do vídeo
-anterior. Cada meme aparece no máximo 1 vez por vídeo.
+**Regra (pedido do dono, vale mais que variar):** quase sempre os memes que ELE usa, da lista `classico/MEMES.md`. Poucos por
+vídeo (2 a 4), só em reação que pede. Meme novo é exceção, no máximo 1. Cada meme aparece 1 vez por vídeo.
+Vilão de CTA e cor de grade continuam mudando de um vídeo pro outro.
 
 | Data | Vídeo | Memes | Vilão do CTA | Cor da grade | Transições especiais |
 |---|---|---|---|---|---|

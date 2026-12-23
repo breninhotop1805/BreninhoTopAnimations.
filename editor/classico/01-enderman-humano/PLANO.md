@@ -30,7 +30,7 @@ Duração prevista: ~62 s. Os tempos são estimados e serão ajustados pela narr
 | Tempo | Fala | Imagem | Movimento / por cima | Som |
 |---|---|---|---|---|
 | 0,0–1,2 | E se eu te falar | V01 olhos no escuro | fade do preto, grade roxa nasce por cima | riser, olhar do Enderman |
-| 1,2–2,4 | que existem provas | grade roxa + FOTO1 | entra borrado, lupa no rosto | whoosh, pop |
+| 1,2–2,4 | que existem provas | grade roxa reta, ~3 quadrados + FOTO1 enorme | entra borrado, passa do ponto e volta; pop; lupa no olho | whoosh, pop |
 | 2,4–3,6 | Enderman já foi humano | FOTO1 → FOTO2 editada | golpe de zoom, 3 clarões, grade escurece | flash, grito, vidro |
 | 3,6–4,4 | no Minecraft? | logo do Minecraft | sobe com borrão, fundo desfoca | bigorna |
 | 4,4–6,3 | a última tá escondida | tela de carregamento pixelada | mosaico tremendo + "?" | glitch |
@@ -40,7 +40,7 @@ Duração prevista: ~62 s. Os tempos são estimados e serão ajustados pela narr
 | 11,6–12,8 | Bem pessoal | V06 trailer oficial | vazamento de luz | portal |
 | 12,8–15,0 | vídeo do Game Theory | capa do vídeo em cartão 3D | abre de lado e gira | whoosh |
 | 15,0–16,8 | 15 milhões de views | número gigante contando | seta vermelha | contador, grave |
-| 16,8–17,8 | (reação) | MEME1 | corte seco, começa perto e afasta | música corta |
+| 16,8–17,8 | (reação aos 15 milhões) | MEME1 The Rock sobrancelha | corte seco, começa perto e afasta | música corta |
 | 17,8–19,6 | uma pergunta | grade verde + silhueta | "?" quica | pop |
 | 19,6–20,9 | os templos | V04 | zoom afastando | vento |
 | 20,9–22,1 | as fortalezas | V08 | chicote espelhado | pedra |
@@ -49,13 +49,14 @@ Duração prevista: ~62 s. Os tempos são estimados e serão ajustados pela narr
 | 26,2–27,6 | eles sumiram | os 3 | dissolvem em blocos, um por um | teleporte 3x |
 | 27,6–30,4 | o portal pro End | V06 portal | câmera entra no portal | olho de Ender |
 | 30,4–32,8 | pega e coloca blocos | V09 + capa "PROVA 1" | mão real aponta o bloco | bloco |
-| 32,8–34,4 | Igualzinho a você | FOTO1 e FOTO2 lado a lado com bloco | olhos esbugalhados | pop duplo |
+| 32,8–33,6 | Igualzinho a você | FOTO1 e FOTO2 lado a lado com bloco | pop duplo desfocado | pop duplo |
+| 33,6–34,4 | meu amigo! | MEME2 DiCaprio apontando | corte seco, começa perto e afasta | música corta |
 | 34,4–37,4 | o que eles comiam lá? | V07 End + capa "PROVA 2" | rabisco de energia | riser |
 | 37,4–39,4 | Fruta-do-Coro | V10 + fruta gigante | gira e para no meio | mordida |
 | 39,4–41,4 | Você se teleporta | V10 | corte com partículas | teleporte |
 | 41,4–42,8 | Ao Enderman! | V12 recortado na grade | some e volta mais perto | teleporte |
 | 42,8–45,6 | comer isso por séculos | V11 Steve mudando | aproxima, imagem fica roxa | batimento |
-| 45,6–46,6 | (reação) | MEME2 | corte seco | música corta |
+| 45,6–46,6 | (reação aos séculos comendo) | MEME3 CJ mãos na cabeça | corte seco | música corta |
 | 46,6–49,8 | tela de carregamento | tela refeita por mim, tirada do mosaico | marca-texto corre na frase | clique |
 | 49,8–52,4 | som normal / invertido | FOTO1 + onda de som | onda vira ao contrário | som real normal e invertido |
 | 52,4–54,8 | só especulação | cartão da Mojang | X vermelho pequeno | bigorna |
@@ -78,11 +79,12 @@ Duração prevista: ~62 s. Os tempos são estimados e serão ajustados pela narr
 | V10 | Minecraft 1.9 Update Features -  Chorus Plant (1.9 15w31a Snapshot) | JuiceHead | https://www.youtube.com/watch?v=_LQAUG_0qxI |
 | V11 | The Story of Minecraft's First Enderman (Cartoon Animation) | GameToons | https://www.youtube.com/watch?v=IS0F9IVMLkc |
 | V12 | enderman minecraft - green screen | Aneko xrc | https://www.youtube.com/watch?v=uDSxVXVRgrA |
-| MEME1 | Dog giving judging look Green Screen Meme | Green Screen Memes | https://www.youtube.com/watch?v=DH7-qVPmUBA |
-| MEME2 | Green Screen Shocked Monkey Meme | Yadro Green Screen | https://www.youtube.com/watch?v=F9vlmydKij4 |
+| MEME1 | The Rock eyebrow raise but its 4k | Kellitubby | https://www.youtube.com/watch?v=ZFk4xyS6hFY |
+| MEME2 | Leonardo DiCaprio Pointing \| Meme Origin \| Once Upon A Time in Hollywood (2019), | Chico Monster | https://www.youtube.com/watch?v=Qu4pYvGBp5s |
+| MEME3 | Cj Shocked Meme Template \| Download Link In Comments 🔗 | Meme Templates Pro | https://www.youtube.com/watch?v=xKC6Hq2TlZg |
 
 **Plano B:** V01/V02/V09 eu refaço em 3D. V03: Bd8WoSWh5Tg. V04: TvSZE8b5AH0. V05/V08: V06 ou 3D. V07: c3YWb0Al_hs.
-V10: ceT9XwbWn4Q. V11: eu edito a FOTO2. V12: vI2aciuJvp8. MEME1: V0DGQsQ_HDM. MEME2: ON7Z4CsEQGQ.
+V10: ceT9XwbWn4Q. V11: eu edito a FOTO2. V12: vI2aciuJvp8. MEME1: sVlgcSKJBz0. MEME2: KCr2tjRY7dg. MEME3: c2xosGKpKLI.
 
 ## 5. Fotos e áudio que o dono manda
 

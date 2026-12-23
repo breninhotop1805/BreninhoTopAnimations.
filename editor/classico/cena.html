@@ -24,7 +24,7 @@ if(MODE=='floresta'){
  const sg=await tex('short_grass'),pm=new THREE.MeshStandardMaterial({map:sg,color:G,alphaTest:.5,side:THREE.DoubleSide}),pg=new THREE.PlaneGeometry(16,16);
  for(let n=0;n<90;n++){const x=Math.floor(rnd()*22-11),z=Math.floor(rnd()*18-12);if(Math.abs(x)<1)continue;for(const r of [.78,-.78]){const q=new THREE.Mesh(pg,pm);q.position.set(x*16,(hh(x,z)+.5)*16,z*16);q.rotation.y=r;S.add(q)}}
  const e=await enderman();S.add(e);const p=await parts(110,0xc040ff,[70,70,60,0,0,0],4),l=pl(0xb050ff,900,120,40,30,-30);
- draw=t=>{const k=t/1.5;C.position.set(16-22*k,22+10*k,118-34*k);C.lookAt(0,36,0);C.fov=50;C.updateProjectionMatrix();e.rotation.y=.12;e.head.rotation.y=-.9*(1-sm(.15,.55,t));e.head.rotation.x=.12;e.ra.rotation.set(.12+Math.sin(t*4)*.05,0,.06);e.la.rotation.set(-.1,0,-.06);const s=sm(.6,.7,t);e.top.position.y=-4*s;e.position.x=s*Math.sin(t*150)*.5;p.anim(t,22)}
+ draw=t=>{const k=t/1.5;C.position.set(9-7*k,41+2*k,52-9*k);C.lookAt(0,43.5,0);C.fov=46;C.updateProjectionMatrix();e.rotation.y=.12;e.head.rotation.y=-.9*(1-sm(.15,.55,t));e.head.rotation.x=.12;e.ra.rotation.set(.12+Math.sin(t*4)*.05,0,.06);e.la.rotation.set(-.1,0,-.06);const s=sm(.6,.7,t);e.top.position.y=-4*s;e.position.x=s*Math.sin(t*150)*.5;p.anim(t,22)}
 }else if(MODE=='png1'||MODE=='png2'){
  S.add(new THREE.HemisphereLight(0xffffff,0x8888aa,2.1));const k=sun(0xffffff,3,-60,90,120);const r=new THREE.DirectionalLight(MODE=='png1'?0xd070ff:0xff3040,5);r.position.set(80,40,-60);S.add(r);
  const e=MODE=='png1'?await enderman():await humano();S.add(e);
@@ -32,6 +32,11 @@ if(MODE=='floresta'){
  draw=t=>{const a=Math.sin(t*6.283);C.fov=30;C.position.set(0,30,118);C.lookAt(0,25.5,0);C.updateProjectionMatrix();e.rotation.y=-.42;e.head.rotation.set(.05+a*.05,.25,MODE=='png2'?.22+a*.03:a*.04);
   if(MODE=='png1'){e.ra.rotation.set(-.25+a*.06,0,.12);e.la.rotation.set(.2-a*.06,0,-.12)}else{e.ra.rotation.set(-1.35+a*.08,.25,.12);e.la.rotation.set(-1.2-a*.08,-.25,-.12)}
   e.rl.rotation.x=.12;e.ll.rotation.x=-.12}
+}else if(MODE=='big1'||MODE=='big2'){ // boneco grande, da cintura pra cima; t = pose 0..2
+ const h=MODE=='big2';S.add(new THREE.HemisphereLight(0xffffff,0x9a92b0,h?2.3:3.4));sun(0xffffff,h?2.6:4.2,-50,90,110);const r=new THREE.DirectionalLight(h?0xff5060:0xc070ff,h?3:6);r.position.set(80,50,-50);S.add(r);
+ const e=h?await humano():await enderman();S.add(e);const K=[[-.42,.16,0,0],[.40,-.12,.10,0],[-.10,.0,-.05,1]];
+ draw=t=>{const i=Math.min(1,Math.floor(t)),f=t-i,q=K[i].map((v,j)=>v+(K[i+1][j]-v)*f);C.fov=30;C.position.set(0,36,67);C.lookAt(0,37,0);C.updateProjectionMatrix();e.rotation.y=q[0];e.head.rotation.set(.06+.10*q[3],q[1],q[2]);
+  if(!h){e.top.position.y=-3.6*q[3];e.ra.rotation.set(-.12-.25*q[3],0,.16+.1*q[3]);e.la.rotation.set(-.2-.2*q[3],0,-.16-.1*q[3])}else{e.ra.rotation.set(-.55-.2*f,0,.24);e.la.rotation.set(-.3+.2*f,0,-.24)}}
 }else if(MODE=='warden'){
  S.background=new THREE.Color(0x01070a);S.fog=new THREE.Fog(0x021016,110,360);S.add(new THREE.HemisphereLight(0x3f8f9f,0x06141a,1.0));const s=sun(0x9fe8ff,1.6,-50,190,130,160);
  const ds=await mat('deepslate'),br=await mat('deepslate_bricks'),sk=await mat('sculk',{anim:4,p:{emissive:0x0a5a66,emissiveIntensity:.5}}),A=[],B=[],K=[];
@@ -60,5 +65,5 @@ if(MODE=='floresta'){
  pl(0xc050ff,1500,200,-50,50,-40);const p=await parts(150,0xc040ff,[200,110,200,0,0,-30],4);
  draw=t=>{C.fov=46;C.position.set(-18+26*t,20,96-10*t);C.lookAt(0,34,0);C.updateProjectionMatrix();E.forEach((e,i)=>{e.head.rotation.y=(i?.7:.5)*(1-sm(.15+i*.05,.45+i*.05,t));e.ra.rotation.x=Math.sin(t*3+i)*.08;e.la.rotation.x=-Math.sin(t*3+i)*.08});p.anim(t,16)}
 }
-window.shot=(t)=>{draw(t);R.render(S,C);return R.domElement.toDataURL(MODE.startsWith('png')?'image/png':'image/jpeg',.95)};window.ok=1;
+window.shot=(t)=>{draw(t);R.render(S,C);return R.domElement.toDataURL(/^(png|big)/.test(MODE)?'image/png':'image/jpeg',.95)};window.ok=1;
 </script>
