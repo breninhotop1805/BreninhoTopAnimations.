@@ -25,6 +25,7 @@ Object.assign(envs, {
   vila: E('#1f8fd0', '#7ad0dc', '#ffe6b4', '#c8e4d8', '#f4fcff', '#c88a6a', 1.35, '#fff0cc', 2.8, '#fff0c0', 110, 760, [-26, 32, 22], 0, '#fff0e0', '#fff0c0'),
   vilaN: E('#17134c', '#4a3490', '#e07a8a', '#6a4a94', '#c8c8ff', '#7a4a7a', 1.15, '#c8c8ff', 1.4, '#ffd0a0', 80, 560, [-20, 32, 26], 1, '#8a6ac0'),
   mar: E('#0f5fa0', '#0c4a90', '#0a3a70', '#0d4a86', '#a8ecff', '#3a5a9a', 1.6, '#c0f4ff', 2.6, '#8affff', 60, 420, [-18, 40, 26]),
+  marN: E('#04123a', '#08265c', '#0e3c74', '#0c3470', '#7aa8ff', '#1a3a6a', 0.8, '#8ab0ff', 0.9, '#7ad8ff', 60, 420, [-60, 120, 60]),
   marE: E('#0a2c66', '#0a2458', '#0a1c48', '#0c2a62', '#8ac4ff', '#3a3a8a', 1.15, '#8ab8ff', 1.35, '#7ad8ff', 50, 330, [-18, 40, 26]),
   cas: E('#3a78c8', '#f0a0a8', '#ffe0b0', '#ffd0b8', '#fff0f0', '#c08aa0', 1.35, '#ffe4c0', 2.6, '#fff0d0', 90, 600, [-22, 30, 24], 0, '#fff0f0', '#fff0c8') });
 // open or closed world. amb = env key; ext = half size of the shadow box
