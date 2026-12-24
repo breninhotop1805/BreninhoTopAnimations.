@@ -999,3 +999,6 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 - **Memória:** com um render de 3 processos rodando, no máximo 2 navegadores de teste; com mais que isso o sistema derruba processo.
 - **`post.sh` espera qualquer `render.mjs frames`:** dois episódios ficam em fila, um só começa depois do `post.sh` do outro.
 - **Choro em close:** só as lágrimas do rosto (desenhadas). As gotas 3D do `sob()` ficam enormes em volta da cabeça e viram "bolinhas azuis": não usar em close.
+- **Partícula flutuante (fiapo, poeira, neve)** some perto da lente pelo shader (escala 0 a menos de 13 un.), senão vira "tábua" branca no quadro. Ver `fiapos` em mundo38.js.
+- **Peça rígida sobre pele com ossos (unha, anel, garra):** a pele embaixo dela precisa ter peso 100% no mesmo osso, senão a peça afunda quando a mão fecha.
+- **Conferir quadros do vídeo final em 480 px de largura**, além da folha pequena: foi assim que esses dois defeitos apareceram.
