@@ -986,3 +986,15 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 - **Folha final com 3 momentos por cena (3%, 50%, 93%)** antes do render: `fast.sh` com `NP=4` faz o vídeo inteiro em ~7 min.
 - **Peça escondida numa cena continua escondida nas seguintes** (`visible = false` em parte de prop): todo prop com partes precisa de `reset_` que devolve tudo.
   A foto isolada NÃO mostra isso. Depois do render, comparar os quadros do vídeo com as fotos aprovadas (diferença por cena) antes de entregar.
+
+## Lições do EP37 "O Contador" e do EP38 "O bolso do gigante" (base nova: copiar o EP38)
+- **Unha de mão gigante** = placa projetada na ponta real do dedo (raio contra a malha), nunca elipsoide encostado: elipsoide vira dente branco e lasca solta.
+  Linha funda na palma parece ferida: não usar. Toda mão nova é conferida em close (punho, palma, garra) antes das cenas.
+- **Gigante segurando pessoa** = punho com a pessoa de pé saindo por cima; pinça com dois dedos esconde o corpo.
+- **Duas palmas ou dois dedos grandes juntos embaixo do quadro** formam desenho estranho: usar UMA palma, com gente cobrindo a borda da frente.
+- **Rosto do gigante "feliz"** aparece inteiro, com o sorriso acima de qualquer borda; sobrancelha alta e olho aberto, senão parece bravo.
+- **Grito do personagem** = boca `scream` + olho `angry`. Boca `shout` com olho apertado parece risada.
+- **Brilho** = estrela fina de 4 pontas (nunca losango). **Fio de ouro** só aparece se a luz dourada for fraca (52, não 150).
+- **Objeto importante (cachorro, tesoura, linha)** nunca na faixa da legenda nem cruzando o rosto.
+- **Memória:** com um render de 3 processos rodando, no máximo 2 navegadores de teste; com mais que isso o sistema derruba processo.
+- **`post.sh` espera qualquer `render.mjs frames`:** dois episódios ficam em fila, um só começa depois do `post.sh` do outro.
