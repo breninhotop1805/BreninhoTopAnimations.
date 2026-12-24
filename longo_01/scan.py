@@ -1,9 +1,13 @@
-# isolated-frame scan: brightness differing a lot from BOTH neighbours -> list of suspicious frames
+# isolated-frame scan (streamed): brightness differing a lot from BOTH neighbours; also black frames
 import subprocess, numpy as np, sys
-f = sys.argv[1] if len(sys.argv) > 1 else 'out/TRES_E_DOZE.mp4'
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=96:54,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
-a = np.frombuffer(raw, np.uint8).reshape(-1, 54, 96).astype(float); m = a.mean((1, 2)); bad = []
-for i in range(1, len(m) - 1):
-    d1, d2 = np.abs(a[i] - a[i - 1]).mean(), np.abs(a[i] - a[i + 1]).mean(); dn = np.abs(a[i - 1] - a[i + 1]).mean()
-    if d1 > 25 and d2 > 25 and dn < 12: bad.append((i, round(m[i], 1), round(d1, 1), round(d2, 1)))
-print(len(m), 'frames; suspicious:', bad)
+f = sys.argv[1]; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=96:54,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE); B = 96 * 54; W = []; bad = []; i = 0
+while True:
+    b = p.stdout.read(B)
+    if len(b) < B: break
+    W.append(np.frombuffer(b, np.uint8).astype(np.float32)); i += 1
+    if W[-1].mean() < 4: bad.append((i - 1, 'preto'))
+    if len(W) > 3: W.pop(0)
+    if len(W) == 3:
+        d1, d2, dn = np.abs(W[1] - W[0]).mean(), np.abs(W[1] - W[2]).mean(), np.abs(W[0] - W[2]).mean()
+        if d1 > 25 and d2 > 25 and dn < 12: bad.append((i - 2, round(float(d1)), round(float(d2))))
+print(i, 'frames; suspicious:', bad)
