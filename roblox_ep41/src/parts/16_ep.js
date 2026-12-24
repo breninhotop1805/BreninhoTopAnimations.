@@ -3,7 +3,7 @@
   const UR = S.vale.userData.roda; const limpa = () => {};
   const vale = (x, o = {}) => { const s = S.vale, u = s.userData; u.env(o.m || 'outono', o.to, o.f ?? 0); x.set = s; u.sun(o.at || V(0, 2, 0), 1.8); UR.set(o.r ?? 0.1 + x.t * 0.05, x.t); u.solK(o.k ?? 0); if (o.fol !== 0) cai(x, s, o.fol ?? 70, o); return s; };
   const ceu = (x, o = {}) => { const s = S.ceu, u = s.userData; u.env(o.m || 'altura', o.to, o.f ?? 0); x.set = s; u.sun(o.at || V(0, 2, 0), 1.8); if (o.h != null) u.hora(o.h); return s; };
-  const sala = (x, o = {}) => { const s = S.sala; s.userData.env(); x.set = s; bloom.strength = 0.24; return s; };
+  const sala = (x, o = {}) => { const s = S.sala; s.userData.env(); x.set = s; bloom.strength = 0.24; for (const n of ['quadroMeta', 'moldura']) { const q = s.getObjectByName(n); if (q) q.visible = o.meta !== false; } return s; };
   // falling leaves around a point. o.stuck: they hang in the air, trembling
   const cai = (x, s, n, o = {}) => { const c0 = o.at || V(0, 0, 0), R = o.fR ?? 22, L = []; const T = o.stuck ? 3 : x.t; for (let i = 0; i < n; i++) { const sp = (o.vf ?? 1) * (1.5 + 1.3 * hsh(i, 4)); const y = 15 - ((T * sp + 30 * hsh(i, 1)) % 15.6); const a = T * (0.9 + hsh(i, 5)) + i; const j = o.stuck ? 0.05 * Math.sin(x.t * 34 + i) : 0; const q = V(c0.x + (hsh(i, 2) - 0.5) * 2 * R + 0.9 * Math.sin(a) + (o.wind || 0) * (15 - y) * 0.5 + j, Math.max(0.09, y + j), c0.z + (hsh(i, 3) - 0.5) * 2 * R + 0.7 * Math.cos(a * 0.8)); if (q.distanceTo(o.eye || camera.position) < 6) continue; const g = y < 0.1; L.push([q.x, q.y, q.z, 0.62 + 0.4 * hsh(i, 6), g ? -1.5 : 0.9 * Math.sin(a * 1.3) - 0.8, i + (g ? 0 : a * 0.6), g ? 0 : 0.8 * Math.cos(a)]); } s.add(P.fol); P.fol.set(L); };
   // heap of leaves on the ground (h grows)

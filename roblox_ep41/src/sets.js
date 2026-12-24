@@ -4,6 +4,7 @@ import { sky, lights, clouds, puffs, colBox } from './lib.js'; import { obst, ca
 const V = (x, y, z) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2, PI = Math.PI, mix = (a, b, k) => a + (b - a) * k; export const GOLD_ = '#f0b040', CREAM = '#fff0dc', PLUM = '#4a2f6a', ROSE = '#d8608a', FOL = ['#e8862a', '#d8502a', '#f2b23a', '#c23a5a', '#e06a2e'];
 Object.assign(envs, {
   outono: { top: '#2a68c0', mid: '#8ec0ea', bot: '#ffe6bc', sunC: '#000000', fog: '#e4c8bc', hemi: '#fff0e0', gr: '#a8707c', hi: 1.35, sun: '#ffdca0', si: 2.7, cl: '#ffe0d0', rim: '#ffe0a0', star: 0, fn: 80, ff: 460, dir: [-24, 28, 26] },
+  voo: { top: '#1450c4', mid: '#3f9cec', bot: '#ffa878', sunC: '#000000', fog: '#eea890', hemi: '#ffe4dc', gr: '#a8707c', hi: 1.1, sun: '#ffd490', si: 2.7, cl: '#ffd0c0', rim: '#ffe0a0', star: 0, fn: 80, ff: 460, dir: [-24, 28, 26] },
   parado: { top: '#7a4a6a', mid: '#e8946a', bot: '#ffcf8a', sunC: '#000000', fog: '#dca088', hemi: '#ffe4d0', gr: '#8a5a70', hi: 1.3, sun: '#ffc07a', si: 2.5, cl: '#f0b0a0', rim: '#ffd080', star: 0, fn: 70, ff: 420, dir: [-14, 34, 24] },
   poente: { top: '#4a3a98', mid: '#e87a9a', bot: '#ffc46a', sunC: '#000000', fog: '#e898a0', hemi: '#ffe0ec', gr: '#7a5a94', hi: 1.3, sun: '#ffb884', si: 2.4, cl: '#ffb0b8', rim: '#ffd090', star: 0.1, fn: 80, ff: 460, dir: [-26, 18, 26] },
   noitep: { top: '#1a1450', mid: '#4a3a8c', bot: '#c86a9a', sunC: '#fff4d0', fog: '#5a4a90', hemi: '#c8c0ff', gr: '#6a4a86', hi: 1.35, sun: '#c8ccff', si: 1.9, cl: '#7a68b8', rim: '#d0c8ff', star: 1, fn: 90, ff: 520, dir: [-18, 32, 26] },
