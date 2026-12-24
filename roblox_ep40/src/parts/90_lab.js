@@ -1,0 +1,17 @@
+  if (window.LAB) { SHOTS_.length = 0; const LQ = [
+    ...[[nuk, mae, pai], [pes, g1, g2], [pad, viz, v1], [v2, v3, v4], [mna, mno]].map((Q, j) => x => { const s = cid(x, { neve: 0 }); Q.forEach((c, i) => { put(x, s, c, (i - 1) * 3.7, 4, j % 2 ? -0.5 : 0.4); alive(c, x.t, 1, i); }); camAt(x, V(0, 4, 21), V(0, 3, 4), 44); }),
+    x => { const s = cid(x); const c = put(x, s, pes, 0, 8, 0); c.abre(1); face(c, F.shock, x.t); camAt(x, V(0, 4.5, 21), V(0, 4, 8), 44); },
+    x => { const s = cid(x); const c = put(x, s, pai, 0, 8, 0.5); face(c, F.joy, x.t); pedra(x, s, c, V(2, 0, 9)); camAt(x, V(0, 4, 18), V(0, 3, 8), 44); },
+    x => { const s = cid(x); camAt(x, V(0, 16, 26), V(0, 9, -14), 56); },
+    x => { const s = cid(x); camAt(x, V(24, 42, 60), V(0, 2, -4), 58); },
+    x => { const s = cid(x, { m: 'noitef', cr: 0.75, sh: [6, 6, 0.8, 1] }); camAt(x, V(4, 62, 34), V(0, 0, 4), 60); },
+    x => { const s = cid(x, { m: 'tarde' }); camAt(x, V(10, 6, 20), V(-28, 6, 14), 54); },
+    x => { const s = cid(x, { cr: 1 }); camAt(x, V(4, 12, 40), V(28, 4, -4), 54); },
+    x => { const s = cid(x); camAt(x, V(-3, 1.2, -1.4), V(-2.0, 0.8, BZ + BAL.R - 1.5), 40); },
+    x => { const s = nevo(x); camAt(x, V(3, 5, 22), V(0, 5, 0), 54); },
+    x => { const s = casa_(x); camAt(x, V(3, 6.5, 15), V(-1, 4, -8), 60); },
+    x => { const s = fun(x); const b = s.userData.bicho; b.position.set(0, -34, 0); b.rotation.y = 0.5; b.pose({ t: x.t }); camAt(x, V(24, -46, 60), V(0, -26, -8), 58); },
+    x => { const s = fun(x); const b = s.userData.bicho; b.position.set(0, -34, 0); b.pose({ t: x.t, open: 1 }); keyL(s, V(0, -24, 30), 300, '#ffe0b0', 80); camAt(x, V(0, -30, 46), V(0, -33, 0), 50); },
+    x => { const th = 0.36; const s = cid(x, { m: 'ruptura', open: 1, th }); const b = s.userData.bicho; b.visible = true; b.position.set(0, -4, 66); b.rotation.set(-0.9, PI, 0, 'YXZ'); b.pose({ t: x.t, open: 0.9 }); camAt(x, V(0, 26, -30), V(0, -4, 60), 60); },
+    x => { const s = cid(x); [P.gat, P.pat, P.cxa, P.bol, P.ret, P.cal].forEach((o, i) => { s.add(o); setP(o, V((i - 2.5) * 2.9, [0, 0, 1, 0, 2, 2.4][i], 10)); }); P.K.slice(0, 3).forEach((o, i) => { s.add(o); setP(o, V((i - 1) * 2, 0, 14)); }); camAt(x, V(0, 4, 27), V(0, 1.7, 10), 46); },
+  ]; LQ.forEach((f, i) => at(i, 'lab' + i, f)); }
