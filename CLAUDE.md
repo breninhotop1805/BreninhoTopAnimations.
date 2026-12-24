@@ -1013,3 +1013,7 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 - **Poeira de impacto:** `n` 30 e `sz` 0,16; mais que isso vira "bolinhas".
 - **Oclusão falsa:** `cameraCheck` usa `traverseVisible` (peça escondida não tapa ninguém).
 - **`chk.sh` com `HALF=1`** roda 2 processos por vez quando já existe um render em andamento.
+- **Conferir a folha do render contra a FALA:** no EP42 a frase era "castelo de lava" e a lava não aparecia; no EP40 "monstro no lago" mostrava o bicho de lado e escuro.
+  O nome falado tem que estar visível e reconhecível no quadro (criatura de frente, com os olhos e a boca).
+- **Personagem de apoio atrás do principal** nunca com o rosto cortado na borda: recuar no fundo até caber inteiro, em vez de deixar metade fora do quadro.
+- **Quem voa pelo cenário** continua no quadro o voo inteiro (arco baixo): conferir em 6 momentos do plano, não só em 3.
