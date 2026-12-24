@@ -998,3 +998,4 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 - **Objeto importante (cachorro, tesoura, linha)** nunca na faixa da legenda nem cruzando o rosto.
 - **Memória:** com um render de 3 processos rodando, no máximo 2 navegadores de teste; com mais que isso o sistema derruba processo.
 - **`post.sh` espera qualquer `render.mjs frames`:** dois episódios ficam em fila, um só começa depois do `post.sh` do outro.
+- **Choro em close:** só as lágrimas do rosto (desenhadas). As gotas 3D do `sob()` ficam enormes em volta da cabeça e viram "bolinhas azuis": não usar em close.
