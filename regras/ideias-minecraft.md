@@ -1,0 +1,5 @@
+# Ideias de Minecraft apresentadas (canal principal, dez/2026)
+Provas conferidas na minecraft.wiki.
+1. NÃO EXISTE BEBÊ ESQUELETO (teoria: esqueletos eram o exército, zumbis os civis). Provas: zumbi tem bebê (5%), esqueleto não; sempre com arco; ignora villager e ataca golem de ferro; 4 cavaleiros com capacete de ferro e arco encantados. Ponto fraco: também ataca tartaruga bebê. Existe bebê CAVALO esqueleto (só não spawna natural).
+2. A RAID É UMA COBRANÇA (teoria: a vila arma os illagers). Provas: ferreiro de armas vende machado de ferro (vindicator); flecheiro vende besta (pillager); cartógrafo vende mapa da mansão; illagers dropam esmeralda; pillager e vindicator não atacam villager bebê desde a 1.18.
+3. O JOGO INTEIRO QUER MATAR ESSE BICHO (fato: tartaruga bebê). 14 predadores comuns: zumbi, husk, drowned, zumbi villager, frostbite, esqueleto, stray, bogged, parched, wither skeleton, raposa, gato sem dono, jaguatirica, lobo selvagem. Zumbi procura e pisa nos ovos. Adulta sempre volta à praia onde nasceu pra botar.

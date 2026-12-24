@@ -76,6 +76,10 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 **Regras completas em `regras/canal-principal.md` (enviadas pelo usuário em dez/2026). LER ANTES de qualquer ideia ou roteiro deste canal. Se algo aqui divergir, aquele arquivo vale.** O que está abaixo é só o resumo e o que já foi aprendido.
 
+### Foco atual (dez/2026)
+- FNAF em PAUSA até ele pedir de novo. Só Minecraft. Pedido de ideias = 3 de Minecraft, boas de ANIMAR (cenas e personagens agindo), com formatos diferentes.
+- Régua: nada que a maioria já viu, sabe ou parou pra pensar. Canal com 1 milhão de inscritos: conferir cada prova na wiki antes de sugerir.
+
 ### Resumo
 - MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
 - Ritmo: 2,94 palavras/segundo. Faixa: 45s a 1:25 (125 a 255 palavras), conforme a ideia. SEMPRE contar as palavras com comando e informar contagem + duração.
