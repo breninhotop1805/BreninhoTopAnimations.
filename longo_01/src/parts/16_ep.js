@@ -33,7 +33,7 @@
   const risada = (x, c, f = { eyes: 'angry', mouth: 'laugh', brow: 1 }) => { const q = Math.sin(x.t * 21); c.torso.rotation.x -= 0.2 + 0.05 * q; c.head.rotation.x -= 0.16 - 0.04 * q; c.hip.position.y += 0.05 * Math.abs(q); fala(c, f, x.t, 21); };
 
   // ---- sets: env (name[, to, f]), sun centre, lamps level
-  const cen = (x, nm, o = {}) => { const s = S[nm], u = s.userData; u.env(o.m || u.amb, o.to, o.f ?? 0); x.set = s; if (o.hk) u.U.hemi.intensity *= o.hk; u.sun(o.at || V(0, 2, 0), o.sk ?? 1.6); if (o.lz != null) u.luzes(o.lz); return s; };
+  const cen = (x, nm, o = {}) => { const s = S[nm], u = s.userData; u.env(o.m || u.amb, o.to, o.f ?? 0); u.fl.intensity = 0; if (u.kl) u.kl.intensity = 0; P.key.intensity = 0; x.set = s; if (o.hk) u.U.hemi.intensity *= o.hk; u.sun(o.at || V(0, 2, 0), o.sk ?? 1.6); if (o.lz != null) u.luzes(o.lz); return s; };
   const L_ = (x, a, b) => seg(x.L, a, b);
   const testa = (s, c, i = 11, o = {}) => keyF(s, c, i, { d: 6, up: 2.2, dist: 24, col: '#ffe8cc', ...o });
   // ---- 300 inmates (low-poly instances): seated at the hall tables / standing rings / running wedge
