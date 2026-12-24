@@ -39,6 +39,7 @@ export const cyl = (a, b, h, n = 14, o = false) => new THREE.CylinderGeometry(a,
 export const dk = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
 const ENV = {
   dia: { top: '#0f7f9c', mid: '#66cdc8', bot: '#ffe2b8', sunC: '#fff4cc', fog: '#bfe6da', hemi: '#eafcff', gr: '#b08aa0', hi: 1.4, sun: '#ffeec4', si: 2.9, cl: '#ffd9cc', rim: '#fff0c0', star: 0, fn: 130, ff: 1000, dir: [-26, 34, 22] },
+  vivo: { top: '#1c6fe0', mid: '#46aef2', bot: '#ffc98a', sunC: '#fff0c0', fog: '#86c4f4', hemi: '#d4e6ff', gr: '#a07a9a', hi: 1.0, sun: '#ffd9a0', si: 2.7, cl: '#ffb8d4', rim: '#ffe4b8', star: 0, fn: 170, ff: 1000, dir: [-22, 34, 26] },
   noite: { top: '#130f4a', mid: '#4a3a9c', bot: '#d87ab4', sunC: '#e4e8ff', fog: '#5f4fa4', hemi: '#c0c4ff', gr: '#6a4a86', hi: 1.3, sun: '#c4d0ff', si: 2.0, cl: '#8f7ed0', rim: '#c4d0ff', star: 1, fn: 110, ff: 850, dir: [-20, 32, 26] },
   aurora: { top: '#3558b4', mid: '#f0928c', bot: '#ffdc86', sunC: '#ffe6a0', fog: '#f4b498', hemi: '#ffe8e4', gr: '#946a94', hi: 1.35, sun: '#ffcf96', si: 2.8, cl: '#ffcdb8', rim: '#ffe09a', star: 0.12, fn: 130, ff: 950, dir: [-24, 24, 28] },
   bruma: { top: '#e8b8b0', mid: '#f2c4b0', bot: '#f6d0b4', sunC: '#000000', fog: '#f2c6b2', hemi: '#ffeae4', gr: '#a87a94', hi: 1.55, sun: '#ffdcb4', si: 1.4, cl: '#f6d0c0', rim: '#ffe6c0', star: 0, fn: 14, ff: 46, dir: [-24, 28, 26] },

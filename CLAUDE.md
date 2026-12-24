@@ -1002,3 +1002,14 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
 - **Partícula flutuante (fiapo, poeira, neve)** some perto da lente pelo shader (escala 0 a menos de 13 un.), senão vira "tábua" branca no quadro. Ver `fiapos` em mundo38.js.
 - **Peça rígida sobre pele com ossos (unha, anel, garra):** a pele embaixo dela precisa ter peso 100% no mesmo osso, senão a peça afunda quando a mão fecha.
 - **Conferir quadros do vídeo final em 480 px de largura**, além da folha pequena: foi assim que esses dois defeitos apareceram.
+
+## Lições do EP39 "A montanha-russa", EP40 "Cidade no gelo", EP41 "O pior cupido" e EP42 "O chefão final" (base nova: copiar o EP42)
+- **Rosto branco lava fácil:** luz de rosto (`keyL`/`keyF`) entre 9 e 14 e lâmpadas de cenário fracas (até ~18) à noite. Acima disso a expressão some.
+- **Abertura nunca com céu pálido:** os primeiros 4 s usam um clima próprio, vivo (céu azul forte, nuvem colorida). Olhar o quadro 0 em 360 px de largura antes de entregar.
+- **Papel, contrato ou placa na mão:** inteiro acima da legenda, sem entrar no chão; as mãos seguram as pontas por TRÁS da folha (senão os dedos furam o texto).
+- **Porta aberta na fachada:** fundo do vão brilhando e NA FRENTE do plano da parede (0,05), senão cintila.
+- **Quem voa ou é arremessado** nunca começa perto da lente (vira capacete gigante cortado): começar a pelo menos 7 un. dela.
+- **Quem está deitado** também respira e mexe (`deita` já faz), senão acusa `CONGELOU`.
+- **Poeira de impacto:** `n` 30 e `sz` 0,16; mais que isso vira "bolinhas".
+- **Oclusão falsa:** `cameraCheck` usa `traverseVisible` (peça escondida não tapa ninguém).
+- **`chk.sh` com `HALF=1`** roda 2 processos por vez quando já existe um render em andamento.
