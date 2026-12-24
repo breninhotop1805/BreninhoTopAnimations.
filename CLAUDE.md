@@ -1017,3 +1017,15 @@ Ele cobrou ponto por ponto. Análise com números em `roblox_base/ANALISE_REFERE
   O nome falado tem que estar visível e reconhecível no quadro (criatura de frente, com os olhos e a boca).
 - **Personagem de apoio atrás do principal** nunca com o rosto cortado na borda: recuar no fundo até caber inteiro, em vez de deixar metade fora do quadro.
 - **Quem voa pelo cenário** continua no quadro o voo inteiro (arco baixo): conferir em 6 momentos do plano, não só em 3.
+
+# ======================= REGRAS DEPOIS DAS 7 REFERÊNCIAS DE 24/12/2026 (valem mais que tudo acima em caso de conflito) =======================
+Análise com números em `roblox_base/ANALISE_REFERENCIAS_v6.md` (ler antes de qualquer vídeo). Ele disse que os cenários melhoraram muito e que falta ANIMAÇÃO e DETALHE.
+1. **Palavra importante da legenda em VERMELHO de novo** (revoga "toda branca"): `redwords.js`, ~12 a 15% das palavras, nunca duas coladas.
+2. **Borrão de movimento real sempre ligado** (`mblur.js`). Continua proibido desfocar o fundo.
+3. **Corpo dobra em curva** (`bend.js`) e **ninguém em pé com duas pernas retas** (`stance`): quadril de lado, joelho solto, tronco em "C" ou "S".
+4. **Estalo e segura:** a pose muda em 2 a 4 quadros e depois segura com deriva. Nada de gesto em rampa lenta. Puxão e sacudida se repetem a cada ~0,17 s.
+5. **Cada plano é uma corrente de causa e efeito** (3 a 5 batidas em 1 a 2 s) e os personagens agem uns nos outros (puxar, empurrar, dar, carregar).
+6. **Corte mais rápido nos shorts:** mediana ~1,0 s (10% dos planos com 0,3 a 0,5 s).
+7. **Piso interno polido ou molhado reflete** personagem e luz (`reflect.js`). Câmera inclinada (6 a 12 graus) na tensão, plano de cima, close extremo de mão, pé e objeto.
+8. **Vídeo longo:** 16:9 1920×1080, legenda baixa e centralizada; render por plano e retomável (`longo_01/fila3.sh`, depois `join.sh`), checagem em partes
+   (`qaall.sh`, `ckr.sh`). Narração pesada chega pela pasta do Drive que ele mandou.

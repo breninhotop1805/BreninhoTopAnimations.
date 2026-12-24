@@ -7,4 +7,4 @@ export function drawSubs(ui, W, H, words, t, o = {}) { let cur = null; for (cons
   ui.save(); ui.globalAlpha = a; ui.translate(W / 2, y + size * 0.42); ui.scale(s, s); ui.translate(0, -size * 0.42); if (blur > 0.15) ui.filter = `blur(${blur.toFixed(2)}px)`;
   ui.font = `900 ${size.toFixed(1)}px Montserrat`; ui.textAlign = 'center'; ui.textBaseline = 'middle'; ui.lineJoin = 'round'; ui.lineCap = 'round';
   ui.shadowColor = 'rgba(0,0,0,0.45)'; ui.shadowBlur = size * 0.08; ui.shadowOffsetY = size * 0.05; ui.lineWidth = size * 0.25; ui.strokeStyle = '#000'; ui.strokeText(cur.w, 0, 0); ui.shadowColor = 'transparent';
-  ui.fillStyle = '#ffffff'; /* ALWAYS white (his rule, 22/12/2026) */ ui.fillText(cur.w, 0, 0); ui.restore(); }
+  ui.fillStyle = cur.r ? '#f0262e' : '#ffffff'; /* key words red again (his rule, 24/12/2026) */ ui.fillText(cur.w, 0, 0); ui.restore(); }
