@@ -1,7 +1,7 @@
 #!/bin/bash
 # ck.sh "names": continuous QA only on the named shots (2 procs)
 cd "$(dirname "$0")"; bash mkshots.sh >/dev/null; python3 - "$1" > out/ck_r.txt <<'P'
-import sys; from shotlist import shots; a=shots()+[(133.69,'')]
+import sys; from shotlist import shots; a=shots()+[(116.58,'')]
 for i in range(len(a)-1):
     if a[i][1] in sys.argv[1].split(): print(a[i][0], a[i+1][0]-0.034)
 P

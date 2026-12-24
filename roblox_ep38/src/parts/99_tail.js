@@ -1,1 +1,1 @@
-  const DUR = 133.69; return { SHOTS: SHOTS_, DUR }; }
+  const DUR = 116.58; return { SHOTS: SHOTS_, DUR }; }
