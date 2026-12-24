@@ -54,6 +54,13 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 8. A solução usa uma regra já contada (nada cai do céu).
 9. Final variado: sombrio, épico, cômico ou gancho pra continuação.
 
+### VÍDEO LONGO (projeto novo, dez/2026)
+- Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
+- Longo: 15 a 20 min de narração acelerada = cerca de 3.000 a 3.600 palavras. CONTAR com comando.
+- Pedido de ideias: 2, no esforço máximo. Ele escolhe uma.
+- Entrega do roteiro longo em 2 versões do MESMO texto: (1) dividido em 4 partes de tamanho quase igual, pro app de narração, que tem limite de caracteres; (2) embaixo, o roteiro inteiro junto, pra fazer a animação no Claude. As duas têm que ser idênticas, conferir com comando.
+- Prender o tempo todo: virada ou pergunta nova a cada 1 a 2 min, cada parte termina em gancho, elenco pequeno e marcante, pistas plantadas cedo.
+
 ### PROIBIDO (vícios que deixaram os roteiros iguais)
 - Abrir com o trio "padeiro / prefeito / professor / merendeira".
 - Escalada "na segunda... na quarta... na sexta" em todo roteiro (só se o dia da semana fizer parte da regra).
