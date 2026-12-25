@@ -1071,3 +1071,11 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
     Recorte do ffmpeg que passa da borda da imagem é deslocado sozinho: conferir a conta.
 20. **Quadril:** a frente da bacia e a da coxa ficam quase no mesmo plano; a coxa vence sempre (`aPush` na bacia, bend.js). Depois do render, olhar 5 quadros SEGUIDOS em tamanho
     real de quadril, joelho, ombro e tornozelo em vários personagens (a ponta marrom que deslizava no quadril só apareceu assim), e medir salto de luz entre quadros vizinhos.
+
+## Lições do fechamento do LONGO 01 (25/12/2026) — aplicar sempre
+- **Peças soltas trocando de cor (destroços, pimenta, confete):** quando uma peça saía da lista, as outras herdavam a cor da vizinha e piscavam. Agora cada peça tem
+  lugar fixo (`bits` em props30.js): peça morta entra como `[0, -999, 0, 0]`, nunca `continue`. Conferir com `node render.mjs cor 0 1 "cena1,cena2"` (mostra as cenas de risco).
+- **Destroço em repetição:** cada peça reinicia no seu tempo e nasce/some encolhendo (`chapas` com `loop`); nunca todas de uma vez.
+- **Cintilação no vídeo pronto:** `flowflick.py` (compensa o movimento) + `ffsum.py` + `ffsee.py` (5 quadros seguidos em tamanho real das piores cenas). Olhar o vídeo INTEIRO,
+  inclusive o último quarto, antes de montar o arquivo final.
+- **Quem senta:** a altura do assento entra uma vez só (`sit3` já soma); senão flutua. Lanterna girando no ar: facho apagado até a mão pegar.
