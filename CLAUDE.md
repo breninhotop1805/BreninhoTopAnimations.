@@ -1056,3 +1056,8 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 10. **Intro**: quadro 0 com o herói grande já fugindo ou caindo, perigo encostando nele (soco que quebra o chão), corte em ~0,7 s com continuação da ação (pulo),
     e só depois o lugar. Conferir em 12 quadros seguidos do primeiro segundo.
 11. Ao trocar código por script, conferir que a troca aconteceu mesmo (um `if já existe: pula` deixou o filtro antigo no lugar).
+12. **`polygonOffset` nunca em material compartilhado**: clonar o material da peça antes (`own()` no main.js). Num material do cenário inteiro, toda face
+    de perfil vira risco de 1 pixel piscando por cima do que está na frente (aconteceu e foi pego só olhando um recorte 100% de grade e cadeado).
+13. **Peça móvel grande** (porta de cofre que rola): sai para a frente e rola na frente dos pilares; nunca no mesmo plano da face deles.
+14. **Rosto sempre legível**: borrão de movimento na cabeça é só 28% (`userData.rosto`). Reflexo do chão passa por suavização (sem pontilhado).
+15. Mistura de pose tem que começar e terminar IGUAL às poses das pontas (checagem acusa `POSE INVALIDA`).
