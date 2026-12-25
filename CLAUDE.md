@@ -80,6 +80,11 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - FNAF em PAUSA até ele pedir de novo. Só Minecraft. Pedido de ideias = 3 de Minecraft, boas de ANIMAR (cenas e personagens agindo), com formatos diferentes.
 - Régua: nada que a maioria já viu, sabe ou parou pra pensar. Canal com 1 milhão de inscritos: conferir cada prova na wiki antes de sugerir.
 
+- DEPOIS DE CADA ROTEIRO: colocar o melhor TÍTULO no estilo do canal Custki (1ª pessoa ou frase que conta a história, MAIÚSCULA só nas palavras fortes, 1 ou 2 emojis no fim, o mais importante no começo). Vale pros dois canais.
+- Tipo de ideia que ele gosta (8 referências, dez/2026): "o que acontece se...", algo que quase ninguém pensou e que é gostoso de ver animado. Mas NÃO fazer só isso: variar com teoria, sobrevivência, investigação, superlativo.
+- Diferença pros vídeos de referência: eles param na explicação técnica. Os nossos têm personagem, consequência e última frase que muda o sentido do vídeo.
+- Gancho: afirmação que envolve o mundo DELE/do espectador + pergunta aberta que só fecha na última frase.
+
 ### Resumo
 - MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
 - Ritmo: 2,94 palavras/segundo. Faixa: 45s a 1:25 (125 a 255 palavras), conforme a ideia. SEMPRE contar as palavras com comando e informar contagem + duração.
