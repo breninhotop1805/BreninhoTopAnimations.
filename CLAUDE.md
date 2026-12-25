@@ -1079,3 +1079,4 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 - **Cintilação no vídeo pronto:** `flowflick.py` (compensa o movimento) + `ffsum.py` + `ffsee.py` (5 quadros seguidos em tamanho real das piores cenas). Olhar o vídeo INTEIRO,
   inclusive o último quarto, antes de montar o arquivo final.
 - **Quem senta:** a altura do assento entra uma vez só (`sit3` já soma); senão flutua. Lanterna girando no ar: facho apagado até a mão pegar.
+- **Limite de envio: 500 MB por arquivo.** Vídeo de 16 min = `BR=3950k bash enc.sh` (~490 MB); calcular antes de codificar: (500 MiB − áudio) ÷ duração.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # LONGO: shots in story order -> 2-pass x264 -> out/LONGO_01_PRISAO_DE_MONSTROS.mp4 (full mix) and _SO_NARRACAO.mp4 (same picture). BR = video bitrate
-set -e; cd "$(dirname "$0")"; BR=${BR:-5500k}; N=out/LONGO_01_PRISAO_DE_MONSTROS
+set -e; cd "$(dirname "$0")"; BR=${BR:-3950k}; N=out/LONGO_01_PRISAO_DE_MONSTROS
 python3 - <<'P'
 from shotlist import shots
 import os,sys
