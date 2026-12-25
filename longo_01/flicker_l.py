@@ -20,7 +20,9 @@ while True:
     m=np.minimum.reduce([np.abs(x) for x in d]); e=np.where(alt,m,0)
     s=blk((e>7).astype(np.float32))
     n=i-3
-    for y,x in zip(*np.where(s>0.10)): hist.setdefault((int(n//10)),[]).append((round(t0+n/30,2),int(y),int(x),float(s[y,x])))
+    for y,x in zip(*np.where(s>0.10)):
+        if y*B/H>0.80 and 0.28<x*B/W<0.72: continue
+        hist.setdefault((int(n//10)),[]).append((round(t0+n/30,2),int(y),int(x),float(s[y,x])))
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from shotlist import shots
 S=shots(); T=[a for a,n in S]
