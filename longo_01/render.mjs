@@ -28,6 +28,9 @@ if (mode === 'stills') { if (process.env.NOQA) await page.evaluate(() => window.
   await page.evaluate(() => window.NORENDER = 1); await page.evaluate(() => window.USE_BVH?.()); const c0 = Date.now(); let cn = 0; const dur = await page.evaluate(() => window.APP.duration); const from = parseFloat(a1 || '0'), to = parseFloat(a2 || dur);
   for (let i = Math.round(from * FPS); i < Math.round(to * FPS); i++) { await page.evaluate(t => window.APP.renderAt(t), i / FPS); cn++; }
   console.log(`check ${from}-${to}: ${((Date.now() - c0) / cn).toFixed(0)} ms/frame`);
+} else if (mode === 'zf') { // node render.mjs zf <part> <parts> [names,comma] : coplanar surfaces seen by the camera, 2 moments of every shot
+  const SH = await page.evaluate(() => window.APP.shots), dur = await page.evaluate(() => window.APP.duration); const only = a3 ? new Set(a3.split(',')) : null; await page.evaluate(() => window.NOQA = 1); let bad = 0; const k0 = parseInt(a1 || '0'), kn = parseInt(a2 || '1');
+  for (let i = 0; i < SH.length; i++) { if (i % kn !== k0 || (only && !only.has(SH[i][1]))) continue; const t0 = SH[i][0], t1 = SH[i + 1]?.[0] ?? dur; for (const f of [0.3, 0.85]) { const r = await page.evaluate(t => window.ZFT(t), t0 + (t1 - t0) * f); if (r[0] > 2) { bad++; console.log(`LOG ZFIGHT ${SH[i][1]} t=${(t0 + (t1 - t0) * f).toFixed(2)} blocos=${r[0]} ${JSON.stringify(r[1])}`); } } } console.log('zf fim', bad);
 } else if (mode === 'frames') { await page.evaluate(() => window.NOQA = 1);  // node render.mjs frames <outdir> <list.json of frame numbers>  (RS scale) -> f%05d.jpg
   fs.mkdirSync(a1, { recursive: true }); const L = JSON.parse(fs.readFileSync(a2, 'utf8')); const t0 = Date.now(); let k = 0;
   for (const i of L) { const f = `${a1}/f${String(i).padStart(5, '0')}.jpg`; if (fs.existsSync(f)) continue; fs.writeFileSync(f, await grab(i / FPS)); if (++k % 60 === 0) console.log(`frame ${k}/${L.length}  ${((Date.now() - t0) / 1000 / k).toFixed(2)}s/f`); }

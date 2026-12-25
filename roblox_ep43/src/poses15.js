@@ -29,7 +29,7 @@ const ARMK = { bloco: [1.5, 0.3, 0.45], forte: [1.4, 0.28, 0.4], moc: [1.2, 0.2,
 export function pose15(c, name, w, t = 0, o = {}) { if (!(w > 0)) return 0; const P = POSE15[name]; if (!P) return 0;
   const R = (obj, v) => { if (v) { obj.rotation.x += v[0] * w; obj.rotation.y += v[1] * w; obj.rotation.z += v[2] * w; } };
   R(c.torso, P.torso); R(c.head, P.head); if (P.lift) c.hip.position.y += P.lift * w; if (P.bounce) c.hip.position.y += P.bounce * Math.abs(Math.sin(t * 13)) * w;
-  if (P.shake) { c.torso.rotation.z += P.shake * Math.sin(t * 38) * w; c.head.rotation.z += P.shake * 0.8 * Math.sin(t * 31 + 1) * w; }
+  if (P.shake) { c.torso.rotation.z += P.shake * Math.sin(t * 21.96) * w; c.head.rotation.z += P.shake * 0.8 * Math.sin(t * 21.4 + 1) * w; }
   if (P.arms) { c.root.updateMatrixWorld(true); const list = P.arms(c, o).map(([A, F, p]) => { const q = p.clone(); { const K = ARMK[c.body]; if (K) { q.x *= K[0]; q.z += F === c.head ? K[1] : K[2]; } } return [A, F.localToWorld(q)]; });
     for (const [A, T] of list) { const B = o.mirror ? (A === c.armR ? c.armL : c.armR) : A; if (o.mirror) { const lp = (B === c.armL ? c.armR : c.armL); } reach(c, B, o.mirror ? mirrorT(c, T) : T, w); } }
   if (P.face && w > 0.35 && o.face !== false) c.setFace(P.face); return w; }

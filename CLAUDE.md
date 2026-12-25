@@ -1038,3 +1038,21 @@ Análise com números em `roblox_base/ANALISE_REFERENCIAS_v6.md` (ler antes de q
 - **O objeto que a fala cita tem que aparecer de verdade** (garra no nariz estava atrás do corpo do lobo): conferir cada substantivo da frase no quadro.
 - **Personagem de apoio ao fundo:** recuar em z até rosto e mão caberem inteiros também no fim do punch-in.
 - Um render longo + folhas + encode ao mesmo tempo trava a máquina: pausar o render (retomável) para fechar uma entrega.
+
+# ======================= REGRAS DEPOIS DO SHORTS 43 v1 (25/12/2026) — "TEM ERROS! ... CHECAGEM COMO REGRA PRA TODOS OS PRÓXIMOS" =======================
+Ele pegou: intro fraca, herói correndo sem sair do lugar, coisas cintilando, multidão ajoelhando/correndo com troca seca de pose e fantasma cintilando
+e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é renderizado sem zero em todas** (`ckall.sh` + `render.mjs zf` + `flicker.py`):
+1. **`LOG ESTEIRA` / `ESTEIRA_MULTIDAO`**: a passada tem que cobrir chão de verdade (corrida ≥ ~5 un. por ciclo, andar ≥ ~2,5, vezes a escala e a amplitude).
+   Corrigir com `python3 gaitfix.py out/ckr_*.txt` (grava `src/gait.js`) ou aumentando a velocidade. Nunca travar a câmera no corredor sobre chão liso: chão
+   com desenho (losangos), coisas passando e câmera que se deixa alcançar.
+2. **`LOG TROCA_SECA`**: figurante nunca troca de pose de um quadro pro outro. Usar `pz(a, b, k)` (mistura), `ondaP` (vai e vem) e `corP` (corrida em 32 fases).
+3. **`LOG SUMIU`**: figurante não aparece nem some dentro do quadro. Proibido filtro de lista que dependa do tempo; o filtro usa só a posição inicial.
+4. **`LOG TREMIDEIRA`**: tremor no máximo a ~4 Hz (26 rad/s). Acima disso vira piscada, ainda mais com borrão de movimento.
+5. **`LOG ZFIGHT`** (`node render.mjs zf <parte> <partes>`): desenha o mesmo quadro com outro plano próximo da câmera; o que muda são duas peças no mesmo plano.
+6. **`flicker.py video.mp4`** no vídeo final (pixels que alternam A-B-A) e comparar com a versão anterior.
+7. **Fantasma/transparente**: corpo OPACO que mistura a imagem do cenário sem ele (`GBG` em monstros.js). Nunca `transparent` + pré-passada (abre furo e costura).
+8. **Braço/joelho muito dobrado** (`bend.js`): a peça de cima perde a disputa de profundidade (`aPush`) e as sobras na junta encolhem. Sem retalhos na manga.
+9. **Luz falhando** = quedas suaves de ~0,2 s, nunca seno rápido virando liga/desliga.
+10. **Intro**: quadro 0 com o herói grande já fugindo ou caindo, perigo encostando nele (soco que quebra o chão), corte em ~0,7 s com continuação da ação (pulo),
+    e só depois o lugar. Conferir em 12 quadros seguidos do primeiro segundo.
+11. Ao trocar código por script, conferir que a troca aconteceu mesmo (um `if já existe: pula` deixou o filtro antigo no lugar).
