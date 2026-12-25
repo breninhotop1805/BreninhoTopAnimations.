@@ -1079,5 +1079,5 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 - **Cintilação no vídeo pronto:** `flowflick.py` (compensa o movimento) + `ffsum.py` + `ffsee.py` (5 quadros seguidos em tamanho real das piores cenas). Olhar o vídeo INTEIRO,
   inclusive o último quarto, antes de montar o arquivo final.
 - **Quem senta:** a altura do assento entra uma vez só (`sit3` já soma); senão flutua. Lanterna girando no ar: facho apagado até a mão pegar.
-- **Limite de envio: 400 MB por arquivo.** Ele quer o vídeo longo INTEIRO num arquivo só, sem perder qualidade (nada de partes): `longo_01/enc_full.sh` (H.265 em 2 passadas, direto das cenas originais).
+- **Limite de envio: 400 MB por arquivo.** Ele prefere um arquivo só, mas NÃO aceita perder nada de imagem ("se mudar um pouquinho deixa quieto"): o longo fica em 2 partes. Nunca dizer que recomprimir "não muda nada". `longo_01/enc_full.sh` (H.265, arquivo único) só se ele pedir.
 - **Disco:** ele autorizou limpar vídeos antigos. Depois de entregar, apagar `out/fr` e `video_noaudio.mp4` do episódio (só o que está fora do git: `git clean -xfdq -- caminho`).
