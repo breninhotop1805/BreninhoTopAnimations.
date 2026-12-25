@@ -1069,3 +1069,5 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
     com a mesma largura, ponta escondida sempre perdendo a disputa de profundidade, vão entre as pernas ≥ 0,06, relevo do pano sumindo de lado.
 19. **Antes de renderizar, recorte 100% das PERNAS e dos COTOVELOS** (em pé, agachado, sentado, correndo; dois quadros seguidos). A checagem de números não vê lasca.
     Recorte do ffmpeg que passa da borda da imagem é deslocado sozinho: conferir a conta.
+20. **Quadril:** a frente da bacia e a da coxa ficam quase no mesmo plano; a coxa vence sempre (`aPush` na bacia, bend.js). Depois do render, olhar 5 quadros SEGUIDOS em tamanho
+    real de quadril, joelho, ombro e tornozelo em vários personagens (a ponta marrom que deslizava no quadril só apareceu assim), e medir salto de luz entre quadros vizinhos.
