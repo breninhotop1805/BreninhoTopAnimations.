@@ -1029,3 +1029,12 @@ Análise com números em `roblox_base/ANALISE_REFERENCIAS_v6.md` (ler antes de q
 7. **Piso interno polido ou molhado reflete** personagem e luz (`reflect.js`). Câmera inclinada (6 a 12 graus) na tensão, plano de cima, close extremo de mão, pé e objeto.
 8. **Vídeo longo:** 16:9 1920×1080, legenda baixa e centralizada; render por plano e retomável (`longo_01/fila3.sh`, depois `join.sh`), checagem em partes
    (`qaall.sh`, `ckr.sh`). Narração pesada chega pela pasta do Drive que ele mandou.
+
+## Lições do SHORTS 43 "Preso por engano" e do LONGO 01 (base nova: copiar o `roblox_ep43`)
+- **Render por cena** (`fila3.sh` + `join.sh` + `enc.sh` + `mux.sh`): 1:55 de vídeo em ~1 h com 3 processos; corrigir uma cena = apagar só o mp4 dela e rodar `render.mjs fila` com a lista.
+- **`scan.py` no vídeo inteiro antes de entregar:** pegou luz piscando quadro a quadro (seno rápido virando liga/desliga). Lâmpada falhando = 1 ou 2 quedas suaves de ~0,2 s por cena.
+- **Luz de efeito (batida, faísca) nunca reaproveita a luz do cenário** (`fl`, `kl`): ela apagava a lua por meio segundo. Usar uma luz própria (`P.ond`).
+- **Legenda sem aspas** (`clean()` tira `"“”`).
+- **O objeto que a fala cita tem que aparecer de verdade** (garra no nariz estava atrás do corpo do lobo): conferir cada substantivo da frase no quadro.
+- **Personagem de apoio ao fundo:** recuar em z até rosto e mão caberem inteiros também no fim do punch-in.
+- Um render longo + folhas + encode ao mesmo tempo trava a máquina: pausar o render (retomável) para fechar uma entrega.
