@@ -49,7 +49,9 @@ export function realChar(o) { const t = T[o.body || 'fem']; if (!t) throw new Er
   for (const [Lg, s] of [[c.legR, 'Right'], [c.legL, 'Left']]) { const Hh = P[s + 'HipRig'], K = P[s + 'KneeRig'], An = P[s + 'AnkleRig'];
     Lg.piv.position.copy(sub(Hh, R)); Lg.mesh = part(G[s + 'UpperLeg'], Hh, pants, Lg.piv);
     const kn = new THREE.Group(); kn.position.copy(sub(K, Hh)); Lg.piv.add(kn); Lg.knee = kn; Lg.lower = part(G[s + 'LowerLeg'], K, lowerLegM, kn);
-    const an = new THREE.Group(); an.position.copy(sub(An, K)); kn.add(an); Lg.ankle = an; Lg.foot = part(G[s + 'Foot'], An, shoes, an); }
+    const an = new THREE.Group(); an.position.copy(sub(An, K)); kn.add(an); Lg.ankle = an; Lg.foot = part(G[s + 'Foot'], An, shoes, an);
+    // a real gap between the legs (it was 0.012: thinner than a pixel, it blinked in every shot). Only the inner face moves.
+    const hx = Lg.piv.position.x, sg = Math.sign(hx) || 1; for (const m of [Lg.mesh, Lg.lower, Lg.foot]) { const g = m.geometry = m.geometry.clone(); g.computeBoundingBox(); const bb0 = g.boundingBox, inn = sg > 0 ? bb0.min.x : bb0.max.x, out = sg > 0 ? bb0.max.x : bb0.min.x; const gap = Math.abs(hx) - Math.abs(inn), need = 0.034; if (gap >= need || Math.abs(inn - out) < 0.2) continue; const k = (Math.abs(inn - out) - (need - gap)) / Math.abs(inn - out); const pp = g.attributes.position; for (let i = 0; i < pp.count; i++) pp.setX(i, out + (pp.getX(i) - out) * k); g.computeBoundingBox(); g.computeBoundingSphere(); } }
   if (o.trim) garment(c, o.trim);
   if (o.hat) o.hat(c.head, c);
   const hipY = R.y; const r0 = c.reset.bind(c); const J0 = [c.head, c.torso, c.armR.piv, c.armL.piv, c.legR.piv, c.legL.piv].map(o => [o, o.position.clone()]); c.joints0 = J0; c.reset = () => { r0(); for (const [o, p] of J0) o.position.copy(p); c.hip.position.set(0, hipY, 0); for (const X of [c.armR, c.armL]) { X.elbow.rotation.set(0, 0, 0); X.wrist.rotation.set(0, 0, 0); } for (const X of [c.legR, c.legL]) { X.knee.rotation.set(0, 0, 0); X.ankle.rotation.set(0, 0, 0); } };

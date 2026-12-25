@@ -1063,3 +1063,9 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 15. Mistura de pose tem que começar e terminar IGUAL às poses das pontas (checagem acusa `POSE INVALIDA`).
 16. **`LOG SOBREPOSTOS`**: dois figurantes no mesmo lugar (piscavam trocando de cor). O motor (`afasta` em props.js) separa todo mundo sozinho; a checagem confirma.
 17. **Checagem que caiu não é zero**: `ckall.sh` avisa `CHECAGEM CAIU (refazer)`. Refazer a parte antes de confiar. Com render rodando, `NP=1`.
+18. **PERNAS E JUNTAS (ele pegou: "a perna fica dando tremidas e cintilando praticamente o vídeo todo")**: `LOG PERNA_TREME` mede joelho, pé, quadril e
+    mão em pixels da tela e acusa vai e vem em quadros seguidos. Causa: a pose solta (`stance`) ligava e desligava num quadro só a cada respiração. Toda pose
+    automática entra por PESO contínuo (`stanceOn` em act.js), nunca por `if`; e perna nunca fica 100% reta. No desenho da junta (`bend.js`): as duas metades
+    com a mesma largura, ponta escondida sempre perdendo a disputa de profundidade, vão entre as pernas ≥ 0,06, relevo do pano sumindo de lado.
+19. **Antes de renderizar, recorte 100% das PERNAS e dos COTOVELOS** (em pé, agachado, sentado, correndo; dois quadros seguidos). A checagem de números não vê lasca.
+    Recorte do ffmpeg que passa da borda da imagem é deslocado sozinho: conferir a conta.
