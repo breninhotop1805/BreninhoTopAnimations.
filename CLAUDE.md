@@ -54,6 +54,14 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 8. A solução usa uma regra já contada (nada cai do céu).
 9. Final variado: sombrio, épico, cômico ou gancho pra continuação.
 
+### Fórmula 3.0 (mais 7 virais, dez/2026)
+- A primeira frase traz a lei do mundo E o segredo do narrador ("todos somos velas... e eu sou feito de pedaços dos outros").
+- Um OBJETO pequeno carrega a história: aparece cedo, parece detalhe, e resolve ou destrói no final.
+- O poder tem um preço ou uma brecha dita logo no começo. A mesma brecha volta na última frase.
+- O final não resolve: MUDA quem a pessoa acha que o narrador é, ou mostra que a vitória criou o problema novo. A última frase é uma imagem, não uma moral.
+- Presente ou passado, mas sempre ação: ninguém fica explicando o mundo por mais de 3 frases.
+- Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros.
+
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
 - Longo: 15 a 20 min de narração acelerada = cerca de 3.000 a 3.600 palavras. CONTAR com comando.
@@ -80,7 +88,10 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - FNAF em PAUSA até ele pedir de novo. Só Minecraft. Pedido de ideias = 3 de Minecraft, boas de ANIMAR (cenas e personagens agindo), com formatos diferentes.
 - Régua: nada que a maioria já viu, sabe ou parou pra pensar. Canal com 1 milhão de inscritos: conferir cada prova na wiki antes de sugerir.
 
-- DEPOIS DE CADA ROTEIRO: colocar o melhor TÍTULO no estilo do canal Custki (1ª pessoa ou frase que conta a história, MAIÚSCULA só nas palavras fortes, 1 ou 2 emojis no fim, o mais importante no começo). Vale pros dois canais.
+- DEPOIS DE CADA ROTEIRO: colocar o melhor TÍTULO, cada canal no SEU estilo (não misturar):
+  - ROBLOX (Nukzi) = estilo Custki. Shorts: 2 a 5 palavras, tudo maiúsculo, 😭 ou 😱 ("SOU O MAGO MAIS FRACO 😭"). Longo: frase em 1ª pessoa com a história toda + emojis + "| Animação de Roblox".
+  - PRINCIPAL (@BreninhoTop18yt) = estilo dele: 5 a 9 palavras, MAIÚSCULA só nas palavras fortes, nome do jogo no fim, "!" ou "?", e "#shorts". Ex.: "Os Animatronics MAIS RÁPIDOS de CADA FNAF! #shorts" (121 mil). SEM 1ª pessoa estilo Custki.
+  - Nos 48 shorts recentes dele, superlativo rendeu mais (MAIS RÁPIDOS 121 mil, MAIS INTELIGENTES 91 mil) que pergunta "Porque..." (média ~43 mil). Preferir superlativo, segredo ou afirmação. Em pergunta o certo é "Por que", separado.
 - Tipo de ideia que ele gosta (8 referências, dez/2026): "o que acontece se...", algo que quase ninguém pensou e que é gostoso de ver animado. Mas NÃO fazer só isso: variar com teoria, sobrevivência, investigação, superlativo.
 - Diferença pros vídeos de referência: eles param na explicação técnica. Os nossos têm personagem, consequência e última frase que muda o sentido do vídeo.
 - Gancho: afirmação que envolve o mundo DELE/do espectador + pergunta aberta que só fecha na última frase.
