@@ -1,9 +1,9 @@
-"""LONGO 01 sound effects. Text score (sfx_*.txt): "time name[:args] gain [pan]". Names in SY are synths; the others are CC0 library sounds (name:rate:cut).
+"""EP43 shorts sound effects. Text score (sfx_*.txt): "time name[:args] gain [pan]". Names in SY are synths; the others are CC0 library sounds (name:rate:cut).
 Ambience beds come from the set of each shot (out/sets.json); footsteps from run3/walk3 in the shot sources. Character lines (quotes) are silent."""
 import sys, os, re, json, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx2 import *
 from shotlist import shots
-D = 976.3
+D = 115.3
 W = []
 for l in open(H + '/out/words.txt'):
     p = l.split(); W.append((float(p[0]), p[-1]))
@@ -11,7 +11,7 @@ Q = []; o = None
 for i, (t, w) in enumerate(W):
     if w.startswith('"') or w.startswith('“'): o = t
     if o is not None and re.search(r'["”][.,!?]*$', w) and len(w) > 1: Q.append((o, (W[i + 1][0] if i + 1 < len(W) else t + 0.8))); o = None
-Q = [q for q in Q if q[1] - q[0] > 1.4] + [(133.2, 134.8)]
+Q = [q for q in Q if q[1] - q[0] > 0.8]
 def people(d, seed=0, lo=260, hi=950):
     t = tt(d); r = np.random.default_rng(40 + seed); x = np.zeros(len(t))
     for i in range(14): f = r.uniform(lo, hi); m = 0.5 + 0.5 * np.sin(2 * np.pi * r.uniform(1.4, 4.2) * t + r.uniform(0, 6)); x += bp(r.standard_normal(len(t)), f * 0.85, f * 1.15) * m ** 2 * (300 / f) ** 0.5
@@ -52,21 +52,9 @@ def aa(k=0.5): t = tt(0.5); r = np.random.default_rng(4); return level(fade(bp(r
 def boom(d=1.6, f=42): t = tt(d); r = np.random.default_rng(1); return level(fade(np.sin(2 * np.pi * np.cumsum(f * (1 + 1.2 * np.exp(-t / 0.05))) / SR) * np.exp(-t / (d * 0.28)) + 0.8 * lp(r.standard_normal(len(t)), 300) * np.exp(-t / (d * 0.22)), 0.002, 0.3), 0.24)
 SY = {k: v for k, v in globals().items() if k in 'people deep crack creak clang toc roar snore bubb belly gulp chomp howl siren claw sizzle sniff drips jet aa boom wind river cloth thud smack rain fire step'.split()}
 if __name__ == '__main__':
-    T = Track(D, Q); S = shots(); SETS = json.load(open(H + '/out/sets.json')); n = 0
-    # beds: merge neighbour shots in the same set
-    BED = {'mar': ('deep', 0.42), 'sub': ('deep', 0.4), 'ref': ('people', 0.0), 'ala': ('deep', 0.24), 'tun': ('drips', 0.4), 'bar': ('belly', 0.42), 'vila': ('wind', 0.2), 'esc': ('deep', 0.2), 'ecd': ('deep', 0.24)}
-    G = []
-    for i, (t, nm) in enumerate(S):
-        e = S[i + 1][0] if i + 1 < len(S) else D; k = SETS.get(nm)
-        if G and G[-1][2] == k and t - G[-1][0] < 24: G[-1][1] = e
-        else: G.append([t, e, k])
-    for i, (a, b, k) in enumerate(G):
-        if k in BED and BED[k][1] > 0 and b - a > 0.5: f, g = BED[k]; x = SY[f](b - a + 0.3) if f in ('wind', 'jet') else SY[f](b - a + 0.3, i); T.add(x, a, g)
-    # steps
-    src = open(H + '/src/shots.js').read(); X = {m.group(1): m.group(0) for m in re.finditer(r"^  at\([0-9.]+, '(\w+)', .*$", src, re.M)}
-    for i, (t, nm) in enumerate(S):
-        e = S[i + 1][0] if i + 1 < len(S) else D; m = re.search(r'\b(run3|walk3)\((\w+), x\.t \* ([\d.]+)', X.get(nm, ''))
-        if m and SETS.get(nm) != 'bar': hz = min(9, 2 * float(m.group(3))); T.steps(t + 0.04, e - 0.05, hz, 0.36 if m.group(1) == 'run3' else 0.3)
+    T = Track(D, Q); S = shots(); SETS = {}; n = 0
+    for a, b, f, g, sd in ((0, 1.3, 'people', .5, 1), (9.2, 11, 'deep', .35, 2), (11.0, 17.9, 'deep', .35, 3), (24, 35.8, 'people', .3, 4), (40.4, 46.2, 'people', .25, 5), (49, 62.4, 'deep', .25, 6), (67.3, 72.3, 'people', .22, 7), (76.6, 85.7, 'deep', .28, 8), (87.5, 100, 'people', .2, 9)): T.add(SY[f](b - a + 0.3, sd), a, g)
+    for a, b, hz, g in ((0.05, 1.3, 5, .4), (113.45, 115.0, 4.8, .5), (60.95, 62.4, 2, .3)): T.steps(a, b, hz, g)
     for f in sorted(glob.glob(H + '/sfx_*.txt')):
         for l in open(f):
             l = l.split('#')[0].strip()

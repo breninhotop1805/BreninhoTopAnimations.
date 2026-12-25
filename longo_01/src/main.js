@@ -80,7 +80,7 @@ const uiCanvas = document.createElement('canvas'); uiCanvas.width = W; uiCanvas.
 const uiPass = new ShaderPass({ uniforms: { tDiffuse: { value: null }, tUI: { value: uiTex } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse, tUI; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec4 u = texture2D(tUI, vUv); gl_FragColor = vec4(c.rgb*(1.0-u.a) + u.rgb, 1.0); }' }); uiPass.uniforms.tUI.value = uiTex; composer.addPass(uiPass);
 // ---- subtitles
-const WJ = await (await fetch('/assets/words.json')).json(); const clean = s => s.replace(/[.,;:!?]+$/g, '').replace(/^-/, '');
+const WJ = await (await fetch('/assets/words.json')).json(); const clean = s => s.replace(/["“”]/g, '').replace(/[.,;:!?]+$/g, '').replace(/^-/, '');
 const WORDS = WJ.map((w, i) => ({ w: clean(w[2]).toLowerCase(), t0: w[0], t1: i + 1 < WJ.length ? Math.min(WJ[i + 1][0], w[1] + 0.3) : w[1] + 0.5 })); markRed(WORDS);
 // ---- QA for the round friends (spheres) vs people parts / obstacles + their face framing
 const _b = new THREE.Box3(), _c = new THREE.Vector3();  // (kept: generic sphere QA for round props)
