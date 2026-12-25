@@ -1061,3 +1061,5 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 13. **Peça móvel grande** (porta de cofre que rola): sai para a frente e rola na frente dos pilares; nunca no mesmo plano da face deles.
 14. **Rosto sempre legível**: borrão de movimento na cabeça é só 28% (`userData.rosto`). Reflexo do chão passa por suavização (sem pontilhado).
 15. Mistura de pose tem que começar e terminar IGUAL às poses das pontas (checagem acusa `POSE INVALIDA`).
+16. **`LOG SOBREPOSTOS`**: dois figurantes no mesmo lugar (piscavam trocando de cor). O motor (`afasta` em props.js) separa todo mundo sozinho; a checagem confirma.
+17. **Checagem que caiu não é zero**: `ckall.sh` avisa `CHECAGEM CAIU (refazer)`. Refazer a parte antes de confiar. Com render rodando, `NP=1`.
