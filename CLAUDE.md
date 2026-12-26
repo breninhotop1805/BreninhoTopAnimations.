@@ -61,7 +61,8 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - O poder tem um preço ou uma brecha dita logo no começo. A mesma brecha volta na última frase.
 - O final não resolve: MUDA quem a pessoa acha que o narrador é, ou mostra que a vitória criou o problema novo. A última frase é uma imagem, não uma moral.
 - Presente ou passado, mas sempre ação: ninguém fica explicando o mundo por mais de 3 frases.
-- Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros.
+- Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros, cidade que não pode parar de andar, quem se apaixona flutua, força que vem do medo.
+- APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva; checar no YouTube antes.
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
