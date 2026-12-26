@@ -1136,3 +1136,5 @@ Análise com números em `roblox_base/ANALISE_REFERENCIAS_v7.md`. Ele disse que 
 - **Personagem girando em volta de torre:** órbita estreita no x (cabe no quadro vertical) e funda no z, começando e terminando na frente.
 - **Sombra de contato** de cada personagem numa altura própria (0,006 de diferença), senão duas sombras coladas cintilam.
 - **Peças empilhadas ao acaso (tijolos)** sempre com profundidade e giro levemente diferentes.
+- **`LOG LEGENDA_NO_ROSTO` (checagem nova em kit.js):** acusa a palavra da legenda passando por cima do rosto de um personagem principal. Causa comum: a câmera sobe antes do personagem
+  pular (o alvo tem que seguir a altura dele). Cena de cambalhota rápida pode usar `c.legOk = true`.
