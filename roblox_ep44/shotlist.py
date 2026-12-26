@@ -1,7 +1,7 @@
 # all shots: at(t, 'name') + xxxShot('name', t) -> sorted [(t, name)]
 import re, glob
 def shots(p='src/shots.js'):
-    from anchors import build; s = build(); a = [(float(t), n) for t, n in re.findall(r"\bat\((\d+(?:\.\d+)?), '([a-z_0-9]+)'", s)] + [(float(t), n) for n, t in re.findall(r"Shot\('([a-z_0-9]+)', (\d+(?:\.\d+)?)", s)]
+    from anchors import build; s = build(); bad = [n for n in re.findall(r"\bat\([\d.]+(?:, | - [\d.]+, )'([^']+)'", s) if not re.fullmatch('[a-z_0-9]+', n)]; assert not bad, f'NOME DE CENA invalido (so minusculas): {bad}'; a = [(float(t), n) for t, n in re.findall(r"\bat\((\d+(?:\.\d+)?), '([a-z_0-9]+)'", s)] + [(float(t), n) for n, t in re.findall(r"Shot\('([a-z_0-9]+)', (\d+(?:\.\d+)?)", s)]
     return sorted(a)
 if __name__ == '__main__':
     import os; END = float(os.environ.get('END', '114.4')); F = float(os.environ.get('FROM', '0')); T = float(os.environ.get('TO', '9999')); a = shots() + [(END, '')]

@@ -1105,4 +1105,6 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 - **Deitado:** menina de cabelo longo dorme de barriga para cima (`sup: 1`), menino de bruços com o rosto virado para a câmera e o braço do lado da câmera junto do corpo.
 - **Sentado em barco/objeto fundo:** joelho mais aberto e tábua no fundo acima da linha da água.
 - **Ferramenta de olho:** `fast.sh out/f "0.03 0.5 0.93" 0.25` no vídeo inteiro ANTES do render, sempre.
-
+- **Vídeo montado com cena faltando (pego antes de entregar):** nome de cena com letra maiúscula era pulado pela lista e tudo depois dela adiantava 1,2 s, sem erro nenhum. Agora o
+  `shotlist.py` para com `NOME DE CENA invalido` e o `quadros.py` (dentro do `post.sh`) confere os quadros de cada cena antes de montar. Depois de montar, conferir cada corte no arquivo final.
+- Nunca ajustar a duração dos efeitos "para bater" com o vídeo: se não bate, está faltando cena.

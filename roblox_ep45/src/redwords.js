@@ -1,0 +1,4 @@
+// key words painted red in the subtitles (asked back on 24/12/2026): nouns/verbs that carry the sentence, never two in a row
+const S = `portinha costas trancada dentro secreto ama lago gatos escorregador chaveiro casaco tilinta rouba cinza ri chora lembra cem nenhuma lado mãe xícara sentia triste cantava noite pegou melhor cansei escuridão gritei buscar telhados gelada cabra estalou menina entrar nome lembrei quatro invadiu sozinho gêmea nina escondi trancou apagou dez cantando cedendo confie girou mergulhou rindo pulou bati preso arrebentou milhares porta cor ingresso dormiu primeira silêncio madrugada cantar música homem única tranquei`.split(/\s+/);
+const R = new Set(S);
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.replace(/["“”()]/g, ''); w.r = R.has(k) && i - last > 2; if (w.r) last = i; }); return W; }
