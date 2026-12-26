@@ -8,6 +8,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ## Regras gerais (os dois canais)
 - Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena (vale pros DOIS canais).
+- NÃO PESQUISAR NO YOUTUBE (pedido dele, 27/dez/2026, vale pros 2 canais e acima de qualquer regra): a originalidade vem da própria cabeça. Descartar a primeira ideia óbvia e criar algo próprio. Também não encher a resposta com views de outros vídeos. Fatos de Minecraft continuam sendo conferidos na wiki.
 - NÃO SER REPETITIVO (ele reclamou em dez/2026): antes de criar, olhar os últimos roteiros do canal e não repetir tema, personagem, cenário, estrutura nem bordão.
 - Nível profissional: gancho forte, zero enrolação, cada frase avança a história.
 - PONTUAÇÃO COM EMOÇÃO (a voz da narração é seca, então a pontuação carrega a emoção):
@@ -63,7 +64,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Presente ou passado, mas sempre ação: ninguém fica explicando o mundo por mais de 3 frases.
 - Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros, cidade que não pode parar de andar, quem se apaixona flutua, força que vem do medo, carta do dia pela metade, votação da baleia, corpo roubado.
 - Ele disse que algumas ideias ficaram SIMPLES DEMAIS (27/dez/2026). Equilíbrio: premissa em 1 frase, mas história CHEIA: 2 ou 3 cenas grandes de ação, pista escondida em piada, solução por brecha da regra e virada que muda o sentido da 1ª frase. Batidas no YouTube: todo mundo tem narrador (1,3 mi), abraço troca de corpo (5,1 mi).
-- APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva; checar no YouTube antes.
+- APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva.
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
@@ -104,7 +105,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
   - PRINCIPAL (@BreninhoTop18yt) = estilo dele: 5 a 9 palavras, MAIÚSCULA só nas palavras fortes, nome do jogo no fim, "!" ou "?", e "#shorts". Ex.: "Os Animatronics MAIS RÁPIDOS de CADA FNAF! #shorts" (121 mil). SEM 1ª pessoa estilo Custki.
   - Nos 48 shorts recentes dele, superlativo rendeu mais (MAIS RÁPIDOS 121 mil, MAIS INTELIGENTES 91 mil) que pergunta "Porque..." (média ~43 mil). Preferir superlativo, segredo ou afirmação. Em pergunta o certo é "Por que", separado.
 - PENDENTE NA PRÓXIMA LEVA (ele volta 27/dez/2026 pra ver ideias): reler as referências dele e trazer 3 ideias já nas regras de variedade. Ele já respondeu sobre retenção: saem no meio e no final. Falta só o print do gráfico, se ele quiser mandar.
-- ANTES DE SUGERIR IDEIA: buscar o tema no YouTube (títulos e views) e descartar o que já foi feito. Lista das batidas e das reprovadas em `regras/ideias-minecraft.md`.
+- Ideias batidas e reprovadas: `regras/ideias-minecraft.md`.
 - Ele reprovou como "óbvias" as ideias que só explicam mecânica conhecida (mundo congela, fofoca de villager, zumbi com totem). O que ele quer é PISTA QUE NINGUÉM JUNTOU, com conclusão que dá arrepio ou briga.
 - Tipo de ideia que ele gosta (8 referências, dez/2026): "o que acontece se...", algo que quase ninguém pensou e que é gostoso de ver animado. Mas NÃO fazer só isso: variar com teoria, sobrevivência, investigação, superlativo.
 - Diferença pros vídeos de referência: eles param na explicação técnica. Os nossos têm personagem, consequência e última frase que muda o sentido do vídeo.
@@ -147,7 +148,6 @@ O roteiro deve citar coisas concretas que existem pra mostrar na tela, a cada fr
 - MODELO que ele gosta em Minecraft: partir de algo que todo jogador vê todo dia e mostrar um PADRÃO que ninguém juntou (ex.: uma madeira pra cada cor de lã), ou defender um SUPERLATIVO com opinião e humor (item mais inútil = espada de ouro), ou a disputa do mais difícil/extremo com escalada.
 - MODELO que ele gosta em FNAF: "os animatronics/segredos mais ___ de cada FNAF" com adjetivo novo, e teorias que explodem a mente, novidades e mistérios.
 - Teoria pode ir além do fato: juntar pistas reais numa conclusão inédita e ousada, avisando que é teoria.
-- Antes de sugerir, pesquisar se a ideia já foi batida.
 
 ### Jeito de falar dele (relido nos 20 vídeos dele, dez/2026) — SEGUIR, em versão MELHORADA
 Ele reprovou os roteiros do ouro e da Lua: "estranhos", "entediantes", "muito diferente do jeito que eu falo".
