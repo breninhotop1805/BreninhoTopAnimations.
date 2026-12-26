@@ -1081,3 +1081,16 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 - **Quem senta:** a altura do assento entra uma vez só (`sit3` já soma); senão flutua. Lanterna girando no ar: facho apagado até a mão pegar.
 - **Limite de envio: 400 MB por arquivo.** Ele prefere um arquivo só, mas NÃO aceita perder nada de imagem ("se mudar um pouquinho deixa quieto"): o longo fica em 2 partes. Nunca dizer que recomprimir "não muda nada". `longo_01/enc_full.sh` (H.265, arquivo único) só se ele pedir.
 - **Disco:** ele autorizou limpar vídeos antigos. Depois de entregar, apagar `out/fr` e `video_noaudio.mp4` do episódio (só o que está fora do git: `git clean -xfdq -- caminho`).
+
+# ======================= REGRAS DEPOIS DO LONGO 01 E DO SHORTS 43 (26/12/2026) — valem mais que tudo acima em caso de conflito =======================
+1. **Monstro e figurante têm VISUAL ROBLOX.** Todos usam os corpos oficiais R15 (moc, fem, forte, magro) com cor lisa, rosto 2D no estilo dos nossos e acessórios
+   3D simples e bem encaixados (chifre, orelha, antena, rabo, olho extra). Simples mas bonitinho. PROIBIDO: criatura esculpida realista, massa disforme,
+   boca realista, monstro que não parece Roblox. Vale também para quem aparece só no fundo: "tem gente que vê".
+2. **Figurantes nunca se mexem juntos.** Cada um com fase, ritmo, pose e rosto próprios (no mínimo 4 atuações diferentes no mesmo quadro), com animação fluida.
+   A checagem compara a pose dos vizinhos (`LOG CORO`).
+3. **Toque falado = toque de verdade.** "Dei a mão", "encostou no meu braço", "abraçou", "me levantou pela camisa": a mão ENCOSTA na superfície (0 a 0,1 un. de
+   distância), sem afundar e sem ficar no ar. Usar o helper de contato e declarar o toque na cena: a checagem acusa `LOG NAO_TOCOU` (longe) e `LOG AFUNDOU` (dentro).
+   A regra de "nada atravessa" nunca é desculpa para não encostar.
+4. **Nada voando sem motivo.** Todo objeto está apoiado, na mão, pendurado ou caindo de verdade: `LOG VOANDO` (sem apoio) e `LOG ATRAVESSA_CHAO` (colher furando o chão).
+5. **Modelos 3D de fora liberados** (fonte boa e licença livre, CC0 de preferência), desde que com cara de Roblox: low-poly, cor lisa, nada muito realista.
+6. Vídeos em sequência: um por vez, terminando e entregando um antes de começar o outro.
