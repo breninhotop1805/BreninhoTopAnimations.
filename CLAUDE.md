@@ -19,7 +19,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ## ROBLOX
 
 ### Formato
-- Duração da narração: entre 2:10 e 2:40, CONSISTENTE entre os vídeos. Alvo: 430 a 460 palavras (diálogo e exclamação criam pausas, então mais que isso estoura). SEMPRE contar as palavras com um comando antes de entregar, nunca estimar no olho. Nunca encher linguiça.
+- Duração do vídeo final: entre 2:10 e 2:40, CONSISTENTE. Alvo: 505 a 540 palavras (NÃO mais 430 a 460). Medido em 27/dez/2026 na narração dele do ElevenLabs, simulando 1,14x sem silêncios: 3,4 a 3,8 palavras/s, usar 3,65 (GTA deu 3,79). Só 2 áudios: recalibrar quando ele disser a duração real de um vídeo. SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.
 - Ideias: estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
 - Variar os títulos: não usar só "NÃO faça X".
 
@@ -61,7 +61,8 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - O poder tem um preço ou uma brecha dita logo no começo. A mesma brecha volta na última frase.
 - O final não resolve: MUDA quem a pessoa acha que o narrador é, ou mostra que a vitória criou o problema novo. A última frase é uma imagem, não uma moral.
 - Presente ou passado, mas sempre ação: ninguém fica explicando o mundo por mais de 3 frases.
-- Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros, cidade que não pode parar de andar, quem se apaixona flutua, força que vem do medo.
+- Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros, cidade que não pode parar de andar, quem se apaixona flutua, força que vem do medo, carta do dia pela metade, votação da baleia, corpo roubado.
+- Ele disse que algumas ideias ficaram SIMPLES DEMAIS (27/dez/2026). Equilíbrio: premissa em 1 frase, mas história CHEIA: 2 ou 3 cenas grandes de ação, pista escondida em piada, solução por brecha da regra e virada que muda o sentido da 1ª frase. Batidas no YouTube: todo mundo tem narrador (1,3 mi), abraço troca de corpo (5,1 mi).
 - APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva; checar no YouTube antes.
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
