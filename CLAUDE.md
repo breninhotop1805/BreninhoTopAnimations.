@@ -9,6 +9,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ## Regras gerais (os dois canais)
 - Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena (vale pros DOIS canais).
 - PESQUISA NO YOUTUBE (27/dez/2026): opcional, usar quando for deixar a ideia melhor, principalmente no canal PRINCIPAL (Breninho). No Roblox, só se precisar. A pesquisa serve pra evitar ideia batida, não pra criar: a ideia sai da própria cabeça, descartando a primeira opção óbvia. Não encher a resposta com views de outros vídeos. Fatos de Minecraft: sempre conferir na wiki.
+- IDEIA + ROTEIRO JUNTOS (27/dez/2026, nos 2 canais): quando ele pedir ideias, já entregar cada uma com o roteiro profissional completo e o título, sem perguntar qual escrever. Pensar MAIS antes: testar gancho, lógica, virada e final. (Exceção: vídeo longo, ele escolhe a ideia antes.)
 - NÃO SER REPETITIVO (ele reclamou em dez/2026): antes de criar, olhar os últimos roteiros do canal e não repetir tema, personagem, cenário, estrutura nem bordão.
 - Nível profissional: gancho forte, zero enrolação, cada frase avança a história.
 - PONTUAÇÃO COM EMOÇÃO (a voz da narração é seca, então a pontuação carrega a emoção):
