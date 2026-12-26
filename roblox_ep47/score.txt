@@ -1,0 +1,316 @@
+# time (shot+offset or @word[#n]+offset)  sound[:rate[:cut]]  gain  [pan]
+neste+0 vento1 .85 -.3
+neste+.02 papelada:1.1:1.6 .55 .3
+neste+.28 pano .7 -.1
+neste+.5 papel .9 .1
+neste+.56 latmed .4 .4
+toda+0 vulto2 .8 -.6
+toda+.18 vulto .6 .6
+toda+.05 folhavento:1.2:1.2 .8
+chega+0 vulto .7 .6
+chega+.44 metal .9 -.15
+chega+.46 baque .5 -.15
+chega+.56 estala .5 -.2
+contando+.02 abre .75 .1
+contando+.45 asas .35 -.6
+seudia+.1 pano .6 .1
+seudia+.5 vidrada:.8 .85 -.1
+seudia+.52 pisao:1.4:.4 .5
+nunca+.1 vidrada:.9 .7 -.5
+nunca+.34 vidrada:.75 .65 .1
+nunca+.58 vidrada:1.05 .6 .5
+minha+.16 metal2:.5 .75 -.3
+minha+.42 papel2 .5 .2
+minha+.68 desliza .8 .1
+vizinho+.08 pano .5 .1
+vizinho+.45 pano:1.15 .4 -.2
+vizinho+.8 papel .4 .3
+ontem+.08 abre:1.1 .7 .1
+achar+.12 vira .6
+achar+.55 folha .35 .2
+choveu+.05 moedas2 .7 -.3
+choveu+.22 moedas .6 .4
+varanda+.08 pano:.9 .6
+minhas+.42 metal .95 -.3
+minhas+.44 soco .7
+desgraca+.05 rangel:.8 .5 -.3
+desgraca+.3 pisao:1.1 .85
+desgraca+.31 metal2:.5 .7 -.2
+desgraca+.5 baque .4 .2
+caio+.02 madeira .8 -.4
+caio+.13 baque2 .7 -.2
+caio+.25 madeira:.85 .8 .1
+caio+.38 baque .7 .3
+desaba+0 desaba .95
+desaba+.02 quebra .8 -.3
+desaba+.2 entulho .7 .3
+desaba+.38 tabuas .5 -.5
+piorar+.32 metal2:.5 .8
+piorar+.5 lata:.9 .5 .3
+cachorro+0 galope:1.15:.7 .7 .1
+cachorro+.15 ofega:1.1:.5 .5 -.1
+farofa+.14 pano .4
+farofa+.2 ofega2:1:.55 .7
+odeia+.03 rosna:1:.55 .85
+carteiro+.05 papel2:1.1 .35 -.3
+pula+0 galope:1.1:.4 .6 -.4
+pula+.38 vulto2:.85 .85 -.2
+pula+.5 latidog .6 .1
+pula+1.0 vulto:1.2 .5 .5
+morde+.2 papel .7 .1
+morde+.24 soco .8
+morde+.3 rosnag:1.1:.4 .5 -.2
+metade+.06 rosna:1.1:.55 .6 -.3
+metade+.1 amassa:1:.5 .5 .2
+@metade-.02 rasga 1.0 .1
+@metade+.1 baque .45 .4
+pramim+.02 galope2:1.15:.45 .4 -.5
+pramim+.1 papel:.9 .45 .1
+mae+.1 pano:.9 .4 .1
+@cansou baque .55 .1
+treinar+.42 baque2:.8 .6 -.2
+treinar+.7 fareja .55 .4
+agora+.16 papel .6
+@minha#3-.1 coracao:1 .7
+agora+.62 vento4 .4
+calend+.02 vira .6 -.3
+calend+.12 vira:1.15 .6 0
+calend+.22 vira:1.3 .55 .3
+calend+.3 madeira .8
+oito+.05 tic .5 .2
+@oito-.1 tabuas:1.5:.25 .5
+tranquei+0 arrasta:.9:.6 .85 .3
+tranquei+.3 range .4 .1
+@tranquei+.28 pisao:1.1 .8 .2
+@tranquei+.34 tabuas .6 .3
+@tranquei+.6 madeira:1.1 .6 .1
+@capacete-.02 metal2:.5 .85
+@capacete+.02 baque .5
+joelheira+.05 rasga2:1.2:.25 .5 -.2
+joelheira+.24 baque2 .7
+joelheira+.45 baque2:1.1 .55 .2
+@virei+.02 papel .7 -.1
+@virei+.25 folha .6 .2
+linha+.1 amassa2:1:.5 .3
+queleao+.06 galope:.7:.6 .6 .6
+queleao+.12 leaog:1:.5 .4 .2
+explodiu+.03 grave .5
+@explodiu vidro 1.0
+@explodiu pisao .95
+@explodiu+.02 tabuas:.9 .6 -.4
+@explodiu+.16 rugido .75 .1
+@explodiu+.45 cacos:1:.6 .5 .4
+leao+0 rugido:.92 .95
+leao+.05 leaor:1:.4 .5
+circo+0 metal2:.5 .8 -.2
+circo+.06 domino:1.1:.5 .6 .2
+circo+.12 vulto2:.8 .7
+circo+.72 pisao .7
+circo+.74 folhas .4
+olhou+.03 leaog:.9:.5 .7 .1
+lambeu+.12 desliza:.6 .7 -.2
+lambeu+.42 desliza:.75 .5 .3
+lambeu+.75 bufa .5
+pulei+0 vulto2 .7 -.3
+@bicicleta-.08 metal2:.5 .7
+@bicicleta-.06 lata:.8 .5 .2
+@bicicleta+.05 estala .4 -.2
+sorvete+0 pedal:1.3:.7 .8
+sorvete+.1 pano .4 -.5
+sorvete+.35 vulto2 .5 .3
+atravessei+0 vulto .6 -.7
+atravessei+.22 vulto2 .6 .7
+atravessei+.05 galoperua:.8:.5 .5 -.2
+cidade+0 galoperua:.85:1.0 .55 -.1
+cidade+.12 vento2 .5 .5
+cidade+.4 latido .4 .3
+cidade+.7 baque2 .35 -.4
+leaoatras+0 rugido2 .85 -.2
+leaoatras+.1 galoperua:.8:.7 .7 -.2
+leaoatras+.5 leaog:1:.35 .5 -.3
+latindo+.03 latidog .8 .1
+latindo+.27 latidog:1.08 .75 .1
+latindo+.51 latidog:.96 .8 .15
+latindo+.05 galope:1.1:.7 .4
+picole+.2 vulto2:1.4 .4 -.6
+@voando+.02 soco:1.2 .8
+@voando+.05 papel:.8 .4
+@voando+.2 baque2:1.2 .3 .6
+todolado+0 vulto2 .6 .6
+todolado+.08 galoperua:.85:.85 .6
+todolado+.18 baque2:1.2 .4 -.6
+todolado+.36 baque2:1.35 .4 .6
+todolado+.55 rugido2:1.05:.4 .5 .2
+todolado+.6 soco:1.1 .35 -.4
+noite+0 vento3:.7 .5
+noite+.2 coruja:1:1.4 .35 .6
+rasgado+.05 range2 .45 .1
+rasgado+.45 rangel .4 -.2
+rasgado+.6 pano:.8 .35
+cheguei+.1 casco:1.1:1.0 .5
+cheguei+.62 madeira:.9 .4
+homem+.02 vento3:.8 .45 -.4
+unico+.08 pano:.8 .4
+unico+.5 range3:.9 .35 .4
+naorecebe+.05 folhavento:1.1:.9 .7 -.3
+naorecebe+.4 vulto .5 .5
+queimou+.06 lata:.7 .5 .2
+queimou+.44 risca:1:.3 .5 .1
+queimou+.5 pegafogo .85 .2
+desde+0 vulto:1.3 .4 -.4
+desde+.28 vulto:1.4 .4 .4
+@acontece+.05 vidrada:.85 .8 -.5
+@acontece+.07 baque .4 -.5
+@com#3+.06 vidrada:.95 .8 .5
+mesmo+.2 baque2:1.3 .5
+mesmo+.35 estala .35 .1
+@envelhece-.04 tranca .6
+@envelhece+.23 tranca:.9 .6
+naori+.05 pano:1.2 .5 .2
+naori+.2 pano:1.3 .4 -.1
+nome+.1 escreve:.8 .5
+nome+.45 rangel:.8 .3 -.2
+fosforo+.02 pano:.85 .5
+@fósforo estala:.9 .7
+@fósforo+.1 vento4:.8 .35
+avisou+.1 pano .5 .1
+avisou+.2 vento1:1:.5 .4 -.4
+@minuto tranca:.6 .95
+@minuto+.03 pisao:1.3 .5
+@minuto+.5 tac .5 .2
+meianoite+.05 coracao2 .7
+meianoite+.3 range3:.8 .45 -.3
+@fósforo#2-.1 risca 1.0
+partiu+.05 range:.8 .6 -.3
+partiu+.3 range3:.75 .7 .3
+@partiu quebra 1.0
+@partiu pisao .9
+@partiu+.02 galho .9 -.4
+@partiu+.14 domino:.9:1.0 .7 .3
+@partiu+.3 desaba:1:.6 .6
+sumiu+0 vento1 .8
+sumiu+.12 tabuas .55 -.5
+sumiu+.4 tabuas:.85 .4 .5
+pendurado+.1 baque .95
+pendurado+.12 madeira .6 .1
+pendurado+.2 range:.9:.4 .5
+umamao+.05 range2:.9 .5 -.1
+umamao+.3 coracao .6
+neblina+.05 vento1:.8 .7
+neblina+.5 tabuas:.7 .2 .3
+gritei+.06 vento3:.8 .5 .4
+gritei+.5 vento4:.7 .4 -.5
+apareceu+.05 madeira:1.4 .3 .3
+@apareceu-.02 fareja .7 .1
+@apareceu+.12 madeira:1.5 .3 .1
+foifar+.05 ofega:1:.55 .8
+papel+.05 papel .7
+papel+.5 desliza .4 .1
+metade2+.3 papel2 .8
+metade2+.85 pano .35
+@hoje#3-.04 abre .8
+@hoje#3 coracao .5
+naocomia+0 galope2:1.05:.7 .45 -.2
+naocomia+.4 pisafolha .4 .1
+@guardava-.02 pilha .9
+@guardava+.1 papelada:1:.6 .5
+apertei+.1 amassa2:1:.6 .45
+olhei+.03 vento1:.85:.6 .55
+olhei+.2 range2:.85 .4
+soneblina+.05 vento1:.7 .7
+soneblina+.35 tabuas:.6 .2
+nuncatinha+.1 amassa2:.95:.6 .35
+nuncatinha+1.0 vento4:.7 .3 -.4
+@tinha#3-.04 grave:1.2 .55
+nodia+.04 madeira .7 -.4
+nodia+.26 baque2 .6 -.2
+nodia+.48 madeira:.85 .7 0
+nodia+.7 baque .6 .2
+nodia+.94 madeira:.95 .65 .3
+nodia+1.2 baque2:.9 .6 .1
+@piano-.02 quebra .95
+@piano+.2 piano 1.0
+@piano+.2 pisao .95
+@piano+.24 entulho:1:.6 .5 .3
+estava+.2 baque .5
+estava+.3 range3 .4 -.3
+desabou+.02 range2 .5
+desabou+.18 desaba .85
+desabou+.4 entulho .5 -.3
+achou+.05 caixa:.9 .7
+achou+.3 range_porta:1.1:.55 .4 .1
+cartasamor+.05 abre:.9 .6
+cartasamor+.4 folha .4 .2
+meupai+.05 rangel:.7 .4 .3
+meupai+.3 rangel:.65 .25 .1
+morreu+.3 pano:.8 .3
+todades+.05 folha .5 -.4
+@tinha#4-.02 papel 1.0
+@tinha#4 estala:.8 .7
+segunda+.05 vulto:1.2 .5 .5
+@metade#3-.02 papel:.9 .95
+@metade#3 estala:.9 .7
+eue+.2 vento4:.6 .3 -.3
+@lido+0 folha:.9 .5
+dedos+.24 desliza:.8 .8
+dedos+.55 desliza:.9 .8 .1
+dedos+.86 desliza:1 .85 -.1
+dedos+1.14 desliza:1.1 .9
+dedos+.1 coracao .55
+dedos+.7 coracao .6
+@latiu latido .95 .1
+@latiu+.3 latido2 .85 .1
+soltei+.05 range2 .4
+@soltei+.12 pano .7
+@soltei+.16 vento1:1.1 .8
+cai1+0 vulto2:.8 .8 -.4
+cai1+.35 vulto:.8 .6 .5
+cai2+0 vulto2:.9 .8 .4
+cai2+.25 vulto:.9 .6 -.5
+cai3+0 vulto2:1.05 .85
+cai3+.3 vento2 .8
+afundei+.1 fofo:.7 1.0
+afundei+.1 pisao:1.2 .7
+afundei+.12 pano:.6 .9
+afundei+.24 casco:1.3:.7 .5
+afundei+.3 agua .45 -.4
+afundei+.82 fofo:.85 .5
+@bateu-.03 sino:.55:2.9 .7
+@vivo-.04 pano .7
+@vivo+.38 fofo:.8 .6
+@vivo+.4 agua:.9 .35 .4
+corri+.02 ofega:1:.8 .35 .3
+corri+.3 pisafolha .5 -.3
+corri+.65 pisafolha:1.1 .5 .3
+enfiei+0 madeira .6
+enfiei+.05 papelada .8
+enfiei+.3 baque .5
+dezanos+.1 remexe .7 .2
+dezanos+.6 pilha:.9 .5 -.5
+achei+.02 cava:1.15:.45 .9
+@pedaço-.06 papel 1.0
+juntei+.05 folha .5 -.3
+@dois:-.02 papel:.95 .95
+@dois: estala:.85 .7
+gelei+.02 coracao .75
+frase+.08 amassa2:1.1:.4 .35
+letra+.05 vento3:.6 .4
+conhecia+.3 pano:.8 .3
+ntorto+.05 assina .75
+forro+.05 papel2 .8 .2
+forro+.4 folha:.9 .4
+passei+.2 coruja .45 .6
+passei+.9 pano:.8 .25
+sentado+.3 suspiro .3 .3
+sentado+1.1 range3:.8 .2 -.4
+sol+.2 pombos .6 -.4
+segurei+.05 pano .6
+segurei+.4 feliz:.95 .4 .2
+segurei+.9 ofega:1:.55 .35 .2
+primeira+0 vulto:.9 .5 -.5
+primeira+.3 folhavento:1.2:.7 .4 .2
+@vez#1-.04 papel .85
+abri+.08 desliza .6
+@carta#6-.08 rasga2:1.1:.3 .6
+@carta#6 abre .9
+duas+.2 amassa2:1:.6 .3
