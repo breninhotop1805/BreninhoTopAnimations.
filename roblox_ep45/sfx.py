@@ -1,9 +1,9 @@
-"""EP44 shorts sound effects. Text score (sfx_*.txt): "time name[:args] gain [pan]". Names in SY are synths; the others are CC0 library sounds (name:rate:cut).
+"""EP45 shorts sound effects. Text score (sfx_*.txt): "time name[:args] gain [pan]". Names in SY are synths; the others are CC0 library sounds (name:rate:cut).
 Ambience beds come from the set of each shot (out/sets.json); footsteps from run3/walk3 in the shot sources. Character lines (quotes) are silent."""
 import sys, os, re, json, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx2 import *
 from shotlist import shots
-D = 113.16
+D = 122.5
 W = []
 for l in open(H + '/out/words.txt'):
     p = l.split(); W.append((float(p[0]), p[-1]))
@@ -48,13 +48,16 @@ def sizzle(d): t = tt(d); r = np.random.default_rng(12); x = bp(r.standard_norma
 def sniff(): t = tt(0.28); r = np.random.default_rng(8); return level(fade(bp(r.standard_normal(len(t)), 900, 3400) * np.sin(np.pi * t / 0.28) ** 2, 0.03, 0.05), 0.16)
 def drips(d, seed=0): return drops(max(1, int(d * 1.6)), d, int(seed) + 1)
 def jet(d, seed=0): t = tt(d); r = np.random.default_rng(int(seed)); return level(fade(bp(r.standard_normal(len(t)), 180, 2400) * (0.8 + 0.2 * np.sin(2 * np.pi * 3 * t)) + 0.8 * lp(r.standard_normal(len(t)), 160), 0.12, 0.35), 0.18)
+def breath(d, f=420, seed=0): t = tt(d); r = np.random.default_rng(int(seed)); return level(fade(bp(r.standard_normal(len(t)), f * 0.6, f * 2.6) * np.abs(np.sin(np.pi * t / d * 2)) ** 1.6 + 0.6 * lp(r.standard_normal(len(t)), 160) * np.abs(np.sin(np.pi * t / d * 2)) ** 1.6, 0.05, 0.12), 0.17)
+def spring(d=0.5, f=150, seed=0): t = tt(d); r = np.random.default_rng(int(seed)); g = f * (1 + 0.5 * np.sin(2 * np.pi * 9 * t) * np.exp(-t / 0.16)); return level(fade(np.sin(2 * np.pi * np.cumsum(g) / SR) * np.exp(-t / 0.13) * 0.5 + 0.6 * bp(r.standard_normal(len(t)), 260, 1500) * np.exp(-t / 0.03) + np.sin(2 * np.pi * 66 * t) * np.exp(-t / 0.08), 0.001, 0.12), 0.22)
+def fizz(d, seed=0): t = tt(d); r = np.random.default_rng(int(seed)); n = max(3, int(d * 26)); g = (r.uniform(0, 1, n) > 0.5) * r.uniform(0.4, 1, n); return level(fade(lp(np.sign(np.sin(2 * np.pi * 60 * t)) * 0.3 + bp(r.standard_normal(len(t)), 500, 3200), 3400) * np.interp(t, np.linspace(0, d, n), g), 0.01, 0.06), 0.12)
 def aa(k=0.5): t = tt(0.5); r = np.random.default_rng(4); return level(fade(bp(r.standard_normal(len(t)), 700, 2600) * (t / 0.5) ** 1.5, 0.05, 0.04), 0.14)
 def boom(d=1.6, f=42): t = tt(d); r = np.random.default_rng(1); return level(fade(np.sin(2 * np.pi * np.cumsum(f * (1 + 1.2 * np.exp(-t / 0.05))) / SR) * np.exp(-t / (d * 0.28)) + 0.8 * lp(r.standard_normal(len(t)), 300) * np.exp(-t / (d * 0.22)), 0.002, 0.3), 0.24)
-SY = {k: v for k, v in globals().items() if k in 'people deep crack creak clang toc roar snore bubb belly gulp chomp howl siren claw sizzle sniff drips jet aa boom wind river cloth thud smack rain fire step'.split()}
+SY = {k: v for k, v in globals().items() if k in 'people deep crack creak clang toc roar snore bubb belly gulp chomp howl siren claw sizzle sniff drips jet aa boom wind river cloth thud smack rain fire step breath spring fizz'.split()}
 if __name__ == '__main__':
     T = Track(D, Q); S = shots(); SETS = {}; n = 0
-    for a, b, f, g, sd in ((0, 3.0, 'people', .4, 1), (13.6, 17, 'people', .25, 2), (17, 24.4, 'deep', .3, 3), (27.9, 31.2, 'deep', .25, 4), (40.2, 57, 'deep', .25, 5), (61.4, 69, 'deep', .3, 6), (74, 86, 'deep', .28, 7), (103, 114.2, 'deep', .25, 8)): T.add(SY[f](b - a + 0.3, sd), a, g)
-    for a, b, hz, g in ((45.5, 46.7, 2.2, .5), (49.9, 50.9, 4.8, .5), (95.0, 96.1, 3.6, .4), (80.85, 82.2, 4.8, .4)): T.steps(a, b, hz, g)
+    for a, b, f, g, sd in ((0, 5.4, 'deep', .45, 1), (16.9, 28.4, 'deep', .4, 2), (32.8, 37.4, 'deep', .4, 3), (50.2, 57.4, 'deep', .55, 4), (58.7, 72, 'deep', .5, 5), (73.8, 79.2, 'deep', .55, 6), (91.9, 100.3, 'deep', .5, 7), (108.2, 122.4, 'deep', .5, 8)): T.add(SY[f](b - a + 0.3, sd), a, g)
+    for a, b, hz, g in ((45.4, 46.5, 4.2, .5), (47.4, 49.2, 3.6, .55), (94.75, 95.9, 3.8, .7), (105.3, 106.6, 5.0, .4), (72.0, 73.0, 6.0, .4), (113.7, 115.3, 2.2, .6)): T.steps(a, b, hz, g)
     for f in sorted(glob.glob(H + '/sfx_*.txt')):
         for l in open(f):
             l = l.split('#')[0].strip()

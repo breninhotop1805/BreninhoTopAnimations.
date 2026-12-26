@@ -17,7 +17,7 @@ import { makeShots } from './shots.js';
 import { lensCheck, needCheck, setLensSkip } from './qa15.js';
 const q = new URLSearchParams(location.search); const W = +q.get('w') || 960, H = +q.get('h') || 540;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.16; renderer.localClippingEnabled = true; document.body.appendChild(renderer.domElement);
-await loadFonts(); await loadBodies(); await loadHairs(); await loadMon(['troll', 'orc', 'lizard']);
+await loadFonts(); await loadBodies(); await loadHairs(); await loadMon(['troll', 'lizard']);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.3, 2600);
 const C = buildCast(); C.all.forEach(c => { c.root.userData.pessoa = 1; }); const SCR = null; const S = buildSets(C); const HS = [], B = {}; const BE = [];
 const resetBE = () => {};
@@ -119,7 +119,7 @@ function drawRec(x, t) { const r = x.rec; if (!r) return; const u = H / 1080; ui
 window.CAMX = () => [camera.position.toArray().map(v => +v.toFixed(2)), camera.fov, camera.zoom, camera.view, C.all.filter(c => c.root.parent).map(c => [c.name, +c.root.position.x.toFixed(2), +c.root.position.y.toFixed(2), +c.root.position.z.toFixed(2)])];
 let QSH = null; function renderAt(t) { window.FT = t; let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].t > t) i--; const sh = SHOTS[i]; const end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR;
   globalThis.SHOTN = sh.name; const run = () => { resetWorld(); const x = { t, shotT: sh.t, L: t - sh.t, d: end - sh.t, live: [], blobs: [], beasts: [], focus: null }; x.u = Math.min(1, x.L / x.d); const s = sh.fn(x) || x.set; stance(s, x); return { s, x }; };
-  const stance = (s, x) => { for (const c of x.live) stanceOn(c); };
+  const _fb = new THREE.Box3(); const stance = (s, x) => { for (const c of x.live) { stanceOn(c); if (c._gait && !c.airOk && !c.supOk && c.root.visible) { c.root.updateMatrixWorld(true); const fy = Math.min(...[c.legR, c.legL].map(l => _fb.setFromObject(l.foot, true).min.y)) - c.root.position.y; if (fy < -0.03) { c.hip.position.y += (-0.03 - fy) / c.root.scale.y; c.root.updateMatrixWorld(true); } } } }; // feet never sink while walking or running
   const clampCam = s => { const r = s.userData.room; if (!r || s.userData.noClamp) return; const m = 0.8, inside = p => Math.abs(p.x) < r.W / 2 - m && Math.abs(p.z - (r.CZ || 0)) < r.D / 2 - m && p.y > 0.8 && p.y < r.H - 0.8; if (inside(camera.position)) return;
     const f = camera.getWorldDirection(new THREE.Vector3()); for (let k = 1; k < 8000; k++) { const p = camera.position.clone().addScaledVector(f, k * 0.005); if (inside(p)) { camera.position.copy(p); window.CAMCLAMP = (window.CAMCLAMP || 0) + 1; return; } } };
   ctx.LAG.k = 0; { const L0 = t - sh.t, dt = L0 < 0.034 ? -0.05 : Math.min(0.12, L0); const t0 = t; const x0 = { t: t0 - dt, shotT: sh.t, L: L0 - dt, d: end - sh.t, live: [], blobs: [], beasts: [], focus: null }; x0.u = Math.min(1, x0.L / x0.d); resetWorld(); sh.fn(x0); const k = 0.12 / dt; ctx.LAG.k = k; ctx.LAG.old = ctx.LAG.now; ctx.LAG.now = {}; }
