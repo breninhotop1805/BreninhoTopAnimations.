@@ -1138,3 +1138,29 @@ Análise com números em `roblox_base/ANALISE_REFERENCIAS_v7.md`. Ele disse que 
 - **Peças empilhadas ao acaso (tijolos)** sempre com profundidade e giro levemente diferentes.
 - **`LOG LEGENDA_NO_ROSTO` (checagem nova em kit.js):** acusa a palavra da legenda passando por cima do rosto de um personagem principal. Causa comum: a câmera sobe antes do personagem
   pular (o alvo tem que seguir a altura dele). Cena de cambalhota rápida pode usar `c.legOk = true`.
+
+# ======================= REGRAS DEPOIS DO EP47 E DO EP48 (26/12/2026) — valem mais que tudo acima em caso de conflito =======================
+Análise em `roblox_base/ANALISE_REFERENCIAS_v8.md`. Base nova para copiar: `roblox_ep48`.
+1. **Narração: `atempo=1.14`** e sem silêncios (`prep_voice.sh`; revoga 1.11 e 1.12). Transcrever o áudio FINAL.
+2. **Textura em tudo:** nenhuma superfície de cor lisa. Mundo e roupa usam `src/tex.js` + `roblox_base/assets/tex` (CC0, cor nossa por cima). Avental, casaco e pano nunca são placa lisa.
+3. **Efeitos reais:** `roblox_base/rsfx3.py` (os áudios baixam com `python3 rsfx3.py`; não vão para o git) + `score.txt`. Nada exagerado: sem risada alta, sem grito de multidão alto.
+   Medir com o barramento do `mux.sh`: média 9 a 12 dB abaixo da voz. Mar, vento e chuva baixos.
+4. **Câmeras:** dois planos seguidos nunca têm o mesmo ângulo e tamanho; um plano "de dentro" (barril, boca, urna, armário) e um de cima por parte da história.
+5. **Estado que vaza de uma cena para outra:** todo quadro começa devolvendo TODOS os nós à pose inicial e tirando os cenários da cena. Depois do render, comparar o vídeo com fotos novas
+   (`cmpfoto.py`) antes de entregar: a foto isolada não mostra esse erro.
+6. **Papel, carta e placa:** o texto só aparece quando a fala chega nele; mão nunca em cima de letra; número contado vira plaquinha que salta quando é contada.
+7. **Mão e objeto:** depois do IK, colar o objeto na mão com `cola(objeto, quem, 'R', desvio)`. Pôr o objeto num ponto e mandar a mão até lá deixou até 1,2 un. de vão, e a checagem não acusou.
+8. **Empurrar pelas costas:** mão DIREITA de quem empurra encosta no lado direito de quem é empurrado (os dois olham para o mesmo lado). Trocado, os braços se cruzam no peito.
+9. **Agachar (`crouch`)** desce o quadril exatamente o que o joelho dobra; senão o pé afunda no chão.
+10. **Vestir ou mexer na roupa de alguém:** quem veste fica na diagonal da frente, não ao lado; braço ao lado do braço atravessa.
+11. **Água:** nível na cintura, nunca no peito. Espuma e gotas pequenas perto da lente.
+12. **Criatura do tamanho de uma ilha:** só ela no horizonte, câmera baixa, olho e boca sempre inteiros no quadro. Boca aberta de frente é o plano mais forte do vídeo.
+
+## Lições finais do EP48 "A baleia" (base nova: copiar o `roblox_ep48`)
+- **Multidão de fundo é o MESMO elenco da frente** (`longe()` em 17_ep48.js). O boneco simplificado de rosto duro (`CRW.far`) está proibido: ele aparece lá atrás e destoa.
+- **Manga curta no corpo `forte` rasga em dente de serra** quando o cotovelo dobra: nesse corpo, sempre manga comprida. Conferir braço dobrado de cada figurante em recorte 100%.
+- **Pele escura e luz de contorno:** o contorno claro deixava a pele quase bege. Agora ele enfraquece em cor escura (shader em cast.js).
+- **Placa, cartaz ou papel na mão nunca passa na frente do rosto de quem segura:** segurar pelo lado de FORA, um pouco atrás do corpo. A checagem não acusa isso.
+- **Interior de criatura** (boca, garganta) precisa de parede escura atrás, senão aparece um risco do céu pela dobra da mandíbula.
+- **Mar:** espuma com ruído em duas direções (uma só fica quadriculada) e furo na água onde a boca abre.
+- **Número da fala ("água no joelho", "na cintura")** é conferido medindo a altura no quadro, não chutado.
