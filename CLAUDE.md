@@ -1164,3 +1164,9 @@ Análise em `roblox_base/ANALISE_REFERENCIAS_v8.md`. Base nova para copiar: `rob
 - **Interior de criatura** (boca, garganta) precisa de parede escura atrás, senão aparece um risco do céu pela dobra da mandíbula.
 - **Mar:** espuma com ruído em duas direções (uma só fica quadriculada) e furo na água onde a boca abre.
 - **Número da fala ("água no joelho", "na cintura")** é conferido medindo a altura no quadro, não chutado.
+- **Pente-fino em tamanho maior DEPOIS do render** (1 quadro por cena com 330 px, 14 por folha: a folha de 200 px esconde defeito). Pegou, no vídeo pronto: cachoeira que era uma faixa reta
+  pendurada na grama, borda grama/areia em escadinha, badalo atravessando o sino, cauda da baleia cortada na borda parecendo pedra voando, sombra serrilhada das cerdas e borda reta do mapa de sombra na água.
+- **Cachoeira / água caindo:** copiar `src/cascata48.js` (paredão de pedras cortadas em planos, duas quedas com degrau, lago com espuma, névoa, plantas nas pedras). Linha entre dois chãos = curva de verdade
+  (malha que segue a curva, `soloPraia`), com capim por cima, nunca células quadradas.
+- **Sombra:** a caixa de sombra (`at`) cobre tudo que aparece na frente da câmera; faixa reta clara/escura no chão ou na água é a borda dela.
+- **Bicho ou cauda ao fundo:** calcular o x pela direção da câmera, para aparecer inteiro no quadro vertical.
