@@ -15,3 +15,6 @@ Terceira leva (ideias apresentadas, checadas na wiki e no YouTube):
 9. A FESTA QUE DESTRÓI A VILA (fato). Depois da raid, villager solta fogos por 30s; explosão dá dano; golem ou lobo atingido/dono atingido ataca o villager.
 
 JÁ BATIDAS no YouTube (não sugerir): vila sem cemitério (843 mil), raio transforma mob, mortes humilhantes, cacto x netherite, abóbora e Enderman, mãos do villager.
+
+26/dez/2026: roteiros 7 e 8 feitos. Ideia 9 (festa da vila) ENGAVETADA: vila está em descanso. Também já usados no canal: ouro (melhor item) e Lua.
+Daqui pra frente, anotar cada ideia assim: número. TÍTULO (território | formato | status) + provas.

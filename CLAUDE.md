@@ -8,6 +8,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ## Regras gerais (os dois canais)
 - Roteiro = SÓ a narração, em texto corrido, sem tópicos, sem marcações de cena (vale pros DOIS canais).
+- NÃO SER REPETITIVO (ele reclamou em dez/2026): antes de criar, olhar os últimos roteiros do canal e não repetir tema, personagem, cenário, estrutura nem bordão.
 - Nível profissional: gancho forte, zero enrolação, cada frase avança a história.
 - PONTUAÇÃO COM EMOÇÃO (a voz da narração é seca, então a pontuação carrega a emoção):
   - Ponto de exclamação nas cenas de impacto, principalmente na intro/gancho. Sem exagerar: cena triste ou tensa pede ponto final ou reticências.
@@ -84,6 +85,14 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 **Regras completas em `regras/canal-principal.md` (enviadas pelo usuário em dez/2026). LER ANTES de qualquer ideia ou roteiro deste canal. Se algo aqui divergir, aquele arquivo vale.** O que está abaixo é só o resumo e o que já foi aprendido.
 
+### VARIEDADE E RETENÇÃO — PRIORIDADE MÁXIMA (26/dez/2026)
+**Ler `regras/variedade-e-retencao.md` antes de qualquer ideia ou roteiro deste canal. Em ritmo, tamanho e repetição, ele vale acima de tudo.** Resumo:
+- A galera sai no MEIO e no FINAL. Meta: passar dos 100 mil.
+- Vila/villager/raid, cavalo, zumbi, esqueleto e raio em DESCANSO nos próximos 10 roteiros, nem como exemplo.
+- 3 ideias = 3 territórios + 3 formatos, sem elemento em comum, e pelo menos 1 de emoção/identidade.
+- Padrão de 130 a 190 palavras. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
+- CTA e conectores novos a cada roteiro. Rodar `regras/checar.py` antes de entregar.
+
 ### Foco atual (dez/2026)
 - FNAF em PAUSA até ele pedir de novo. Só Minecraft. Pedido de ideias = 3 de Minecraft, boas de ANIMAR (cenas e personagens agindo), com formatos diferentes.
 - Régua: nada que a maioria já viu, sabe ou parou pra pensar. Canal com 1 milhão de inscritos: conferir cada prova na wiki antes de sugerir.
@@ -92,7 +101,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
   - ROBLOX (Nukzi) = estilo Custki. Shorts: 2 a 5 palavras, tudo maiúsculo, 😭 ou 😱 ("SOU O MAGO MAIS FRACO 😭"). Longo: frase em 1ª pessoa com a história toda + emojis + "| Animação de Roblox".
   - PRINCIPAL (@BreninhoTop18yt) = estilo dele: 5 a 9 palavras, MAIÚSCULA só nas palavras fortes, nome do jogo no fim, "!" ou "?", e "#shorts". Ex.: "Os Animatronics MAIS RÁPIDOS de CADA FNAF! #shorts" (121 mil). SEM 1ª pessoa estilo Custki.
   - Nos 48 shorts recentes dele, superlativo rendeu mais (MAIS RÁPIDOS 121 mil, MAIS INTELIGENTES 91 mil) que pergunta "Porque..." (média ~43 mil). Preferir superlativo, segredo ou afirmação. Em pergunta o certo é "Por que", separado.
-- PENDENTE / PRIORIDADE (26/dez/2026): ele disse que os vídeos vêm FLOPANDO e que ideias e roteiros "ainda dá pra melhorar MUITO". Na próxima leva de Minecraft: reler as referências que ele mandou, comparar com os shorts de Minecraft que mais renderam, e subir ideia, gancho e ritmo. Pedir a ele o gráfico de retenção e o "visualizaram x deslizaram" dos últimos vídeos pra saber onde a galera sai, em vez de adivinhar.
+- PENDENTE NA PRÓXIMA LEVA (ele volta 27/dez/2026 pra ver ideias): reler as referências dele e trazer 3 ideias já nas regras de variedade. Ele já respondeu sobre retenção: saem no meio e no final. Falta só o print do gráfico, se ele quiser mandar.
 - ANTES DE SUGERIR IDEIA: buscar o tema no YouTube (títulos e views) e descartar o que já foi feito. Lista das batidas e das reprovadas em `regras/ideias-minecraft.md`.
 - Ele reprovou como "óbvias" as ideias que só explicam mecânica conhecida (mundo congela, fofoca de villager, zumbi com totem). O que ele quer é PISTA QUE NINGUÉM JUNTOU, com conclusão que dá arrepio ou briga.
 - Tipo de ideia que ele gosta (8 referências, dez/2026): "o que acontece se...", algo que quase ninguém pensou e que é gostoso de ver animado. Mas NÃO fazer só isso: variar com teoria, sobrevivência, investigação, superlativo.
@@ -101,7 +110,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ### Resumo
 - MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
-- Ritmo: 2,94 palavras/segundo. Faixa: 45s a 1:25 (125 a 255 palavras), conforme a ideia. SEMPRE contar as palavras com comando e informar contagem + duração.
+- Ritmo: 2,94 palavras/segundo. Padrão: 45 a 65s (130 a 190 palavras). Até 1:25 só se a ideia pedir. SEMPRE contar as palavras com comando e informar contagem + duração.
 - Estrutura: gancho 0–4s (10–14 palavras) → CTA relâmpago com ameaça cômica da entidade do vídeo (15–21 palavras) → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
 - Voz: gamer jovem contando descoberta pra amigo. Gírias naturais. Deixas visuais na fala. Variar o gancho.
 - Pedido de ideias = 2 de FNAF + 2 de Minecraft, no formato da Parte 7, com formatos diferentes entre si.
@@ -144,5 +153,5 @@ Ele reprovou os roteiros do ouro e da Lua: "estranhos", "entediantes", "muito di
 - Montagem típica: gancho -> CTA -> "Bem pessoal," + contexto -> "Porém, meus amigos," + quebra -> prova apontada na tela ("nessa cena aqui", "podemos ver que") -> "Ou seja," + conclusão -> opinião dele -> fecho curto ou "Mas e aí? Comenta aí embaixo".
 - Conectores dele: porém, com isso, ou seja, já que, na verdade, logo em seguida, tanto que, além disso, por exemplo, na minha visão, eu acho que.
 - Humor solto e apelidos: "maromba", "coelhão", "nossa mana Ragatha", "pra surpresa de zero pessoas", "o bagulho ficou bom mesmo", "é agora que o bicho pega".
-- CTA dele: "Mas antes de te contar, já deixa seu like e se inscreve no canal pro [entidade] não invadir sua casa."
+- CTA dele (modelo de tom, NÃO copiar a frase: variar sempre): "Mas antes de te contar, já deixa seu like e se inscreve no canal pro [entidade] não invadir sua casa."
 - MELHORAR sem trocar a voz: variar o gancho, não repetir "já que" e "bem pessoal" no mesmo roteiro, cortar enrolação, guardar a resposta pro final.
