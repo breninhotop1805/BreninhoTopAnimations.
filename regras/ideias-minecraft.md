@@ -18,3 +18,9 @@ JÁ BATIDAS no YouTube (não sugerir): vila sem cemitério (843 mil), raio trans
 
 26/dez/2026: roteiros 7 e 8 feitos. Ideia 9 (festa da vila) ENGAVETADA: vila está em descanso. Também já usados no canal: ouro (melhor item) e Lua.
 Daqui pra frente, anotar cada ideia assim: número. TÍTULO (território | formato | status) + provas.
+
+Quarta leva (27/dez/2026, provas na wiki):
+10. A ÚLTIMA SALA DO MONUMENTO (oceano | teoria | apresentada). Esponja, único item que seca água, só existe no monumento, no fundo do mar. A sala tem ~30, no TETO, com abertura só no CHÃO (forma de bolsa de ar), e todas já vêm molhadas. Conclusão: últimas pessoas tentando respirar. Nem todo monumento tem a sala.
+11. O AMIGO QUE PAROU DE JOGAR (comunidade | emoção | apresentada). Java guarda um arquivo por jogador na pasta do mundo: posição, inventário, item na mão. Estatística "Games Quit" conta saídas. level.dat guarda LastPlayed. Virada: o mundo é do amigo, e quem parou foi o narrador. História fictícia, sistema real.
+12. O MOB MAIS ASSUSTADOR É VOCÊ (mobs que ninguém nota | superlativo/investigação | apresentada). Jaguatirica, gato sem dono e raposa fogem do jogador; andar agachado evita com a raposa. Tatu se enrola pra 2 coisas além de dano: morto-vivo e jogador correndo ou montado. Virada: você também morre e volta. Teoria.
+Batidas: medos/fraquezas dos mobs (20 mi), quantas esponjas secam o oceano.
