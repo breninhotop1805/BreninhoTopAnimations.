@@ -1,0 +1,62 @@
+0.0 whoosh-fast-hard 0.5
+0.02 mechanical-latch-heavy 0.5
+0.35 props-splash 0.35
+3.0 creak:0.3:240 0.5
+3.35 foley-wood-touch 0.6
+3.7 creak:0.4:220 0.5
+4.4 mechanical-lock-heavy 0.8
+5.2 toc:0.8 0.8 -0.2
+5.4 toc:0.9 0.8 0.2
+6.2 whoosh-medium-hard 0.5
+7.0 foley-fabric-slide 0.4
+8.2 real-river:1.0:2.6 0.35
+8.6 props-splash 0.5
+9.8 bubb:1.2:12:1 0.5
+10.7 creak:0.6:160 0.4
+11.4 real-meow 0.5 -0.3
+12.4 real-meow:1.2 0.4 0.4
+14.0 foley-wood-touch 0.4
+14.5 cloth:0.7 0.7
+15.0 whoosh-medium-medium 0.45
+15.4 thud:0.4:70 0.6
+16.0 foley-paper-touch 0.6
+17.0 wind:2.4:300 0.6
+18.3 creak:0.7:170 0.5
+19.2 impact-deep-soft 0.6
+20.6 money-coins-pour:0.8:0.7 0.35
+21.3 money-coins-pour:1.1:0.9 0.4
+22.0 mechanical-lock-light 0.7
+22.4 creak:0.5:200 0.6
+23.5 reverse-whoosh-medium-strong 0.5
+24.0 whoosh-fast-medium 0.4
+24.6 wind:1.6:240 0.4
+26.2 foley-fabric-touch 0.4
+28.0 money-coins-pour:0.9:0.7 0.35
+28.8 mechanical-ratchet-light 0.4
+29.4 mechanical-latch-light 0.5 -0.3
+29.7 mechanical-latch-light:0.9 0.5 0.3
+30.0 mechanical-lock-light:0.8 0.6
+31.3 mechanical-slider-heavy 0.4
+33.0 foley-glass-touch 0.4
+34.75 foley-glass-slide 0.5
+35.05 impact-light-hard 0.8
+35.1 foley-glass-touch:0.6 0.7
+36.2 cloth:0.4 0.4
+39.2 wind:1.2:200 0.4
+40.2 wind:1.2:260 0.5
+40.9 impact-deep-firm 0.6
+41.5 aa 0.6
+42.5 transform-empty 0.4
+43.9 foley-paper-touch:0.8 0.6
+44.9 thud:0.3:60 0.6
+45.6 whoosh-medium-soft 0.35
+46.9 cloth:0.4 0.6
+47.6 bass-sub-drop-short 0.4
+49.2 money-coins-pour:1.0:0.8 0.45
+50.0 creak:0.3:300 0.4 -0.3
+50.3 thud:0.25:80 0.5 -0.2
+50.6 thud:0.25:80 0.5 0.2
+50.95 whoosh-slow-hard 0.5
+51.6 wind:0.9:220 0.6
+52.2 smack:0.12 0.6
+52.25 boom:0.7:44 0.4

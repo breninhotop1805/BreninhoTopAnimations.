@@ -1,0 +1,2 @@
+#!/bin/bash
+cd "$(dirname "$0")"; { cat src/parts/00_head.js src/parts/1*.js; echo '  const LS = {}; let LO = []; const at1 = at; at = (t, n, fn) => { LO.push([t, n, fn]); };'; cat src/lib/*.js; echo '  at = at1; LO.sort((a, b) => a[0] - b[0]); LO.forEach(([t, n, fn], i) => { LS[n] = { t, fn, d: (LO[i + 1]?.[0] ?? t + 1.5) - t }; });'; python3 anchors.py; cat src/parts/99_tail.js; } > src/shots.js; node --check src/shots.js && echo ok

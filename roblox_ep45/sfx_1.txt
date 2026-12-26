@@ -1,0 +1,219 @@
+0.0 boom:1.8:44 0.9
+0.0 creak:0.7:170 0.6 0.2
+0.35 wind:2.4:260 0.5
+1.02 whoosh-medium-hard 0.7 -0.3
+1.5 bass-sub-drop-short 0.6
+2.25 reverse-whoosh-short-strong 0.6
+2.84 cinematic-drum-big 0.8
+2.86 spring:0.6:140:1 0.8
+3.12 spring:0.6:160:2 0.7 0.2
+3.4 thud:0.5:58 1.0
+3.75 whoosh-fast-medium 0.6 0.3
+3.95 foley-fabric-slide 0.6
+4.55 cloth:0.4 0.6
+4.94 spring:0.5:170:3 0.7
+5.05 creak:0.6:200 0.5
+5.53 swish-medium 0.5
+6.16 whoosh-slow-medium 0.6 -0.3
+6.6 breath:1.3:300:1 0.7
+7.36 claw:0.5:2 0.6 0.4
+7.6 impact-deep-soft 0.7
+8.04 whoosh-fast-hard 0.6
+8.85 impact-deep-firm 0.8
+9.12 swipe-fast-firm 0.4
+9.44 smack:0.12 0.35 -0.4
+9.56 smack:0.12 0.35 -0.2
+9.68 smack:0.12 0.35 0.2
+9.8 smack:0.12 0.35 0.4
+10.32 riser-1s-soft 0.5
+10.36 creak:0.8:120 0.6
+11.0 cinematic-drum-big 0.6
+11.42 whoosh-medium-medium 0.5 0.3
+11.94 foley-fabric-touch 0.7
+12.1 transform-stretch 0.4
+12.6 foley-wood-slide 0.4
+12.98 mechanical-ratchet-light 0.35
+13.3 cloth:0.4 0.6
+13.64 foley-fabric-slide 0.7
+14.24 thud:0.3:90 0.5
+15.29 whoosh-medium-hard 0.6
+16.17 impact-medium-soft 0.6
+17.04 whoosh-slow-hard 0.7
+17.4 roar:0.9:60:1 0.7
+18.5 spring:0.5:120:4 0.7
+18.75 whoosh-fast-hard 0.7
+19.3 boom:1.2:46 0.7
+20.37 roar:0.6:52:2 0.7
+20.97 whoosh-fast-hard 0.7
+21.4 boom:1.4:38 0.9
+21.95 whoosh-slow-hard 0.6
+22.52 thud:0.4:64 0.7
+23.06 thud:0.4:58 0.75
+23.43 thud:0.4:52 0.8
+23.84 faller-2s-soft 0.5
+25.34 boom:1.6:36 0.8
+26.05 riser-2s-soft 0.5
+27.3 claw:0.7:1 0.7 -0.3
+27.86 claw:0.5:3 0.7 0.3
+28.21 cinematic-slam-big 0.5
+28.42 whoosh-fast-medium 0.5
+29.0 foley-fabric-touch 0.5
+29.97 swish-soft 0.4
+30.37 mechanical-switch-heavy 0.9
+30.79 whoosh-medium-medium 0.5
+31.2 foley-fabric-slide 0.6
+31.87 swipe-fast-firm 0.5
+32.34 mechanical-latch-light 0.7
+32.6 mechanical-switch-light 0.9
+32.88 whoosh-fast-hard 0.7
+33.39 wind:0.5:500 0.6
+33.8 thud:0.5:56 1.0
+33.84 creak:0.4:180 0.5
+34.86 swish-medium 0.4
+35.46 whoosh-medium-medium 0.5
+35.95 claw:0.6:4 0.9 0.2
+36.56 whoosh-fast-medium 0.6
+37.1 creak:0.5:140 0.5
+37.5 cinematic-drum-big 0.7
+38.0 boom:1.2:44 0.7
+38.45 whoosh-slow-medium 0.5
+39.24 thud:0.5:48 0.9
+39.7 gulp:1.2 0.5
+40.16 gulp:1.0 0.5
+40.49 whoosh-fast-hard 0.6
+41.0 mechanical-latch-heavy 0.7
+41.43 creak:0.6:230 0.7
+42.19 chomp 0.7
+42.62 mechanical-shutter-heavy 0.6
+43.42 foley-wood-slide 0.6
+43.82 mechanical-ratchet-heavy 0.4
+44.28 whoosh-medium-medium 0.5
+45.0 mechanical-ratchet-light 0.4
+46.34 thud:0.3:70 0.6
+46.55 whoosh-fast-hard 0.6
+46.86 impact-medium-firm 0.6
+47.64 foley-fabric-slide 0.5
+48.42 whoosh-slow-medium 0.5 -0.4
+49.33 smack:0.16 0.6 -0.3
+49.76 smack:0.16 0.6 0.3
+50.29 whoosh-slow-hard 0.6
+50.76 bass-sub-drop-medium 0.7
+51.3 wind:1.2:240 0.8
+52.12 creak:0.8:110 0.8 -0.3
+52.28 cinematic-slam-big 0.7
+52.9 foley-wood-slide 0.6 0.3
+53.57 whoosh-fast-hard 0.6
+54.1 crack:0.5:3 0.9
+54.12 boom:1.4:44 0.9
+54.98 swish-soft 0.4
+55.74 whoosh-medium-medium 0.5
+56.2 bass-rumble-short 0.6
+56.64 impact-deep-firm 0.7
+58.72 whoosh-slow-soft 0.5
+59.84 wind:0.8:200 0.7
+60.1 fizz:0.9:1 0.8
+60.95 fizz:0.4:2 0.8
+61.3 mechanical-switch-light 0.6
+61.43 faller-1s-strong 0.6
+62.35 thud:0.4:56 0.8
+62.7 thud:0.4:50 0.8
+63.01 whoosh-medium-medium 0.5
+63.48 swipe-medium-firm 0.5
+64.03 swipe-medium-firm 0.5
+65.04 whoosh-fast-medium 0.6
+65.47 impact-medium-soft 0.7
+66.04 whoosh-fast-medium 0.6 0.3
+66.5 fizz:0.5:3 0.6
+66.88 crack:0.3:5 0.6
+67.51 boom:1.6:38 0.9
+68.3 wind:1.1:220 0.7
+69.07 impact-deep-hard 0.8
+69.6 whoosh-slow-soft 0.5
+70.0 breath:1.2:280:2 1.0
+71.46 breath:0.45:380:3 0.9
+71.98 whoosh-fast-hard 0.6
+72.95 thud:0.4:62 0.8
+73.77 cloth:0.4 0.7
+74.24 thud:0.4:60 0.8
+74.8 sniff 0.7
+75.1 bass-rumble-medium 0.5
+75.45 creak:0.4:150 0.4
+75.87 reverse-whoosh-short-strong 0.6
+76.92 mechanical-switch-heavy 0.6
+76.96 digital-power-up:0.6:0.8 0.4
+77.38 whoosh-slow-medium 0.5
+78.27 foley-wood-slide 0.7
+78.55 foley-wood-slide:0.9 0.7
+78.96 creak:0.4:130 0.8
+79.34 cinematic-slam-big 0.8
+79.36 crack:0.6:7 0.8
+79.98 thud:0.5:58 0.9
+80.66 whoosh-slow-soft 0.5
+81.54 foley-fabric-slide 0.5
+82.17 whoosh-fast-hard 0.6
+82.54 impact-deep-firm 0.8
+83.04 faller-1s-strong 0.6
+84.3 whoosh-medium-hard:1.2 0.7
+84.45 boom:1.0:50 0.7
+84.8 creak:0.7:190 0.6
+86.06 cloth:0.5 0.7
+86.56 mechanical-ratchet-light 0.3
+87.01 whoosh-medium-medium 0.5
+88.42 impact-medium-soft 0.6
+88.91 swish-medium 0.5
+89.36 mechanical-switch-heavy 1.0
+90.0 whoosh-fast-medium 0.6
+90.64 cinematic-drum-big 0.8
+91.95 bass-sub-drop-medium 0.8
+92.62 whoosh-slow-medium 0.6
+93.76 reverse-whoosh-short-strong 0.6
+94.25 impact-deep-hard 0.8
+94.5 claw:0.4:6 0.7
+94.74 whoosh-fast-hard 0.7
+95.85 foley-wood-slide 0.6
+95.98 whoosh-slow-hard 0.6
+96.4 creak:0.7:110 0.7
+97.07 boom:1.2:42 0.8
+97.59 whoosh-fast-medium 0.5
+98.25 transform-stretch 0.5
+98.94 whoosh-fast-hard 0.6
+99.09 smack:0.12 0.4 -0.4
+99.24 smack:0.12 0.4 -0.1
+99.4 smack:0.12 0.4 0.2
+99.58 boom:1.8:36 1.0
+100.39 swish-soft 0.4
+101.09 cloth:0.4 0.5
+101.61 foley-fabric-touch 0.7
+102.14 whoosh-slow-soft 0.5
+103.12 impact-medium-soft 0.5
+103.58 swish-soft 0.4
+104.89 bass-808-medium 0.4
+105.21 whoosh-medium-medium 0.5
+106.25 transform-shrink 0.4
+106.96 whoosh-slow-hard 0.6
+107.55 foley-wood-slide 0.5
+108.22 reverse-whoosh-short-strong 0.6
+108.8 claw:0.6:8 0.8 -0.3
+109.2 claw:0.4:9 0.8 0.3
+109.7 whoosh-fast-hard 0.6
+110.19 riser-1s-soft:1.3 0.4
+110.91 boom:1.8:38 1.0
+111.54 swish-soft 0.4
+111.95 mechanical-switch-heavy 1.0
+112.32 foley-fabric-slide 0.5
+113.62 whoosh-slow-soft 0.5
+115.23 creak:0.6:150 0.6
+115.64 foley-wood-slide 0.7
+116.39 thud:0.4:60 0.7
+117.26 breath:0.6:420:7 0.5
+117.84 swish-soft 0.4
+118.37 toc:0.6 0.9 0.2
+118.62 toc:0.6 0.7 -0.2
+119.13 claw:0.6:11 0.9
+119.56 boom:1.2:40 0.7
+120.09 cloth:0.4 0.7
+120.64 foley-fabric-touch 0.7
+121.0 reverse-whoosh-short-strong 0.6
+121.3 spring:0.6:130:5 0.9
+121.55 cinematic-slam-big 0.9
+121.56 boom:0.9:40 0.9

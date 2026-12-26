@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#888}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three'; import { loadDog, dogDebug } from '/src/dog20.js';
+const q = new URLSearchParams(location.search); const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(1200, 900); r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true; document.body.appendChild(r.domElement); r.setScissorTest(true);
+const D = await loadDog(); const D2 = await loadDog(); if (q.get('dbg')) dogDebug(D);
+const s = new THREE.Scene(); s.background = new THREE.Color('#9ab'); s.add(D.root); s.add(new THREE.HemisphereLight('#fff', '#666', 1.2)); const d = new THREE.DirectionalLight('#fff', 2.2); d.position.set(2, 4, 3); s.add(d); const fl = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#c8a070' })); fl.rotation.x = -Math.PI / 2; s.add(fl);
+const cam = new THREE.PerspectiveCamera(30, 600 / 450, 0.01, 100); const poses = JSON.parse(q.get('p') || '[{}]'); const views = JSON.parse(q.get('v') || '[[0,1.6,5,0,1.4,0]]');
+for (let i = 0; i < 4; i++) { const x = (i % 2) * 600, y = (1 - Math.floor(i / 2)) * 450; r.setViewport(x, y, 600, 450); r.setScissor(x, y, 600, 450); D.pose(poses[i % poses.length]); const vv = views[i % views.length]; cam.position.set(vv[0], vv[1], vv[2]); cam.lookAt(vv[3], vv[4], vv[5]); r.render(s, cam); }
+window.DONE = 1;
+</script></body></html>

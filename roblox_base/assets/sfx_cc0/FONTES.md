@@ -1,0 +1,4 @@
+- Todos os arquivos (menos os `real-*`): pacote npm `@fastmotion/sfx` 0.7.0, licença CC0-1.0 (LICENSE-SOUNDS).
+- `real-thunder-1`: Wikimedia Commons, "Rain and thunder.ogg" (domínio público).
+- `real-thunder-2`: Wikimedia Commons, "Thunder and rain on a v.ogg" (domínio público).
+- `real-rain`: Wikimedia Commons, "Rain and thunder (1).ogg" (domínio público).

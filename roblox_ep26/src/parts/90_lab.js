@@ -1,0 +1,22 @@
+  if (window.LAB) { SHOTS_.length = 0; const line = (x, s, L, z = 0, gap = 3.4) => L.forEach((c, i) => { stand(x, s, c, (i - (L.length - 1) / 2) * gap, z, 0); alive(c, 0); });
+    const F = (n, fn) => at(SHOTS_.length, 'lab' + n, fn);
+    F(0, x => { const s = city(x, 0, V(0, 0, 0)); line(x, s, [HK, H, D, CAP, G1], 0); fin(x, s); camAt(x, V(0, 4.4, 20), V(0, 2.8, 0), 46); return s; });
+    F(1, x => { const s = city(x, 0, V(0, 0, 0)); line(x, s, [dv1, dv2, dv3, dv4, dv5], 0); fin(x, s); camAt(x, V(0, 4.4, 20), V(0, 2.8, 0), 46); return s; });
+    F(2, x => { const s = city(x, 0, V(0, 0, 0)); line(x, s, T.slice(0, 6), 0, 2.9); fin(x, s); camAt(x, V(0, 4.4, 20), V(0, 2.8, 0), 46); return s; });
+    F(3, x => { const s = city(x, 0, V(0, 0, 0)); line(x, s, T.slice(6), 0, 2.9); fin(x, s); camAt(x, V(0, 4.4, 20), V(0, 2.8, 0), 46); return s; });
+    F(4, x => { const s = city(x, 0, V(0, 0, 0)); [H, D, CAP, D0].forEach((c, i) => stand(x, s, c, -5.4 + i * 3.6, 0, 2.5)); fin(x, s); camAt(x, V(0, 4.4, 18), V(0, 2.8, 0), 46); return s; });
+    F(5, x => { const s = city(x, 0, V(0, 0, 40)); fin(x, s); camAt(x, V(70, 75, 250), V(0, -8, 0), 46); return s; });
+    F(6, x => { const s = city(x, 1, V(0, 0, 0), { land: 2600 }); fin(x, s); camAt(x, V(-120, 130, 170), V(0, -40, 0), 50); return s; });
+    F(7, x => { const s = city(x, 0, V(0, 0, 60)); stand(x, s, H, 0, 69, 0); fin(x, s); camAt(x, V(6, 6, 84), V(0, 5, 60), 50); return s; });
+    F(8, x => { const s = cabin(x); stand(x, s, CAP, 2, 1, 0.2); stand(x, s, H, -3.4, 3, 0.5); fin(x, s); camAt(x, V(0, 6, 10), V(0, 4, -4), 60); return s; });
+    F(9, x => { const s = hang_(x); s.add(P.capsule); P.capsule.position.set(0, 0.8, -4); stand(x, s, CAP, -4.6, 0, 0.6, 0); fin(x, s); camAt(x, V(0, 5, 14), V(0, 5, -4), 50); return s; });
+    F(10, x => { const s = hall(x, 0); stand(x, s, H, 0, -13.4, 0, 7.0); fin(x, s); camAt(x, V(0, 9, 20), V(0, 12, -16), 60); return s; });
+    F(11, x => { const s = hall(x, 1, 0.5); stand(x, s, H, 4, -13.4, 0, 7.0); fin(x, s); camAt(x, V(0, 9, 20), V(0, 12, -16), 60); return s; });
+    F(12, x => { const s = field(x, 3, V(0, 0, 70)); stand(x, s, H, 0, 70, 0); stand(x, s, D, 4, 72, 0); fin(x, s); camAt(x, V(3, 5, 92), V(0, 4, 60), 50); return s; });
+    F(13, x => { const s = field(x, 3, V(0, 0, 70)); fin(x, s); camAt(x, V(60, 330, 260), V(0, 0, 20), 60); return s; });
+    F(14, x => { const s = field(x, 3, V(0, 0, 70)); stand(x, s, H, HILL.x, HILL.z, 2, groundH(HILL.x, HILL.z)); fin(x, s); camAt(x, V(HILL.x - 12, 36, HILL.z - 14), V(HILL.x + 50, 10, HILL.z + 60), 60); return s; });
+    F(15, x => { const s = field(x, 4, V(0, 0, 70)); const U = CH.userData; U.c13.visible = U.topC.visible = true; U.c13.position.set(0, 330, -40); U.topC.position.set(0, 430, -40); s.add(P.hand); P.hand.position.set(-70, 420, -40); P.hand.rotation.set(0, 1.2, 0); fin(x, s); camAt(x, V(0, 6, 90), V(0, 300, -40), 60); return s; });
+    F(16, x => { const s = city(x, 1, V(0, 0, 0), { land: 800 }); s.add(P.giant); P.giant.set((u, a) => { const o = 1; return [70 * Math.sin(u * 1.6) * (1 + 0.03 * u * Math.cos(a * 16)), 60 + 58 * Math.cos(u * 1.6)]; }); for (let i = 0; i < 24; i++) { const a = i / 24 * PI * 2; rope(V(Math.cos(a) * 70, 58, Math.sin(a) * 70), V(Math.cos(a) * 61, 2, Math.sin(a) * 61), 0.16); } fin(x, s); camAt(x, V(90, 60, 270), V(0, 40, 0), 50); return s; });
+    F(17, x => { const s = city(x, 1, V(0, 0, 0), { land: 500 }); for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; canopy(V(Math.sin(a) * 44, 66 + (i % 3) * 7, Math.cos(a) * 44), 9, 1, V(Math.sin(a) * 40, 40, Math.cos(a) * 40), i); } flushCan(s); divers(x, s, Array.from({ length: 16 }, (_, i) => { const a = i / 16 * PI * 2; return { x: Math.sin(a) * 40, y: 36, z: Math.cos(a) * 40, v: i, p: i % 2 ? 'hang' : 'dive', ry: a }; })); fin(x, s); camAt(x, V(60, 60, 170), V(0, 30, 0), 50); return s; });
+    F(18, x => { const s = city(x, 0, V(0, 0, 0)); [P.axe, P.hammer, P.umb[0], P.brush[0], P.kites[0], P.needle].forEach((q, i) => { s.add(q); q.position.set(-6 + i * 2.6, 3, 2); }); s.add(P.pano); P.pano.set((u, v) => V(-6 + u * 12, 0.3 + 0.3 * Math.sin(u * 9) * Math.cos(v * 7), 4 + v * 7)); people(x, s, ['sew', 'sew2', 'up', 'scream', 'cheer', 'cry', 'crouch'].map((p, i) => ({ x: -8 + i * 2.7, z: -3, p, v: i, ry: 0 }))); fin(x, s); camAt(x, V(0, 6, 22), V(0, 2.8, 0), 46); return s; });
+    return { SHOTS: SHOTS_, DUR: SHOTS_.length }; }
