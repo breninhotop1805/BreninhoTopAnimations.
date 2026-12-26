@@ -12,7 +12,7 @@ import { loadBodies } from './realbody.js'; import { motionBlur } from './mblur.
 import { loadFonts, charCheck, obstacleCheck, cameraCheck, sceneCheck, flickerCheck, cameraInsideCheck, emptyBgCheck } from './kit.js';
 import { buildCast } from './cast.js'; import { buildSets } from './sets.js'; import { buildProps } from './props.js'; import { loadHairs } from './hairglb.js'; import { U38 } from './base.js';
 import { selfCheck, motionCheck, ghostCheck } from './qa35.js'; import { toqueCheck, propCheck, coroCheck } from './qa44.js'; import { GBG } from './monstros.js';
-import { drawSubs } from './subs.js'; import { markRed } from './redwords.js';
+import { MIRRORS, setLayer, mirrorReset } from './mirror.js'; import { drawSubs } from './subs.js'; import { markRed } from './redwords.js';
 import { makeShots } from './shots.js';
 import { lensCheck, needCheck, setLensSkip } from './qa15.js';
 const q = new URLSearchParams(location.search); const W = +q.get('w') || 960, H = +q.get('h') || 540;
@@ -62,7 +62,7 @@ for (const o of Object.values(P).flat().filter(o => o && o.isObject3D)) o.traver
 P.ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 8, 64), new THREE.MeshBasicMaterial({ color: '#ffe6b0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); P.ring.userData.dyn = P.ring.userData.noOcc = true;
 // ---- post
 const S0 = Object.values(S)[0];
-const composer = new EffectComposer(renderer); const rp = new RenderPass(S0, camera); composer.addPass(rp);
+const composer = new EffectComposer(renderer); const rp = new RenderPass(S0, camera); composer.addPass(rp); { const r0 = rp.render.bind(rp); rp.render = (...a) => { MIRRORS.live = true; r0(...a); MIRRORS.live = false; }; }
 // SHARP IMAGE (user rule): the scene is drawn in a 4x multisampled target (clean edges near and far), no blur pass, sharpened a touch at the end
 const msRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }); { const cp = new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ gl_FragColor=texture2D(tDiffuse,vUv); }' }); const rr = rp.render.bind(rp); rp.render = (r, w, rd, dt, m) => { rr(r, w, msRT, dt, m); cp.renderToScreen = false; cp.render(r, rd, msRT, dt, m); }; }
 const clean1 = () => new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; bool ok(vec4 c){ return c.r>=0.0 && c.r<200.0 && c.g>=0.0 && c.g<200.0 && c.b>=0.0 && c.b<200.0; } void main(){ vec4 c=texture2D(tDiffuse,vUv); if(!ok(c)){ vec4 d=texture2D(tDiffuse,vUv+vec2(0.004,0.0)); c = ok(d) ? d : vec4(0.4,0.4,0.45,1.0); } gl_FragColor=vec4(min(c.rgb,vec3(30.0)),1.0); }' }); composer.addPass(clean1());

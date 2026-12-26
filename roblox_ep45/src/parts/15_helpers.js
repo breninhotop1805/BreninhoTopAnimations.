@@ -50,6 +50,6 @@
   const needP = (x, obj, name, dy = 0, o = {}) => need(x, () => { obj.updateMatrixWorld(true); return obj.getWorldPosition(V(0, 0, 0)).add(V(0, dy, 0)); }, name, { noOcc: true, ...o });
   const needV = (x, v, name, o = {}) => need(x, () => v.clone(), name, { noOcc: true, ...o });
   // humans blink quickly now and then
-  const blinkK = (c, t, seed = 0) => { const p = (t * 0.31 + seed * 0.37) % 1; return p < 0.035 ? Math.sin(p / 0.035 * Math.PI) : 0; };
+  const blinkK = (c, t, seed = 0) => { const p = (t * 0.31 + seed * 0.37 + 0.45) % 1; return p < 0.035 ? Math.sin(p / 0.035 * Math.PI) : 0; };
   const face = (c, f, t, seed = 0) => c.setFace({ ...f, blink: Math.max(f.blink || 0, (f.eyes === 'closed' || f.eyes === 'squeeze' || f.eyes === 'happy') ? 0 : blinkK(c, t, seed)) });
   const dustTr = (x, s, p, amt = 0.5) => { const g = FX.steam; s.add(g); g.position.copy(p); g.children.forEach((h, i) => { const ph = (h.userData.ph + x.t * 1.6) % 1; h.position.set((hsh(i, 2) - 0.5) * 1.6, 0.3 + ph * 0.9, ph * 3.4); h.scale.setScalar(0.5 + 1.4 * ph); h.material.opacity = amt * Math.sin(ph * Math.PI); h.material.color.set('#ffd8c0'); }); };
