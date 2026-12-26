@@ -1127,3 +1127,12 @@ Análise com números em `roblox_base/ANALISE_REFERENCIAS_v7.md`. Ele disse que 
 - **Boneco/personagem de costas** precisa de detalhe nas costas (costura), senão parece rosto faltando.
 - **Mão com mão:** o alvo é corrigido medindo a distância real (`distMao`, 6 voltas), nunca por número fixo.
 - **Figurante chegando:** andar com desaceleração (`go` com `{ in: 0 }`), nunca corrida que para seca.
+
+## Lições do EP46 "Eu desfaço nó" (base nova: copiar o `roblox_ep46`)
+- **Mão que "encosta" sempre usa `encosta()`, nunca `reach()` para um ponto:** no pescoço do Aristides a mão ficou a 1,2 un. de distância e a checagem calou porque o toque não estava declarado.
+  Olhar toda cena com a palavra encostar, segurar, abraçar ou enfiar em recorte grande.
+- **Papel ou placa com texto igual à legenda:** o papel inteiro fica acima da linha da legenda.
+- **Poeira perto da câmera** vira pedra gigante: `po(..., { ped: 0.3, sz: 0.05 })` quando a câmera está a menos de 6 un.
+- **Personagem girando em volta de torre:** órbita estreita no x (cabe no quadro vertical) e funda no z, começando e terminando na frente.
+- **Sombra de contato** de cada personagem numa altura própria (0,006 de diferença), senão duas sombras coladas cintilam.
+- **Peças empilhadas ao acaso (tijolos)** sempre com profundidade e giro levemente diferentes.
