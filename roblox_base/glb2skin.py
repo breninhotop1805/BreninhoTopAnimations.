@@ -36,6 +36,7 @@ def cls(nm):
 P=[];N=[];F=[];WT=[];UV=[];LM={}; off=0; skn=False
 for i,nd in enumerate(J['nodes']):
     if 'mesh' not in nd or i not in W: continue
+    if len(sys.argv)>3 and json.load(open(sys.argv[3])).get('only') and not re.search(json.load(open(sys.argv[3]))['only'],nd.get('name','')): continue
     sk=J['skins'][nd['skin']] if 'skin' in nd else None
     if sk:
         skn=True; ib=acc(sk['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1).astype(float); nm=[J['nodes'][q].get('name','') for q in sk['joints']]; cl=[]
