@@ -1092,5 +1092,17 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
    distância), sem afundar e sem ficar no ar. Usar o helper de contato e declarar o toque na cena: a checagem acusa `LOG NAO_TOCOU` (longe) e `LOG AFUNDOU` (dentro).
    A regra de "nada atravessa" nunca é desculpa para não encostar.
 4. **Nada voando sem motivo.** Todo objeto está apoiado, na mão, pendurado ou caindo de verdade: `LOG VOANDO` (sem apoio) e `LOG ATRAVESSA_CHAO` (colher furando o chão).
-5. **Modelos 3D de fora liberados** (fonte boa e licença livre, CC0 de preferência), desde que com cara de Roblox: low-poly, cor lisa, nada muito realista.
+5. **NUNCA baixar modelo 3D (nem móvel, nem objeto).** Ele testou e reprovou ("piorou muito a qualidade e a textura, abajur e retrato sobrepostos"). Tudo é modelado por mim:
+   `src/moveis.js` (cama, criado, sofá, poltrona, mesa, cadeira, quadro, planta) + materiais com veio, relevo e costura em `base.js`; física bonita; nada sobreposto.
 6. Vídeos em sequência: um por vez, terminando e entregando um antes de começar o outro.
+
+## Lições do EP44 "A portinha nas costas" (base nova: copiar o `roblox_ep44`)
+- **A checagem zerada não basta: olhar cada peça em tamanho grande.** Passaram pela checagem e só apareceram olhando: casco do barco com as faces do avesso e o pé saindo por ele,
+  pé de cabra vermelho parecendo uma mangueira, parede azul lisa atrás da porta aberta, rosto escondido pelo cabelo de quem dorme.
+- **Toque real:** `encosta(x, quem, 'R', alvo, malha, [fx,fy,fz], 1)`. Mão no ombro mira o topo do BRAÇO do alvo (`alvo.armR.mesh, [0,1,0]`), nunca o tronco ao lado da cabeça; quem toca fica ao lado
+  (não atrás), para os dois rostos aparecerem. Abraço: cada um com o braço de trás.
+- **Colisão entre personagens** agora mede a profundidade de verdade (`fundo` em kit.js), não só as caixas: toque leve passa, mão enterrada acusa.
+- **Deitado:** menina de cabelo longo dorme de barriga para cima (`sup: 1`), menino de bruços com o rosto virado para a câmera e o braço do lado da câmera junto do corpo.
+- **Sentado em barco/objeto fundo:** joelho mais aberto e tábua no fundo acima da linha da água.
+- **Ferramenta de olho:** `fast.sh out/f "0.03 0.5 0.93" 0.25` no vídeo inteiro ANTES do render, sempre.
+
