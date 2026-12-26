@@ -1092,7 +1092,7 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
    distância), sem afundar e sem ficar no ar. Usar o helper de contato e declarar o toque na cena: a checagem acusa `LOG NAO_TOCOU` (longe) e `LOG AFUNDOU` (dentro).
    A regra de "nada atravessa" nunca é desculpa para não encostar.
 4. **Nada voando sem motivo.** Todo objeto está apoiado, na mão, pendurado ou caindo de verdade: `LOG VOANDO` (sem apoio) e `LOG ATRAVESSA_CHAO` (colher furando o chão).
-5. **NUNCA baixar modelo 3D (nem móvel, nem objeto).** Ele testou e reprovou ("piorou muito a qualidade e a textura, abajur e retrato sobrepostos"). Tudo é modelado por mim:
+5. **[REVOGADO em parte em 26/12/2026: ver o fim do arquivo] NUNCA baixar modelo 3D (nem móvel, nem objeto).** Ele testou e reprovou ("piorou muito a qualidade e a textura, abajur e retrato sobrepostos"). Tudo é modelado por mim:
    `src/moveis.js` (cama, criado, sofá, poltrona, mesa, cadeira, quadro, planta) + materiais com veio, relevo e costura em `base.js`; física bonita; nada sobreposto.
 6. Vídeos em sequência: um por vez, terminando e entregando um antes de começar o outro.
 
@@ -1108,3 +1108,22 @@ e sem partes do corpo. Cada erro agora tem uma checagem automática. **Nada é r
 - **Vídeo montado com cena faltando (pego antes de entregar):** nome de cena com letra maiúscula era pulado pela lista e tudo depois dela adiantava 1,2 s, sem erro nenhum. Agora o
   `shotlist.py` para com `NOME DE CENA invalido` e o `quadros.py` (dentro do `post.sh`) confere os quadros de cada cena antes de montar. Depois de montar, conferir cada corte no arquivo final.
 - Nunca ajustar a duração dos efeitos "para bater" com o vídeo: se não bate, está faltando cena.
+
+# ======================= REGRAS DEPOIS DAS 4 REFERÊNCIAS DE 26/12/2026 (valem mais que tudo acima em caso de conflito) =======================
+Análise com números em `roblox_base/ANALISE_REFERENCIAS_v7.md`. Ele disse que nossos personagens são "muito básicos" e que nas referências "é quase impossível apontar erros".
+1. **Pode baixar modelo 3D de monstro/personagem e textura, mas só como BASE:** sempre remodelado e com textura nova, no nível das referências. Nunca colar o modelo cru.
+   Móveis e objetos continuam feitos por mim. Só licença que permite uso comercial, com `assets/mon/CREDITOS.md` e a linha de crédito entregue a ele para a descrição.
+2. **Linha de montagem de monstro (EP45, copiar):** malha base → `roblox_base/glb2skin.py` → `src/fur.js vest()` (veste no nosso corpo R15: poses, IK e checagens continuam valendo)
+   → pelo em camadas ou escama → cabeça nossa com rosto desenhado → garras → roupa rasgada (`pano`). Elenco variado em cor, pelo, estampa e roupa.
+3. **Um personagem ESTRELA por vídeo** com detalhe muito acima dos outros, e 3 a 5 cenários com ângulos bem diferentes.
+4. **Efeitos sonoros mais fortes e mais frequentes:** 9 a 12 dB abaixo da média da voz (antes 14 a 18), cerca de 100 por minuto, estéreo, impacto grave na palavra-chave.
+   Continua proibido bling, sininho, voz e efeito em cima de fala.
+5. **Golpe:** pose segura ~0,4 s, golpe em 2 a 4 quadros, anel + estouro + destroços 1 quadro depois, consequência no mesmo plano.
+
+## Lições do EP45 "O Bafo"
+- **Olhar recorte em tamanho real de cada personagem em close antes do render:** apareceram emenda na frente da cartola (soldar as normais: `solda`), pelo com frestas (mais camadas de perto),
+  cabeça furando a cartola amassada e bolinhas de poeira grudadas na lente. Nenhuma checagem automática viu.
+- **Pelo entra em objeto abraçado:** o objeto fica 0,2 à frente do peito peludo.
+- **Boneco/personagem de costas** precisa de detalhe nas costas (costura), senão parece rosto faltando.
+- **Mão com mão:** o alvo é corrigido medindo a distância real (`distMao`, 6 voltas), nunca por número fixo.
+- **Figurante chegando:** andar com desaceleração (`go` com `{ in: 0 }`), nunca corrida que para seca.
