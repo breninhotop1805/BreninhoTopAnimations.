@@ -8,7 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { loadBodies } from './realbody.js'; import { motionBlur } from './mblur.js'; import { reflectPass } from './reflect.js'; import { softJoints } from './bend.js';
+import { loadBodies } from './realbody.js'; import { motionBlur } from './mblur.js'; import { reflectPass } from './reflect.js'; import { softJoints } from './bend.js'; import { loadMon } from './fur.js';
 import { loadFonts, charCheck, obstacleCheck, cameraCheck, sceneCheck, flickerCheck, cameraInsideCheck, emptyBgCheck } from './kit.js';
 import { buildCast } from './cast.js'; import { buildSets } from './sets.js'; import { buildProps } from './props.js'; import { loadHairs } from './hairglb.js'; import { U38 } from './base.js';
 import { selfCheck, motionCheck, ghostCheck } from './qa35.js'; import { toqueCheck, propCheck, coroCheck } from './qa44.js'; import { GBG } from './monstros.js';
@@ -17,7 +17,7 @@ import { makeShots } from './shots.js';
 import { lensCheck, needCheck, setLensSkip } from './qa15.js';
 const q = new URLSearchParams(location.search); const W = +q.get('w') || 960, H = +q.get('h') || 540;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.16; renderer.localClippingEnabled = true; document.body.appendChild(renderer.domElement);
-await loadFonts(); await loadBodies(); await loadHairs();
+await loadFonts(); await loadBodies(); await loadHairs(); await loadMon(['troll', 'orc', 'lizard']);
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.3, 2600);
 const C = buildCast(); C.all.forEach(c => { c.root.userData.pessoa = 1; }); const SCR = null; const S = buildSets(C); const HS = [], B = {}; const BE = [];
 const resetBE = () => {};
@@ -66,7 +66,7 @@ const composer = new EffectComposer(renderer); const rp = new RenderPass(S0, cam
 // SHARP IMAGE (user rule): the scene is drawn in a 4x multisampled target (clean edges near and far), no blur pass, sharpened a touch at the end
 const msRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }); { const cp = new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ gl_FragColor=texture2D(tDiffuse,vUv); }' }); const rr = rp.render.bind(rp); rp.render = (r, w, rd, dt, m) => { rr(r, w, msRT, dt, m); cp.renderToScreen = false; cp.render(r, rd, msRT, dt, m); }; }
 const clean1 = () => new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; bool ok(vec4 c){ return c.r>=0.0 && c.r<200.0 && c.g>=0.0 && c.g<200.0 && c.b>=0.0 && c.b<200.0; } void main(){ vec4 c=texture2D(tDiffuse,vUv); if(!ok(c)){ vec4 d=texture2D(tDiffuse,vUv+vec2(0.004,0.0)); c = ok(d) ? d : vec4(0.4,0.4,0.45,1.0); } gl_FragColor=vec4(min(c.rgb,vec3(30.0)),1.0); }' }); composer.addPass(clean1());
-const gtao = new GTAOPass(S0, camera, W, H); { const ov = gtao.overrideVisibility.bind(gtao); gtao.overrideVisibility = function () { ov(); this.scene.traverse(o => { if (o.isSprite || o.name === 'ceu' || o.name === 'fios' || o.name === 'facho' || o.userData.dissolving || (o.isMesh && o.material && o.material.transparent && o.material.opacity < 0.97)) o.visible = false; }); }; }
+const gtao = new GTAOPass(S0, camera, W, H); { const ov = gtao.overrideVisibility.bind(gtao); gtao.overrideVisibility = function () { ov(); this.scene.traverse(o => { if (o.isSprite || o.name === 'ceu' || o.name === 'fios' || o.name === 'facho' || o.userData.fur || o.userData.dissolving || (o.isMesh && o.material && o.material.transparent && o.material.opacity < 0.97)) o.visible = false; }); }; }
 { const ss = gtao.setSize.bind(gtao); gtao.setSize = (w, h) => ss(Math.round(w * 0.6), Math.round(h * 0.6)); } gtao.blendIntensity = 0.8; gtao.updateGtaoMaterial({ radius: 1.2, distanceExponent: 1.5, thickness: 1.0, scale: 1.1, samples: 6 }); composer.addPass(gtao); composer.addPass(clean1());
 const bokeh = new BokehPass(S0, camera, { focus: 10, aperture: 0.0009, maxblur: 0.005 }); bokeh.enabled = false;
 { const br = bokeh.render.bind(bokeh); bokeh.render = (...a) => { const hid = []; bokeh.scene.traverse(o => { if (o.visible && (o.userData.dissolving || o.name === 'parede-invisivel' || o.userData.fxNoDepth)) { o.visible = false; hid.push(o); } }); br(...a); for (const o of hid) o.visible = true; }; }

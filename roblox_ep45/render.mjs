@@ -26,6 +26,8 @@ if (mode === 'stills') { if (process.env.EV) await page.evaluate(process.env.EV)
   await page.evaluate(t => window.VIEW(t), parseFloat(a2 || '0')); fs.writeFileSync(a1, await page.screenshot({ type: 'jpeg', quality: 92 }));
 } else if (mode === 'eval') { // node render.mjs eval <t> '<js expression>'
   await page.evaluate(() => window.NORENDER = 1); await page.evaluate(t => window.APP.renderAt(t), parseFloat(a1)); console.log(JSON.stringify(await page.evaluate(a2), null, 0));
+} else if (mode === 'bench') { // node render.mjs bench "shot1,shot2" [n] : real seconds per frame of each shot
+  await page.evaluate(() => window.NOQA = 1); console.log('carregou', process.uptime().toFixed(1)); const SH = await page.evaluate(() => window.APP.shots); for (const nm of a1.split(',')) { const i = SH.findIndex(s => s[1] === nm); if (i < 0) { console.log('nao existe', nm); continue; } await grab(SH[i][0] + 0.3); const t0 = Date.now(), n = +(a2 || 3); for (let k = 1; k <= n; k++) await grab(SH[i][0] + 0.3 + k / FPS); console.log(nm, ((Date.now() - t0) / 1000 / n).toFixed(2) + 's/f'); }
 } else if (mode === 'check') {
   await page.evaluate(() => window.NORENDER = 1); await page.evaluate(() => window.USE_BVH?.()); const c0 = Date.now(); let cn = 0; const dur = await page.evaluate(() => window.APP.duration); const from = parseFloat(a1 || '0'), to = parseFloat(a2 || dur);
   for (let i = Math.round(from * FPS); i < Math.round(to * FPS); i++) { await page.evaluate(t => window.APP.renderAt(t), i / FPS); cn++; }
