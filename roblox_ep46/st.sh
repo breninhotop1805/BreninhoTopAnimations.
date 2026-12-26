@@ -1,6 +1,6 @@
 #!/bin/bash
 # st.sh FROM TO "fracs" out.jpg [scale] [cols] : stills of a range, 2 browsers, contact sheet with names
-cd "$(dirname "$0")"; bash mkshots.sh >/dev/null || exit 1; TS=$(FROM=$1 TO=$2 FR="$3" END=122.5 python3 shotlist.py); D=out/st_$1; rm -rf $D; mkdir -p $D
+cd "$(dirname "$0")"; bash mkshots.sh >/dev/null || exit 1; TS=$(FROM=$1 TO=$2 FR="$3" END=114.0 python3 shotlist.py); D=out/st_$1; rm -rf $D; mkdir -p $D
 for k in 0 1 2; do L=$(python3 -c "import sys;print(','.join(sys.argv[1].split(',')[$k::3]))" $TS); [ -n "$L" ] && NOQA=${NOQA-1} node render.mjs stills $L $D ${5:-0.26} > $D.$k.log 2>&1 & done; wait
 cat $D.?.log | grep -a "rror\|LOG [A-Z_]* t=" | sort | uniq | cut -c1-220 | head -30
 python3 - $D $4 ${6:-8} <<'P'

@@ -1,0 +1,44 @@
+97.90 swish-medium 0.6
+98.2 whoosh-slow-hard 0.8
+98.80 cinematic-drum-massive 0.8
+98.9 wind:2.0 0.9
+99.6 creak:1.2 0.8
+100.82 reverse-whoosh-short-strong 0.6
+101.14 cinematic-slam-massive 1.1
+101.16 boom:1.6 0.9
+101.55 whoosh-slow-medium 0.6
+101.8 creak:0.9 0.8 0.4
+102.61 whoosh-medium-hard 0.8
+102.7 wind:2.2 0.9
+102.75 creak:0.6 0.9 -0.4
+103.4 creak:0.6 0.9 0.4
+103.3 swish-soft 0.6
+103.9 breath:0.9 0.7
+104.3 creak:0.5 0.9
+104.80 whoosh-slow-hard 0.7
+104.86 bass-rumble-long 1.0
+105.0 cloth 0.9
+105.3 creak:0.5 1.0
+105.60 swish-hard 0.6
+105.65 wind:0.6 0.9
+106.04 cinematic-metal-massive 0.7
+106.10 transform-stretch 0.8
+106.2 boom:1.4 0.9
+106.94 whoosh-medium-medium 0.7
+107.0 people:0.6 0.6
+107.48 riser-1s-strong 0.8
+108.18 cinematic-drum-massive 1.1
+108.25 bass-sub-drop-long 1.0
+108.75 swish-medium 0.6
+109.08 whoosh-fast-soft 0.6
+109.16 impact-deep-hard 1.1
+109.72 whoosh-slow-soft 0.6
+110.05 cloth 0.7
+110.94 swish-soft 0.6
+111.25 gulp:0.9 0.9
+111.75 swish-soft 0.5
+112.1 cloth 0.6
+112.70 riser-1s-strong 0.8
+112.79 whoosh-slow-hard 0.8
+112.9 wind:1.1 1.0
+113.70 cinematic-slam-massive 1.2

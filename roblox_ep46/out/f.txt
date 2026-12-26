@@ -1,0 +1,21 @@
+[page] LOG FORA_DO_QUADRO t=22.30 nukzi ndc=-0.94,0.14
+[page] LOG FORA_DO_QUADRO t=22.30 p1 ndc=1.00,0.21
+[page] LOG FORA_DO_QUADRO t=22.88 nukzi ndc=-1.10,0.20
+[page] LOG FORA_DO_QUADRO t=22.88 p3 ndc=1.22,-0.06
+[page] LOG FORA_DO_QUADRO t=23.71 nukzi ndc=-1.12,0.12
+[page] LOG FORA_DO_QUADRO t=23.71 p5 ndc=1.22,0.21
+[page] LOG FORA_DO_QUADRO t=35.47 p0 ndc=-1.06,-0.16
+[page] LOG ATRAVESSA t=44.91 nukzi x poltrona (tronco)
+[page] LOG ATRAVESSA t=45.47 nukzi x poltrona (tronco)
+[page] LOG ATRAVESSA t=49.86 aristides x nukzi [peça antebraçoE x mãoD]
+[page] LOG ATRAVESSA t=49.86 aristides x nukzi [peça mãoE x antebraçoD]
+[page] LOG FORA_DO_QUADRO t=52.69 p0 ndc=-0.97,-0.24
+[page] LOG FORA_DO_QUADRO t=52.69 p5 ndc=0.94,-0.22
+[page] LOG FORA_DO_QUADRO t=71.00 p1 ndc=-1.03,0.12
+[page] LOG FORA_DO_QUADRO t=71.00 p9 ndc=1.17,0.12
+[page] LOG ATRAVESSA t=79.84 colosso x torre (membro braçoE)
+out/f.jpg_1.jpg
+out/f.jpg_2.jpg
+out/f.jpg_3.jpg
+out/f.jpg_4.jpg
+out/f.jpg_5.jpg

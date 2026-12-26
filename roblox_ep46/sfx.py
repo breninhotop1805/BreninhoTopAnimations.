@@ -1,9 +1,9 @@
-"""EP45 shorts sound effects. Text score (sfx_*.txt): "time name[:args] gain [pan]". Names in SY are synths; the others are CC0 library sounds (name:rate:cut).
+"""EP46 shorts sound effects. Text score (sfx_*.txt): "time name[:args] gain [pan]". Names in SY are synths; the others are CC0 library sounds (name:rate:cut).
 Ambience beds come from the set of each shot (out/sets.json); footsteps from run3/walk3 in the shot sources. Character lines (quotes) are silent."""
 import sys, os, re, json, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx2 import *
 from shotlist import shots
-D = 122.5
+D = 114.0
 W = []
 for l in open(H + '/out/words.txt'):
     p = l.split(); W.append((float(p[0]), p[-1]))
@@ -56,8 +56,8 @@ def boom(d=1.6, f=42): t = tt(d); r = np.random.default_rng(1); return level(fad
 SY = {k: v for k, v in globals().items() if k in 'people deep crack creak clang toc roar snore bubb belly gulp chomp howl siren claw sizzle sniff drips jet aa boom wind river cloth thud smack rain fire step breath spring fizz'.split()}
 if __name__ == '__main__':
     T = Track(D, Q); S = shots(); SETS = {}; n = 0
-    for a, b, f, g, sd in ((0, 5.4, 'deep', .45, 1), (16.9, 28.4, 'deep', .4, 2), (32.8, 37.4, 'deep', .4, 3), (50.2, 57.4, 'deep', .55, 4), (58.7, 72, 'deep', .5, 5), (73.8, 79.2, 'deep', .55, 6), (91.9, 100.3, 'deep', .5, 7), (108.2, 122.4, 'deep', .5, 8)): T.add(SY[f](b - a + 0.3, sd), a, g)
-    for a, b, hz, g in ((45.4, 46.5, 4.2, .5), (47.4, 49.2, 3.6, .55), (94.75, 95.9, 3.8, .7), (105.3, 106.6, 5.0, .4), (72.0, 73.0, 6.0, .4), (113.7, 115.3, 2.2, .6)): T.steps(a, b, hz, g)
+    for a, b, f, g, sd in ((29.2, 31.8, 'deep', .4, 1), (47.0, 49.2, 'deep', .4, 2), (50.5, 54.4, 'deep', .55, 3), (62.1, 74.4, 'deep', .4, 4), (92.2, 97.8, 'deep', .4, 5), (97.8, 114, 'deep', .6, 6)): T.add(SY[f](b - a + 0.3, sd), a, g)
+    for a, b, hz, g in ((0.02, 0.78, 4.7, .5), (10.8, 11.38, 3.1, .5), (39.95, 40.72, 4.6, .6), (55.6, 56.2, 2.6, .9), (57.32, 57.6, 4.8, .5), (83.8, 85.0, 4.6, .4)): T.steps(a, b, hz, g)
     for f in sorted(glob.glob(H + '/sfx_*.txt')):
         for l in open(f):
             l = l.split('#')[0].strip()
