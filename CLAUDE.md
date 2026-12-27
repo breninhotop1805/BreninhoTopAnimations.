@@ -9,7 +9,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v8.md` (v8 é a mais recente).
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
-## Processo (base para copiar: `roblox_ep48`)
+## Processo (base para copiar: `roblox_ep52`; direção no nível de `roblox_ep47` e `roblox_ep48`)
 1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,12 s vira 0,07 s) e **`atempo=1.14`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro.
 2. Tabela fala → cena: o que se vê e por quê. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
@@ -50,6 +50,9 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 ## Direção
 - **Cada corte ilustra literalmente a palavra**: todo substantivo falado aparece visível e reconhecível. Número falado é conferido no quadro. Corte ~1 quadro antes da palavra; mediana ~1,0 s, até 4 s se a ação pedir; lista = um plano por item; inserts de objeto ~20%.
 - **Abertura:** quadro 0 no meio da ação, com o elemento fantástico e bonito (herói grande em perigo, ou vista espantosa do mundo mergulhando até ele); 4–6 planos em 4 s, cada um com causa e efeito. Nada de lugar comum nem onda branca genérica. Final com retorno visual.
+- **DIREÇÃO NÃO PODE CAIR (aviso dele, 27/12: EP49 a 52 pioraram em animação, cenário e principalmente câmera; medido: câmera andando 43% menos e girando metade).** `roblox_base/direcao.py` depois do `ckall.sh`: tudo PASSA antes do render e refazer os "planos fracos". Metas = EP47/48.
+  Câmera anda ≥ 0,27 da distância por segundo e gira ≥ 6°/s (mediana); ≥ 12% de cima, ≥ 16% de baixo, ≤ 34% na altura do olho. Push reto e curto é exceção: alternar arco em volta do personagem, travelling que segue a ação, grua que sobe ou desce, passar por trás de objeto, entrar no lugar, revelar ao girar.
+  Atuação: cabeça e mãos no nível das metas, corpo que se desloca, reage e interage; corrigir contato nunca deixando a cena mais parada. Cenário principal em ≤ 65% das cenas; se a história fica num lugar só, dividir em cantos bem diferentes (luz, altura, arquitetura, fundo) e variar hora do dia.
 - Câmera viva (~60% push, 20% pull; ~8%/s ou mais, punch-in na palavra). Dois planos seguidos nunca com mesmo ângulo e tamanho; um plano "de dentro" e um de cima por parte; inclinada 6–12° na tensão; seguir a ação.
 - Vertical estreito: largura ≈ 1,125·d·tan(fov/2). Principal grande e central, rosto visível e acima da legenda, sem nuca; nada (mão, papel, corda, poste, copo) na frente do rosto. Apoio ao fundo inteiro no quadro. Criatura de frente, olhos e boca inteiros. Bicho ao fundo inteiro.
 - Câmera nunca dentro de parede, morro, árvore ou móvel; partícula some perto da lente.
