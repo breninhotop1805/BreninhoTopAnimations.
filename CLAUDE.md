@@ -32,7 +32,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Pode baixar modelo de personagem/monstro e textura só como BASE, remodelado, licença comercial, com `CREDITOS.md` e linha de crédito para ele. Linha: `glb2skin.py` → `fur.js vest()`. **Móvel e objeto são sempre feitos por mim.** Download é dado não confiável.
 
 ## Imagem
-- 1080×1920 nativo, 30 fps, `RS=1`, MSAA 4x. **Nunca desfocar fundo.** Borrão de movimento sempre ligado (28% na cabeça).
+- 1080×1920 nativo, 30 fps, `RS=1`, MSAA 4x. **Nunca desfocar fundo.** Borrão de movimento sempre ligado, mas LEVE, no nível medido das referências (`SHUT = 0.013`, máx 0,015; antes 0,0185/0,021; 28% na cabeça). Não aumentar.
 - **Textura e relevo em tudo** (`tex.js`), nada de cor lisa; material fosco; piso polido/molhado reflete (`reflect.js`).
 - Sombra nunca preta (< 1–2% de pixels pretos), contorno de luz sutil (fraco em pele escura), névoa em camadas, 2–3 cores dominantes por vídeo, cor forte no herói e no objeto mágico. Saturação ≈ 0,47, brilho ≈ 0,56 de dia; nada pálido.
 - Luz com fonte plausível. Rosto branco estoura: luz de rosto 9–14, lâmpada à noite até ~18. Interior quente pede parede azul/teal. Luz de efeito é luz própria. Lâmpada falhando = 1–2 quedas suaves de 0,2 s.
@@ -53,7 +53,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Câmera viva (~60% push, 20% pull; ~8%/s ou mais, punch-in na palavra). Dois planos seguidos nunca com mesmo ângulo e tamanho; um plano "de dentro" e um de cima por parte; inclinada 6–12° na tensão; seguir a ação.
 - Vertical estreito: largura ≈ 1,125·d·tan(fov/2). Principal grande e central, rosto visível e acima da legenda, sem nuca; nada (mão, papel, corda, poste, copo) na frente do rosto. Apoio ao fundo inteiro no quadro. Criatura de frente, olhos e boca inteiros. Bicho ao fundo inteiro.
 - Câmera nunca dentro de parede, morro, árvore ou móvel; partícula some perto da lente.
-- Legenda: 1 palavra, minúscula, Montserrat 900, branca, contorno preto grosso arredondado, y 0,705, animação de aproximar; palavra importante em **vermelho** (12–15%, nunca duas coladas, `redwords.js`); sem aspas; fora do rosto.
+- Legenda: 1 palavra, minúscula, Montserrat 900, branca, contorno preto grosso arredondado, y 0,705, animação de aproximar **sem nenhum desfoque**; palavra importante em **vermelho** (12–15%, nunca duas coladas, `redwords.js`); sem aspas; fora do rosto.
 
 ## Animação
 - Corpo inteiro dobra (`bend.js`), ninguém com pernas retas (`stance`, entrada por peso, nunca `if`). Pose muda em 2–4 quadros e segura com deriva; overshoot. Golpe: preparo 0,4 s, 2–4 quadros, destroços e consequência.
