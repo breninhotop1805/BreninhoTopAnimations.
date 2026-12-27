@@ -1,0 +1,361 @@
+# time (shot+offset or @word[#n]+offset)  sound[:rate[:cut]]  gain  [pan]
+zero+0 vento1:.9 .75 -.2
+zero+.02 metal2:.6 .4 .4
+zero+.3 pano:1.1 .45 .2
+zero+.6 vento4:.9 .4 -.4
+zero+.85 pisao:.9 .45 .3
+empurrao+.02 baque:.75 .95
+empurrao+.05 vulto2:.8 .75 .3
+empurrao+.22 pano .5
+aviao+.02 aviaopassa:1:1.2 .5 -.4
+aviao+.1 vulto:.8 .55 .3
+ficou+.02 pano:.9 .5 -.2
+@paraquedas+.02 fofo .75
+@paraquedas+.2 pano:1.2 .4 .3
+ficou+1.25 saco .35
+tchauzinho+.02 vento1:.75 .65
+tchauzinho+.55 vento4:1.1 .4 -.4
+tchauzinho+1.0 vento2 .45 .4
+relaxa+.03 vulto2 .4 -.2
+relaxa+.1 pano .35
+dezmil+.02 vulto:.75 .6 -.3
+dezmil+.3 infla:.7 .3 .4
+dezmil+.75 madeira:.7 .45 .4
+dezmil+1.15 vento2:.9 .45
+trofeu+.03 metal:.8 .3
+trofeu+.12 fofo:1.2 .5
+pular+.05 vulto2:.9 .6 -.3
+pular+.32 pano:1.1 .45
+chegar+.02 vento4 .5 .4
+@primeiro+.02 vulto:1.2 .5 .3
+dividir+.05 vulto2:1.2 .4
+@dividir-.02 metal:.9 .28
+@dividir+.12 pano .4
+mochila+.05 vento4:1.1 .4 -.3
+@mochila-.02 pano:.9 .5
+@mochila+.2 saco .4
+lanche+.05 vulto2 .4 .2
+@lanche+0 fofo .7
+@lanche+.12 fecho:1.2 .4
+mae_arrumou+.05 pano:1.2 .35
+mae_arrumou+.3 caixa:1.1 .5
+mae_arrumou+.52 fofo:1.1 .5
+mae_arrumou+.75 fecho .45
+abre_mochila+.03 fecho:1.1 .5
+abre_mochila+.15 abre .6
+abre_mochila+.4 vulto2:1.3 .45 .4
+abre_mochila+.65 vulto2:1.1 .45 -.4
+@pão+0 fofo:1.3 .6
+@pão+.1 papel .3
+refri+.02 vulto2:1.1 .35
+refri+.12 bolhas .4
+refri+.3 agua:1.2:.4 .3
+guarda+.05 pano:1.3 .45
+guarda+.3 vento4:1.2 .5
+pote+.05 fofo:.9 .5
+pote+.3 baque2:1.4 .4
+tampa+.03 vulto2 .35
+@tampa+.02 baque2:1.5 .55
+tampa+.5 papel2 .35
+novemil+.02 vento1 .65 -.2
+novemil+.35 madeira:.7 .45 .3
+novemil+.62 vulto:.8 .5
+abre_guarda+.03 pano .4
+@guardachuva#2+0 pano:.7 .85
+@guardachuva#2+.03 baque:1.1 .6
+abre_guarda+.7 pano:1.2 .4
+@funciona+.02 vento2:.7 .4
+funciona+.3 corda .35
+devagarinho+.1 vento2:.6 .35 -.3
+devagarinho+.6 corda:.8 .35 .3
+principe+.05 pano:1.1 .4
+principe+.45 vento2:.6 .3
+vento+.02 vento1:1.1 .9 -.6
+vento+.25 pano:.9 .6
+vento+.45 vulto .6 .5
+avesso+.05 corda:1.2 .5
+@avesso-.05 pano:.65 .9
+@avesso+0 galho .7
+@avesso+.15 vento4 .5
+antena+.05 vento1:.9 .6
+antena+.5 metal2:1.2 .3
+@antena+.02 pano:1.3 .45
+antena+1.1 vento4:.8 .45 .3
+setemil+.02 vulto:.7 .6 .3
+setemil+.4 madeira:.7 .45 .3
+setemil+.7 vento2:.8 .45
+nuvem+.05 fofo:.6 .85
+nuvem+.12 spray:.7 .4
+nuvem+.5 vulto2 .55
+nuvem+.7 fofo:.8 .5
+asa+.03 vulto:.9 .5
+@asa-.03 baque:.8 .95
+@asa+.02 metal:.6 .6
+@asa+.2 tralha:.8 .3 .3
+outro_aviao+.05 aviaopassa:1.1:1.4 .55 -.3
+outro_aviao+.4 vento1 .45 .3
+passageiro+.05 pano:1.2 .35
+passageiro+.35 fofo:1.4 .4
+@janela+0 vidro:1.4:.12 .22
+janela+.25 pano .35 .3
+bomdia+.05 vulto2:1.2 .35
+piloto+.05 metal2:.9 .35
+piloto+.2 range:.8 .4
+@curva-.05 aviaopassa:.8:1.3 .6
+@curva+.05 vulto:.7 .55 -.4
+escorrega+.05 desliza:.7 .7
+escorrega+.3 desliza:.9 .6 .3
+escorrega+.6 metal2:.8 .4 .4
+escorrega+.85 vulto2:.8 .7 .4
+cincomil+.02 vento1 .65
+cincomil+.35 madeira:.7 .45 -.3
+cincomil+.6 vulto:.8 .45
+bando+.05 gansos:1:1.3 .6 -.3
+bando+.1 asas3 .5 -.4
+bando+.75 asas2 .45 .3
+maior+.03 asas .6
+maior+.2 ganso2:.85 .65
+olha_pao+.05 asinha .45 .4
+@pão#2+.02 fofo:1.3 .45
+olho_ganso+.05 asas .4 .4
+olho_ganso+.35 ganso1:1.1 .45 .4
+joga+.05 pano .4
+joga+.2 vulto2:1.4 .5 .3
+joga+.62 mastiga .65 .4
+muda+.03 asas3:1.1 .6 -.4
+muda+.3 ganso4 .5 -.4
+muda+.5 vulto:.9 .55
+muda+.8 asas2 .5 .4
+@direção+.1 ganso3:.9 .45 .4
+manga+.05 asas .55 .3
+@segura#2+0 pano:.9 .7
+@segura#2+.06 ganso1:.9 .4 .3
+@manga+0 rasga2:1.2:.2 .3
+calca+.05 asas:1.1 .5 -.3
+@calça-.05 pano .65
+calca+.55 ganso3 .4 -.3
+um_segundo+.03 asas3:1.2 .6
+um_segundo+.35 pano:.9 .55
+um_segundo+.5 gansos:1.1:.5 .4
+voando+.02 vulto:.7 .75
+voando+.1 asas:.9 .6
+trinta+.05 gansos:1:1.0 .5 -.2
+trinta+.3 asas3 .5 .3
+trinta+.8 asas2 .45 -.3
+sombra+.05 vento2:.6 .45
+@sombra+0 vulto:.55 .75
+sombra+.9 asas:.9 .4 -.3
+sombra+1.2 pano:.7 .4
+caio_paraquedas+.05 vulto .5
+@paraquedas#2+0 pano:.6 .75
+caio_paraquedas+.75 corda:.8 .4 .3
+caio_paraquedas+1.2 vento2:.7 .4
+trofeu_mao+.05 pano .4
+trofeu_mao+.3 metal:.85 .3 -.3
+trofeu_mao+.65 corda .35
+quer_ver+.05 vulto2 .35
+quer_ver+.35 asas .4 -.3
+chuta+.03 vulto2:1.3 .6
+chuta+.19 soco .95
+chuta+.2 fofo:.7 .7
+chuta+.27 ganso2:1.15 .7 .3
+chuta+.45 asas .55 .4
+ninguem+.05 grave .55
+ninguem+.3 rosna:1.2:.6 .3
+ninguem+.7 asas2 .45
+nao_nao+.05 pano .4
+nao_nao+.4 vulto2:.9 .4 .3
+viram+.05 asas3 .55 -.3
+viram+.3 gansos:1.05:1.1 .5
+viram+.8 vulto:.75 .7
+viram+1.05 asas2 .55 .4
+bicam+.05 rasga .7 -.3
+bicam+.22 galho:1.4 .5 .2
+bicam+.4 rasga2 .7 .3
+bicam+.6 galho:1.6 .5 -.3
+bicam+.78 rasga:1.2 .65
+bicam+1.0 ganso1:1.2 .4 -.3
+bicam+1.12 rasga2:.9 .7 .2
+bicam+1.35 rasga .6 -.2
+@peneira+.02 pano:.8 .6
+peneira+.3 vento4:1.2 .5
+@despenca-.03 vulto:.65 .85
+despenca+.3 pano:.8 .55 .3
+despenca+.7 vento1:1.1 .6 .4
+ajuda+.05 vento1:1.2 .6
+ajuda+.7 vento4 .45 .3
+penso+.1 asas .35 .3
+penso+.7 ganso4:.9 .3 .4
+estico+.05 vulto2 .5
+estico+.3 vento4 .45 -.3
+@segura#4+0 baque2:1.2 .7
+agarra+.05 fofo .6
+agarra+.15 pano .5
+agarra+.35 ganso3:.8 .4
+sobe_costas+.05 pano .55
+sobe_costas+.25 pisao:1.1 .5
+sobe_costas+.5 fofo:.8 .7
+sobe_costas+.7 asas .4 .3
+olha_gansos+.1 asas3:.9 .45 -.3
+olha_gansos+.5 gansos:.95:.8 .35
+sorri+.05 vulto2:.7 .35
+@sorri#1+0 grave:1.2 .4
+conheco+.1 pano .3
+@sorriso+0 grave .55
+arranca+.05 pano .45
+@arranca+0 saco .7
+@arranca+.05 vulto2 .55
+arranca+.7 pano:1.3 .4
+enfia+.05 mastiga .7
+enfia+.3 mastiga2 .65
+enfia+.62 mastiga3 .65
+@empurra+0 baque:.8 .9
+@empurra+.03 vulto:.8 .7
+empurra2+.7 vento1 .6
+quinhentos+.02 vento1:1.2 .75
+quinhentos+.3 madeira:.7 .45
+quinhentos+.6 vulto:.7 .5
+sobraram+.1 pano .4
+@refrigerante#2+0 bolhas .5 -.3
+@refrigerante#2+.02 vulto2 .4 -.3
+@pote#3+0 baque2:1.3 .5 .3
+sobraram+.9 vento4 .4
+cai_tudo+.05 vento1 .6
+cai_tudo+.35 vulto2:.8 .5 -.3
+cai_tudo+.7 vulto2:.9 .5 .3
+cai_tudo+1.05 vento4 .5
+sacudiu+.1 agua:1.3:.4 .5
+sacudiu+.3 agua:1.5:.35 .45
+@sacudiu+0 agua:1.4:.4 .55
+@sacudiu+.2 bolhas:1.2 .5
+sacudiu+1.0 espuma:1.2:.5 .4
+aponto_chao+.1 vulto2 .5
+aponto_chao+.4 vento1:1.1 .5
+@chão#2+0 grave .5
+fecho_olhos+.05 coracao .6
+fecho_olhos+.4 pano .35
+abro_tampa+.1 metal2:1.3 .35
+@tampa#2+0 lata_abre 1.0
+@tampa#2+.05 jatoar:.9 .7
+fuuush+0 jatoar:.7 1.1
+fuuush+.02 baque:.6 1.0
+fuuush+.1 vulto:.6 .8
+fuuush+.4 espuma:.9:1.6 .6
+fuuush+.6 solta:.7:.8 .4
+jato_segura+0 jatoar:.75 .8
+jato_segura+.3 vento1:.8 .5
+jato_segura+.9 espuma:.8:1.5 .5
+jato_segura+1.2 jatoar:.8 .6
+quatrocentos+0 jatoar:.85 .6
+quatrocentos+.15 madeira:.7 .4 .3
+quatrocentos+.35 vulto:.8 .55
+cem+0 vulto2:.8 .6
+cem+.03 madeira:.75 .35
+dez+0 vulto:.9 .6
+dez+.05 jatoar:.9 .6
+fraquinho+.05 espuma:1.1:1 .55
+fraquinho+.35 solta:1.1:.4 .3
+fraquinho+.8 bolhas:1.3 .5
+@arroto-.03 bexiga:.55 .75
+@arroto+.05 bolhao:1.2 .55
+@arroto+.35 gole .4
+de_pe+.05 vulto2 .4
+de_pe+.34 baque:.8 .9
+de_pe+.35 madeira:.6 .6
+de_pe+.42 fofo:.8 .5
+em_cima+.1 pano .4
+@pódio-.05 madeira:.8 .5
+@pódio+.02 vulto:1.1 .45
+@mudo+0 vento2:.5 .4
+mudo+.9 folhavento:1:.7 .2 .4
+reporter+.05 vulto2 .45 .3
+reporter+.5 pano .35
+reporter+.95 pano:1.1 .35
+cade+.05 fofo:1.3 .4
+aponto_ceu+.2 vulto2 .55
+aponto_ceu+.26 pano:1.2 .4
+pendurado+.05 asas3 .6 -.3
+pendurado+.4 gansos:1:1.1 .45 .2
+pendurado+1.0 asas:.9 .5 .4
+@gansos#4+.05 ganso2 .45 -.3
+pendurado+2.0 asas2 .45 -.3
+sacode+.08 pano .5
+@sacode+0 pano:1.2 .55
+sacode+.6 vulto2:1.2 .45
+ordem+.05 pano:1.3 .45
+@ordem+.05 ganso4:1.1 .4 .3
+carinho+.05 fofo:1.1 .4
+@carinho+.05 pombos:1.2:.5 .35 .4
+olham_mao+.1 asas .4 .3
+@olham+0 vulto2 .35
+@olham+.15 ganso1:.85 .35 .4
+@vazia+0 baque:.6 .75
+@vazia+.1 vento2:.6 .35
+olham_boca+.1 vulto2:1.1 .4
+@olham#2+.1 ganso3:.85 .4 -.3
+olham_boca+.9 asas .4 .3
+cheia+.05 mastiga2:1.1 .55
+@farelo+0 folhas:1.3 .45
+@farelo+.25 gole .45
+meia_volta+.1 ganso2:.8 .55
+meia_volta+.35 vulto:.8 .65 -.3
+meia_volta+.7 asas3 .6 .3
+embora+.05 vulto:.7 .7
+embora+.15 gansos:1.05:1.2 .5 .2
+embora+.6 asas2:.9 .5
+polo_sul+.03 vento3:.7 .45
+polo_sul+.3 vento1:.7 .5 .3
+polo_sul+.75 gansos:1.2:.4 .2 .3
+escuta+.1 pano .35
+escuta+1.0 vento2:.6 .3
+me_tira+.02 asas .4
+encho_peito+.08 respira:.9 .6
+encho_peito+.6 pano:.8 .4
+escapa+.05 asas .45 .3
+@escapa-.03 metal:1.1 .45
+@escapa+.03 vulto2:1.2 .55 -.3
+escapa+.85 vulto .5
+girando+.02 vulto:1.0 .6 -.4
+girando+.3 vulto2:1.1 .6 .4
+girando+.6 vulto:1.2 .6 -.3
+entra+.05 vento1:1.2 .55
+@dentro+.02 baque:.9 .95
+@dentro+.03 metal:.7 .55
+@dentro+.18 metal2:.9 .4
+@pote#4+.02 fofo .4
+explode+0 torcida:1:2.0 .5
+@explode+0 baque:.5 .9
+@explode+.02 papelada:1.2:.9 .45
+explode+.9 palmas .4 .3
+primeira+.05 vulto2 .4 -.3
+primeira+.5 estadio:1:1.6 .35
+primeira+1.0 papel2 .3 .3
+primeira+1.4 pano .35
+recorde+.05 vulto:.7 .6
+recorde+.35 madeira:.6 .6
+recorde+.8 viva .3 .3
+sem_paraquedas+.05 vulto2 .4 .3
+sem_paraquedas+.4 palmas .35 -.3
+@corro+.0 vulto:1.1 .45 -.3
+corro_casa+.6 grama .35
+abro_porta+.0 fecho .7
+abro_porta+.03 portaabre .8
+abro_porta+.22 porta:1.1 .7 -.4
+levanto+.08 vulto2 .5
+levanto+.24 metal:.8 .4
+levanto+.45 pano .35
+mae_trofeu+.1 pano .35 .2
+mae_trofeu+.5 metal:.9 .25 -.3
+mae_pote+.1 vulto2:.7 .4
+@pote#5+0 baque2:1.2 .5
+cara+.1 pano:.8 .35
+cara+.5 grave .8
+cara+.9 coracao .7
+cara+1.6 coracao .8
+cara+2.2 vulto2:.7 .5
+inscreve+.05 asas3 .5 .2
+inscreve+.4 ganso1 .5 .2
+@gansos#6+.05 asas2 .45 .4
+@descobrir+.05 ganso3:.9 .4 -.3
+@pão#4+0 ganso2:.8 .65
+@pão#4+.12 baque2:1.3 .5
