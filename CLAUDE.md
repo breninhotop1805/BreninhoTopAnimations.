@@ -71,7 +71,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 5. **Lugar apertado:** medir vão e corpo antes; agacha, mãos no chão, cabeça passa, engatinha apoiado. Nunca corpo no ar balançando perna; paredes continuam obstáculo.
 6. Sentado: mãos sobre as coxas, altura do assento uma vez só. Deitado: apoiado, respirando, manta acima do colchão. Agachar desce o quadril o que o joelho dobra. Vestir alguém: ficar na diagonal da frente.
 7. A 100%: joelhos, quadris, cotovelos, mãos, bocas, golas e chapéus em 2–5 quadros seguidos, antes do render e no vídeo final.
-8. **PENDENTE, fazer ANTES das cenas do próximo vídeo:** criar `LOG BICHO_ATRAVESSA`, `LINGUA_FORA`, `MORDEU_O_AR`, `SEM_PISO` e `CHECAGEM_DESLIGADA`, e provar nas cenas ruins do `roblox_ep47` (`vizinho`, `enfiei`, `morde`). Se não acusar o erro conhecido, não serve. Apagar este item quando pronto.
+8. Checagens que nenhuma exceção desliga (`qa49.js`, provadas nas cenas ruins do EP47): `OSSO_ATRAVESSA`, `SEM_PISO`, `BICHO_ATRAVESSA`, `LINGUA_FORA`, `MORDEU_O_AR`, `CHECAGEM_DESLIGADA`. Saídas só com motivo escrito: `c.voo`, `x.osso`, `x.bk`, `b.late`; mordida declarada em `x.mord`.
 
 ## Som
 - Efeitos reais (`roblox_base/rsfx3.py` baixa os áudios; `rsfx2.py`, `sfx_cc0`), estéreo, ~100 por minuto ou mais, 9–12 dB abaixo da voz (medir o barramento; o pré-ganho muda por episódio), impacto na palavra-chave.
