@@ -82,7 +82,7 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 11. Do Custki, manter: pista escondida, virada que muda o sentido do começo, emoção de verdade.
 - FALAS: aqui podem ser 7 a 13, curtas (até 8 palavras quase sempre). A narração continua conduzindo. Vale acima do limite de 4 a 6.
 - Alvo: 520 a 550 palavras.
-- Feitos com ela: paraquedas roubado, asilo dos heróis, bilhete na geladeira.
+- Feitos com ela: paraquedas roubado, asilo dos heróis, bilhete na geladeira, gorila do zoológico (gente fantasiada).
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
