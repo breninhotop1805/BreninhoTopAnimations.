@@ -21,7 +21,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ## ROBLOX
 
 ### Formato
-- Duração do vídeo final: entre 2:10 e 2:40, CONSISTENTE. Alvo: 505 a 540 palavras (NÃO mais 430 a 460). Medido em 27/dez/2026 na narração dele do ElevenLabs, simulando 1,14x sem silêncios: 3,4 a 3,8 palavras/s, usar 3,65 (GTA deu 3,79). Só 2 áudios: recalibrar quando ele disser a duração real de um vídeo. SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.
+- Duração do vídeo final: entre 2:10 e 2:40, CONSISTENTE. Alvo: 520 a 550 palavras (NÃO mais 430 a 460). Medido em 27/dez/2026 na narração dele do ElevenLabs, simulando 1,14x sem silêncios: 3,4 a 3,8 palavras/s, usar 3,65 (GTA deu 3,79). Só 2 áudios: recalibrar quando ele disser a duração real de um vídeo. SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.
 - Ideias: estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
 - Variar os títulos: não usar só "NÃO faça X".
 
@@ -66,6 +66,23 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros, cidade que não pode parar de andar, quem se apaixona flutua, força que vem do medo, carta do dia pela metade, votação da baleia, corpo roubado.
 - Ele disse que algumas ideias ficaram SIMPLES DEMAIS (27/dez/2026). Equilíbrio: premissa em 1 frase, mas história CHEIA: 2 ou 3 cenas grandes de ação, pista escondida em piada, solução por brecha da regra e virada que muda o sentido da 1ª frase. Batidas no YouTube: todo mundo tem narrador (1,3 mi), abraço troca de corpo (5,1 mi).
 - APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva.
+
+### Fórmula 4.0 (mais 7 virais de outro criador, 27/dez/2026) — PRIORIDADE MÁXIMA, misturada com as de cima
+Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo, Marte, gêmeo do braço. 2:28 a 2:43, 4,5 a 4,8 palavras/s, frases de 5 a 6 palavras em média.
+1. TEMPO PRESENTE, em cena: "Eu abro. Ele corre." Quem assiste vive junto, não ouve lembrança.
+2. Gancho = INJUSTIÇA ou perigo já acontecendo na 1ª frase, feito por alguém com rosto (amigo, irmão, chefe). Explicação do mundo só depois, em 1 ou 2 frases. Só 2 dos 7 abrem com "Nesta cidade/mundo": alternar.
+3. FRASE DO VILÃO dita no começo volta no fim contra ele, na boca do protagonista.
+4. OBJETO BOBO (batata, pato, chiclete) aparece pelo menos 3 vezes, cada vez com uma função nova, e ajuda a resolver.
+5. CADEIA de causa e efeito: cada cena provoca a próxima. Cabe "por isso" ou "só que" entre elas, nunca "e depois".
+6. Relógio correndo com número na tela (metros, minutos, vezes).
+7. Piada em 3 tempos, a 3ª quebra o padrão. Som na narração: "Crec!", "Tchibum!".
+8. O protagonista é BOM: ajuda até quem fez mal. O vilão cai pela própria ganância.
+9. Final em 3 batidas: justiça, imagem carinhosa ou engraçada, e uma última surpresa.
+10. CTA na última frase, piada curta ligada à história: "Se inscreve, ou o vizinho fica com a batata." (Vale pro Roblox, criar uma nova por roteiro.)
+11. Do Custki, manter: pista escondida, virada que muda o sentido do começo, emoção de verdade.
+- FALAS: aqui podem ser 7 a 13, curtas (até 8 palavras quase sempre). A narração continua conduzindo. Vale acima do limite de 4 a 6.
+- Alvo: 520 a 550 palavras.
+- Feitos com ela: paraquedas roubado, asilo dos heróis, bilhete na geladeira.
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
