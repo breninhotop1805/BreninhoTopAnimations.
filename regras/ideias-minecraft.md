@@ -29,3 +29,10 @@ Quinta leva (27/dez/2026, provas na wiki):
 13. O SEGREDO DO SEU GATO (mobs/dia a dia | teoria + emoção | roteiro 12 feito). Presente matinal: 70% de chance, não vem se o gato estiver sentado; pena, frango cru, pele e pé de coelho, carne podre, linha (16,13% cada) e membrana (3,22%, 1 em 31). Phantom foge de gato e só aparece pra quem não dorme há 3 dias. Virada: quem ficou acordado foi o gato. Que o gato traz membrana já é conhecido; o ângulo novo é a insônia.
 14. O BLOCO MAIS CRUEL (encantamento | superlativo | roteiro 13 feito). 1 livro + 15 estantes x 3 = 46 livros = 46 couros; vaca adulta solta 0 a 2 (média 1). O livro abre pro jogador mesmo invisível. Looting sai na mesa e aumenta o couro máximo em 1 por nível. Couro também vem de outras fontes.
 Batida: dragão do End prisioneiro (Game Theory 5,6 mi).
+
+Ideias 13 e 14: ele achou bem abaixo do esperado (gato "até que legal").
+
+Sexta leva (27/dez/2026):
+15. UMA GALINHA DESTRÓI O MINECRAFT (matemática absurda | "o que acontece se" | roteiro 14 feito). 1 ovo a cada 7,5 min, 35/256 pintinho por ovo, 20 min pra crescer. Simulado: mil em 8,3 h; 8 bi em 27,6 h; 1 por bloco (60 mi x 60 mi) em 43,4 h; mapa cheio (384 de altura) em 50,6 h; 1e80 em 9,3 dias. Java: max_entity_cramming 24. Já há shorts em inglês, bem recentes (~30 mil).
+16. VOCÊ NASCEU NUMA PRISÃO (geração do mundo | teoria | roteiro 15 feito). Java: 128 strongholds em 8 anéis ao redor de 0,0, até 24.320 blocos. Celas, porta de ferro, blocos infestados. Portal de saída do End devolve ao ponto de spawn.
+Batidas: anéis do End (removidos, vídeos de milhões), mundo rodando por 14,6 bilhões de anos.

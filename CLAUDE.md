@@ -119,7 +119,7 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 **Ler `regras/variedade-e-retencao.md` antes de qualquer ideia ou roteiro deste canal. Em ritmo, tamanho e repetição, ele vale acima de tudo.** Resumo:
 - A galera sai no MEIO e no FINAL. Meta: passar dos 100 mil.
 - Vila/villager/raid, cavalo, zumbi, esqueleto e raio em DESCANSO nos próximos 10 roteiros, nem como exemplo.
-- 3 ideias = 3 territórios + 3 formatos, sem elemento em comum, e pelo menos 1 de emoção/identidade.
+- Ideias da mesma leva = territórios e formatos diferentes, sem elemento em comum. NADA de emoção sem ele pedir (27/dez/2026): quer curiosidade INSANA, "o que acontece se...", teoria insana e roteiro ABSURDO, em grande escala.
 - Padrão de 130 a 190 palavras. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
 - CTA e conectores novos a cada roteiro. Rodar `regras/checar.py` antes de entregar.
 

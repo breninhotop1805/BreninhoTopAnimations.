@@ -18,7 +18,9 @@ Limite: a duração desses vídeos não foi medida e views não provam a causa. 
 1. DESCANSO: vila/villager/raid, cavalo, cavaleiros esqueletos, zumbi, esqueleto e raio ficam fora dos próximos 10 roteiros, nem como exemplo. Só voltam se ele pedir.
 2. Mob, lugar ou item central de um roteiro não volta como tema nos 6 seguintes.
 3. As 3 ideias de uma leva têm 3 TERRITÓRIOS e 3 FORMATOS diferentes, e nenhum elemento em comum.
-4. Em toda leva, pelo menos 1 ideia de EMOÇÃO/IDENTIDADE (nostalgia, primeiro mundo, amigo que parou de jogar, orgulho de jogador), com história, não só frase solta.
+4. EMOÇÃO NÃO É OBRIGATÓRIA (27/dez/2026, ele mandou esquecer): só quando ele pedir. O foco é CURIOSIDADE INSANA, "o que acontece se...", TEORIA INSANA e roteiro ABSURDO.
+   - Ele achou o gato "até que legal" e o da mesa de encantamento bem abaixo do esperado: curiosidade doméstica e pequena não basta. Pensar em ESCALA: mapa inteiro, limites do jogo, número que parece mentira, regra escondida, consequência que foge do controle.
+   - Teste: a pessoa mandaria pra um amigo dizendo "MANO, OLHA ISSO"? Se não, descartar.
 5. Territórios: oceano | redstone | sons e música | céu, lua e Sol | biomas e geração do mundo | comida e fome | encantamento e poções | quadros, livros e mapas | texturas e blocos do dia a dia | versões antigas e coisas removidas | Nether | End | Deep Dark | arqueologia | Trial Chambers | Steve, Alex e o próprio jogador | mobs que ninguém nota | Java x Bedrock | limites do mundo | comunidade e memórias.
 6. Formatos: teoria | lista superlativa | experimento "e se" | história com personagem | disputa A x B | investigação | emoção/nostalgia | desafio do espectador | comédia.
 
