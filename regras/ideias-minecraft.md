@@ -24,3 +24,8 @@ Quarta leva (27/dez/2026, provas na wiki):
 11. O AMIGO QUE PAROU DE JOGAR (comunidade | emoção | apresentada). Java guarda um arquivo por jogador na pasta do mundo: posição, inventário, item na mão. Estatística "Games Quit" conta saídas. level.dat guarda LastPlayed. Virada: o mundo é do amigo, e quem parou foi o narrador. História fictícia, sistema real.
 12. O MOB MAIS ASSUSTADOR É VOCÊ (mobs que ninguém nota | superlativo/investigação | apresentada). Jaguatirica, gato sem dono e raposa fogem do jogador; andar agachado evita com a raposa. Tatu se enrola pra 2 coisas além de dano: morto-vivo e jogador correndo ou montado. Virada: você também morre e volta. Teoria.
 Batidas: medos/fraquezas dos mobs (20 mi), quantas esponjas secam o oceano.
+
+Quinta leva (27/dez/2026, provas na wiki):
+13. O SEGREDO DO SEU GATO (mobs/dia a dia | teoria + emoção | roteiro 12 feito). Presente matinal: 70% de chance, não vem se o gato estiver sentado; pena, frango cru, pele e pé de coelho, carne podre, linha (16,13% cada) e membrana (3,22%, 1 em 31). Phantom foge de gato e só aparece pra quem não dorme há 3 dias. Virada: quem ficou acordado foi o gato. Que o gato traz membrana já é conhecido; o ângulo novo é a insônia.
+14. O BLOCO MAIS CRUEL (encantamento | superlativo | roteiro 13 feito). 1 livro + 15 estantes x 3 = 46 livros = 46 couros; vaca adulta solta 0 a 2 (média 1). O livro abre pro jogador mesmo invisível. Looting sai na mesa e aumenta o couro máximo em 1 por nível. Couro também vem de outras fontes.
+Batida: dragão do End prisioneiro (Game Theory 5,6 mi).
