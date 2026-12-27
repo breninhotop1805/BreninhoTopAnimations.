@@ -67,7 +67,16 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Ele disse que algumas ideias ficaram SIMPLES DEMAIS (27/dez/2026). Equilíbrio: premissa em 1 frase, mas história CHEIA: 2 ou 3 cenas grandes de ação, pista escondida em piada, solução por brecha da regra e virada que muda o sentido da 1ª frase. Batidas no YouTube: todo mundo tem narrador (1,3 mi), abraço troca de corpo (5,1 mi).
 - APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva.
 
-### Fórmula 4.0 (mais 7 virais de outro criador, 27/dez/2026) — PRIORIDADE MÁXIMA, misturada com as de cima
+### EQUILÍBRIO CUSTKI + 4.0 (feedback dele, 27/dez/2026) — VALE ACIMA DE TODAS AS FÓRMULAS
+Ele gostou das ideias da 4.0 (paraquedas, asilo, bilhete, gorila), mas achou HUMOR DEMAIS e sentiu falta do Custki antigo. Gosta dos dois: misturar.
+- ALMA do Custki: mundo com lei própria, segredo do narrador, mistério, traição, sacrifício, vilão que dá medo, virada que muda tudo, emoção de verdade. Referências: NÃO OLHE PARA TRÁS, NÃO CAIA, NÃO CRUZE A LINHA, NÃO FALE, CUIDADO COM O REI.
+- MOTOR da 4.0: perigo na 1ª frase, presente, causa e efeito, objeto que volta, frase do vilão que volta, relógio correndo.
+- HUMOR é tempero: 2 ou 3 piadas curtas, quase todas na primeira metade. Clímax, virada e final são sérios. Nada de onomatopeia em excesso nem solução pastelão.
+- O CTA final não pode quebrar um final emocionante ou sombrio: nesse caso, combinar com o clima ou tirar.
+- LEVA DE 3: 1 mais Custki, 1 meio a meio, 1 mais 4.0. Mesmo padrão profissional de escrita nos três, prendendo até o fim.
+- Mundos grandes e variados (reino, ilha, torre, deserto, espaço), não só casa e cidade comum.
+
+### Fórmula 4.0 (mais 7 virais de outro criador, 27/dez/2026) — misturar com o Custki, conforme o EQUILÍBRIO acima
 Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo, Marte, gêmeo do braço. 2:28 a 2:43, 4,5 a 4,8 palavras/s, frases de 5 a 6 palavras em média.
 1. TEMPO PRESENTE, em cena: "Eu abro. Ele corre." Quem assiste vive junto, não ouve lembrança.
 2. Gancho = INJUSTIÇA ou perigo já acontecendo na 1ª frase, feito por alguém com rosto (amigo, irmão, chefe). Explicação do mundo só depois, em 1 ou 2 frases. Só 2 dos 7 abrem com "Nesta cidade/mundo": alternar.
