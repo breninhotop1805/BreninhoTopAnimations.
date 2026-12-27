@@ -45,8 +45,9 @@ if __name__ == '__main__':
         for q0, q1 in Q:
             i, j = int((q0 - a) * SR), int((q1 - a) * SR); f = int(.15 * SR); i0, j0 = max(0, i), min(len(x), j)
             if j0 > i0: m = np.ones(len(x)); m[i0:j0] = .55; k = np.ones(f) / f; x = x * np.convolve(np.pad(m, f, mode='edge'), k, 'same')[f:-f]
-        T.add(x, a - .1 if a > .1 else 0, g * .6)
-    for a, b, hz, g in ((S['corre'] + .18, S['divide'], 5.0, .6), (S['duas'], S['elefante_corre'], 5.0, .6), (S['escorrego'], S['escorrego'] + .4, 4.8, .6), (S['pontinha'], S['ziperes'], 2.0, .2), (S['homens'], S['homens'] + .95, 2.4, .35)): T.steps(a, b, hz, g)
+        T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
+    def piso(t): B = [b[0] for b in BEDS_ if b[1] <= t < b[2]]; return 'duro' if 'interior' in B else 'grama' if 'mata' in B else 'pedra'
+    print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()
         if not l or l.startswith('#'): continue

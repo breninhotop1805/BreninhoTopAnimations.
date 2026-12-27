@@ -75,7 +75,9 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 
 ## Som
 - Efeitos reais (`roblox_base/rsfx3.py` baixa os áudios; `rsfx2.py`, `sfx_cc0`), estéreo, ~100 por minuto ou mais, 9–12 dB abaixo da voz (medir o barramento; o pré-ganho muda por episódio), impacto na palavra-chave.
-- **Proibido:** o "pano" antigo (Mixkit 1898, chiado agudo curto, "aranha do Minecraft"; `rsfx3.py` já troca por movimentos macios) e qualquer chiado agudo repetido; nenhum som passa de ~20 usos por vídeo; bling, ding, sininho, chime, brilho agudo, bip, voz/murmúrio, risada ou grito alto, sons de FNAF, efeito em cima de fala de personagem, o mesmo som repetido. Mar, vento, chuva, fogo e estática baixos.
+- **Som das referências (medido 27/12):** efeito = batida GRAVE, curta e quente (metade da energia < 150 Hz), 75 a 100 por minuto, ambiente baixo e nada estridente. `rsfx3.py` já põe corpo grave em todo impacto e tira o agudo.
+- **Passos reais** no quadro em que o pé pisa: `check` registra `LOG PASSO`, junta em `passos.txt`, `sfx.py` toca pelo piso. Prioridade: passos, objeto que se mexe, impacto, ambiente do lugar.
+- **Proibido:** som de gesto/roupa/"vento" chiado ("aranha do Minecraft": pano, vulto, vulto2, vento2 a 4, asinha; já saem mudos); bling, ding, sininho, chime, brilho agudo, bip, voz/murmúrio, risada ou grito alto, sons de FNAF, efeito em cima de fala de personagem, o mesmo som repetido. Mar, vento, chuva, fogo e estática baixos.
 - Música sempre: `roblox_base/assets/music/numbers_slowed_underwater.wav`, `volume=-5dB` (~12 dB abaixo da voz), fade-in 0,3 s, fade-out 2,5 s.
 
 ## Canal FNAF/Minecraft (só se ele pedir)

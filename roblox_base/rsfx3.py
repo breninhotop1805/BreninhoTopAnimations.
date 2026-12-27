@@ -54,20 +54,55 @@ def real(name):
 def bed(name, d, off=0.0, ref=0.12):  # looped with crossfade
     i, a, n = BEDS[name]; x = _raw(i, a, n); L = len(x); c = int(0.6 * SR); y = np.concatenate([x[c:L - c], x[L - c:] * np.linspace(1, 0, c) + x[:c] * np.linspace(0, 1, c)]); m = int(d * SR); o = int(off * SR) % len(y); z = np.resize(np.roll(y, -o), m)
     e = np.sqrt(np.mean(z ** 2)) + 1e-9; z = np.tanh(z / e * 0.6) / 0.6 * ref; return fade(z, min(0.25, d / 4), min(0.3, d / 4))
-# 27/12/2026: 'pano' (Mixkit 1898) BANNED by the user: a short 6.5 kHz hiss, "looks like the Minecraft spider", and it was the most used sound of EP49-51.
-# Every old score that still says 'pano' gets one of these soft cloth moves (dark, slow attack, never the same twice in a row), and the weakest third is dropped.
-MACIO = [('vulto2', .78, 1700, .42), ('fofo', .7, 1300, .4), ('vento4', .8, 1500, .4), ('desliza', .8, 1600, .35), ('asinha', .75, 1500, .3), ('vulto2', .62, 1400, .5), ('fofo', .9, 1500, .35), ('vento2', 1.1, 1300, .45)]
-def macio(k, rate=1.0):
-    n, r, f, d = MACIO[k % len(MACIO)]; x = pitch(real(n), r * (.85 + .15 * rate)); x = lp(x[:int(d * SR)], f, 3); return level(fade(x, .025, .14), .17)
+# 27/12/2026: gesture hiss BANNED by the user ("Minecraft spider"): old 'pano' (Mixkit 1898), 'vulto' (607), 'vulto2' (2607) and the short air puffs.
+# Nothing replaces them: scores that still name them are silent there. What plays instead: real footsteps on the frame the foot lands (passos.txt, see passos()),
+# the sound of the object that is moving, and the place.
+FORA = {'pano', 'vulto', 'vulto2', 'vento2', 'vento3', 'vento4', 'asinha'}
+PISO = {'duro': (542, 3200, 1.0), 'pedra': (539, 3000, .95), 'grama': (1232, 2600, .95), 'terra': (1236, 2600, .9)}  # surface -> (recording of someone walking, low-pass, pitch)
+_B = {}
+def banco(k):  # one recording cut into single steps, each levelled: no two equal steps in a row
+    if k not in _B:
+        i, f, r = PISO[k]; x = _raw(i, 0, 30); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same'))[::240]; m = np.percentile(e, 99.5); L = []
+        for q in range(8, len(e) - 80):
+            if e[q] > .35 * m and e[q] == e[max(0, q - 40):q + 40].max():
+                a = max(0, q * 240 - int(.035 * SR)); y = pitch(hp(lp(x[a:a + int(.3 * SR)], f, 2), 60), r); L.append(level(fade(y, .004, .12), .2))
+        _B[k] = L; assert len(L) > 4, (k, len(L))
+    return _B[k]
+def passos(T, arq, piso, g=.5, mudo=(), peso={}):
+    """arq: lines 'time corre|anda x dist name y' logged by qa35 (LOG PASSO). piso(t) -> surface or None. A crowd stepping together becomes at most 3 steps per 60 ms."""
+    P = []; n = 0; r = np.random.default_rng(4)
+    for l in open(arq):
+        p = l.split(); t, x, d = float(p[0]), float(p[2]), float(p[3])
+        if abs(x) > 1.25 or p[4] in mudo or float(p[5]) > 6: continue
+        P.append((t, d, x, p[1], p[4]))
+    P.sort(); u = []
+    for t, d, x, m, nm in P:
+        k = piso(t); u = [q for q in u if t - q < .06]
+        if not k or len(u) >= 3: continue
+        u.append(t); b = banco(k); w = peso.get(nm, 1.0); y = pitch(b[int(r.integers(len(b)))], r.uniform(.94, 1.07) / w ** .5)
+        T.log.append((t, 'passo')); T.add(y, max(0, t - .03), g * (1.0 if m == 'corre' else .72) * min(1.15, (9 / max(5, d)) ** .7) * w * r.uniform(.8, 1), max(-.7, min(.7, x * .6))); n += 1
+    return n
+# Warm low body under every hit, as measured in his references (55-90% of their stereo effects sit under 150 Hz, tails of 40 ms to 0.3 s).
+FUNDO = {'baque': 1.0, 'baque2': 1.0, 'corpo': .9, 'soco': 1.0, 'pisao': .8, 'desaba': 1.0, 'quebra': .8, 'tabuas': .7, 'portao': .9, 'porta': .7, 'tranca': .5, 'metal': .45, 'metal2': .35, 'madeira': .45, 'entulho': .7, 'caixa': .5, 'vidrada': .4, 'rugido': .5, 'galho': .4}
+GOLPE = {1: ['impact-heavy-soft', 'impact-medium-soft', 'impact-heavy-firm'], 2: ['impact-deep-soft', 'cinematic-drum-big', 'boom-hit-soft', 'impact-deep-firm']}
+AR = ['whoosh-medium-soft', 'whoosh-slow-soft', 'swish-soft', 'whoosh-medium-medium', 'whoosh-slow-medium']  # big flights only: smooth, low, never two within 2.5 s
+def cc(n, r=1.0, f=None, d=None):
+    x = pitch(load(n), r); x = lp(x, f, 2) if f else x; x = x[:int(d * SR)] if d else x; return level(fade(x, .004, min(.2, len(x) / SR / 3)), .2)
 class Track3(Track):
-    pn = 0
+    k = 0; ar_ = -9
     def r(self, name, at, g=1.0, pan=0.0, rate=1.0, cut=None):
-        if name == 'pano':
-            self.pn += 1
-            if g < .42 and self.pn % 3 == 0: return
-            self.log.append((at, 'macio')); self.add(macio(self.pn * 3, rate), at, g * .85, pan); return
+        self.k += 1; q = (1, .93, 1.06, .97, 1.03)[self.k % 5]
+        if name in ('vulto', 'vulto2') and g >= .5 and at - self.ar_ > 2.5:
+            n = AR[self.k % len(AR)]; self.ar_ = at; self.log.append((at, 'ar')); self.add(cc(n, .8 * q, 1000), max(0, at - .1), g * .62, pan); return
+        if name in FORA: return
+        if name == 'fofo': self.log.append((at, name)); self.add(cc(['impact-medium-soft', 'impact-light-soft', 'impact-heavy-soft'][self.k % 3], q * min(1.25, max(.8, rate)), 1400), at, g * .8, pan * .6); return
         x = pitch(real(name), rate)
-        if name == 'vulto': x = lp(x, 3000, 2)  # same family of hiss: darker
         if cut: x = fade(x[:int(cut * SR)], 0.001, 0.08)
+        x = lp(x, QUENTE.get(name, 6000), 1 if name not in QUENTE else 2)  # nothing shrill
+        if name in FUNDO:
+            L = GOLPE[2 if g >= .7 and FUNDO[name] >= .8 else 1]; self.add(cc(L[self.k % len(L)], q * min(1.15, max(.75, rate)), None, .7), at, g * FUNDO[name] * .95, pan * .3); x = lp(x, 5000, 1); g *= .8
         self.log.append((at, name)); self.add(x, at, g, pan)
+QUENTE = {'jatoar': 2600, 'espuma': 3200, 'asas2': 3000, 'asas': 3200, 'papelada': 4000, 'remexe': 3000, 'pisafolha': 3500, 'solta': 3000, 'tralha': 4500, 'folhas': 3800, 'entulho': 3800, 'chicote': 3500, 'spray': 3500, 'respira': 2600, 'suspiro': 2600}
+SECO = {'interior': .3, 'frio': .5, 'brisa': .55, 'topo': .5, 'noite': .6, 'motor': .55}  # room tone and wind stay far behind; living places (birds, crickets, crowd, sea) stay audible
+def ambiente(nm): return SECO.get(nm, .75)
 if __name__ == '__main__': baixar()

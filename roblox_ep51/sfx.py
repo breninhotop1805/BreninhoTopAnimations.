@@ -40,8 +40,9 @@ if __name__ == '__main__':
         for q0, q1 in Q:
             i, j = int((q0 - a) * SR), int((q1 - a) * SR); f = int(.15 * SR); i0, j0 = max(0, i), min(len(x), j)
             if j0 > i0: m = np.ones(len(x)); m[i0:j0] = .55; k = np.ones(f) / f; x = x * np.convolve(np.pad(m, f, mode='edge'), k, 'same')[f:-f]
-        T.add(x, a - .1 if a > .1 else 0, g * .6)
-    for a, b, hz, g in ((S['corre'], S['mesa'], 5.0, .6), (S['sai'], S['andador'], 5.0, .6), (S['tropeco'], S['tropeco'] + .42, 4.6, .6), (S['fininho'], S['invisivel'], 2.4, .22), (S['noite'], S['guarda'], 2.2, .3)): T.steps(a, b, hz, g)
+        T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
+    def piso(t): B = [b[0] for b in BEDS_ if b[1] <= t < b[2]]; return 'duro' if 'interior' in B else 'grama' if 'mata' in B else 'pedra'
+    print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     T.add(tremor(.85), S['janela'], .7); T.add(tremor(1.3), S['tremem'], .7); T.add(tremor(.9), S['em_cima'], .6)
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

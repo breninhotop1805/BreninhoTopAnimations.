@@ -42,8 +42,9 @@ if __name__ == '__main__':
         for q0, q1 in Q:
             i, j = int((q0 - a) * SR), int((q1 - a) * SR); f = int(.15 * SR); i0, j0 = max(0, i), min(len(x), j)
             if j0 > i0: m = np.ones(len(x)); m[i0:j0] = .55; k = np.ones(f) / f; x = x * np.convolve(np.pad(m, f, mode='edge'), k, 'same')[f:-f]
-        T.add(x, a - .1 if a > .1 else 0, g * .6)
-    for a, b, hz, g in ((112.95, 114.2, 2.0, .35), (32.16, 32.9, 2.6, .4)): T.steps(a, b, hz, g)
+        T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
+    def piso(t): B = [b[0] for b in BEDS_ if b[1] <= t < b[2]]; return 'duro' if 'interior' in B else 'grama' if 'mata' in B else 'pedra'
+    print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     T.add(toque(.36, 30), S['campa'] + .04, .55); T.add(toque(.62), S['telefone'] + .04, .7); T.add(toque(.3), S['telefone'] + .86, .6); T.add(toque(.7), S['toca'] + .42, .75); T.add(queda(1.2), S['rola'], .4); T.add(tremor(.5), S['geladeira'] + .85, .5)
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()
