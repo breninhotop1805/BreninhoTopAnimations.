@@ -36,3 +36,6 @@ Sexta leva (27/dez/2026):
 15. UMA GALINHA DESTRÓI O MINECRAFT (matemática absurda | "o que acontece se" | roteiro 14 feito). 1 ovo a cada 7,5 min, 35/256 pintinho por ovo, 20 min pra crescer. Simulado: mil em 8,3 h; 8 bi em 27,6 h; 1 por bloco (60 mi x 60 mi) em 43,4 h; mapa cheio (384 de altura) em 50,6 h; 1e80 em 9,3 dias. Java: max_entity_cramming 24. Já há shorts em inglês, bem recentes (~30 mil).
 16. VOCÊ NASCEU NUMA PRISÃO (geração do mundo | teoria | roteiro 15 feito). Java: 128 strongholds em 8 anéis ao redor de 0,0, até 24.320 blocos. Celas, porta de ferro, blocos infestados. Portal de saída do End devolve ao ponto de spawn.
 Batidas: anéis do End (removidos, vídeos de milhões), mundo rodando por 14,6 bilhões de anos.
+
+Sétima leva (27/dez/2026, ele pediu UMA só; disse que a sexta "melhorou já"):
+17. A FRASE DO HEROBRINE (seeds | investigação + descoberta própria | roteiro 16 feito). Java: texto na seed vira número de 32 bits com String.hashCode() (4.294.967.296 resultados). Achado por busca nossa e conferido em Java: "herobrine" (minúsculo), "Não desça, corra, o dono acorda" (31 caracteres, SEM ponto final) e "Durma, nada no mar, mandou eles!" dão a mesma seed: -1993439786. FALTA testar dentro do jogo. "Herobrine" com H maiúsculo é outra seed (10528182).
