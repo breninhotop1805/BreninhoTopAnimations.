@@ -75,7 +75,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 
 ## Som
 - Efeitos reais (`roblox_base/rsfx3.py` baixa os áudios; `rsfx2.py`, `sfx_cc0`), estéreo, ~100 por minuto ou mais, 9–12 dB abaixo da voz (medir o barramento; o pré-ganho muda por episódio), impacto na palavra-chave.
-- **Proibido:** bling, ding, sininho, chime, brilho agudo, bip, voz/murmúrio, risada ou grito alto, sons de FNAF, efeito em cima de fala de personagem, o mesmo som repetido. Mar, vento, chuva, fogo e estática baixos.
+- **Proibido:** o "pano" antigo (Mixkit 1898, chiado agudo curto, "aranha do Minecraft"; `rsfx3.py` já troca por movimentos macios) e qualquer chiado agudo repetido; nenhum som passa de ~20 usos por vídeo; bling, ding, sininho, chime, brilho agudo, bip, voz/murmúrio, risada ou grito alto, sons de FNAF, efeito em cima de fala de personagem, o mesmo som repetido. Mar, vento, chuva, fogo e estática baixos.
 - Música sempre: `roblox_base/assets/music/numbers_slowed_underwater.wav`, `volume=-5dB` (~12 dB abaixo da voz), fade-in 0,3 s, fade-out 2,5 s.
 
 ## Canal FNAF/Minecraft (só se ele pedir)

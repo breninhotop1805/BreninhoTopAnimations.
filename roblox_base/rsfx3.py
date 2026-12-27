@@ -19,7 +19,7 @@ REAL = {
  # breaks and hits
  'vidro': (1701, .1, 3.0, .9), 'cacos': (172, .15, 2.4, .5), 'vidrada': (759, 0, .6, .2), 'desaba': (1703, .03, 3.6, 1.0), 'entulho': (398, .1, 2.6, .6), 'corpo': (2498, .14, .35, .1), 'baque': (2151, .1, .3, .08), 'baque2': (2148, .1, .4, .1), 'chao': (2070, 0, .4, .1), 'pisao': (1974, 0, .7, .3), 'soco': (2144, 0, .25, .08), 'lata': (389, .08, .6, .2), 'metal': (2775, 0, .4, .12), 'metal2': (818, .12, .7, .2), 'tralha': (396, .25, 2.4, .5), 'piano': (408, 0, 1.9, .4), 'fofo': (754, 0, .4, .1),
  # air
- 'vulto': (607, 0, .7, .15), 'vulto2': (2607, .2, .5, .1), 'vento1': (2604, .08, 1.5, .4), 'vento2': (2632, .1, .6, .12), 'vento3': (1488, .1, .45, .12), 'vento4': (1472, .16, .4, .1), 'grave': (1489, .42, .8, .2), 'pano': (1898, 1.15, .45, .1), 'corda': (730, .24, .3, .08), 'chicote': (2100, .2, .4, .1),
+ 'vulto': (607, 0, .7, .15), 'vulto2': (2607, .2, .5, .1), 'vento1': (2604, .08, 1.5, .4), 'vento2': (2632, .1, .6, .12), 'vento3': (1488, .1, .45, .12), 'vento4': (1472, .16, .4, .1), 'grave': (1489, .42, .8, .2), 'corda': (730, .24, .3, .08), 'chicote': (2100, .2, .4, .1),
  # fire, weather, water
  'risca': (2590, .1, 1.1, .35), 'risca_longo': (2590, .1, 3.8, .8), 'chama': (1348, .3, 1.2, .3), 'pegafogo': (1349, .75, 1.6, .4), 'apaga': (1334, .12, .15, .04), 'trovao': (1278, .05, 3.6, 1.2), 'trovao2': (1301, .45, 3.6, 1.2), 'trovoada': (1297, 1.0, 4.0, 1.5), 'pingo': (3179, .02, .5, .15), 'remo': (1182, 2.6, 1.3, .3), 'remo2': (1182, 5.7, 1.3, .3),
  # sea and whale (EP48)
@@ -54,9 +54,20 @@ def real(name):
 def bed(name, d, off=0.0, ref=0.12):  # looped with crossfade
     i, a, n = BEDS[name]; x = _raw(i, a, n); L = len(x); c = int(0.6 * SR); y = np.concatenate([x[c:L - c], x[L - c:] * np.linspace(1, 0, c) + x[:c] * np.linspace(0, 1, c)]); m = int(d * SR); o = int(off * SR) % len(y); z = np.resize(np.roll(y, -o), m)
     e = np.sqrt(np.mean(z ** 2)) + 1e-9; z = np.tanh(z / e * 0.6) / 0.6 * ref; return fade(z, min(0.25, d / 4), min(0.3, d / 4))
+# 27/12/2026: 'pano' (Mixkit 1898) BANNED by the user: a short 6.5 kHz hiss, "looks like the Minecraft spider", and it was the most used sound of EP49-51.
+# Every old score that still says 'pano' gets one of these soft cloth moves (dark, slow attack, never the same twice in a row), and the weakest third is dropped.
+MACIO = [('vulto2', .78, 1700, .42), ('fofo', .7, 1300, .4), ('vento4', .8, 1500, .4), ('desliza', .8, 1600, .35), ('asinha', .75, 1500, .3), ('vulto2', .62, 1400, .5), ('fofo', .9, 1500, .35), ('vento2', 1.1, 1300, .45)]
+def macio(k, rate=1.0):
+    n, r, f, d = MACIO[k % len(MACIO)]; x = pitch(real(n), r * (.85 + .15 * rate)); x = lp(x[:int(d * SR)], f, 3); return level(fade(x, .025, .14), .17)
 class Track3(Track):
+    pn = 0
     def r(self, name, at, g=1.0, pan=0.0, rate=1.0, cut=None):
+        if name == 'pano':
+            self.pn += 1
+            if g < .42 and self.pn % 3 == 0: return
+            self.log.append((at, 'macio')); self.add(macio(self.pn * 3, rate), at, g * .85, pan); return
         x = pitch(real(name), rate)
+        if name == 'vulto': x = lp(x, 3000, 2)  # same family of hiss: darker
         if cut: x = fade(x[:int(cut * SR)], 0.001, 0.08)
         self.log.append((at, name)); self.add(x, at, g, pan)
 if __name__ == '__main__': baixar()
