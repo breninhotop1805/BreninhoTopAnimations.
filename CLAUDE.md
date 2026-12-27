@@ -1170,3 +1170,22 @@ Análise em `roblox_base/ANALISE_REFERENCIAS_v8.md`. Base nova para copiar: `rob
   (malha que segue a curva, `soloPraia`), com capim por cima, nunca células quadradas.
 - **Sombra:** a caixa de sombra (`at`) cobre tudo que aparece na frente da câmera; faixa reta clara/escura no chão ou na água é a borda dela.
 - **Bicho ou cauda ao fundo:** calcular o x pela direção da câmera, para aparecer inteiro no quadro vertical.
+
+# ======================= BUGS QUE ELE PEGOU NO EP47 "A CARTA" E NO EP48 "A BALEIA" (27/12/2026) — REGRAS FIXAS, valem mais que tudo acima em caso de conflito =======================
+Ele ficou triste: "a animação ficou boa", "gostei da evolução", "mas os bugs continuam". Não pediu para refazer esses dois vídeos.
+**O que ele viu:** (EP47) vizinho recebendo a carta atravessando a varanda, que nem piso tinha; "me enfiei na casinha do Farofa": o herói atravessa a casinha e fica parado no ar balançando a perna;
+língua do Farofa atravessando a própria boca; patinhas do Farofa atravessando o chapéu do Nukzi; cachorro mordendo o ar em vez da carta. (EP48) atravessadas e cintiladas leves.
+**Causa achada no código:** em cenas difíceis eu DESLIGUEI a checagem (`airOk`, `supOk`, `obOk`, `noStance`, `noFrame`, `pode`, `ar`, `noCollide`) e depois tratei "zero logs" como prova. A cena `enfiei`
+tinha cinco desligadas de uma vez, e a `morde` tinha `airOk` sem nenhuma checagem de contato entre dente e carta. **Zero com a checagem desligada não é zero.**
+1. **Exceção não esconde defeito.** Usar só quando a ação pede (pulo de verdade), uma por vez, com o motivo escrito ao lado. Listar todas as exceções do episódio antes do render e olhar cada uma dessas
+   cenas em 8 quadros seguidos, em recorte 100%. Se a cena só passa com exceção, a cena está errada: refazer a ação.
+2. **Varanda, sacada, escada e palco têm PISO de verdade**, visível e registrado como apoio. Conferir por baixo e de lado: pés em cima do piso, corpo inteiro dentro do guarda-corpo, nenhuma perna atravessando a laje ou a grade.
+   Altura solta (`supY`) sem uma malha embaixo do pé é proibida.
+3. **Entrar em lugar apertado (casinha, caixa, armário, barril):** medir vão e interior contra o corpo ANTES. Se não cabe, fazer o objeto maior ou mudar a ação. Sequência: agacha, mãos no chão, cabeça passa pelo vão,
+   corpo segue engatinhando apoiado em joelhos e mãos, e corta. Nunca corpo deitado no ar com pernas balançando. Paredes e teto do objeto continuam como obstáculo a cena toda.
+4. **Bicho entra em TODAS as checagens, igual a gente:** patas, focinho, orelhas e rabo contra personagens, chapéu, cabelo, roupa e objetos. Pata em cima de alguém ENCOSTA na superfície (0 a 0,1), não entra no chapéu.
+5. **Boca de bicho:** a língua fica dentro da mandíbula, acima dos dentes de baixo, e acompanha a abertura; com a boca fechada ela recolhe. Conferir em close fechada, meio aberta e aberta, de frente, 3/4 e perfil.
+6. **Morder, pegar com a boca, lamber, comer = contato declarado,** como a mão: o objeto fica ENTRE os dentes no quadro da mordida, a mandíbula fecha sobre ele e o objeto fica preso ao osso da boca. Distância acima de 0,1 = erro.
+7. **Atravessada ou cintilada "leve" também é bug.** Os avisos do `flicker.py`/`flowflick.py` são olhados em quadros seguidos no tamanho real; não basta supor que é movimento de câmera.
+8. **No próximo vídeo, ANTES das cenas, criar as checagens que faltam:** `LOG BICHO_ATRAVESSA` (bicho x pessoa/chapéu/objeto), `LOG LINGUA_FORA`, `LOG MORDEU_O_AR`, `LOG SEM_PISO` (pé sem malha embaixo) e
+   `LOG CHECAGEM_DESLIGADA` (lista toda exceção em uso). Testar cada uma nas cenas ruins do EP47 (`vizinho`, `enfiei`, `morde`): se ela não acusar o erro conhecido, ela não serve.
