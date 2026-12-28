@@ -3,6 +3,8 @@ Uso: python3 regras/checar.py roteiros/minecraft/9-nome.txt"""
 import glob, os, re, sys
 
 RITMO = 2.94
+# CTA fixo dele desde 28/dez/2026: sempre igual, palavra por palavra.
+CTA = "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!"
 DESCANSO = {
     "vila/villager/raid": r"\bvilas?\b|villagers?|aldeã\w*|aldeõ\w*|\braids?\b|saqueador\w*|pillagers?",
     "cavalo/cavaleiro": r"cavalos?\b|cavaleiros?",
@@ -22,7 +24,7 @@ def tem(b, t):
     return len(re.findall(r"\b" + re.escape(b) + r"\b", t))
 
 def trechos(t):
-    w = re.findall(r"\w+", t)
+    w = re.findall(r"\w+", t.replace(CTA.lower(), " "))
     return {" ".join(w[i:i + 5]) for i in range(len(w) - 4)}
 
 alvo = sys.argv[1]
@@ -34,16 +36,15 @@ antes = sorted((f for f in glob.glob(os.path.join(os.path.dirname(alvo) or ".", 
 alertas = []
 
 print(f"{os.path.basename(alvo)}: {n} palavras, {n / RITMO:.0f}s")
-if not 130 <= n <= 190:
-    alertas.append(f"tamanho fora do padrão de 130 a 190 palavras ({n})")
+if not 190 <= n <= 210:
+    alertas.append(f"tamanho fora do padrão de 190 a 210 palavras com o CTA ({n})")
 gancho = len(re.split(r"(?<=[.!?])\s+", texto)[0].split())
 if gancho > 14:
     alertas.append(f"gancho com {gancho} palavras (máximo 14)")
-like = next((i + 1 for i, p in enumerate(palavras) if "like" in p.lower()), None)
-if like is None:
-    alertas.append("sem pedido de like")
-elif like > 30:
-    alertas.append(f"pedido de like só na palavra {like} (máximo 30)")
+if texto.count(CTA) != 1:
+    alertas.append("o CTA fixo não está exato (ou não aparece uma única vez)")
+elif len(re.split(r"(?<=[.!?])\s+", texto[:texto.index(CTA)].strip())) != 1:
+    alertas.append("o CTA fixo tem que vir logo depois da frase do gancho")
 for nome, r in DESCANSO.items():
     c = len(re.findall(r, baixo))
     if c:

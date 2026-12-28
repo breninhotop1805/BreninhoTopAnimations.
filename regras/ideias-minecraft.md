@@ -46,3 +46,12 @@ Oitava leva (28/dez/2026, ele pediu 4):
 20. O ENDERMAN JARDINEIRO (End | teoria | roteiro 19 feito). Lista enderman_holdable: terra, grama, flores, cogumelos, abóbora, melancia, musgo, cacto, areia, cascalho, argila, TNT. Água e chuva dão dano. "Por que o Enderman rouba" já tem muito vídeo; o ângulo do jardim que ele não pode regar é o nosso.
 21. O BLOCO MAIS FORTE (blocos do dia a dia | teste/superlativo com humor | roteiro 20 feito). Tocha quebra areia, bigorna e ovo do dragão em queda (viram item). ~383 m³ de areia x 1,6 = ~600 t.
 Batidas: som de caverna/mood (em alta, 43 mil em PT), Nether é o núcleo (776 mil), portal do End com 12 olhos, força do Steve.
+
+Ele descartou 18 (não tem PC pra gravar) e 19 (barco: muitos já sabem).
+
+Nona leva (28/dez/2026, 4 pra ANIMAR, provas na wiki):
+22. TROCA COM O STEVE (física | "e se" | roteiro 21 feito). Gravidade 0,08 bloco/tick² = 32 m/s² (3,26x a Terra). Pulo humano de 50 cm vira ~15 cm; queda de 3 blocos = ~9,8 m na Terra; pulo do Steve na Terra = ~3,6 m; dia claro dura 10 min.
+23. A ILHA DOS COGUMELOS (bioma | teoria de terror | roteiro 22 feito). Monstros não nascem naturalmente lá (exceções: phantom, spawner). Tesoura transforma a mooshroom em vaca normal. Micélio se espalha pra terra. Tigela na mooshroom dá sopa de cogumelo.
+24. O MOB MAIS INJUSTIÇADO (golem de neve | superlativo + história | roteiro 23 feito). Bola de neve dá 0, menos no Blaze (3; vida 20 = 7 boladas). Golem (vida 4) derrete na chuva, no deserto e no Nether; Resistência ao Fogo protege dele e das bolas de fogo do Blaze (soco não).
+25. O DRAGÃO ESCAPOU (End no mundo normal | "e se" filme | roteiro 24 feito). Dragão só toma dano de jogador e explosão; destrói quase todo bloco. Creeper só explode sozinho perto de jogador. Também machucariam: explosões do Ghast e do Wither.
+Batida: Terra com dia de 20 min (vários em 1 mês).

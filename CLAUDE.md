@@ -121,10 +121,12 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 - A galera sai no MEIO e no FINAL. Meta: passar dos 100 mil.
 - Vila/villager/raid, cavalo, zumbi, esqueleto e raio em DESCANSO nos próximos 10 roteiros, nem como exemplo.
 - Ideias da mesma leva = territórios e formatos diferentes, sem elemento em comum. NADA de emoção sem ele pedir (27/dez/2026): quer curiosidade INSANA, "o que acontece se...", teoria insana e roteiro ABSURDO, em grande escala.
-- Padrão de 130 a 190 palavras. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
-- CTA e conectores novos a cada roteiro. Rodar `regras/checar.py` antes de entregar.
+- 190 a 210 palavras, já com o CTA. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
+- CTA FIXO, sempre exato, logo depois do gancho (28/dez/2026, vale acima de qualquer outra regra de CTA deste canal): "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!" Conectores continuam variando. Rodar `regras/checar.py` antes de entregar.
 
 ### Foco atual (dez/2026)
+- ELE ANIMA NO CLAUDE e NÃO TEM PC/JOGO PRA GRAVAR (28/dez/2026). NUNCA criar roteiro que dependa de testar, gravar gameplay ou conferir seed no jogo. A ideia precisa de personagem agindo, cenário, escalada visual e última imagem forte. Mas a animação não é o principal: o principal é a IDEIA REVOLUCIONÁRIA que prende até o final.
+- O barco no gelo azul "muitos já sabem"; seed só se for MUITO boa e animável. Modelo da leva de 28/dez: "e se" virando filme (dragão escapou, troca com o Steve), teoria de terror (ilha dos cogumelos), herói injustiçado (golem de neve).
 - FNAF em PAUSA até ele pedir de novo. Só Minecraft. Pedido de ideias = 3 de Minecraft, boas de ANIMAR (cenas e personagens agindo), com formatos diferentes.
 - Régua: nada que a maioria já viu, sabe ou parou pra pensar. Canal com 1 milhão de inscritos: conferir cada prova na wiki antes de sugerir.
 
@@ -141,8 +143,8 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 
 ### Resumo
 - MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
-- Ritmo: 2,94 palavras/segundo. Padrão: 45 a 65s (130 a 190 palavras). Até 1:25 só se a ideia pedir. SEMPRE contar as palavras com comando e informar contagem + duração.
-- Estrutura: gancho 0–4s (10–14 palavras) → CTA relâmpago com ameaça cômica da entidade do vídeo (15–21 palavras) → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
+- Ritmo: 2,94 palavras/segundo. Padrão: 190 a 210 palavras com o CTA fixo. SEMPRE contar as palavras com comando e informar contagem + duração.
+- Estrutura: gancho 0–4s (10–14 palavras) → CTA FIXO → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
 - Voz: gamer jovem contando descoberta pra amigo. Gírias naturais. Deixas visuais na fala. Variar o gancho.
 - Pedido de ideias = 2 de FNAF + 2 de Minecraft, no formato da Parte 7, com formatos diferentes entre si.
 - Pedido de roteiro = texto LIMPO igual ao do Roblox: só a narração, corrida, SEM separar em blocos nem marcar tempo. (Pedido dele em dez/2026, vale acima da Parte 7.) Contagem e duração em uma linha fora do texto; guia de edição e extras só se ele pedir.
@@ -183,5 +185,5 @@ Ele reprovou os roteiros do ouro e da Lua: "estranhos", "entediantes", "muito di
 - Montagem típica: gancho -> CTA -> "Bem pessoal," + contexto -> "Porém, meus amigos," + quebra -> prova apontada na tela ("nessa cena aqui", "podemos ver que") -> "Ou seja," + conclusão -> opinião dele -> fecho curto ou "Mas e aí? Comenta aí embaixo".
 - Conectores dele: porém, com isso, ou seja, já que, na verdade, logo em seguida, tanto que, além disso, por exemplo, na minha visão, eu acho que.
 - Humor solto e apelidos: "maromba", "coelhão", "nossa mana Ragatha", "pra surpresa de zero pessoas", "o bagulho ficou bom mesmo", "é agora que o bicho pega".
-- CTA dele (modelo de tom, NÃO copiar a frase: variar sempre): "Mas antes de te contar, já deixa seu like e se inscreve no canal pro [entidade] não invadir sua casa."
+- CTA dele: o FIXO do creeper, igual em todo vídeo.
 - MELHORAR sem trocar a voz: variar o gancho, não repetir "já que" e "bem pessoal" no mesmo roteiro, cortar enrolação, guardar a resposta pro final.
