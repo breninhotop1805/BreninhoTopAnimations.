@@ -1,4 +1,4 @@
-// EP52 "Zoologico de fantasias". Each shot shows its phrase literally; cut ~1 frame before the word; the action is still going at the cut.
+// EP54 "Cem vidas". Each shot shows its phrase literally; cut ~1 frame before the word; the action is still going at the cut.
 import * as THREE from 'three';
 import { alive, gestW, eio, eo, sm, seg, mix, cl, startle, talk, reach, springE } from './act.js';
 import { Bd as Bd9, cyl as cyl9 } from './base.js'; import { tx as tx9 } from './tex.js';

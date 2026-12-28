@@ -1,4 +1,4 @@
-"""EP52 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
+"""EP53 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
 Beds follow the set of each part. Letters read aloud (quotes) get no effect: the score reader refuses events there and the beds go down."""
 import sys, os, re, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx3 import *
@@ -35,8 +35,9 @@ def ziper(d, r=1.0, seed=0):  # zipper = real tooth clicks (tic recording) fired
         u = t / d; q = c[int(g.integers(4))]; i = int(t * SR); m = min(len(q), n - i); y[i:i + m] += q[:m] * (.6 + .4 * g.random()) * (.55 + .45 * u); t += 1 / ((85 + 75 * u) * r) * (.9 + .2 * g.random())
     w = bp(g.standard_normal(n), 1400 * r, 5200 * r, 1); w = w / (np.abs(w).max() + 1e-9) * np.abs(y).max() * .28
     return level(fade(y + w * (.4 + .6 * np.arange(n) / n), .008, .05), .17)
-BEDS_ = [('multidao', 0, 7.0, .1), ('jardim', 0, 24.8, .22), ('multidao', 7.0, 17.1, .2), ('grilos', 25.1, 32.3, .26), ('jardim', 32.4, 33.1, .3), ('grilos2', 33.1, 39.1, .24), ('jardim', 39.2, 42.9, .28), ('noite', 42.95, 81.0, .3), ('brisa', 74.0, 76.9, .22), ('noite', 81.0, 83.75, .22), ('jardim', 83.75, 117.7, .22), ('multidao', 84.6, 93.4, .22),
- ('motor', 104.4, 106.0, .28), ('multidao', 105.8, 117.7, .1), ('mata', 117.76, 121.55, .34), ('jardim', 121.5, 122.7, .3), ('interior', 122.7, 123.80, .36)]
+BEDS_ = [('fogo2', 0, 8.5, .22), ('fundo', 0, 8.5, .24), ('interior', 8.54, 18.1, .26), ('fogo2', 8.54, 13.1, .08), ('multidao', 8.6, 11.3, .08), ('jardim', 18.1, 20.7, .24), ('brisa', 20.7, 23.6, .18), ('interior', 23.66, 25.7, .24), ('interior', 25.75, 42.5, .2),
+ ('fogo2', 26.0, 33.8, .1), ('fogo2', 33.8, 42.5, .2), ('topo', 42.52, 59.9, .26), ('fogo2', 42.52, 48.0, .12), ('fundo', 55.1, 59.9, .22), ('interior', 59.96, 63.8, .26), ('topo', 63.88, 64.4, .2), ('interior', 64.43, 72.3, .24), ('fogo2', 64.43, 67.2, .1), ('brisa', 72.34, 74.7, .24),
+ ('interior', 74.7, 82.4, .24), ('topo', 77.4, 82.4, .12), ('brisa', 82.45, 87.3, .24), ('interior', 87.38, 96.7, .22), ('multidao', 87.4, 92.3, .12), ('topo', 95.8, 107.0, .24), ('fogo2', 101.7, 107.0, .12), ('brisa', 107.05, 110.6, .26), ('fogo2', 107.05, 110.5, .12), ('multidao', 110.6, 112.6, .16), ('interior', 112.62, 123.80, .28), ('caverna', 115.0, 123.0, .14)]
 if __name__ == '__main__':
     T = Track3(D, ()); n = 0
     for nm, a, b, g in BEDS_:
@@ -46,7 +47,7 @@ if __name__ == '__main__':
             i, j = int((q0 - a) * SR), int((q1 - a) * SR); f = int(.15 * SR); i0, j0 = max(0, i), min(len(x), j)
             if j0 > i0: m = np.ones(len(x)); m[i0:j0] = .55; k = np.ones(f) / f; x = x * np.convolve(np.pad(m, f, mode='edge'), k, 'same')[f:-f]
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
-    def piso(t): B = [b[0] for b in BEDS_ if b[1] <= t < b[2]]; return 'duro' if 'interior' in B else 'grama' if 'mata' in B else 'pedra'
+    def piso(t): return 'pedra' if any(a <= t < b for a, b in ((18.1, 20.7), (42.5, 59.9))) else 'duro'
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

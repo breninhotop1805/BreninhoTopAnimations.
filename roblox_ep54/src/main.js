@@ -10,7 +10,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { loadBodies } from './realbody.js'; import { motionBlur } from './mblur.js'; import { reflectPass } from './reflect.js'; import { softJoints } from './bend.js'; import { loadMon } from './fur.js'; import { loadBichos, bicho } from './bichos.js';
+import { loadBodies } from './realbody.js'; import { motionBlur } from './mblur.js'; import { reflectPass } from './reflect.js'; import { softJoints } from './bend.js'; 
 import { loadFonts, charCheck, obstacleCheck, cameraCheck, sceneCheck, flickerCheck, cameraInsideCheck, emptyBgCheck } from './kit.js';
 import { buildCast } from './cast.js'; import { crowd } from './kitcast.js'; import { crowdSetup } from './crowd.js'; import { buildSets } from './sets.js'; import { buildProps } from './props.js'; import { loadHairs } from './hairglb.js'; import { U38 } from './base.js';
 import { selfCheck, motionCheck, ghostCheck } from './qa35.js'; import { toqueCheck, propCheck, coroCheck } from './qa44.js'; import { GBG } from './monstros.js';
@@ -19,9 +19,9 @@ import { makeShots } from './shots.js'; import { loadTex } from './tex.js';
 import { lensCheck, needCheck, setLensSkip } from './qa15.js';
 const q = new URLSearchParams(location.search); const W = +q.get('w') || 960, H = +q.get('h') || 540;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.09; renderer.localClippingEnabled = true; document.body.appendChild(renderer.domElement);
-await loadTex(); await loadFonts(); await loadBodies(); await loadHairs(); await loadMon(['pelucia']); await loadBichos();
+await loadTex(); await loadFonts(); await loadBodies(); await loadHairs();
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.3, 2600);
-const C = buildCast(); C.all.forEach(c => { c.root.userData.pessoa = 1; }); const SCR = null; const ONLY = new URLSearchParams(location.search).get('only'); const S = buildSets(C, ONLY ? ONLY.split(',') : null); C.S = S; const HS = []; const B = { tig: bicho('tiger', { nome: 'tigre' }) }; const BE = [B.tig]; for (const b of BE) C.addRim(b.root);
+const C = buildCast(); C.all.forEach(c => { c.root.userData.pessoa = 1; }); const SCR = null; const ONLY = new URLSearchParams(location.search).get('only'); const S = buildSets(C, ONLY ? ONLY.split(',') : null); C.S = S; const HS = []; const B = {}; const BE = []; for (const b of BE) C.addRim(b.root);
 const resetBE = () => { for (const b of BE) { b.reset(); b.allow = new Set(); b.allowO = new Set(); b.noQA = false; b.cam = false; b.obOk = false; b.late = 0; } };
 // ---- FX sprites (kept OUT of the AO pass)
 const spriteTex = (draw, s = 128) => { const c = document.createElement('canvas'); c.width = c.height = s; draw(c.getContext('2d'), s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -119,7 +119,7 @@ function resetWorld() { for (const [o, p, q, e, v, r] of SNAP) { o.rotation.orde
   for (const sc of Object.values(S)) sc.traverse(o => { if (o.userData.dissolving) o.userData.dissolving = false; });
   for (const c of C.all) { const m = c.torsoMesh; if (m.userData.s0) m.scale.copy(m.userData.s0); }
   for (const o of Object.values(FX)) { o.removeFromParent(); o.visible = true; o.scale.setScalar(1); o.rotation.set(0, 0, 0); if (o.material) o.material.opacity = 1; o.children?.forEach(k => { k.visible = true; k.scale.setScalar(1); if (k.material) k.material.opacity = 1; }); }
-  const G = grade.uniforms; G.vig.value = 0.22; G.sat.value = 1.0; G.lift.value.set(0.010, 0.013, 0.030); C.rimK.value = 0.55; C.rim.value.set('#c8f0ff'); G.sepia.value = 0; G.flash.value = 0; G.fade.value = 0; G.glitch.value = 0; G.gt.value = 0; G.tint.value.set(1, 1, 1); bloom.strength = 0.2; bokeh.uniforms.aperture.value = 0.0009; camera.fov = 40; camera.up.set(0, 1, 0); }
+  const G = grade.uniforms; G.vig.value = 0.22; G.sat.value = 0.86; G.lift.value.set(0.010, 0.013, 0.030); C.rimK.value = 0.55; C.rim.value.set('#c8f0ff'); G.sepia.value = 0; G.flash.value = 0; G.fade.value = 0; G.glitch.value = 0; G.gt.value = 0; G.tint.value.set(1, 1, 1); bloom.strength = 0.2; bokeh.uniforms.aperture.value = 0.0009; camera.fov = 40; camera.up.set(0, 1, 0); }
 
 let qaCount = 0;
 // the launch video: the LAN set filmed by its own camera into a render target shown on the archive monitor / the big screen

@@ -8,4 +8,4 @@ for w in W:
     if w[2]: open(f'out/ck_r.{w[1]}','w').write(','.join(w[2]))
 P
 for f in out/ck_r.?; do node render.mjs check "$(cat $f)" > $f.log 2>&1 & done; wait
-cat out/ck_r.*.log | grep "LOG [A-Z_]* t=\|rror\|ms/frame" | sed 's/check [0-9.:,-]*[^ ]*: /check: /' | cut -c1-150 | awk '{k=$3" "$5" "$6" "$7; if(!(k in s)){s[k]=1; print}}' | head -40
+cat out/ck_r.*.log | grep "LOG [A-Z_]* t=\|rror\|ms/frame" | sed 's/check [0-9.:,-]*[^ ]*: /check: /' | cut -c1-150 | awk '{k=$3" "$5" "$6" "$7; if(!(k in s)){s[k]=1; print}}' | head -${MAX:-40}
