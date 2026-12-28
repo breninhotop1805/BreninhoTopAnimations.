@@ -39,3 +39,10 @@ Batidas: anéis do End (removidos, vídeos de milhões), mundo rodando por 14,6 
 
 Sétima leva (27/dez/2026, ele pediu UMA só; disse que a sexta "melhorou já"):
 17. A FRASE DO HEROBRINE (seeds | investigação + descoberta própria | roteiro 16 feito). Java: texto na seed vira número de 32 bits com String.hashCode() (4.294.967.296 resultados). Achado por busca nossa e conferido em Java: "herobrine" (minúsculo), "Não desça, corra, o dono acorda" (31 caracteres, SEM ponto final) e "Durma, nada no mar, mandou eles!" dão a mesma seed: -1993439786. FALTA testar dentro do jogo. "Herobrine" com H maiúsculo é outra seed (10528182).
+
+Oitava leva (28/dez/2026, ele pediu 4):
+18. O CREEPER DEBAIXO DO MUNDO (geração/slime chunks | descoberta própria | roteiro 17 feito). Java: seed 100381251931756, slime chunks X -14 a -9 e Z 6 a 9 (blocos X -224 a -129, Z 96 a 159) formam XX..XX / ..XX.. / .XXXX. / .X..X. Conferido com o código Java da wiki. Outra: seed 10000268830632, chunk 0,9. Média calculada de ~4 por mundo, contando as que têm pontos a mais. FALTA conferir num mapa de slime chunks ou no jogo.
+19. O VEÍCULO MAIS RÁPIDO (transporte | superlativo + conta | roteiro 18 feito). Barco no gelo azul 72,73 blocos/s; x8 no Nether = 581,8 m/s (2.094 km/h); 30 mi de blocos em 14,3 h; correndo (5,612) 61,9 dias; 3,75 mi de gelo azul x 81 = 303,75 mi de gelos = 9,6 anos a 1/s.
+20. O ENDERMAN JARDINEIRO (End | teoria | roteiro 19 feito). Lista enderman_holdable: terra, grama, flores, cogumelos, abóbora, melancia, musgo, cacto, areia, cascalho, argila, TNT. Água e chuva dão dano. "Por que o Enderman rouba" já tem muito vídeo; o ângulo do jardim que ele não pode regar é o nosso.
+21. O BLOCO MAIS FORTE (blocos do dia a dia | teste/superlativo com humor | roteiro 20 feito). Tocha quebra areia, bigorna e ovo do dragão em queda (viram item). ~383 m³ de areia x 1,6 = ~600 t.
+Batidas: som de caverna/mood (em alta, 43 mil em PT), Nether é o núcleo (776 mil), portal do End com 12 olhos, força do Steve.
