@@ -46,4 +46,5 @@ Ele pediu INTRO e FINAL melhores em todo roteiro. Hipóteses de trabalho, até t
 - PRIMEIRA FRASE DEPOIS DO CTA: já é cena e aumenta o problema. Proibido voltar com "É o golem de neve", "Imagina..." ou explicação de contexto. Explicação só dentro da ação.
 - RETA FINAL (últimos ~15s): abrir um problema NOVO em vez de só concluir. Nada de resumo, moral ou frase que avisa que está acabando.
 - ÚLTIMA FRASE: revelação ou imagem forte, até ~12 palavras, e corta. Quando couber, ela emenda na primeira frase, pro vídeo recomeçar sem a pessoa notar.
+- CORPO TAMBÉM (28/dez/2026): cada cena cria o problema da próxima, a solução de uma vira a armadilha da outra, e uma pergunta nova abre antes da anterior fechar. Nenhuma cena pode sair sem quebrar a história.
 - Escrever 3 ganchos e 3 finais por roteiro, entregar só o melhor.
