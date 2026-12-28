@@ -6,12 +6,12 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 ## Economia de tokens (pedido dele, 27/12/2026: "sem perder nada de qualidade")
 - Checagem automática primeiro; abrir imagem só com ela zerada. Folha do vídeo inteiro UMA vez antes do render e UMA no vídeo final (330 px por quadro); no meio, só cenas mudadas e de risco (mão, bicho, objeto, chão, exceções).
 - Reaproveitar elenco, texturas, sons e ferramentas. Ler só o trecho de código necessário; saídas curtas (`tail`, `grep`). Poucas mensagens no caminho.
-- Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v8.md` (v8 é a mais recente).
+- Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v9.md` (**v9 é a mais recente: ler inteira antes de cada roteiro novo**, é curta).
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
-## Processo (base para copiar: `roblox_ep52`; direção no nível de `roblox_ep47` e `roblox_ep48`)
+## Processo (base para copiar: `roblox_ep52` e rodar `roblox_base/v9/aplica.sh roblox_epNN`; direção no nível das referências v9)
 1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,12 s vira 0,07 s) e **`atempo=1.14`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro.
-2. Tabela fala → cena: o que se vê e por quê. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
+2. Tabela fala → cena: lugar, antes > durante > depois, câmera e por quê. Lugares, minimundos e paleta por ato definidos ANTES das cenas. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
 4. Cenas em `src/parts/*.js`, `./mkshots.sh`; nomes só em minúsculas/underscore; nunca `//` no meio de linha.
 5. `ckall.sh`, `ck.sh "cenas"`, `render.mjs zf`, `render.mjs cor`, `logsum.py`: zero. `CHECAGEM CAIU` não é zero, refazer. `colorqa.py`. Folha `fast.sh out/f "0.03 0.5 0.93" 0.25`.
@@ -48,11 +48,14 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Multidão de fundo = mesmo elenco da frente. Figurantes com fase, ritmo, pose e rosto próprios (≥ 4 atuações), 4,5 un. entre centros.
 
 ## Direção
-- **Cada corte ilustra literalmente a palavra**: todo substantivo falado aparece visível e reconhecível. Número falado é conferido no quadro. Corte ~1 quadro antes da palavra; mediana ~1,0 s, até 4 s se a ação pedir; lista = um plano por item; inserts de objeto ~20%.
+- **Cada corte ilustra literalmente a palavra**: todo substantivo falado aparece visível e reconhecível. Número falado é conferido no quadro. Corte ~1 quadro antes da palavra; média 1,1–1,4 s, com ≥ 10% dos planos em 1,8–4 s; lista = um plano por item; inserts de objeto ~20%.
 - **Abertura:** quadro 0 no meio da ação, com o elemento fantástico e bonito (herói grande em perigo, ou vista espantosa do mundo mergulhando até ele); 4–6 planos em 4 s, cada um com causa e efeito. Nada de lugar comum nem onda branca genérica. Final com retorno visual.
 - **DIREÇÃO NÃO PODE CAIR (aviso dele, 27/12: EP49 a 52 pioraram em animação, cenário e principalmente câmera; medido: câmera andando 43% menos e girando metade).** `roblox_base/direcao.py` depois do `ckall.sh`: tudo PASSA antes do render e refazer os "planos fracos". Metas = EP47/48.
   Câmera anda ≥ 0,27 da distância por segundo e gira ≥ 6°/s (mediana); ≥ 12% de cima, ≥ 16% de baixo, ≤ 34% na altura do olho. Push reto e curto é exceção: alternar arco em volta do personagem, travelling que segue a ação, grua que sobe ou desce, passar por trás de objeto, entrar no lugar, revelar ao girar.
-  Atuação: cabeça e mãos no nível das metas, corpo que se desloca, reage e interage; corrigir contato nunca deixando a cena mais parada. Cenário principal em ≤ 65% das cenas; se a história fica num lugar só, dividir em cantos bem diferentes (luz, altura, arquitetura, fundo) e variar hora do dia.
+  Atuação: cabeça e mãos no nível das metas, corpo que se desloca, reage e interage; corrigir contato nunca deixando a cena mais parada. Cenário principal ≤ 50% das cenas (contando cantos e horas, ≤ 35%); se a história fica num lugar só, dividir em cantos bem diferentes (luz, altura, arquitetura, fundo) e variar hora do dia.
+- **PLANO = PEQUENA HISTÓRIA (8 referências de 27/12; erro dos EP49–52: cortar demais com pouco acontecendo, no mesmo lugar, câmera morrendo antes do corte).** Todo `at(` leva `/*L lugar | B antes > durante > depois*/`: algo muda de estado de verdade no quadro (pega, quebra, some, cresce, chega, troca); gesto sozinho não conta. Na folha, conferir se os 3 estados aparecem.
+  ≥ 10 lugares, nenhum em > 35% das cenas; ≥ 6 minimundos feitos para uma metáfora (livro, mapa, palco, dentro de algo); lugar que volta muda hora, clima, canto ou altura; paleta própria por ato. Lugar só conta se for visivelmente diferente: nunca inventar nome para passar.
+  Câmera parte suave, é mais rápida no meio e chega ainda andando (`CV`). Usar `trilho`, `arco`, `segue`, `chicote` (até 4 por vídeo) e `cortina` (passagem de tempo). Abertura explica a regra do mundo só com ação em 2–4 s, de preferência num plano contínuo. Reação 0,2–0,4 s depois da causa. Objeto emocional que volta; final espelha o começo.
 - Câmera viva (~60% push, 20% pull; ~8%/s ou mais, punch-in na palavra). Dois planos seguidos nunca com mesmo ângulo e tamanho; um plano "de dentro" e um de cima por parte; inclinada 6–12° na tensão; seguir a ação.
 - Vertical estreito: largura ≈ 1,125·d·tan(fov/2). Principal grande e central, rosto visível e acima da legenda, sem nuca; nada (mão, papel, corda, poste, copo) na frente do rosto. Apoio ao fundo inteiro no quadro. Criatura de frente, olhos e boca inteiros. Bicho ao fundo inteiro.
 - Câmera nunca dentro de parede, morro, árvore ou móvel; partícula some perto da lente.

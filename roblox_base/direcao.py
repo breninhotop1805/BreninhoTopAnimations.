@@ -32,14 +32,22 @@ def an(ep):
         if len(me)>3:
             TT=.1*(len(me)-1); ma=sum(math.dist(a[3:6],b[3:6])+math.dist(a[6:9],b[6:9]) for a,b in zip(me,me[1:]))/TT/2; ro=sum(math.dist(a[:3],b[:3]) for a,b in zip(me,me[1:]))/TT; hd=sum(dot(a[9:12],b[9:12]) for a,b in zip(me,me[1:]))/TT
         c=f[0][1]; pit=math.degrees(math.asin(max(-1,min(1,c[4])))); az=math.degrees(math.atan2(c[3],c[5])); rl=math.degrees(math.asin(max(-1,min(1,c[8] and (1-0) and 0))))
-        out.append(dict(n=n,t=t0,tr=tr,gi=gi,ma=ma,ro=ro,hd=hd,pit=pit,az=az,D=D,fov=c[6],size=5.2/(2*D*math.tan(math.radians(c[6]/2))),nm=f[0][2],na=len(f[0][3])))
+        vq=[[],[],[],[]]
+        for a,b in zip(f,f[1:]): vq[min(3,int(4*((a[0]+b[0])/2-t0)/max(.1,T)))].append(math.dist(a[1][:3],b[1][:3])/D/.1+math.radians(dot(a[1][3:6],b[1][3:6]))/.1)
+        out.append(dict(dur=T+.1,vq=[S.mean(v) if v else None for v in vq],n=n,t=t0,tr=tr,gi=gi,ma=ma,ro=ro,hd=hd,pit=pit,az=az,D=D,fov=c[6],size=5.2/(2*D*math.tan(math.radians(c[6]/2))),nm=f[0][2],na=len(f[0][3])))
     return out
 if __name__=='__main__':
     q=lambda v,p:sorted(v)[int(p*(len(v)-1))]
     o=an('.'); g=lambda k:[a[k] for a in o]; N=len(o); pc=lambda f:100*sum(map(f,o))/N
     P=[('camera anda (dist/s, mediana)',q(g('tr'),.5),.27,1),('camera gira (graus/s, mediana)',q(g('gi'),.5),6.0,1),('camera quase parada (%)',pc(lambda a:a['tr']<.08 and a['gi']<3),5,-1),('planos de cima (%)',pc(lambda a:a['pit']<-12),12,1),('planos de baixo (%)',pc(lambda a:a['pit']>8),16,1),('camera na altura do olho (%)',pc(lambda a:abs(a['pit'])<4),34,-1),('cabeca viva (graus/s, quarto mais ativo)',q(g('hd'),.75),25,1),('mao viva (quarto mais ativo)',q(g('ma'),.75),1.2,1)]
     import glob,collections; C=collections.Counter(m for f in glob.glob('src/parts/*.js') for l in open(f) if re.match(r'\s*at\(',l) for m in re.findall(r'const s = ([A-Za-z_0-9.]+)\(x',l)[:1])
-    if C: P.append((f'cenario que mais repete, {C.most_common(1)[0][0]} (% das cenas)',100*C.most_common(1)[0][1]/sum(C.values()),65,-1))
+    if C: P.append((f'cenario que mais repete, {C.most_common(1)[0][0]} (% das cenas)',100*C.most_common(1)[0][1]/sum(C.values()),50,-1))
+    # v9 (8 references, 27/12): speed profile inside the shot, longer shots with a story inside, many places
+    Q=[q([a['vq'][i] for a in o if a['vq'][i] is not None],.5) for i in range(4)]; M=(Q[1]+Q[2])/2 or 1
+    P+=[('camera comeca suave (1o quarto / meio)',Q[0]/M,.85,-1),('camera nao morre (ultimo quarto / meio)',Q[3]/M,.45,1),('duracao media dos planos (s)',S.mean(g('dur')),1.05,1),('planos longos, 1,8 s ou mais (%)',pc(lambda a:a['dur']>=1.75),10,1)]
+    L=[l for f in glob.glob('src/parts/*.js') for l in open(f) if re.match(r'\s*at\(',l)]; T9=[re.search(r'/\*L (.*?) \| B (.*?)\*/',l) for l in L]  # every shot carries /*L place | B before > during > after*/
+    pl=collections.Counter(m[1].strip() for m in T9 if m); P+=[('planos com 3 estados escritos, /*L lugar | B antes > durante > depois*/ (%)',100*sum(bool(m) and m[2].count('>')>=2 for m in T9)/max(1,len(L)),90,1),('lugares diferentes',len(pl),10,1)]
+    if pl: P.append((f'lugar que mais repete, {pl.most_common(1)[0][0]} (%)',100*pl.most_common(1)[0][1]/len(L),35,-1))
     bad=0
     for n,v,m,s in P:
         ok=v*s>=m*s; bad+=not ok; print(f"{'PASSA' if ok else 'CAIU '} {n}: {v:.2f} (meta {'>=' if s>0 else '<='} {m})")
