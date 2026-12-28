@@ -92,6 +92,7 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 - FALAS: aqui podem ser 7 a 13, curtas (até 8 palavras quase sempre). A narração continua conduzindo. Vale acima do limite de 4 a 6.
 - Alvo: 520 a 550 palavras.
 - Feitos com ela: paraquedas roubado, asilo dos heróis, bilhete na geladeira, gorila do zoológico (gente fantasiada).
+- Feitos no EQUILÍBRIO (28/dez/2026): torre que afunda na lava por causa do ouro; cidade das cem vidas (duelo perdido de propósito). Finais emocionantes, sem CTA.
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
