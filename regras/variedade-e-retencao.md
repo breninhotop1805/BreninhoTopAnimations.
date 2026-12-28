@@ -38,3 +38,12 @@ Limite: a duração desses vídeos não foi medida e views não provam a causa. 
 ## Antes de entregar
 Rodar `python3 regras/checar.py roteiros/minecraft/ARQUIVO.txt`. Só entregar sem ALERTA, ou explicar a ele por que ficou.
 Anotar em `regras/ideias-minecraft.md` o território e o formato de cada ideia nova.
+
+## DADOS REAIS (prints do YT Studio, 27/dez/2026) + INTRO E FINAL
+Tempo médio assistido / duração: 0:53/1:15 (71%), 0:45/1:00 (75%), 0:52/1:14 (70%), 0:54/1:12 (75%). Média ~73%. Não se sabe quais vídeos são. O print é a média ao longo das horas, NÃO mostra em que segundo saem: pedir o gráfico de retenção e "Escolheram assistir x Deslizaram". São só 4 vídeos: não tirar regra de duração daqui.
+Ele pediu INTRO e FINAL melhores em todo roteiro. Hipóteses de trabalho, até ter o gráfico de retenção:
+- INTRO: gancho de 8 a 12 palavras, com algo ACONTECENDO (perigo, absurdo ou contradição que se vê), sem entregar a resposta. O CTA fixo leva ~6s, então o gancho precisa deixar uma pergunta que aguente esperar por ele.
+- PRIMEIRA FRASE DEPOIS DO CTA: já é cena e aumenta o problema. Proibido voltar com "É o golem de neve", "Imagina..." ou explicação de contexto. Explicação só dentro da ação.
+- RETA FINAL (últimos ~15s): abrir um problema NOVO em vez de só concluir. Nada de resumo, moral ou frase que avisa que está acabando.
+- ÚLTIMA FRASE: revelação ou imagem forte, até ~12 palavras, e corta. Quando couber, ela emenda na primeira frase, pro vídeo recomeçar sem a pessoa notar.
+- Escrever 3 ganchos e 3 finais por roteiro, entregar só o melhor.
