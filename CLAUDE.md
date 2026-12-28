@@ -25,6 +25,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 ## Identidade
 - Canal **NUKZI**. Nunca "Breninho" em nada do vídeo ou nome de arquivo. Sem ícone de like/sino no fim.
 - Protagonista: cabeça branca clássica, **cartola azul pequena com faixa vermelha**, corpo `moc` (quadrado, tronco 1,50, braço/perna 0,75). Padrão: regata vermelha e calça preta; a roupa pode mudar com a história, cabeça e cartola não. Cabelo dele fica embaixo da cartola.
+- **Mão SEMPRE quadrada do Roblox, sem dedo (pedido dele, 28/12).** Quando a fala diz "dedo" (morder, apontar, curativo), mostrar só a mão quadrada; nunca criar peça de dedo.
 - Corpos R15 oficiais (`realbody.js`: moc, fem, forte, magro). Tamanho fixo por categoria; criança menor. Elenco variado (pele, cabelo, roupa, estampa) e bem detalhado, nunca "básico"; um personagem ESTRELA por vídeo.
 - Cabelo: `hair6.js` (meninos), `hairglb.js`/HAIR4 (meninas); nunca HAIR5, nunca cobrir olhos. Corpo `forte` só com manga comprida.
 - Rosto: `face35.js`, desenho 2D inteiro por expressão, troca seca na sílaba (1 a 3 por plano) com a cabeça mexendo. Choro = lágrima desenhada; em close sem gotas 3D. Grito = `scream` + olho `angry`. Bigode, barba e óculos não escondem a boca.
