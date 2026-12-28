@@ -35,9 +35,9 @@ def ziper(d, r=1.0, seed=0):  # zipper = real tooth clicks (tic recording) fired
         u = t / d; q = c[int(g.integers(4))]; i = int(t * SR); m = min(len(q), n - i); y[i:i + m] += q[:m] * (.6 + .4 * g.random()) * (.55 + .45 * u); t += 1 / ((85 + 75 * u) * r) * (.9 + .2 * g.random())
     w = bp(g.standard_normal(n), 1400 * r, 5200 * r, 1); w = w / (np.abs(w).max() + 1e-9) * np.abs(y).max() * .28
     return level(fade(y + w * (.4 + .6 * np.arange(n) / n), .008, .05), .17)
-BEDS_ = [('fogo2', 0, 8.5, .22), ('fundo', 0, 8.5, .24), ('interior', 8.54, 18.1, .26), ('fogo2', 8.54, 13.1, .08), ('multidao', 8.6, 11.3, .08), ('jardim', 18.1, 20.7, .24), ('brisa', 20.7, 23.6, .18), ('interior', 23.66, 25.7, .24), ('interior', 25.75, 42.5, .2),
- ('fogo2', 26.0, 33.8, .1), ('fogo2', 33.8, 42.5, .2), ('topo', 42.52, 59.9, .26), ('fogo2', 42.52, 48.0, .12), ('fundo', 55.1, 59.9, .22), ('interior', 59.96, 63.8, .26), ('topo', 63.88, 64.4, .2), ('interior', 64.43, 72.3, .24), ('fogo2', 64.43, 67.2, .1), ('brisa', 72.34, 74.7, .24),
- ('interior', 74.7, 82.4, .24), ('topo', 77.4, 82.4, .12), ('brisa', 82.45, 87.3, .24), ('interior', 87.38, 96.7, .22), ('multidao', 87.4, 92.3, .12), ('topo', 95.8, 107.0, .24), ('fogo2', 101.7, 107.0, .12), ('brisa', 107.05, 110.6, .26), ('fogo2', 107.05, 110.5, .12), ('multidao', 110.6, 112.6, .16), ('interior', 112.62, 123.80, .28), ('caverna', 115.0, 123.0, .14)]
+BEDS_ = [('motor', 15.88, 16.4, .5), ('motor', 43.55, 44.2, .3), ('motor', 71.9, 72.9, .26), ('motor', 78.5, 79.0, .22), ('motor', 88.8, 89.3, .24), ('jardim', 0, 9.9, .22), ('multidao', 0, 5.9, .1), ('interior', 9.97, 14.9, .24), ('brisa', 14.97, 23.1, .22), ('brisa', 23.2, 28.3, .24), ('interior', 28.4, 30.7, .22), ('fundo', 30.77, 32.0, .16), ('multidao', 32.1, 34.5, .24), ('interior', 34.6, 37.2, .22),
+ ('brisa', 37.27, 62.2, .18), ('multidao', 37.27, 41.2, .1), ('multidao', 41.25, 52.2, .14), ('fundo', 56.4, 62.2, .16), ('interior', 62.27, 69.2, .24), ('fundo', 62.27, 69.2, .1), ('brisa', 69.26, 95.0, .2), ('multidao', 69.3, 81.0, .12), ('fundo', 82.5, 86.2, .16),
+ ('noite', 95.1, 116.1, .16), ('multidao', 114.0, 116.1, .2), ('jardim', 116.2, 123.80, .22), ('multidao', 121.6, 123.80, .14)]
 if __name__ == '__main__':
     T = Track3(D, ()); n = 0
     for nm, a, b, g in BEDS_:
@@ -47,7 +47,7 @@ if __name__ == '__main__':
             i, j = int((q0 - a) * SR), int((q1 - a) * SR); f = int(.15 * SR); i0, j0 = max(0, i), min(len(x), j)
             if j0 > i0: m = np.ones(len(x)); m[i0:j0] = .55; k = np.ones(f) / f; x = x * np.convolve(np.pad(m, f, mode='edge'), k, 'same')[f:-f]
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
-    def piso(t): return 'pedra' if any(a <= t < b for a, b in ((18.1, 20.7), (42.5, 59.9))) else 'duro'
+    def piso(t): return 'duro' if any(a <= t < b for a, b in ((9.95, 14.95), (28.39, 30.76), (34.59, 37.25), (62.26, 69.25))) else 'pedra'
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

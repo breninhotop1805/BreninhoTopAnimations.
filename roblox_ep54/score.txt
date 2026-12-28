@@ -1,0 +1,249 @@
+# time (shot+offset or @word[#n]+offset)  sound[:rate[:cut]]  gain  [pan]
+cidade_salta+.03 tabuas:.9 .7
+cidade_salta+.1 grave:.8 .6
+cidade_salta+.92 desaba:1.0:1.2 .75 -.2
+cidade_salta+.94 baque:.7 .8 -.2
+cidade_salta+1.02 tabuas:.8 .5 .3
+cidade_salta+1.4 fofo:.8 .5 -.2
+cidade_salta+1.75 fofo:.9 .4 .2
+cidade_salta+2.3 baque2:.7 .7 .3
+so_tenho_uma+.1 coracao:.9 .6
+so_tenho_uma+.75 baque:.6 .9 .2
+so_tenho_uma+.8 entulho:.9 .4 .2
+numero_flutua+.1 grave:.9 .4
+numero_flutua+.62 baque2:.9 .4 -.2
+numero_flutua+1.35 fofo:.8 .4 .2
+ninguem_usa_escada+.1 range:.7 .5 -.2
+ninguem_usa_escada+.5 galho:.8 .3
+ninguem_usa_escada+.98 baque:.75 .8 .3
+pula_da_janela+.06 porta:.9 .5
+pula_da_janela+.5 tabuas:.8 .8
+pula_da_janela+.56 grave:.8 .5
+pula_da_janela+1.3 fofo:.7 .5
+chega_cedo+.05 fofo:.9 .4 -.2
+chega_cedo+.72 madeira:.7 .7
+chega_cedo+.85 arrasta:.9 .3
+sopa_quente+.1 bolhas:.8 .5
+sopa_quente+.55 chama:.8 .4 .2
+sopa_quente+1.15 madeira:.8 .45
+sopa_quente+1.7 fofo:.7 .5
+sopa_quente+2.15 bolhao:.7 .5
+dois_lados+.1 madeira:.65 .4 -.2
+dois_lados+.9 metal2:.6 .5
+dois_lados+1.1 pisao:.8 .5
+dois_lados+1.9 baque2:.8 .4 .2
+aprendi_desviar+.32 baque:.7 .7 -.3
+aprendi_desviar+.62 baque2:.65 .8 .2
+aprendi_desviar+.7 entulho:.8 .4 .2
+desvia_carro+.2 grave:.7 .7 .2
+desvia_carro+.36 arrasta2:.8 .35 .3
+desvia_raio+.1 trovao:1.0:1.0 .8
+desvia_raio+.12 grave:.6 .8
+desvia_raio+.2 estala:.7 .5 .2
+desvia_pombo+.2 baque2:1.0 .4
+desvia_pombo+.1 pombos:.9:.6 .35
+lia_nunca_riu+.72 grave:.8 .4
+ela_so_tem_uma+.12 coracao:1.0 .6
+ela_so_tem_uma+.55 baque2:.6 .5
+lia_salva_todos+.3 arrasta:.7 .5
+lia_salva_todos+.88 metal:.6 .7
+lia_salva_todos+.92 baque:.6 .9
+lia_salva_todos+1.2 range3:.7 .4
+lia_salva_todos+1.86 piano:.8 .7
+lia_salva_todos+1.9 desaba:.9:1.2 .8
+lia_salva_todos+2.35 range3:.75 .35
+lia_salva_todos+2.9 ondabate:.9 .6
+lia_salva_todos+3.2 bolhas:.7 .4 .2
+chega_campeao+.12 pisao:.55 1.0
+chega_campeao+.15 entulho:.8 .4 -.2
+chega_campeao+.62 pisao:.5 1.0
+chega_campeao+1.0 metal2:.55 .5 .2
+chamou_a_lia+.1 papel:.8 .3
+chamou_a_lia+.52 baque:.75 .8
+chamou_a_lia+.6 madeira:.6 .5
+a_lei_do_duelo+.1 baque2:.6 .6
+a_lei_do_duelo+.75 grave:.8 .5
+a_lei_do_duelo+1.3 moedas:.7 .35 .2
+a_lei_do_duelo+2.0 bolhao:.6 .5
+nunca_perdeu+.15 metal:.6 .6
+nunca_perdeu+.5 baque:.6 .7
+se_ela_entrar+.1 coracao:.9 .6
+se_ela_entrar+.7 metal2:.5 .5 .2
+se_ela_entrar+1.1 grave:.7 .6
+entro_no_lugar+.3 baque2:.8 .5
+entro_no_lugar+.9 pisao:.7 .6
+estadio_ri+.2 baque:.8 .5 -.2
+estadio_ri+.7 fofo:.8 .4 .2
+tres_metros+.1 metal:.5 .5
+tres_metros+.55 pisao:.5 .9
+tres_metros+1.0 madeira:.6 .5 .2
+nunca_tira+.25 metal2:.7 .4
+nunca_tira+.62 baque:.7 .7
+nunca_tira+.9 metal:.55 .8
+nunca_tira+1.2 desaba:1.1:.8 .5 .3
+dizem_careca+.25 fofo:.9 .4
+dizem_careca+.7 baque2:.9 .35 .2
+se_abaixa+.12 metal2:.5 .6
+se_abaixa+.5 pisao:.55 .9
+se_abaixa+.95 metal:.5 .5 .2
+portao_tranca+.12 rangel:.7 .5
+portao_tranca+.28 portao:.7 1.0
+portao_tranca+.32 metal:.45 .8
+chao_se_abre+.1 range_igreja:.7 .5
+chao_se_abre+.35 grave:.55 .9
+chao_se_abre+.6 desaba:.7:1.3 .7 -.2
+tem_espinho+.05 metal2:.65 .7 -.2
+tem_espinho+.2 metal:.7 .6 .2
+tem_serra+.15 metal2:.7 .5 .2
+martelo_onibus+.1 rangel:.6 .5
+martelo_onibus+.62 entulho:.6 .8
+martelo_onibus+.62 baque:.5 1.0
+martelo_onibus+.75 metal:.6 .6 .2
+vem_correndo+.1 pisao:.55 .8 -.2
+vem_correndo+.42 pisao:.6 .9 .2
+eu_desvio+.18 fofo:.8 .5
+eu_desvio+.5 baque2:.6 .7 .2
+eu_desvio+1.28 metal2:.5 .8 .2
+eu_desvio+1.3 baque:.55 .9
+levanta_rindo+.12 bolhao:.7 .5 .2
+levanta_rindo+.62 pisao:.5 1.0 .2
+levanta_rindo+.66 entulho:.8 .5 .2
+martelo_desce+.1 rangel:.55 .6
+martelo_desce+.85 fofo:.75 .5 -.2
+martelo_desce+1.3 baque:.45 1.0
+martelo_desce+1.32 desaba:.75:1.2 .8
+ele_nao+.15 metal:.5 .9
+ele_nao+.2 grave:.55 .8
+capacete_racha+.12 estala:.8 .8
+capacete_racha+.5 estala:.7 .7 .2
+capacete_racha+.95 quebra:.7 .7
+capacete_racha+1.15 metal2:.6 .8 -.2
+capacete_racha+1.4 metal:.7 .5 .2
+nao_e_careca+.12 fofo:.7 .5
+escondendo_numero+.3 grave:.8 .5
+escondendo_numero+1.0 grave:.7 .6
+escondendo_numero+1.35 baque2:.6 .6
+trezentos_e_doze+.05 grave:.5 1.0
+trezentos_e_doze+.1 baque:.5 .9
+estadio_mudo+.2 baque2:.6 .4
+ninguem_mais_de_cem+.2 grave:.7 .6 -.2
+ninguem_mais_de_cem+.75 grave:.6 .7 .2
+olha_e_sorri+.15 metal2:.55 .5
+olha_e_sorri+.7 pisao:.6 .5
+corpo_gela+.05 estala:.8 .7
+corpo_gela+.3 estala:.65 .7 .2
+corpo_gela+.55 quebra:.9 .4 -.2
+dia_que_nasci+.15 vento1:.7 .3
+dia_que_nasci+.6 range2:.8 .3
+entrou_bercario+.1 range_porta:.8 .8
+entrou_bercario+.55 pisao:.55 .8
+me_desafiou+.12 metal2:.6 .5
+me_desafiou+.5 baque2:.7 .5
+eu_era_um_bebe+.1 madeira:.8 .4
+eu_era_um_bebe+.4 fofo:1.0 .3
+perdi_noventa_e_nove+.05 grave:.8 .5
+perdi_noventa_e_nove+.3 bolhao:.8 .5 .2
+perdi_noventa_e_nove+.6 bolhao:.65 .5 -.2
+perdi_noventa_e_nove+.95 baque:.7 .6
+mordi_o_dedo+.72 madeira:.9 .7
+mordi_o_dedo+.76 estala:.9 .5
+mordi_o_dedo+1.0 metal:.6 .5 .2
+nunca_esqueceu+.12 baque2:.7 .5
+nunca_esqueceu+.4 coracao:.8 .6
+veio_buscar+.15 pisao:.55 .8 .2
+veio_buscar+.6 pisao:.5 .9
+veio_buscar+1.1 metal2:.5 .6
+ataca_com_raiva+.25 metal2:.8 .5 .2
+ataca_com_raiva+.42 fofo:.7 .5
+ataca_com_raiva+.98 baque:.5 1.0
+ataca_com_raiva+1.0 entulho:.8 .5
+ataca_com_raiva+1.72 metal:.5 .9
+duzentos+.05 grave:.55 .9
+duzentos+.1 baque2:.55 .7
+vida_vira_luz+.12 bolhao:.6 .6
+vida_vira_luz+.6 bolhao:.75 .4 .2
+vida_vira_luz+1.1 grave:.8 .5
+volta_pro_dono+.35 vento1:.8 .25
+volta_pro_dono+.85 bolhao:.8 .6
+volta_pro_dono+.9 fofo:.8 .4
+numeros_sobem+.2 grave:.9 .4 -.3
+numeros_sobem+.6 grave:.8 .4 .3
+numeros_sobem+1.1 baque2:.8 .4
+cem_cinquenta+.05 baque:.45 1.0
+cem_cinquenta+.08 desaba:.8:.7 .7
+cem_cinquenta+.5 metal:.5 .8 .2
+dez+.02 fofo:.6 .6
+dez+.22 metal2:.5 .9
+perna_falha+.35 coracao:1.0 .6
+perna_falha+.68 arrasta:.8 .5
+perna_falha+1.02 baque:.65 .9
+perna_falha+1.08 entulho:.9 .4
+lanca_no_peito+.1 pisao:.55 .7 .3
+lanca_no_peito+.5 pisao:.5 .8 .2
+lanca_no_peito+.9 pisao:.55 .8
+lanca_no_peito+1.38 metal2:.6 .8 -.2
+alguem_entra+.05 fofo:.7 .5 -.2
+alguem_entra+.45 baque2:.7 .6
+e_a_lia+.05 grave:.5 1.0
+e_a_lia+.1 baque:.5 .9
+numero_apaga+.2 coracao:.7 .8
+numero_apaga+.95 apaga:.7 .8
+numero_apaga+1.2 baque2:.55 .8
+eu_grito+.15 grave:.5 .9
+eu_grito+.55 desaba:.6:1.0 .4
+campeao_recua+.2 pisao:.6 .7
+campeao_recua+.75 pisao:.55 .8 .2
+campeao_recua+1.4 pisao:.6 .8 -.2
+campeao_recua+1.55 metal2:.6 .4
+cai_nas_armadilhas+.12 baque2:.5 .8
+cai_nas_armadilhas+.42 metal2:.5 .8
+cai_nas_armadilhas+.85 metal:.5 .9
+cai_nas_armadilhas+1.3 baque:.45 1.0
+cai_nas_armadilhas+1.33 desaba:.8:.8 .7
+para_no_um+.15 grave:.8 .5
+para_no_um+.5 grave:.7 .6
+para_no_um+.9 baque:.5 .9
+comeca_a_tremer+.1 metal2:.9 .3
+comeca_a_tremer+.5 metal2:.8 .3 .2
+comeca_a_tremer+.95 coracao:.9 .7
+chego_perto+.7 pisao:.7 .4
+deixo_ele_ali+.15 metal:.6 .4 .2
+deixo_ele_ali+.55 baque2:.7 .4
+noventa_nove_luzes+.12 bolhao:.6 .6
+noventa_nove_luzes+.6 bolhao:.7 .45 -.2
+noventa_nove_luzes+1.1 bolhao:.8 .45 .2
+noventa_nove_luzes+1.6 grave:.7 .5
+cem_vidas+.2 grave:.55 .8
+cem_vidas+.25 baque:.6 .6
+cem_vidas+1.2 fofo:.8 .4
+lia_nenhuma+.15 apaga:.6 .4
+lia_nenhuma+.5 baque2:.5 .6
+medico_abaixa+.15 metal:.8 .3
+medico_abaixa+.55 fofo:.7 .4
+ninguem_da_vida+.2 grave:.7 .4
+ninguem_da_vida+.8 papel:.7 .3
+e_a_lei+.12 madeira:.6 .6
+e_a_lei+.55 baque2:.6 .5
+te_desafio+.38 fofo:.8 .5
+deito_do_lado+.45 fofo:.7 .6
+deito_do_lado+.85 baque2:.7 .4
+deito_do_lado+1.4 bolhao:.7 .5
+luz_entra_nela+.2 bolhao:.65 .6
+luz_entra_nela+.9 grave:.7 .6
+luz_entra_nela+1.2 coracao:.8 .7
+desafio_de_novo+.2 bolhao:.8 .5
+desafio_de_novo+.72 fofo:.75 .6
+e_perco+.15 grave:.8 .5
+e_perco+.45 bolhao:.7 .5
+conta_junto+.1 pisao:.7 .5 -.2
+conta_junto+.55 pisao:.65 .5 .2
+conta_junto+1.0 pisao:.7 .5
+conta_junto+1.5 pisao:.65 .6 -.2
+mao_aperta+.4 fofo:.7 .5
+mao_aperta+.62 coracao:.8 .8
+abre_os_olhos+.18 grave:.8 .4
+abre_os_olhos+.75 fofo:.8 .4
+olho_pros_numeros+.3 baque2:.7 .4
+cinquenta_e_cinquenta+.1 grave:.6 .7
+cinquenta_e_cinquenta+.65 grave:.55 .7 .2
+campeao_avisa+.02 grave:.7 .5
