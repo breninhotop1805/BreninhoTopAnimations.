@@ -1,7 +1,4 @@
 #!/bin/bash
-# qa.sh DUR : the whole pre-render QA in one go: ckall (contacts), zf (coplanar), cor (particle colours). Short summary at the end
-cd "$(dirname "$0")"; ./ckall.sh $1 > out/ckall.txt 2>&1
-for m in zf cor; do rm -f out/${m}_?.txt; for i in 0 1 2; do node render.mjs $m $i 3 > out/${m}_$i.txt 2>&1 & done; wait; done
-grep -v "${2:-NADA}" out/ckall.txt | sed 's/  */ /g' | cut -c1-150
-for m in zf cor; do echo "== $m"; cat out/${m}_?.txt | sort | uniq -c | sort -rn | head -${3:-60} | cut -c1-200; done
-python3 ../roblox_base/direcao.py | tee out/direcao.txt  # camera, acting and scenery against EP47/EP48
+# qa.sh: fast continuous QA of the whole video, one test browser, compact list in out/q.txt
+cd "$(dirname "$0")"; ./mkshots.sh > /dev/null || exit 1; for r in "0 42" "42 84" "84 123.8"; do set -- $r; NP=1 bash ckr.sh $1 $2 > out/k_$1.txt 2>&1; done
+cat out/k_0.txt out/k_42.txt out/k_84.txt | sed 's/  */ /g' | grep -v "ms/frame" > out/q.txt; awk '{print $4}' out/q.txt | sort | uniq -c | sort -rn | head -${1:-30}
