@@ -61,9 +61,7 @@ barao_desce+1.1 moedas2:.8 .4
 barao_desce+1.45 baque2:.7 .5
 nem_olha+.15 madeira:.7 .5 -.2
 nem_olha+.5 moedas:.8 .3 -.2
-peso_morto+.02 madeira:.65 .5
-peso_morto+.7 corpo:.8 .8
-peso_morto+1.05 tabuas:.8 .5 .2
+peso_morto-.14 madeira:.65 .5
 plano+.05 fofo:.9 .4
 plano+.95 grave:.9 .4
 outro_lado+.1 baque2:.7 .5
@@ -204,14 +202,14 @@ escorrega+.62 entulho:1.0:.7 .5 .1
 segura_mao+.42 corpo:.8 .9
 segura_mao+.8 rangel:.6 .6 -.2
 solta_o_ouro+.02 rangel:.65 .5
-solta_o_ouro+.7 entulho:1.1:.6 .3 -.2
+solta_o_ouro+1.14 entulho:1.1:.6 .3 -.2
 olha_pro_ouro+.75 grave:.9 .5
 olha_pro_ouro+1.05 coracao:.8 .7
 solta_a_mao+.24 fofo:.7 .8
 solta_a_mao+.45 range:.6 .8
 solta_a_mao+.85 baque:.6 .9
 peso_morto_fica+.1 vento1:.6 .4
-peso_morto_fica+1.2 grave:.6 .6
+peso_morto_fica+1.86 grave:.6 .6
 some_na_fumaca+.1 vento1:.55 .4
 some_na_fumaca+1.12 bum_agua:.55 1.0
 dispara+.02 pisao:.7 .8

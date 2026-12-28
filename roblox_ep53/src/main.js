@@ -119,7 +119,7 @@ function resetWorld() { for (const [o, p, q, e, v, r] of SNAP) { o.rotation.orde
   for (const sc of Object.values(S)) sc.traverse(o => { if (o.userData.dissolving) o.userData.dissolving = false; });
   for (const c of C.all) { const m = c.torsoMesh; if (m.userData.s0) m.scale.copy(m.userData.s0); }
   for (const o of Object.values(FX)) { o.removeFromParent(); o.visible = true; o.scale.setScalar(1); o.rotation.set(0, 0, 0); if (o.material) o.material.opacity = 1; o.children?.forEach(k => { k.visible = true; k.scale.setScalar(1); if (k.material) k.material.opacity = 1; }); }
-  const G = grade.uniforms; G.vig.value = 0.22; G.sat.value = 1.0; G.lift.value.set(0.010, 0.013, 0.030); C.rimK.value = 0.55; C.rim.value.set('#c8f0ff'); G.sepia.value = 0; G.flash.value = 0; G.fade.value = 0; G.glitch.value = 0; G.gt.value = 0; G.tint.value.set(1, 1, 1); bloom.strength = 0.2; bokeh.uniforms.aperture.value = 0.0009; camera.fov = 40; camera.up.set(0, 1, 0); }
+  const G = grade.uniforms; G.vig.value = 0.22; G.sat.value = 0.86; G.lift.value.set(0.010, 0.013, 0.030); C.rimK.value = 0.55; C.rim.value.set('#c8f0ff'); G.sepia.value = 0; G.flash.value = 0; G.fade.value = 0; G.glitch.value = 0; G.gt.value = 0; G.tint.value.set(1, 1, 1); bloom.strength = 0.2; bokeh.uniforms.aperture.value = 0.0009; camera.fov = 40; camera.up.set(0, 1, 0); }
 
 let qaCount = 0;
 // the launch video: the LAN set filmed by its own camera into a render target shown on the archive monitor / the big screen
