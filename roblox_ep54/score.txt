@@ -246,4 +246,3 @@ abre_os_olhos+.75 fofo:.8 .4
 olho_pros_numeros+.3 baque2:.7 .4
 cinquenta_e_cinquenta+.1 grave:.6 .7
 cinquenta_e_cinquenta+.65 grave:.55 .7 .2
-campeao_avisa+.02 grave:.7 .5
