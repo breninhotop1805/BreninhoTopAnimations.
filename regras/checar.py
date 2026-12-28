@@ -36,8 +36,8 @@ antes = sorted((f for f in glob.glob(os.path.join(os.path.dirname(alvo) or ".", 
 alertas = []
 
 print(f"{os.path.basename(alvo)}: {n} palavras, {n / RITMO:.0f}s")
-if not 190 <= n <= 210:
-    alertas.append(f"tamanho fora do padrão de 190 a 210 palavras com o CTA ({n})")
+if not 150 <= n <= 205:
+    alertas.append(f"tamanho fora do padrão de 150 a 205 palavras com o CTA, 50s a 1:10 ({n})")
 gancho = len(re.split(r"(?<=[.!?])\s+", texto)[0].split())
 if gancho > 14:
     alertas.append(f"gancho com {gancho} palavras (máximo 14)")

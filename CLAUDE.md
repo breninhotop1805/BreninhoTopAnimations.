@@ -121,10 +121,11 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 - A galera sai no MEIO e no FINAL. Meta: passar dos 100 mil.
 - Vila/villager/raid, cavalo, zumbi, esqueleto e raio em DESCANSO nos próximos 10 roteiros, nem como exemplo.
 - Ideias da mesma leva = territórios e formatos diferentes, sem elemento em comum. NADA de emoção sem ele pedir (27/dez/2026): quer curiosidade INSANA, "o que acontece se...", teoria insana e roteiro ABSURDO, em grande escala.
-- 190 a 210 palavras, já com o CTA. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
+- TEMPO FIXO: 50s a 1:10 no máximo (28/dez/2026) = 150 a 205 palavras, já com o CTA. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
 - CTA FIXO, sempre exato, logo depois do gancho (28/dez/2026, vale acima de qualquer outra regra de CTA deste canal): "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!" Conectores continuam variando. Rodar `regras/checar.py` antes de entregar.
 
 ### Foco atual (dez/2026)
+- PRÓXIMAS LEVAS (28/dez/2026): ele gostou dos roteiros 21 a 24 (dragão, ilha, troca com o Steve, golem de neve) e quer sempre melhorar. Só "pedrada": curiosidade insana que quase ninguém sabe, "o que aconteceria se", histórias e teorias absurdas, boas de contar. Os 21 a 24 ficam como estão (~1:11).
 - ELE ANIMA NO CLAUDE e NÃO TEM PC/JOGO PRA GRAVAR (28/dez/2026). NUNCA criar roteiro que dependa de testar, gravar gameplay ou conferir seed no jogo. A ideia precisa de personagem agindo, cenário, escalada visual e última imagem forte. Mas a animação não é o principal: o principal é a IDEIA REVOLUCIONÁRIA que prende até o final.
 - O barco no gelo azul "muitos já sabem"; seed só se for MUITO boa e animável. Modelo da leva de 28/dez: "e se" virando filme (dragão escapou, troca com o Steve), teoria de terror (ilha dos cogumelos), herói injustiçado (golem de neve).
 - FNAF em PAUSA até ele pedir de novo. Só Minecraft. Pedido de ideias = 3 de Minecraft, boas de ANIMAR (cenas e personagens agindo), com formatos diferentes.
@@ -143,7 +144,7 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 
 ### Resumo
 - MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
-- Ritmo: 2,94 palavras/segundo. Padrão: 190 a 210 palavras com o CTA fixo. SEMPRE contar as palavras com comando e informar contagem + duração.
+- Ritmo: 2,94 palavras/segundo. Padrão: 50s a 1:10, 150 a 205 palavras com o CTA fixo. SEMPRE contar as palavras com comando e informar contagem + duração.
 - Estrutura: gancho 0–4s (10–14 palavras) → CTA FIXO → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
 - Voz: gamer jovem contando descoberta pra amigo. Gírias naturais. Deixas visuais na fala. Variar o gancho.
 - Pedido de ideias = 2 de FNAF + 2 de Minecraft, no formato da Parte 7, com formatos diferentes entre si.

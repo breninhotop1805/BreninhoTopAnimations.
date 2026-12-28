@@ -25,7 +25,7 @@ Limite: a duração desses vídeos não foi medida e views não provam a causa. 
 6. Formatos: teoria | lista superlativa | experimento "e se" | história com personagem | disputa A x B | investigação | emoção/nostalgia | desafio do espectador | comédia.
 
 ## Desenvolvimento e retenção
-1. TAMANHO: 190 a 210 palavras JÁ COM o CTA fixo (ele disse em 28/dez/2026 que o vídeo final sai um pouco mais curto que a conta). Recalibrar quando ele passar a duração real. Passar disso só se cada frase a mais trouxer coisa nova. Nunca esticar até 1:25.
+1. TAMANHO: TEMPO FIXO de 50s a 1:10 no máximo (regra dele, 28/dez/2026) = 150 a 205 palavras JÁ COM o CTA fixo (ele disse em 28/dez/2026 que o vídeo final sai um pouco mais curto que a conta). Recalibrar quando ele passar a duração real. Passar disso só se cada frase a mais trouxer coisa nova. Nunca passar de 1:10.
 2. Gancho de até 14 palavras. Logo depois, o CTA FIXO, palavra por palavra (28/dez/2026): "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!" Nunca variar.
 3. Uma ideia só, aprofundada: um personagem ou objeto que MUDA do começo ao fim. Não empilhar curiosidades.
 4. MEIO: por volta de 45 a 55% do texto, algo derruba o que o vídeo parecia ser (nova pergunta, pista contrária, risco). Não é resumo nem "mas calma".
