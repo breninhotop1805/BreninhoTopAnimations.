@@ -11,7 +11,7 @@
   const LUGM = [[1.5, 0.95], [5.3, 0.95], [1.5, 3.45], [5.3, 3.45], [0.0, 2.2]], MY = 2.42;
   const mesaP = (s, n = 5, o = {}) => { for (let i = 0; i < n; i++) if (!(o.menos || []).includes(i)) pr(s, P.prt[i], LUGM[i][0], MY, LUGM[i][1], [PI, PI, 0, 0, -PI / 2][i]); if (o.vazia) return; pr(s, P.fra, 3.4, MY, 2.2, 0.3, 0.66); pr(s, P.tgs, 5.4, MY, 2.2, PI / 2, 0.62); if (!o.semRab) pr(s, P.rab, 1.7, MY, 2.2, 0, 0.62); };
   const imaF = (s, o) => { s.add(o); o.position.set(GX, 5.55, GZ + 1.56); o.rotation.set(0, 0, 0.03); o.scale.setScalar(1.05); o.f?.(0, 0, 0); return o; }; const GX = 11.2, GZ = -7.5;
-  const lar = (x, o = {}) => { const s = C5(x, 'casa', { m: 'virada', at: V(1, 2, 0), sk: 1.5, ...o }), u = s.userData; u.rel(o.min ?? -10, x.t * 6 % 60); if (o.n !== 0) mesaP(s, o.n ?? 5, o.mesa || {}); if (o.des !== 0) imaF(s, P.des); return s; };
+  const lar = (x, o = {}) => { const s = C5(x, 'casa', { m: 'virada', at: V(1, 2, 0), sk: 1.5, ...o }), u = s.userData; const ft = s.getObjectByName('fitas'); if (ft) ft.visible = true; u.rel(o.min ?? -10, x.t * 6 % 60); if (o.n !== 0) mesaP(s, o.n ?? 5, o.mesa || {}); if (o.des !== 0) imaF(s, P.des); return s; };
   const esp = z => -19.3 - z; /* the same spot in the room on the other side of the tv */
   const chaoC = (c, y) => { c.supY = y; };
   const falaT = (x, c, L) => { let f = L[0]; for (const q of L) if (x.L >= q[0]) f = q; if (f[2]) fala(c, f[1], x.t); else face(c, f[1], x.t); }; /* [[t, face, talking]] */
