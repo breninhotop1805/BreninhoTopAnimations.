@@ -1,8 +1,9 @@
 #!/bin/bash
-# after the render: join -> sfx -> encode -> mux -> scans (background)
+# after the render: count frames -> 2 parts encoded + sfx -> mux -> scans (background)
 cd "$(dirname "$0")"; while pgrep -f "render.mjs fila out/shots" >/dev/null; do sleep 5; done
 python3 quadros.py || { echo 'PAROU: cena cortada, refazer'; exit 1; }
-bash join.sh; python3 sfx.py; bash enc.sh && bash mux.sh
-F=$(ls out/*_SO_NARRACAO.mp4 | head -1); F=${F/_SO_NARRACAO/}; python3 scan.py $F & python3 flicker.py $F > out/flick.txt 2>&1 & wait
-rm -f out/final_*.jpg; ffmpeg -y -v error -i $F -vf "fps=2,scale=200:-1,tile=10x4" out/final_%d.jpg
-ls -la out/*.mp4 | awk '{print $5,$9}'; ls out/final_*
+[ -f out/sfx.wav ] && [ out/sfx.wav -nt sfx.py ] || python3 sfx.py
+bash enc.sh && bash mux.sh
+for k in 1 2; do F=out/LONGO_02_2027_PARTE$k.mp4; python3 scan.py $F & python3 flicker.py $F > out/flick$k.txt 2>&1 & done; wait
+rm -f out/final_*.jpg; for k in 1 2; do ffmpeg -y -v error -i out/LONGO_02_2027_PARTE$k.mp4 -vf "fps=1,scale=330:-1,tile=8x16" out/final_${k}_%d.jpg; done
+ls -la out/*PARTE*.mp4 | awk '{print $5,$9}'; ls out/final_*
