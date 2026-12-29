@@ -1,0 +1,4 @@
+node_modules
+out/
+assets/voz_*.wav
+assets/parte*.wav

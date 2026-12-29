@@ -1,0 +1,21 @@
+  // ======================= LONGO 02 helpers =======================
+  const { kit, mae, nin, por, con } = C; const far = B.far; const N9 = 9;
+  const bich = (x, s, b, px, pz, ry, pose = {}, o = {}) => { s.add(b.root); b.root.position.set(px, o.y ?? 0, pz); b.root.rotation.set(o.rx || 0, ry, o.rz || 0); b.pose(pose); (x.beasts ||= []).push(b); return b; };
+  LABS.rT = (...a) => reachT(...a);
+  LABS.pes = x => { const [n, ang, f, o, d = 8.2, y] = LABS.k; const s = C5(x, 'casa', { m: 'manha', at: V(TVX_, 2, 0) }); const c = /^p\d+$/.test(n) ? povo[+n.slice(1)] : C[n]; s.traverse(o => { if (/cadeira|sofa|planta|mesaJ/.test(o.name)) o.visible = false; }); put(x, s, c, TVX_, -1, 0); alive(c, 0.4); face(c, f || F.joy, 0.5); if (o) o(c, x, s); testa(s, c, 8); const h = y ?? 2.7 * c.root.scale.y / 0.94; camAt(x, V(TVX_ + Math.sin(ang) * d, h + 0.6, -1 + Math.cos(ang) * d), V(TVX_, h, -1), 44); };
+  LABS.obj = x => { const [k, d, h, ang, f, p] = LABS.k; const s = C5(x, 'casa', { m: 'manha', at: V(TVX_, 0, 0) }); let o = P; for (const q of k.split('.')) o = o[q]; s.add(o); o.visible = true; o.position.set(TVX_, 0.1, 0); f?.(o, x, s); const g = p || V(TVX_, 0.8, 0); camAt(x, g.clone().add(V(Math.sin(ang) * d, h, Math.cos(ang) * d)), g, 40); };
+  const TVX_ = -5;
+  const DGC = {}; const eb = k => { k = cl(k, 0, 1) - 1; return 1 + 2.6 * k * k * k + 1.6 * k * k; };
+  // 3D number floating in the scene: NU(s, slot, '42', pos, height, ry, color, k)
+  const NUM3 = (s, i, txt, p, h, ry = 0, col = '#ffd23a', k = 1) => { const g = P.dg3[i]; s.add(g); g.visible = k > 0.01; if (!g.visible) return g; if (g.userData.t !== txt) { g.userData.t = txt; const D = [...txt].map(ch => DGC[ch] ||= ctx.digG(ch, 0.2, 0.045)); let w = 0; const W = D.map((d, j) => { d.boundingBox || d.computeBoundingBox(); const l = d.boundingBox.max.x - d.boundingBox.min.x; const c = w + l / 2; w += l + 0.09; return c; }); g.children.forEach((m, j) => { m.visible = j < D.length; if (D[j]) m.geometry = D[j]; }); g.userData.W = W.map(q => q - (w - 0.09) / 2); } g.children.forEach((m, j) => { m.position.set(g.userData.W[j] || 0, 0, 0); m.visible = j < g.userData.W.length; }); g.children.forEach(m => { m.material.color.set(col); m.material.emissive.set(col); }); g.position.copy(p); g.rotation.set(0, ry, 0); g.scale.setScalar(h * k); return g; };
+  const LUGM = [[1.5, 0.95], [5.3, 0.95], [1.5, 3.45], [5.3, 3.45], [0.0, 2.2]], MY = 2.42;
+  const mesaP = (s, n = 5, o = {}) => { for (let i = 0; i < n; i++) if (!(o.menos || []).includes(i)) pr(s, P.prt[i], LUGM[i][0], MY, LUGM[i][1], [PI, PI, 0, 0, -PI / 2][i]); if (o.vazia) return; pr(s, P.fra, 3.4, MY, 2.2, 0.3, 0.66); pr(s, P.tgs, 5.4, MY, 2.2, PI / 2, 0.62); if (!o.semRab) pr(s, P.rab, 1.7, MY, 2.2, 0, 0.62); };
+  const imaF = (s, o) => { s.add(o); o.position.set(GX, 5.55, GZ + 1.56); o.rotation.set(0, 0, 0.03); o.scale.setScalar(1.05); o.f?.(0, 0, 0); return o; }; const GX = 11.2, GZ = -7.5;
+  const lar = (x, o = {}) => { const s = C5(x, 'casa', { m: 'virada', at: V(1, 2, 0), sk: 1.5, ...o }), u = s.userData; u.rel(o.min ?? -10, x.t * 6 % 60); if (o.n !== 0) mesaP(s, o.n ?? 5, o.mesa || {}); if (o.des !== 0) imaF(s, P.des); return s; };
+  const esp = z => -19.3 - z; /* the same spot in the room on the other side of the tv */
+  const chaoC = (c, y) => { c.supY = y; };
+  const falaT = (x, c, L) => { let f = L[0]; for (const q of L) if (x.L >= q[0]) f = q; if (f[2]) fala(c, f[1], x.t); else face(c, f[1], x.t); }; /* [[t, face, talking]] */
+  const seg3 = (u, a, b) => sm(seg(u, a, b));
+  const okO = (x, ...n) => { x.okO ||= new Set(); n.forEach(k => x.okO.add(k)); };
+  const senta5 = (x, s, c, i, o = {}) => { c.senta = new Set(['cadeira']); const [a, b, r] = s.userData.CD[i]; const f = V(Math.sin(r), 0, Math.cos(r)).multiplyScalar(o.fr ?? 0.15); return ator(x, s, c, a + f.x, b + f.z, r + (o.ry || 0), { sit: 1.15, a: 0.6, ...o }); };
+  const confete = (x, s, p, n = 60, o = {}) => { const L = [], t = x.t; for (let i = 0; i < n; i++) { const T = (t * (0.35 + 0.25 * hsh(i, 1)) + hsh(i, 2)) % 1; L.push([p.x + (hsh(i, 3) - 0.5) * (o.w || 14) + 0.5 * Math.sin(t * 2 + i), p.y + (o.h || 9) * (1 - T), p.z + (hsh(i, 4) - 0.5) * (o.d || 10), 0.5 * (T < 0.05 ? T * 20 : T > 0.9 ? (1 - T) * 10 : 1), i + t * 3, i * 2 + t * 2, i]); } s.add(P.cfc); P.cfc.set(L); };
