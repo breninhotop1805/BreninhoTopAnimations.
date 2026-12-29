@@ -59,3 +59,5 @@ Batida: Terra com dia de 20 min (vários em 1 mês).
 Décima leva (28/dez/2026, 2 ideias, só dentro do jogo):
 26. O LUGAR QUE CRESCE QUANDO VOCÊ MORRE (Cidade Ancestral | terror + teoria | roteiro 25 feito). Catalisador absorve o XP de quem morre a até 8 blocos; jogador solta 7 x nível, até 100; 1 ponto = 1 bloco de sculk; 9% de chance de nascer sensor e 1% de shrieker (esse não chama Warden, só os naturais chamam; sensor novo ativa shrieker a 8 blocos). Cidade "comida" = teoria.
 27. CHOVEU LAVA (mundo normal | "e se" filme | roteiro 26 feito). Lava caindo em água vira pedra; bolhas do bloco de magma devolvem ar; ossos gigantes = fósseis do Vale das Almas; porco em pé = Piglin. Chuva de lava e Nether = ex-mundo normal são invenção/teoria (existem vídeos da teoria; o caminho pelo teto do mar é nosso).
+
+CHAMADA DO ESPECIAL (29/dez/2026, roteiro 27): shorts que leva pro vídeo longo das 27 curiosidades. Formato: caçada em 1ª pessoa do espectador, itens 19, 18 e 12 entregues, 6 e 5 só citados, número 1 (End Poem) NUNCA revelado. Fatos em `roteiros/especial-2027/fontes.md`.
