@@ -1,5 +1,5 @@
 #!/bin/bash
-# EP45 audio mix + mux. voice (already processed: voz_final.wav, mean ~-14 dB) + music (-5 dB, fades) + SFX bus (limiter 0.42, volume 0.85)
+# LONGO 02 audio mix + mux. voice (already processed: voz_final.wav, mean ~-14 dB) + music (-5 dB, fades) + SFX bus (limiter 0.42, volume 0.85)
 set -e; cd "$(dirname "$0")"; D=1016.00
 ffmpeg -y -v error -i assets/voz_final.wav -af "pan=stereo|c0=c0|c1=c0,apad=whole_dur=$D" -t $D out/voz_st.wav
 ffmpeg -y -v error -i out/voz_st.wav -stream_loop -1 -i ../roblox_base/assets/music/numbers_slowed_underwater.wav -i out/sfx.wav -filter_complex \

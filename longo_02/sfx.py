@@ -35,9 +35,17 @@ def ziper(d, r=1.0, seed=0):  # zipper = real tooth clicks (tic recording) fired
         u = t / d; q = c[int(g.integers(4))]; i = int(t * SR); m = min(len(q), n - i); y[i:i + m] += q[:m] * (.6 + .4 * g.random()) * (.55 + .45 * u); t += 1 / ((85 + 75 * u) * r) * (.9 + .2 * g.random())
     w = bp(g.standard_normal(n), 1400 * r, 5200 * r, 1); w = w / (np.abs(w).max() + 1e-9) * np.abs(y).max() * .28
     return level(fade(y + w * (.4 + .6 * np.arange(n) / n), .008, .05), .17)
-BEDS_ = [('motor', 15.88, 16.4, .5), ('motor', 43.55, 44.2, .3), ('motor', 71.9, 72.9, .26), ('motor', 78.5, 79.0, .22), ('motor', 88.8, 89.3, .24), ('jardim', 0, 9.9, .22), ('multidao', 0, 5.9, .1), ('interior', 9.97, 14.9, .24), ('brisa', 14.97, 23.1, .22), ('brisa', 23.2, 28.3, .24), ('interior', 28.4, 30.7, .22), ('fundo', 30.77, 32.0, .16), ('multidao', 32.1, 34.5, .24), ('interior', 34.6, 37.2, .22),
- ('brisa', 37.27, 62.2, .18), ('multidao', 37.27, 41.2, .1), ('multidao', 41.25, 52.2, .14), ('fundo', 56.4, 62.2, .16), ('interior', 62.27, 69.2, .24), ('fundo', 62.27, 69.2, .1), ('brisa', 69.26, 95.0, .2), ('multidao', 69.3, 81.0, .12), ('fundo', 82.5, 86.2, .16),
- ('noite', 95.1, 116.1, .16), ('multidao', 114.0, 116.1, .2), ('jardim', 116.2, 1016.00, .22), ('multidao', 1014, 1016.00, .14)]
+import json
+K = json.load(open(H + '/setof.json')); SH = shots()
+# place sound of each set; the frozen midnight world stays almost silent on purpose
+AMB = dict(lar=('interior', .3), casaD=('jardim', .2), portaP9=('jardim', .2), desK=('jardim', .2), tor8=('caverna', .3), marN=('marnoite', .2), guaS=('interior', .3), ruaS=('frio', .2), praP=('mardia', .3), mB=('mardia', .3), espS=('interior', .3), banS=('interior', .3), quaS=('interior', .3), M9=('marnoite', .22), TS=('frio', .25), memD=('interior', .3), dentro=('interior', .3), escS=('interior', .3), numG=('fundo', .25), beS=('frio', .2), DES=('passaros', .12), maoCai=('fundo', .25), vazio9=('fundo', .25), pocS=('fundo', .25), glob=('fundo', .2), calS=('fundo', .2), numS=('fundo', .2), ilhaS=('mardia', .2), praS=('uivo', .2), C5=('fundo', .2))
+BEDS_ = []
+for i, (t, n) in enumerate(SH):
+    e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
+    if not q: continue
+    if n in ('silencio',): continue
+    if BEDS_ and BEDS_[-1][0] == q[0] and abs(BEDS_[-1][2] - t) < 2.5: BEDS_[-1][2] = e
+    else: BEDS_.append([q[0], t, e, q[1]])
 if __name__ == '__main__':
     T = Track3(D, ()); n = 0
     for nm, a, b, g in BEDS_:
@@ -47,7 +55,9 @@ if __name__ == '__main__':
             i, j = int((q0 - a) * SR), int((q1 - a) * SR); f = int(.15 * SR); i0, j0 = max(0, i), min(len(x), j)
             if j0 > i0: m = np.ones(len(x)); m[i0:j0] = .55; k = np.ones(f) / f; x = x * np.convolve(np.pad(m, f, mode='edge'), k, 'same')[f:-f]
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
-    def piso(t): return 'duro' if any(a <= t < b for a, b in ((9.95, 14.95), (28.39, 30.76), (34.59, 37.25), (62.26, 69.25))) else 'pedra'
+    def piso(t):
+        n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
+        return 'terra' if k == 'praP' else 'duro' if k in ('lar', 'casaD', 'portaP9', 'guaS', 'banS', 'quaS', 'escS', 'espS', 'memD') else 'pedra'
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()
@@ -56,7 +66,8 @@ if __name__ == '__main__':
         if len(p) < 3: continue
         t = when(p[0]); q = p[1].split(':'); g = float(p[2]); pan = float(p[3]) if len(p) > 3 else 0.0; n += 1
         for a, b in Q:
-            if a - .02 <= t < b - .06: print('LOG SOM_NA_FALA', p[0], p[1], round(t, 2))
+            if a - .02 <= t < b - .06: q = None
+        if q is None: continue
         if q[0] == 'fecho': T.add(ziper(float(q[2]) if len(q) > 2 else .35, float(q[1]) if len(q) > 1 else 1.0, n), t, g * .9); continue
         T.r(q[0], t, g * .9, pan, float(q[1]) if len(q) > 1 else 1.0, float(q[2]) if len(q) > 2 else None)
     T.q = (); T.save(H + '/out/sfx.wav'); print('sfx', n, 'falas', len(Q), 'por minuto', round(n / D * 60))
