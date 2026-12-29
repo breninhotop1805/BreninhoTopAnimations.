@@ -102,6 +102,9 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 - Entrega do roteiro longo em 2 versões do MESMO texto: (1) dividido em 4 partes de tamanho quase igual, pro app de narração, que tem limite de caracteres; (2) embaixo, o roteiro inteiro junto, pra fazer a animação no Claude. As duas têm que ser idênticas, conferir com comando.
 - Prender o tempo todo: virada ou pergunta nova a cada 1 a 2 min, cada parte termina em gancho, elenco pequeno e marcante, pistas plantadas cedo.
 
+- FEITO (29/dez/2026): "Preso em 2026" em `roteiros/preso-em-2026/` (~4.300 palavras, 15 a 20 min no ritmo de 3,65 palavras/s). Não repetir: gêmeo esquecido, vilão que conta até zero, abraço da virada, pai porteiro. Técnica que vale reusar: final decidido ANTES de escrever, pista escondida em piada (geladeira de bigode), mania boba que vira a arma, frase que muda de sentido ("falta dois" > "falta um"), 2ª virada só depois que todo mundo acha que acabou.
+- Especial de Minecraft: ele disse "parece que melhorou" (29/dez/2026) e pediu a mesma análise de ponta a ponta no Roblox. Pedido de ideia única = já entregar o roteiro pronto.
+
 ### PROIBIDO (vícios que deixaram os roteiros iguais)
 - Abrir com o trio "padeiro / prefeito / professor / merendeira".
 - Escalada "na segunda... na quarta... na sexta" em todo roteiro (só se o dia da semana fizer parte da regra).
