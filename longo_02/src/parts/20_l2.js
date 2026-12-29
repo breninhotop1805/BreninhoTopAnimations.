@@ -1,5 +1,5 @@
   // ======================= LONGO 02 helpers =======================
-  const { kit, mae, nin, por, con } = C; const far = B.far; const N9 = 9;
+  const { somaP, vivo, galope, trote, deitaB } = BC_; const { kit, mae, nin, por, con } = C; const far = B.far; const N9 = 9;
   const bich = (x, s, b, px, pz, ry, pose = {}, o = {}) => { s.add(b.root); b.root.position.set(px, o.y ?? 0, pz); b.root.rotation.set(o.rx || 0, ry, o.rz || 0); b.pose(pose); (x.beasts ||= []).push(b); return b; };
   LABS.rT = (...a) => reachT(...a);
   LABS.pes = x => { const [n, ang, f, o, d = 8.2, y] = LABS.k; const s = C5(x, 'casa', { m: 'manha', at: V(TVX_, 2, 0) }); const c = /^p\d+$/.test(n) ? povo[+n.slice(1)] : C[n]; s.traverse(o => { if (/cadeira|sofa|planta|mesaJ/.test(o.name)) o.visible = false; }); put(x, s, c, TVX_, -1, 0); alive(c, 0.4); face(c, f || F.joy, 0.5); if (o) o(c, x, s); testa(s, c, 8); const h = y ?? 2.7 * c.root.scale.y / 0.94; camAt(x, V(TVX_ + Math.sin(ang) * d, h + 0.6, -1 + Math.cos(ang) * d), V(TVX_, h, -1), 44); };
