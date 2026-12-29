@@ -18,7 +18,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 6. `df -h` (≥ 10 GB), render `fila3.sh` (3 processos, por cena, retomável) → `post.sh` (quadros, join, efeitos, enc, mux, scan, flicker), em segundo plano com timeout 7200000. Com render rodando, no máximo 2 navegadores de teste e `NP=1`.
 7. Conferir: nº de cenas/quadros, duração, níveis, `scan.py`, `flicker.py`/`flowflick.py`, `cmpfoto.py` (vídeo x fotos novas) e a folha final contra a FALA. Corrigir = apagar só o mp4 da cena e refazer.
 8. Entregar `NOME.mp4` (voz + efeitos + música) e `NOME_SO_NARRACAO.mp4`; commit + push na branch da sessão; apagar intermediários do episódio.
-- Cada arquivo < 100 MB no GitHub (`enc.sh`, 2 passadas, ~5,7 Mbps para 2 min); envio até 400 MB. Vídeo longo: 16:9 1920×1080, `longo_01`, legenda baixa.
+- Cada arquivo < 100 MB no GitHub (`enc.sh`, 2 passadas, ~5,7 Mbps para 2 min); envio até 400 MB. Vídeo longo: 16:9 1920×1080, base `longo_02` (2 partes ≤ 400 MB), legenda baixa. AAC com `-aac_tns 0 -b:a 320k` (sem isso o pico estoura).
 - Vários roteiros: um vídeo por vez, entregar e depois começar o outro. Depois de limite ou reinício, retomar sozinho, sem perguntar; deixar sempre um comando em segundo plano esperando o render.
 - Nunca dizer que recomprimir "não muda nada". Nunca dizer "zero erros" sem contar as exceções usadas. Se sentir falta de alguma cena, nunca ajustar duração para bater.
 
@@ -80,6 +80,9 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 6. Sentado: mãos sobre as coxas, altura do assento uma vez só. Deitado: apoiado, respirando, manta acima do colchão. Agachar desce o quadril o que o joelho dobra. Vestir alguém: ficar na diagonal da frente.
 7. A 100%: joelhos, quadris, cotovelos, mãos, bocas, golas e chapéus em 2–5 quadros seguidos, antes do render e no vídeo final.
 8. Checagens que nenhuma exceção desliga (`qa49.js`, provadas nas cenas ruins do EP47): `DENTRO_DE_SOLIDO` (junta dentro de parede ou móvel; provada na janela do EP53), `OSSO_ATRAVESSA`, `SEM_PISO`, `BICHO_ATRAVESSA`, `LINGUA_FORA`, `MORDEU_O_AR`, `CHECAGEM_DESLIGADA`. Saídas só com motivo escrito: `c.voo`, `x.osso`, `x.bk`, `b.late`; mordida declarada em `x.mord`.
+
+9. **Rosto e chapéu (LONGO 02, bugs que ele viu):** abraço = cabeças lado a lado (`cabeca.js`), mãos por fora do braço (`noBraco`), nada na frente do rosto; checagens `CABECA_ATRAVESSA` e `MAO_NA_CABECA`.
+10. **Tranco de 1 quadro:** `trancos.sh` no filme inteiro ANTES do render (mão/cabeça que teleporta); corrigir em `src/liso.js`. `borrao1.py` acha borrão isolado (confete perto da lente apagava rosto; corrigido em `mblur.js`). Ver com `tira.py`.
 
 ## Som
 - Efeitos reais (`roblox_base/rsfx3.py` baixa os áudios; `rsfx2.py`, `sfx_cc0`), estéreo, ~100 por minuto ou mais, 9–12 dB abaixo da voz (medir o barramento; o pré-ganho muda por episódio), impacto na palavra-chave.

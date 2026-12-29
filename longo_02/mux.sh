@@ -10,5 +10,5 @@ ffmpeg -y -v error -i out/voz_st.wav -stream_loop -1 -i ../roblox_base/assets/mu
 C=$(cat out/corte.txt)
 muxa() { local F="anull"; [ $1 = voz_st ] && F="alimiter=limit=0.8:level=disabled"
   ffmpeg -y -v error -i out/$1.wav -t $C -af $F out/a1.wav; ffmpeg -y -v error -ss $C -i out/$1.wav -af $F out/a2.wav
-  for k in 1 2; do ffmpeg -y -v error -i out/p$k.mp4 -i out/a$k.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart out/$2_PARTE$k.mp4; done; }
+  for k in 1 2; do ffmpeg -y -v error -i out/p$k.mp4 -i out/a$k.wav -map 0:v -map 1:a -c:v copy -c:a aac -aac_tns 0 -b:a 320k -movflags +faststart out/$2_PARTE$k.mp4; done; }
 muxa mix LONGO_02_2027; muxa voz_st LONGO_02_2027_SO_NARRACAO; echo muxed
