@@ -1,0 +1,38 @@
+<body style="margin:0"><canvas id=c width=3840 height=2160></canvas><script>
+const K='#0b0910',cv=document.getElementById('c');let g=cv.getContext('2d');g.scale(2,2);g.lineJoin='round';g.lineCap='round';
+let sd=5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
+const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+// ---------- pen
+function path(P,r=7,close=true){g.beginPath();const n=P.length;if(!close){g.moveTo(...P[0]);for(let i=1;i<n-1;i++)g.arcTo(...P[i],...P[i+1],r);g.lineTo(...P[n-1]);return}
+ const m=lerp(P[n-1],P[0],.5);g.moveTo(...m);for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],p=P[(i+n-1)%n];const l=Math.min(Math.hypot(a[0]-b[0],a[1]-b[1]),Math.hypot(a[0]-p[0],a[1]-p[1]))/2.1;g.arcTo(...a,...lerp(a,b,.5),Math.min(r,l))}g.closePath()}
+function curve(P){g.moveTo(...P[0]);for(let i=1;i<P.length-1;i++){const m=lerp(P[i],P[i+1],.5);g.quadraticCurveTo(...P[i],...(i==P.length-2?P[i+1]:m))}if(P.length==2)g.lineTo(...P[1])}
+function samp(P,n=40){ // smooth sample (catmull)
+ if(P.length==2)return Array.from({length:n+1},(_,i)=>lerp(P[0],P[1],i/n));const o=[];const s=P.length-1;for(let i=0;i<=n;i++){let t=i/n*s,k=Math.min(s-1,t|0);t-=k;const a=P[Math.max(0,k-1)],b=P[k],c=P[k+1],d=P[Math.min(s,k+2)];o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)))}return o}
+function ink(P,w=5,c=K,t0=.25,t1=.25,al=1){const S=samp(P),n=S.length,A=[],B=[];for(let i=0;i<n;i++){const a=S[Math.max(0,i-1)],b=S[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l,t=i/(n-1);const e=Math.min(1,t0+(1-t0)*Math.min(1,t/.35),t1+(1-t1)*Math.min(1,(1-t)/.35));const h=w*e/2;A.push([S[i][0]+nx*h,S[i][1]+ny*h]);B.push([S[i][0]-nx*h,S[i][1]-ny*h])}
+ g.save();g.globalAlpha=al;g.fillStyle=c;g.beginPath();g.moveTo(...A[0]);A.concat(B.reverse()).forEach(p=>g.lineTo(...p));g.closePath();g.fill();g.restore()}
+const fill=(P,c,r=7)=>{path(P,r);g.fillStyle=c;g.fill()};
+function blob(P,c,line=0){const Q=P.concat([P[0],P[1],P[2]]);g.beginPath();const n=P.length;const m=(i)=>lerp(P[i%n],P[(i+1)%n],.5);g.moveTo(...m(0));for(let i=1;i<=n;i++)g.quadraticCurveTo(...P[i%n],...m(i));g.closePath();if(c){g.fillStyle=c;g.fill()}if(line){g.lineWidth=line;g.strokeStyle=K;g.stroke()}}
+const clip=(P,f,r=7)=>{g.save();path(P,r);g.clip();f();g.restore()};
+const soft=(x,y,r,c,a=1)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.save();g.globalAlpha=a;g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);g.restore()};
+const lg=(x0,y0,x1,y1,...s)=>{const q=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c));return q};
+// ---------- construction boxes (perspective guide), then inked by hand
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+function Ch(o){const cy=Math.cos(o.yaw),sy=Math.sin(o.yaw),cp=Math.cos(o.pitch),sp=Math.sin(o.pitch),cz=Math.cos(o.roll||0),sz=Math.sin(o.roll||0);o.P=p=>{let[x,y,z]=p;[x,y]=[x*cz-y*sz,x*sz+y*cz];[x,z]=[x*cy+z*sy,-x*sy+z*cy];[y,z]=[y*cp-z*sp,y*sp+z*cp];const k=o.s*o.D/(o.D-z);return[o.x+x*k,o.y-y*k]};return o}
+// box: corner from a (top centre) to b (bottom centre), w,d ; up=front hint
+function Bx(ch,a,b,w,d,front=[0,0,1],taper=1){const y=nm(sub(b,a)),x=nm(cr(y,front)).map(v=>-v),z=nm(cr(x,y)).map(v=>-v);const sg=(z[0]*front[0]+z[1]*front[1]+z[2]*front[2])<0?-1:1;const Z=z.map(v=>v*sg);
+ const pt=(u,v,t)=>{const c=lerp(a,b,v),q=1+(taper-1)*v;return ch.P(c.map((e,i)=>e+x[i]*(u-.5)*w*q+Z[i]*(t-.5)*d*q))};
+ const F={f:(u,v)=>pt(u,v,1),k:(u,v)=>pt(1-u,v,0),r:(u,v)=>pt(1,v,1-u),l:(u,v)=>pt(0,v,u),t:(u,v)=>pt(u,0,v),b:(u,v)=>pt(u,1,1-v)};const vis={};
+ for(const n in F){const q=[F[n](0,0),F[n](1,0),F[n](1,1),F[n](0,1)];let A=0;q.forEach((p,i)=>{const e=q[(i+1)%4];A+=p[0]*e[1]-e[0]*p[1]});if(A>0)vis[n]=q}
+ return{F,vis}}
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const h=q=>{const r=[];for(const p of q){while(r.length>1&&c(r[r.length-2],r[r.length-1],p)<=0)r.pop();r.push(p)}r.pop();return r};return h(P).concat(h(P.slice().reverse()))}
+function hullOf(b){return hull(Object.values(b.vis).flat())}
+function drawBox(b,col,det={},o={}){const lw=o.lw||11,H=hullOf(b);const rd=o.r||9;path(H,rd);g.lineWidth=lw*2;g.strokeStyle=K;g.stroke();fill(H,col.f,rd);
+ clip(H,()=>{for(const n in b.vis){fill(b.vis[n],col[n]||col.f,2)}
+ for(const n in b.vis){if(det[n]){g.save();path(b.vis[n],2);g.clip();det[n]((u,v)=>b.F[n](u,v),b.vis[n]);g.restore()}}},rd);
+ // shared edges inked with tapered pen
+ const E={};for(const n in b.vis){const q=b.vis[n];q.forEach((p,i)=>{const e=q[(i+1)%4];const k=[p,e].map(v=>v.map(z=>Math.round(z)).join()).sort().join('|');(E[k]=E[k]||[]).push([p,e])})}
+ for(const k in E)if(E[k].length>1&&!o.noedge){const[p,e]=E[k][0];const m=lerp(p,e,.5),l=Math.hypot(p[0]-e[0],p[1]-e[1]);m[0]+=l*.006;ink([lerp(p,e,.02),m,lerp(p,e,.97)],o.ew||lw*.72,K,.55,.3)}}
+function outline(list,w,c){for(const b of list){path(b.H||hullOf(b),10);g.lineWidth=w*2;g.strokeStyle=c;g.stroke();g.fillStyle=c;g.fill()}}
+const face=(m,P)=>P.map(p=>m(...p));
+const hatch=(m,L,w,c,al=1)=>L.forEach(q=>ink(q.map(p=>m(...p)),w,c,.1,.1,al));
+</script><script src="scene.js"></script></body>
