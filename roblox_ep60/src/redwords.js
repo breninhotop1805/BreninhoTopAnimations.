@@ -1,0 +1,4 @@
+// key words painted red in the subtitles: nouns/verbs that carry the sentence, never two in a row
+const S = `mãe fila mercado dinheiro produto barrinha compra lugar quarenta três caixa bolso carteira pisca leitor plim sardinha bigode etiqueta próximo dois dezoito nenhuma regra preço sessenta trava funcionária doze velhinha chuchu arranco vermelha travado hoje verduras cinquenta segundos vovô moedinha noventa quatro sete gaveta esteira botão dobro cartão pé papelão barriga boca desenho cereal testa cestão promoção correndo filho olha passa menino chorando família sempre acende espera duas soltei colo meu branca carrinhos ninguém relógio cancelada moço aperta brinde quadro gerente vizinha vazias pessoas sorri inscreve`;
+const R = new Set(S.split(/\s+/));
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.toLowerCase().replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 5; if (w.r) last = i; }); return W; }

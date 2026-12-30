@@ -3,16 +3,21 @@ Histórico completo, com o motivo de cada regra e lições por episódio: `regra
 quando a cena pedir. Em conflito, vale ESTE arquivo. Regra nova dele entra aqui, curta, substituindo a antiga; o detalhe vai para o arquivo completo.
 Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pastas `fnaf_*`, ver o fim).
 
-## NOVA FASE (30/12/2026, "nosso novo estilo"; VALE ACIMA de tudo que contradisser abaixo). Pedido completo: `regras/nova_fase/PEDIDO_30-12.txt`; números: `roblox_base/ANALISE_REFERENCIAS_v10.md`
-- **Base para copiar: `roblox_ep56`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
-- **Câmera é o principal.** Um plano longo (média 2–2,3 s, 26 a 35 cortes/min) com VARRIDAS de 0,2–0,35 s dentro dele a cada frase (`CAM` + `k_`), seguindo exatamente o que é falado; entre varridas ela deriva, nunca para. Todo corte escondido num arranque (`varre.js`). A abertura é longa e a mais rápida do vídeo: close extremo → voa para trás e mostra o problema inteiro.
+## NOVA FASE (30/12/2026, "nosso novo estilo"; VALE ACIMA de tudo que contradisser abaixo). Pedidos: `regras/nova_fase/PEDIDO_30-12.txt` e `PEDIDO_30-12_v11.txt`; números: `roblox_base/ANALISE_REFERENCIAS_v11.md` (**ler antes de cada roteiro**) e `v10`
+- **Tirando o modelo de skin e a legenda, tudo BEM FIEL às referências (pedido dele).**
+- **Base para copiar: `roblox_ep60`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
+- **Câmera: rápida e em movimento CONSTANTE, sem picos** (as nossas eram "brutas"). Voos longos em sino de 0,5 a 1,15 s (`CAM` + `k_`, `cam11.js`), um emendando no outro, nunca parada; 25 a 30 cortes/min. `ritmo.sh` antes do render: picos ≤ 75/min, 97% ≤ 4, parada ≈ 0, maior pausa < 0,3 s. Alvo ou número de chave nunca muda por `if`: criar outra chave. Corpo inteiro dentro do cenário predomina; close é reação.
+- **Abertura já COMEÇA no desespero:** quadro 0 = close extremo do grito ou do problema → voo único para trás (0,5–1 s) mostrando o problema inteiro → consequência física até 4 s.
+- **Cores VIVAS, nunca pastel:** `cor11.js`; branco e cinza neutros ao lado de cor forte; nada de parede inteira em tom clarinho.
+- **Mais detalhe:** sombra de folhas (`gobo()` de `sets60.js`) em externo com sol, 4 a 5 camadas até o horizonte, objetos do assunto pelo chão, algo na frente da lente. Bordas ≥ 7,5% no `v11/medidas/cor.py`.
+- **Física (`fisica11.js`):** pulo e queda com `voo()` (agacha, arco, cai, desliza), objeto solto com `quica()`/`espalha()`, cabelo atrasado automático; sempre alguém ou algo sendo jogado, puxado ou derrubado.
 - **Ritmo igual do começo ao fim:** a retenção cai em 1:09–1:20; entre 45% e 65% do vídeo tem de haver virada de lugar, hora, regra ou perigo, com o contador visível voltando.
 - **Acabamento rico, bem colorido, "realista" no jeito Roblox, sem cara de PNG colado:** relevo de verdade (tijolo, telha, tábua, folha, grama e pedra em 3D com `rico.js`/`natureza.js`), sombra de contato forte (`sombra2.js`), céu azul vivo. **Pele, cabeça e mão 100% lisas; textura só em roupa, objeto e cenário.**
 - **Mão das meninas = mão oficial do corpo `fem`; mão quadrada só nos meninos.**
 - **Proibido texto 3D voando** (número, palavra ou onomatopeia flutuante), só se o roteiro REALMENTE pedir. Texto apenas em objeto do mundo (placa, visor, relógio).
 - **Legenda:** entrada muito rápida e um pouco bruta, crescendo do CENTRO da palavra (nunca vindo de baixo), sem quicar e sem desfoque.
 - **Som:** menos efeitos (≈ 60–75/min com passos; no máximo 10 pancadas graves/min), profissionais e no quadro exato.
-- **Voz:** sem silêncios e `atempo=1.18`. Borrão `SHUT = 0.006`.
+- **Voz:** sem silêncios e `atempo=1.20` (DEFINITIVO, dito por ele). Borrão `SHUT = 0.006`.
 - **Saia, vestido e avental = pano de verdade** (`saia.js`, `c.panos`, roda todo quadro): a perna nunca atravessa. Conferir com `QX=saiam=1` no check (lista `PERNA_SAIA`) e olhar alguém de saia andando, correndo e sentado (bug do EP58, visto só no vídeo final).
 - Bicho, chapéu e objeto nunca sobrepostos (siri × cartola foi bug cobrado).
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
@@ -23,8 +28,8 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v9.md` (**v9 é a mais recente: ler inteira antes de cada roteiro novo**, é curta).
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
-## Processo (base para copiar: `roblox_ep52` e rodar `roblox_base/v9/aplica.sh roblox_epNN`; direção no nível das referências v9)
-1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,12 s vira 0,07 s) e **`atempo=1.14`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro.
+## Processo (base para copiar: `roblox_ep60`)
+1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,10 s vira 0,05 s) e **`atempo=1.20`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro.
 2. Tabela fala → cena: lugar, antes > durante > depois, câmera e por quê. Lugares, minimundos e paleta por ato definidos ANTES das cenas. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
 4. Cenas em `src/parts/*.js`, `./mkshots.sh`; nomes só em minúsculas/underscore; nunca `//` no meio de linha.
