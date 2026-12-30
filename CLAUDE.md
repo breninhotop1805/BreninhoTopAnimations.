@@ -13,6 +13,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Física (`fisica11.js`):** pulo e queda com `voo()` (agacha, arco, cai, desliza), objeto solto com `quica()`/`espalha()`, cabelo atrasado automático; sempre alguém ou algo sendo jogado, puxado ou derrubado.
 - **Ritmo igual do começo ao fim:** a retenção cai em 1:09–1:20; entre 45% e 65% do vídeo tem de haver virada de lugar, hora, regra ou perigo, com o contador visível voltando.
 - **Acabamento rico, bem colorido, "realista" no jeito Roblox, sem cara de PNG colado:** relevo de verdade (tijolo, telha, tábua, folha, grama e pedra em 3D com `rico.js`/`natureza.js`), sombra de contato forte (`sombra2.js`), céu azul vivo. **Pele, cabeça e mão 100% lisas; textura só em roupa, objeto e cenário.**
+- **Pedido dele (30/12, EP60):** tijolo, reboco descascado e piso em 3D de verdade (peça por peça, `ladeira.js`); folhas, papéis e bandeirinhas se mexendo no vento e na passagem de alguém (`FOLH`); sombra bonita e com sentido; **NADA cintilando (janela, telha, grade)**: medir com `flicker.py` antes e depois do render.
 - **Mão das meninas = mão oficial do corpo `fem`; mão quadrada só nos meninos.**
 - **Proibido texto 3D voando** (número, palavra ou onomatopeia flutuante), só se o roteiro REALMENTE pedir. Texto apenas em objeto do mundo (placa, visor, relógio).
 - **Legenda:** entrada muito rápida e um pouco bruta, crescendo do CENTRO da palavra (nunca vindo de baixo), sem quicar e sem desfoque.

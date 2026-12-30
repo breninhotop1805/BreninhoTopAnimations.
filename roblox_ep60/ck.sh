@@ -1,7 +1,7 @@
 #!/bin/bash
 # ck.sh "names": continuous QA only on the named shots (NP processes, one browser each, several shots per browser)
 cd "$(dirname "$0")"; bash mkshots.sh >/dev/null; rm -f out/ck_r.*; python3 - "$1" ${NP:-3} <<'P'
-import sys, heapq; from shotlist import shots; a=shots()+[(152.25,'')]; n=int(sys.argv[2]); W=[(0.0,i,[]) for i in range(n)]
+import sys, heapq; from shotlist import shots; a=shots()+[(163.35,'')]; n=int(sys.argv[2]); W=[(0.0,i,[]) for i in range(n)]
 R=[(a[i+1][0]-a[i][0],a[i][0],a[i+1][0]-0.034) for i in range(len(a)-1) if a[i][1] in sys.argv[1].split()]
 for d,x,y in sorted(R,reverse=True): w=heapq.heappop(W); w[2].append(f'{x}:{y}'); heapq.heappush(W,(w[0]+d,w[1],w[2]))
 for w in W:
