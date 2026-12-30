@@ -1,6 +1,6 @@
 # geraliso.py : adds to src/liso.js one smoothing entry per jump listed in out/tr_?.txt (> 0.12)
 import re,glob,collections
-p='src/liso.js'; s=open(p).read(); i=s.index('{ // EP57')+len('{ // EP57'); j=s.index('\n};',i)
+p='src/liso.js'; s=open(p).read(); i=s.index('{ // EP59')+len('{ // EP59'); j=s.index('\n};',i)
 D=collections.OrderedDict()
 for m in re.finditer(r"^\s*(\w+): (\[.*\]),$",s[i:j],re.M): D[m[1]]=eval(m[2])
 n=0
