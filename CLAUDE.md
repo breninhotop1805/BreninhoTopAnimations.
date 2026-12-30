@@ -28,7 +28,8 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Frase do vilão volta contra ele. Objeto bobo com 3+ funções. Solução plantada. Sem nomes próprios (só Nukzi).
 - Comédia até ~60%, UM golpe no coração em ~70% com o objeto bobo, justiça, última surpresa que emenda no começo, CTA curto ligado à história.
 - Falas: podem ser 20 a 35, curtíssimas. Vale acima dos limites antigos de 4 a 6 e 7 a 13.
-- Feito com ela: 16, fila do mercado (quem não paga vira produto). Aguardando a opinião dele.
+- RETENÇÃO DOS ANTIGOS (ele informou 30/dez/2026): saíam entre 1:09 e 1:20 em vídeos de 2:10 a 2:20 (~53 a 57%). Regra: virada GRANDE perto de 0:55 a 1:15, que muda a pergunta da história, e outra virada até 1:50. Medir com comando em que segundo cada uma cai.
+- Feitos com ela (não repetir): 16 fila do mercado (ele gostou, mas quer nível ainda maior); 17 fada do dente e irmão banguela; 18 polvo no gol e regra do juiz; 19 preso na máquina de garra. Frases do vilão já usadas: "A fila não espera ninguém", "Não vai doer nadinha", "Mostra na regra", "Quase! Tenta de novo!".
 
 ### Formato
 - DURAÇÃO NOVA (30/dez/2026): 2:25 a 2:45, já SEM SILÊNCIOS e em 1,18x. Medido na narração dele: 4,44 palavras/s. Alvo: 645 a 730 palavras (centro 690). SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.

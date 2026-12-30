@@ -43,21 +43,21 @@ Corte: silêncio abaixo de -42 dB, 20 ms antes e 40 ms depois da voz, depois 1,1
 | Respeite O Meu Pai | pai expulso, filho é o dono | a gente sabe, o garçom não | "tem uma manchinha aqui" | vitória garantida cedo |
 | Nunca Acuse Sem Prova | alarme apita e a mulher acusa o menino | cada prova derruba uma desculpa dela | "não tão rápido" contra ela | dá pra adivinhar cedo |
 | Nunca Provoque Um Faixa Preta | leite na cabeça | promessa de não bater | irmã devolve a frase | meio lento |
-| Cuidado Com O Vizinho Rico | corta a árvore com ele em cima | pra que lado cai | "a culpa é do vento" | — |
-| Não Segure Na Borda | professor solta os dedos | fôlego acabando | etiqueta do calção | — |
-| Nunca Sente Na Frente | ônibus no penhasco | peso na frente ou atrás | "cada um no seu lugar" | — |
+| Cuidado Com O Vizinho Rico | corta a árvore com ele em cima | pra que lado cai | "a culpa é do vento" | o plano da segunda boca pede atenção |
+| Não Segure Na Borda | professor solta os dedos | fôlego acabando | etiqueta do calção | piada de xixi repete |
+| Nunca Sente Na Frente | ônibus no penhasco | peso na frente ou atrás | "cada um no seu lugar" | professora vai longe demais sem emoção |
 | Cuidado Com A Múmia | irmão tranca no caixão | sol sumindo | "eu já volto" | muita regra no colar |
 | Não Tampe Esse Buraco | buraco cresce | o que tem lá dentro | é o tio | sem vilão |
-| Não Dê Descarga | ladrão e banheiro | mal-entendido | "tem gente" | — |
+| Não Dê Descarga | ladrão e banheiro | mal-entendido | "tem gente" | amigo ingênuo é igual ao do piloto |
 | Não Alimente O Golfinho | praia finge se afogar | tubarão de verdade ignorado | mãe quer picolé | final confuso |
-| Não Peça McDonald's | 100 pedidos trocam a mãe | sim pra tudo | menino que diz sim | — |
-| Ninguém Solta O Cinto | operador solta o cinto | mãe acha que é brincadeira | microfone do parque | — |
+| Não Peça McDonald's | 100 pedidos trocam a mãe | sim pra tudo | menino que diz sim | segunda virada confusa |
+| Ninguém Solta O Cinto | operador solta o cinto | mãe acha que é brincadeira | microfone do parque | geografia da cena difícil de seguir |
 | Não Encoste Nessa Pia | pote explode na cara | ninguém acredita | vídeo no telão | telão é solução comum |
 | Cuidado Com A Luva | irmã o joga no buraco | joias acabando | "virou pedra, deixa pra lá" | usa personagem famoso |
-| Não Fique Na Piscina | tampa fecha com eles | água subindo | batida secreta | — |
+| Não Fique Na Piscina | tampa fecha com eles | água subindo | batida secreta | salva-vidas sem motivo forte |
 | Não Faça Ele Chorar | mães viram Hulk | menino sem mãe | "agora tem cem" | o mais emocionante dos 28 |
-| Ninguém Sai Da Prova | chave pela janela | água subindo | "é só a pia pingando" | — |
-| Cuidado Ao Assinar | jogado da própria mansão | contratos | batata | — |
+| Ninguém Sai Da Prova | chave pela janela | água subindo | "é só a pia pingando" | pouca emoção |
+| Cuidado Ao Assinar | jogado da própria mansão | contratos | batata | depende de entender contrato |
 
 ## Como fazer MELHOR que eles
 - Quase todos são OU engraçados OU emocionantes. O nosso tem os dois: comédia até ~60%, UM golpe no coração em ~70%, vingança, e piada final.
