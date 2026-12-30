@@ -1,9 +1,9 @@
-"""EP60 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
+"""EP61 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
 Beds follow the set of each part. Letters read aloud (quotes) get no effect: the score reader refuses events there and the beds go down."""
 import sys, os, re, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx3 import *
 from shotlist import shots
-D = 163.35
+D = 157.83
 W = []
 for l in open(H + '/out/words.txt'):
     p = l.split(); W.append((float(p[0]), p[-1]))
@@ -50,12 +50,12 @@ MEUS = dict(rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose
-AMB = dict(ladeira=('topo', .2), lar=('interior', .22), mar=('ondas', .26))
+AMB = dict(quintal=('topo', .2))
 BEDS_ = []
 for i, (t, n) in enumerate(SH):
     e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
     if not q: continue
-    if n in ('quieto', 'rua_para'): continue
+    if n in ('nariz',): continue
     if BEDS_ and BEDS_[-1][0] == q[0] and abs(BEDS_[-1][2] - t) < 2.5: BEDS_[-1][2] = e
     else: BEDS_.append([q[0], t, e, q[1]])
 if __name__ == '__main__':
@@ -69,7 +69,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return {'ladeira': 'pedra', 'mar': 'pedra'}.get(k, 'duro')
+        return 'pedra' if n in ('campainha', 'policia', 'carteiro_sai') else 'grama'
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

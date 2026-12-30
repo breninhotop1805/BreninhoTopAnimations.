@@ -1,0 +1,24 @@
+  // ---- EP61 actions
+  const BOCAS = new Set(); void BOCAS;
+  // flying body. o: t0 (absolute s), a, b, h, modo, desliza, f
+  const VO = (x, s, c, o) => { put(x, s, c, 0, 0, 0); alive(c, x.t, 0.4); const r = F11.voo(c, x.L, { ...o, t0: o.t0 - (x.t - x.L) }); c.airOk = c.supOk = c.noStance = true; c._st = true; c.voo = o.why || 'arco de voo de verdade'; if (o.f) face(c, o.f, x.t); c.root.updateMatrixWorld(true); return r; };
+  const HM_ = 7.92; // top of the tiles
+  // somebody standing on top of the right wall (support = tiles), or head only behind it (ladder on the other side)
+  const NOMURO = (x, s, c, z, ry, o = {}) => { ator(x, s, c, o.px ?? 18.35, z, ry, { a: 0.5, y: HM_, ...o }); c.supY = HM_; c.voo = 'em pe em cima do muro'; c.airOk = c.supOk = true; return c; };
+  const ATRAS = (x, s, c, z, up, o = {}) => { ator(x, s, c, 19.35, z, -PI / 2, { a: 0.5, y: up, ...o }); c.voo = 'na escada do outro lado do muro'; c.airOk = c.supOk = c.noStance = c.noFrame = true; c._st = true; return c; };
+  const BOLA = (x, s, p, r = 0, o = {}) => { const g = P.bol; s.add(g); g.visible = true; g.rotation.order = 'YXZ'; g.position.copy(p); g.rotation.set(0, o.ry || 0, 0); g.rotateX(r); g.position.y -= 0; const c = V(0, 0.75, 0).applyQuaternion(g.quaternion); g.position.add(V(0, 0.75, 0)).sub(c); x.ar.add('bola301'); (x.osso ||= {}).bola301M = 'bola no chao'; return g; };
+  const FS = 1.5; const FOGO = (x, s, p, rx = 0, rz = 0, o = {}) => { const g = P.fog; s.add(g); g.visible = true; const k = o.sc ?? FS; g.scale.setScalar(k); g.rotation.set(o.up ? rx : PI - rx, x.t * (o.gira ?? 0.35), rz, 'ZXY'); g.position.copy(p); if (!o.up) g.position.sub(V(0, 9.62 * k, 0).applyEuler(g.rotation)); g.fogo(o.fogo ?? 0, x.t); x.ar.add('foguete'); (x.osso ||= {}).fogueteM = 'foguete no ar'; g.updateMatrixWorld(true); return g; };
+  const PLC = (x, s, px, pz, ry, txt) => { const g = P.plc; s.add(g); g.visible = true; g.position.set(px, 0, pz); g.rotation.set(0, ry, 0); g.txt(txt); x.ar.add('placarC'); return g; };
+  // the trampoline on its way to the target: [x, z] at time t
+  const PUL1 = [-6.2, -1.6], PUL2 = [-2.6, 0.6]; const mp = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+  const PU = t => t < 94.0 ? mp(PULA0, PUL1, sm(seg(t, 92.4, 94.6))) : t < 119.5 ? PUL1 : t < 124.55 ? mp(PUL1, PUL2, seg(t, 119.7, 121.6)) : mp(PUL2, ALVO, sm(seg(t, 124.55, 125.35)));
+  const DP = [0.83, 0.557], NP = [-0.557, 0.83];
+  // pushing: slot q = -2..2 along the back of the ring; w = effort phase
+  const EMP = (x, s, c, q, o = {}) => { const [px, pz] = o.p || PU(x.t); const R = RP + (o.d ?? 1.32) * Math.max(1, c.root.scale.y * 1.05); const a = q * 0.42; const dx = -(DP[0] * Math.cos(a) + NP[0] * Math.sin(a)), dz = -(DP[1] * Math.cos(a) + NP[1] * Math.sin(a)); const ry = Math.atan2(-dx, -dz); const v = o.v ?? 1, px1 = px + dx * R, pz1 = pz + dz * R; const u = x.L; const go_ = v ? [-2, x.d + 2, [px1 - DP[0] * 3.2 * (u + 2), pz1 - DP[1] * 3.2 * (u + 2)], [px1 + DP[0] * 3.2 * (x.d + 2 - u), pz1 + DP[1] * 3.2 * (x.d + 2 - u)], { linear: 1 }] : null; ator(x, s, c, px1, pz1, ry, { a: 0.7, tx: 0.42, hx: -0.4, ...o, go: go_ }); c.root.rotation.y = ry; c.root.updateMatrixWorld(true); const S9 = c.root.scale.y; for (const [sd, e] of [['R', -1], ['L', 1]]) { const w = 0.42 * S9; const hx = px + dx * (RP + 0.16) + Math.cos(ry) * e * w * -1, hz = pz + dz * (RP + 0.16) + Math.sin(ry) * e * w; mao(c, sd, V(hx, YP + 0.22, hz), 1); } c.noStance = true; return c; };
+  // running in place of the yard: straight line a -> b between absolute times, already at speed
+  const CORRE = (x, s, c, T0, T1, a, b, o = {}) => anda(x, s, c, T0, T1, a, b, { g: { run: 1, linear: 1 }, ...o });
+  const SOMBRA = (x, s, p, k, o = {}) => { const g = P.sof; s.add(g); g.visible = true; const d = V(12, 24, 18).normalize(); g.position.copy(p).add(d.multiplyScalar(o.h ?? 17)); g.rotation.set(PI - 0.5, x.t * 0.3, 0.4); g.scale.setScalar(Math.max(0.02, k * 1.15)); return g; };
+  const TEL = (x, p, u) => { if (u > 0 && u < 0.5) shake(x, 0.16 * (1 - u / 0.5) * p, 26); };
+  // on the ladder of the yard side, seen from mum's yard
+  const DECA = (x, s, c, z, up, o = {}) => { ator(x, s, c, 16.65, z, PI / 2, { a: 0.5, y: up, ...o }); c.voo = 'na escada do quintal da vizinha'; c.airOk = c.supOk = c.noStance = c.noFrame = true; c._st = true; return c; };
+  const PARA = (x, s, p, w = 0) => { const f = FOGO(x, s, p, 0.05 * Math.sin(x.t * 1.7), 0.06 * Math.sin(x.t * 1.3), { up: 1, gira: 0, fogo: 0 }); f.rotation.y = 0; const g = P.par; s.add(g); g.visible = true; const tp = V(0, 9.5, 0).multiplyScalar(FS).applyEuler(f.rotation).add(f.position); g.position.copy(tp); g.scale.set(1.35 * (1 + 0.05 * Math.sin(x.t * 3)), 1.35 * (1 - w), 1.35 * (1 + 0.05 * Math.cos(x.t * 3))); g.rotation.set(0.08 * Math.sin(x.t * 2), 0.2, 0.09 * Math.sin(x.t * 1.6)); x.ar.add('paraquedas'); (x.osso ||= {}).paraquedasM = 'paraquedas'; return f; };
