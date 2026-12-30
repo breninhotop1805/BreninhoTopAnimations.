@@ -33,7 +33,7 @@ export const LISO = { // EP57
   nado: [['nukzi', 47, 0.17]],
   abraco: [['nukzi', 14, 0.17]],
   soca: [['sindica', 34, 0.17]],
-  volta_placa: [['sindica', 43, 0.17], ['sindica', 19, 0.17], ['sindica', 7, 0.17], ['sindica', 50, 0.17]],
+  volta_placa: [['sindica', 43, 0.17], ['sindica', 19, 0.17], ['sindica', 7, 0.17], ['sindica', 50, 0.17], ['sindica', 26, 0.17]],
   me_tira: [['sindica', 22, 0.17]],
   botao_verde: [['nukzi', 49, 0.17]],
   ziper2: [['nukzi2', 13, 0.13], ['amigo', 13, 0.13]],
