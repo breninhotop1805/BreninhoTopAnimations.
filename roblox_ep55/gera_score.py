@@ -537,6 +537,8 @@ desenho_pai ds.4 gv1.0! cr2.0! cr2.8
 nunca_geladeira pa.1! ff.9! ld1.4 gv1.6!
 """
 NEW = """
+mao_puxa ar.02! en.12 so.38! ar.52! pi.7 bd1.0!
+agarra_cartola ff.05 so.42! gv.5! co.62
 racha_mao en.02! gv.05! ff.15 es.3! cd.35 en.5 ff.62! bd.72! ar.85 tr1.1! bv1.2! tr1.4
 grade_2026 cr.15 bd.62! en.66 bd.78! en.82 bd.94! en.98 bd1.1! en1.14! me1.45! cr1.7
 falta_um cx.1 ff.3 ma.65
