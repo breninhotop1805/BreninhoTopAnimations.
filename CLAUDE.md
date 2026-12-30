@@ -20,8 +20,18 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ## ROBLOX
 
+### FÓRMULA 5.0 (30/dez/2026, 28 virais) — VALE ACIMA DE TODAS AS OUTRAS
+**Ler `regras/roblox-formula-5.md` antes de qualquer ideia ou roteiro de Roblox.** Resumo:
+- Os vídeos dele estão flopando e ele quer retenção, views e dinheiro. Régua: MELHOR que as referências, não igual.
+- 1ª frase = injustiça já acontecendo, feita por quem devia cuidar. Mundo não se explica antes. Vilão com motivo mesquinho.
+- Um lugar só que toda criança conhece + 1 absurdo, tempo quase real, contagem visível, algo novo a cada 8 a 12 s.
+- Frase do vilão volta contra ele. Objeto bobo com 3+ funções. Solução plantada. Sem nomes próprios (só Nukzi).
+- Comédia até ~60%, UM golpe no coração em ~70% com o objeto bobo, justiça, última surpresa que emenda no começo, CTA curto ligado à história.
+- Falas: podem ser 20 a 35, curtíssimas. Vale acima dos limites antigos de 4 a 6 e 7 a 13.
+- Feito com ela: 16, fila do mercado (quem não paga vira produto). Aguardando a opinião dele.
+
 ### Formato
-- Duração do vídeo final: entre 2:10 e 2:40, CONSISTENTE. Alvo: 520 a 550 palavras (NÃO mais 430 a 460). Medido em 27/dez/2026 na narração dele do ElevenLabs, simulando 1,14x sem silêncios: 3,4 a 3,8 palavras/s, usar 3,65 (GTA deu 3,79). Só 2 áudios: recalibrar quando ele disser a duração real de um vídeo. SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.
+- DURAÇÃO NOVA (30/dez/2026): 2:25 a 2:45, já SEM SILÊNCIOS e em 1,18x. Medido na narração dele: 4,44 palavras/s. Alvo: 645 a 730 palavras (centro 690). SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.
 - Ideias: estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
 - Variar os títulos: não usar só "NÃO faça X".
 
@@ -90,7 +100,6 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 10. CTA na última frase, piada curta ligada à história: "Se inscreve, ou o vizinho fica com a batata." (Vale pro Roblox, criar uma nova por roteiro.)
 11. Do Custki, manter: pista escondida, virada que muda o sentido do começo, emoção de verdade.
 - FALAS: aqui podem ser 7 a 13, curtas (até 8 palavras quase sempre). A narração continua conduzindo. Vale acima do limite de 4 a 6.
-- Alvo: 520 a 550 palavras.
 - Feitos com ela: paraquedas roubado, asilo dos heróis, bilhete na geladeira, gorila do zoológico (gente fantasiada).
 - Feitos no EQUILÍBRIO (28/dez/2026): torre que afunda na lava por causa do ouro; cidade das cem vidas (duelo perdido de propósito). Finais emocionantes, sem CTA.
 
