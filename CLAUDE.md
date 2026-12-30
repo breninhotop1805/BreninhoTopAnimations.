@@ -23,13 +23,15 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ### ESTILO ÚNICO: 100% ARCHYDRA, ELEVADO (30/dez/2026) — VALE ACIMA DE TUDO NESTA SEÇÃO
 **Antes de qualquer ideia ou roteiro: ler `regras/roblox-formula-5.md` e passar pela CHECAGEM OBRIGATÓRIA que está nele.** Ele reprovou os roteiros 17 a 19 pela mistura: NÃO existe mais meio a meio nem Custki. Canal de referência: @archydra. Objetivo: ser MAIS chamativo que ele. "Nunca mais vem ideia ruim."
 - Molde que mais rende: pessoa conhecida e TEIMOSA (não malvada) + regra boba do dia a dia + perigo no corpo + um lugar só + contagem. A regra dela vira contra ela no fim.
-- Comédia do começo ao fim, pela lógica de cada personagem. Emoção só de leve e rápida. Nada de sacrifício, choro longo, mundo inventado ou contrato complicado.
+- Comédia do começo ao fim, pela lógica de cada personagem. Emoção só de leve e rápida. Nada de sacrifício, choro longo ou contrato complicado. Fantasia só com 1 poder simples e família no centro (Martelo 11 mi, Braço 7,9 mi).
 - TESTE DA FRASE: a ideia cabe em 1 frase e qualquer criança já viveu aquilo (ser enterrado na areia, "em casa a gente conversa", criança não aperta botão).
 - Título no formato dele: "Não / Nunca / Cuidado Com / Ninguém ..." + 😭, 😱 ou 😰. 3 a 6 palavras.
 - Virada GRANDE entre 0:50 e 1:20 (os antigos perdiam a galera entre 1:09 e 1:20). Outra até 1:50.
 - Falas: 25 a 42, curtíssimas. Reticências: no máximo 2. Sem nomes próprios.
 - Criar pelo menos 10 ideias, descartar em silêncio e entregar só as que tiram 9 ou 10. Rodar `regras/checar_roblox.py` em cada roteiro.
-- Feitos: 16 fila do mercado (gostou), 17 fada do dente, 18 polvo no gol, 19 máquina de garra (reprovados pela mistura), 20 enterrado na areia, 21 elevador e síndica, 22 mãe calma (aguardando opinião).
+- Feitos: 16 fila do mercado (gostou), 17 fada do dente, 18 polvo no gol, 19 máquina de garra (reprovados pela mistura), 20 enterrado na areia, 21 elevador e síndica, 22 mãe calma (ele gostou mais destes 3: são o padrão a superar).
+- NADA DE ANIME (30/dez/2026): ele não curte. Nem ideia, nem piada, nem referência.
+- APRIMORAR SEMPRE: de vez em quando ele manda vídeos novos. Transcrever, ver a view real no canal, atualizar `regras/roblox-formula-5.md` e NÃO entregar roteiro se ele não pedir.
 
 ### Formato
 - DURAÇÃO NOVA (30/dez/2026): 2:25 a 2:45, já SEM SILÊNCIOS e em 1,18x. Medido na narração dele: 4,44 palavras/s. Alvo: 645 a 730 palavras (centro 690). SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.

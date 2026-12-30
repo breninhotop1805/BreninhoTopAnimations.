@@ -24,6 +24,7 @@ item("reticencias ate 2", t.count("...") <= 2, t.count("..."))
 item("sem mundo explicado no gancho", not re.match(r"nest[ea]|existe", b), " ".join(w[:6]))
 item("falas 25+", t.count('"')//2 >= 25, t.count('"')//2)
 cta = re.split(r"(?<=[.!?\"])\s", t)[-3:]; i = b.rfind("se inscreve")
+an = re.findall(r"\b(?:anime|goku|saiyajin|naruto|vegeta|luffy|kamehameha|sasuke|pok[eé]mon)\b", b); item("sem anime", not an, an or "limpo")
 item("CTA fecha o texto, ate 10 palavras", i > 0 and len(t[i:].split()) <= 10, t[i:] if i > 0 else cta)
 g = lambda x: {" ".join(z) for q in [re.findall(r"\w+", x.lower())] for z in zip(*[q[k:] for k in range(6)])}
 rep = [(os.path.basename(f), sorted(g(t) & g(open(f, encoding="utf8").read()))[:2]) for f in glob.glob(os.path.dirname(p) + "/*.txt") if os.path.abspath(f) != os.path.abspath(p)]

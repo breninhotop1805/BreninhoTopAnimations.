@@ -9,7 +9,7 @@
 5. O congelado do 1º segundo já faz parar de rolar a tela?
 6. A regra do teimoso volta contra ele de um jeito que ninguém adivinha?
 7. Dá pra contar pro amigo em 10 segundos e ele querer ver?
-8. É diferente dos 48 títulos do Archydra e de tudo que já fizemos?
+8. É livre de anime e diferente dos 48 títulos do Archydra e de tudo que já fizemos?
 **B. ROTEIRO: ler cena por cena.** Cada cena é causada pela anterior? Algum trecho de 10 s sem novidade? Toda piada importante foi plantada? Algum furo (alguém devia ver ou ouvir e não viu)? A última surpresa é a melhor piada?
 **C. MÁQUINA:** `python3 regras/checar_roblox.py roteiro.txt "frase do vilão" "objeto" "virada grande"`. Tem que dar APROVADO. Consertar o texto, nunca a régua.
 
@@ -21,12 +21,33 @@ Média por tipo, só nos vídeos enviados por ele, sem os 3 mais novos (ainda su
 | Regra de casa/família ao pé da letra | **5,4 mi** | Chorar 7,7, Quarto 7,1, McDonald's 6,2, Buraco 3,1, Dobux 2,9 |
 | Injustiça e vingança | 3,7 mi | Acuse 8,7, Vizinho 4,8, Assinar 3,8, Faixa Preta 2,2, Pia 1,5, Pai 1,4 |
 | Amigo sem noção no desastre | 3,6 mi | Golfinho 4,8, Piloto 4,6, Descarga 2,5, Tornado 2,4 |
-| Fantasia, riqueza, personagem famoso | 3,0 mi | Comida 3,2, Luva 3, Rico 2,9, Jujuba 2,7 |
-Amostra pequena: é direção, não lei. Os dois primeiros tipos são a prioridade. Vilão teimoso rende mais que vilão cruel.
+| Fantasia, riqueza, personagem famoso | 5,1 mi (3,0 sem os 2 maiores) | **Martelo 11, Braço 7,9**, Comida 3,2, Luva 3, Rico 2,9, Jujuba 2,7 |
+Amostra pequena: é direção, não lei. Os dois primeiros tipos são os mais CONSTANTES. Fantasia pode estourar, mas só com 1 poder simples + irmão/família no centro (ver Martelo e Braço). Vilão teimoso rende mais que vilão cruel.
 **Títulos dele, não repetir o tema:** Cuidado Com O Microfone (0.225), Ninguém Abre Essa Porta (0.606), Nunca Carregue O Seu Irmão (1.7), Não Deixe Comida No Prato (3.2), Não Recuse A Jujuba Verde (2.7), Só Entra Quem É Rico (2.9), Nunca Peça Dobux (2.9), Cuidado Com Esse Piloto (4.6), Nunca Siga O Tornado (2.4), Respeite O Meu Pai (1.4), Nunca Acuse Sem Prova (8.7), Nunca Provoque Um Faixa Preta (2.2), Cuidado Com O Vizinho Rico (4.8), Nunca Entre No Quarto Dele (7.1), Não Segure Na Borda (6.8), Nunca Sente Na Frente (7.7), Cuidado Com A Múmia (6.5), Não Tampe Esse Buraco (3.1), Não Dê Descarga (2.5), Cuidado Com A Mãe Saiyajin (2.8), Não Alimente O Golfinho (4.8), Nunca Suba No Bondinho (5.2), Peguei O Seu Nariz (2.1), Não Peça McDonald's Pra Sua Mãe (6.2), Ninguém Solta O Cinto (2.5), Não Encoste Nessa Pia (1.5), Cuidado Com A Luva Do Thanos (3), Não Troque Com O Príncipe (0.93), Ninguém Sai Da Prova (5.5), Cuidado Ao Assinar (3.8), Não Fique Na Piscina (12), Não Faça Ele Chorar (7.7), Não Pegue Esse Martelo (11), Não Saia Da Fila (3.4), Cuidado Com O Teto (3.4), Cuidado Com A Sopa (3.7), Não Escreva No Braço (7.9), Não Me Deixe Em Marte (6.7), Não Brinque Com O Goku (1.6), Não Passe Do Dez (3.5), Não Erre Esse Pênalti (1.8), Não Grite No Museu (0.727), Cuidado Com O Pé Frio (1.7), Não Tire Foto Na Prisão (1.3), Não Escolha A TV (6.2), Cuidado Com O Mágico (0.251), Não Apague Esse Fogo (3.5), Não Vire Comida (6).
-Não deu pra ler: Martelo, Braço, Marte, TV, Vire Comida, Bondinho e outros não enviados (o YouTube pede login).
+Não deu pra ler: Marte, TV, Vire Comida, Bondinho e outros não enviados (o YouTube pede login).
 
 Base: 28 vídeos virais transcritos palavra por palavra. VALE ACIMA das fórmulas anteriores.
+
+## MARTELO (11 mi) E BRAÇO (7,9 mi): o que ensinam (30/dez/2026, lidos palavra por palavra)
+**Não Pegue Esse Martelo** (705 palavras, 2:29)
+- Hook: conquista gigante + traição na frase seguinte ("levantei o martelo... e o meu irmão me empurrou do penhasco").
+- O público sabe a verdade e a vila inteira acredita na mentira. A vontade de ver o irmão desmascarado segura o vídeo.
+- A mentira cobra preço: virou "o Escolhido", então é ELE que tem que enfrentar o gigante. O castigo nasce do próprio golpe.
+- Ação idêntica em dois momentos (puxa com as mãos, com os pés, até a calça rasgar): na 2ª vez já é piada e prova.
+- Justiça sem agressão: o martelo só pousa na pontinha da capa. Última frase = primeira frase do vilão, na mesma posição de câmera.
+**Não Escreva No Braço** (769 palavras, 2:43)
+- Hook em 3 degraus: regra, "eu sou filho único", "apareceu socorro no meu braço". A 2ª frase quebra a 1ª.
+- A regra aparece em 2 piadas curtas, e uma delas (escrever na sola do pé) é a solução do clímax. Pista escondida em piada: o melhor uso dos 30.
+- O vilão descobre o canal secreto e a vantagem vira desvantagem. A resposta é usar isso pra mentir pra ele.
+- Suspense de espera: a emboscada pronta e quem vem na curva é uma vovó de bicicleta.
+- Última surpresa abre uma pergunta nova com objeto do começo: "Mãe, quantos berços tinha?".
+**Usar daqui pra frente**
+1. Contradição no hook: a 2ª frase desmente ou piora a 1ª.
+2. Segredo que o público sabe e os personagens não.
+3. O golpe do vilão cria a armadilha dele.
+4. Virar a vantagem contra o herói perto do meio, e o herói usar isso de volta.
+5. Piada do começo = solução do fim, sempre que der.
+**PROIBIDO: anime (Goku, Saiyajin e qualquer outro).** Ele não curte. Nem ideia, nem piada, nem visual, mesmo que o vídeo mais visto do canal seja disso.
 
 ## Números medidos
 | | Referências (28) | Nukzi no ritmo novo |
