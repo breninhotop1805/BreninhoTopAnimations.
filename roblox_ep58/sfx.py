@@ -57,7 +57,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return {'ruaP': 'pedra', 'larP': 'madeira'}.get(k, 'madeira')
+        return {'ruaP': 'pedra'}.get(k, 'duro')
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

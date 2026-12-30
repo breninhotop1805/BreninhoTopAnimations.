@@ -72,7 +72,7 @@
 59.75 estala:.9 .5
 59.95 desaba:1.4:.35 .4
 61.3 baque:.9 .8
-61.7 tremor .3
+61.7 grave .3
 61.96 chicote:.9 .5
 62.5 sopro:.9 .4
 63.5 arrasta:.9:.5 .35
