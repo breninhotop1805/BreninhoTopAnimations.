@@ -58,3 +58,13 @@ Ele pediu INTRO e FINAL melhores em todo roteiro. Hipóteses de trabalho, até t
 - NÃO RENDE: conta e número em sequência (galinha), mapa e geometria (prisão), seed e Herobrine. No máximo 1 ou 2 números por roteiro.
 - Cada fato responde a pergunta do gancho e abre outra. A explicação principal fica pros últimos segundos.
 - Virada com um toque de emoção no FIM pode (o Gato segurou melhor). Vídeo inteiro emotivo, só se ele pedir.
+
+## FÓRMULA HISTÓRIA COM REGRA (30/dez/2026) — formato principal agora
+Busca no YouTube em 30/dez: em PT, o que passa de 1 mi é história com UMA regra de vida ou morte e o espectador dentro (marchador que morre com água 1,3 mi em 1 dia; 1.000.000 de jogadores e um trapaceiro 1,1 mi em 15 h; prisões de bedrock 1 a 30 mi). Os nossos eram quase todos explicação. São buscas de um dia: indício, não prova.
+1. IDEIA PRIMEIRO: cabe em 1 frase, qualquer criança entende, dá vontade de saber como acaba. Se for manjada, trocar a ideia, não o texto. Buscar antes se já fizeram.
+2. Escrever a PRIMEIRA e a ÚLTIMA frase antes do meio.
+3. Uma pessoa, um lugar, um objetivo. O espectador faz as coisas ("você") ou ele conta que viveu ("eu").
+4. Tentativa > dá errado > tentativa pior. Cada cena acontece POR CAUSA da anterior.
+5. Virada: um objeto comum muda de papel (a cama vira a prisão, o livro amigo vira a isca). A pista já apareceu no começo.
+6. Última frase curta, que muda tudo ou faz a pessoa responder.
+7. Teste do vendedor: se precisar de 2 informações do jogo pra entender o final, simplificar. Regra do jogo entra em 1 frase, dentro da cena.

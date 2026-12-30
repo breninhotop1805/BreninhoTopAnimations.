@@ -65,3 +65,9 @@ CHAMADA DO ESPECIAL (29/dez/2026, roteiro 27): 1ª versão REPROVADA (caçada ci
 Décima primeira leva (30/dez/2026, 2 ideias, CTA novo perto do fim, provas na wiki):
 28. OS MOBS MAIS LADRÕES (mobs do dia a dia | lista superlativa | roteiro 28 feito). Coelho come cenoura madura (Java); golfinho pega item na água (só Java); bebê piglin pega ouro, não devolve e nunca cresce; raposa pega item do chão e, morta com totem na boca, gasta o totem e revive. Raposa + totem já tem vídeos pequenos em PT; o nosso é a lista e o totem do próprio jogador.
 29. O VENDEDOR DE NOITE (vendedor ambulante | mistério/teoria | roteiro 29 feito). Bebe invisibilidade ao anoitecer e leite de dia. Pode comprar feno, garrafa e balde de água, leite, batata assada e olho de aranha fermentado (Java 1.21.5, Bedrock 1.21.70; cada um pede só 2 desses). O olho transforma visão noturna em invisibilidade. Bedrock: bebe ao levar projétil ou magia de mob hostil, não de jogador. Batido: "ele fica invisível de noite" sozinho. Disfarce comprado do jogador = teoria nossa.
+
+28 e 29: gostou da ideia, achou "0 novidades"; vendedor confuso.
+Décima segunda leva (30/dez/2026, formato novo de história com regra):
+30. NEM MORRENDO (quebra-cabeça/fuga | roteiro 30 feito). Clicar ou deitar na cama salva o renascimento; pérola tira 5 de vida; TNT mata e destrói a cama; sem cama, renasce no começo do mundo. Prisão de bedrock tem muito vídeo; o nosso é a cama ser a prisão.
+31. O LIVRO ASSINADO (terror com regra | roteiro 31 feito). Baú do End é separado por jogador; livro assinado mostra o autor e não dá pra editar. O livro que escreve sozinho é ficção.
+CORTADA: um milhão de jogadores e um não dorme (já existe, em alta).

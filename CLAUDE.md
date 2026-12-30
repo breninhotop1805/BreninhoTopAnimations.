@@ -84,6 +84,9 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - TEMPO FIXO: 50s a 1:10 no máximo (28/dez/2026) = 150 a 205 palavras, já com o CTA. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
 - CTA NOVO (30/dez/2026, vale acima de qualquer outra regra de CTA deste canal): "Sem like e inscrição, o creeper explode a sua casa!" Fixo, UMA vez, entre 33s e 47s, logo antes da revelação. NUNCA no começo: a galera saía de 0:04 a 0:12. Ler "RETENÇÃO POR VÍDEO" em `regras/variedade-e-retencao.md`. Rodar `regras/checar.py` antes de entregar.
 
+### SAIR DA CASINHA (30/dez/2026, vale acima dos modelos antigos)
+Ele gostou das ideias 28 e 29, mas disse "0 novidades", não entendeu bem o vendedor e pediu mudança de verdade: ideia genial, palavra fácil, sem ser tosca. PARAR de fazer aula sobre mob e lista de curiosidade. Ler "FÓRMULA HISTÓRIA COM REGRA" em `regras/variedade-e-retencao.md`. Esperar a opinião dele sobre os roteiros 30 e 31. Não encher a entrega com minutagem: ele disse que o vídeo dele sai mais curto que a conta.
+
 ### Foco atual (dez/2026)
 - INTERAÇÃO (28/dez/2026): ele gostou do modelo dos roteiros 25 e 26 (o do Nether surpreendeu), mas quer ideias ainda mais surpreendentes e mais conversa em 1ª pessoa com a galera, no jeito dele de falar.
 - VÍDEO LONGO DO PRINCIPAL: abre com "Eaê, bão?" (marca dele em vídeo longo), intro um pouco maior sem enrolar, no especial ele pediu SEM CTA (29/dez/2026). Especial "27 curiosidades" (27 min) em `roteiros/especial-2027/`: contagem de 27 a 1, pistas da número 1 plantadas cedo, 4 partes + completo + fontes. Ele quer nada básico, intro fácil de entender, itens de tamanhos variados e zero enrolação; histórico das cortadas em `fontes.md`. Não repetir essas 27 em shorts sem ele pedir.
