@@ -84,6 +84,9 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 9. **Rosto e chapéu (LONGO 02, bugs que ele viu):** abraço = cabeças lado a lado (`cabeca.js`), mãos por fora do braço (`noBraco`), nada na frente do rosto; checagens `CABECA_ATRAVESSA` e `MAO_NA_CABECA`.
 10. **Tranco de 1 quadro:** `trancos.sh` no filme inteiro ANTES do render (mão/cabeça que teleporta); corrigir em `src/liso.js`. `borrao1.py` acha borrão isolado (confete perto da lente apagava rosto; corrigido em `mblur.js`). Ver com `tira.py`.
 
+11. **Abertura sem multidão dura (30/12, intro do LONGO 02: "todo mundo pulando duro e sumindo do nada"):** abrir com 2 ou 3 personagens que agem um no outro, num plano contínuo com causa e efeito; multidão só se cada um tiver ação própria. Ninguém some sem causa visível. Abertura conferida em movimento (1 a cada 2 quadros) antes e depois do render.
+12. **Cena reaproveitada de 16:9 para 9:16** precisa de câmera, tempo e contato refeitos: legenda fora do rosto, gesto da fala inteiro no quadro (quem puxa, a mão que agarra) e apoio visível (banco embaixo de quem senta).
+
 ## Som
 - Efeitos reais (`roblox_base/rsfx3.py` baixa os áudios; `rsfx2.py`, `sfx_cc0`), estéreo, ~100 por minuto ou mais, 9–12 dB abaixo da voz (medir o barramento; o pré-ganho muda por episódio), impacto na palavra-chave.
 - **Som das referências (medido 27/12):** efeito = batida GRAVE, curta e quente (metade da energia < 150 Hz), 75 a 100 por minuto, ambiente baixo e nada estridente. `rsfx3.py` já põe corpo grave em todo impacto e tira o agudo.
