@@ -82,7 +82,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Vila/villager/raid, cavalo, zumbi, esqueleto e raio em DESCANSO nos próximos 10 roteiros, nem como exemplo.
 - Ideias da mesma leva = territórios e formatos diferentes, sem elemento em comum. NADA de emoção sem ele pedir (27/dez/2026): quer curiosidade INSANA, "o que acontece se...", teoria insana e roteiro ABSURDO, em grande escala.
 - TEMPO FIXO: 50s a 1:10 no máximo (28/dez/2026) = 150 a 205 palavras, já com o CTA. Virada de verdade na metade. Revelação nas 2 últimas frases, e acaba.
-- CTA FIXO, sempre exato, logo depois do gancho (28/dez/2026, vale acima de qualquer outra regra de CTA deste canal): "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!" Conectores continuam variando. Rodar `regras/checar.py` antes de entregar.
+- CTA NOVO (30/dez/2026, vale acima de qualquer outra regra de CTA deste canal): "Sem like e inscrição, o creeper explode a sua casa!" Fixo, UMA vez, entre 33s e 47s, logo antes da revelação. NUNCA no começo: a galera saía de 0:04 a 0:12. Ler "RETENÇÃO POR VÍDEO" em `regras/variedade-e-retencao.md`. Rodar `regras/checar.py` antes de entregar.
 
 ### Foco atual (dez/2026)
 - INTERAÇÃO (28/dez/2026): ele gostou do modelo dos roteiros 25 e 26 (o do Nether surpreendeu), mas quer ideias ainda mais surpreendentes e mais conversa em 1ª pessoa com a galera, no jeito dele de falar.
@@ -112,7 +112,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 ### Resumo
 - MINECRAFT = prioridade máxima. FNAF = prioridade alta. Poppy Playtime e Digital Circus só quando ele pedir.
 - Ritmo: 2,94 palavras/segundo. Padrão: 50s a 1:10, 150 a 205 palavras com o CTA fixo. SEMPRE contar as palavras com comando e informar contagem + duração.
-- Estrutura: gancho 0–4s (10–14 palavras) → CTA FIXO → premissa com prova → escalada por "mas / por isso" → re-hook na metade → recompensa só no final → punchline ou pergunta específica.
+- Estrutura: gancho 0–4s (até 14 palavras) → direto na cena → cada fato abre outra pergunta → virada na metade → última pergunta → CTA curto (33s a 47s) → revelação nas 2 últimas frases e corta.
 - Voz: gamer jovem contando descoberta pra amigo. Gírias naturais. Deixas visuais na fala. Variar o gancho.
 - Pedido de ideias = 2 de FNAF + 2 de Minecraft, no formato da Parte 7, com formatos diferentes entre si.
 - Pedido de roteiro = texto LIMPO igual ao do Roblox: só a narração, corrida, SEM separar em blocos nem marcar tempo. (Pedido dele em dez/2026, vale acima da Parte 7.) Contagem e duração em uma linha fora do texto; guia de edição e extras só se ele pedir.
@@ -150,8 +150,8 @@ O roteiro deve citar coisas concretas que existem pra mostrar na tela, a cada fr
 ### Jeito de falar dele (relido nos 20 vídeos dele, dez/2026) — SEGUIR, em versão MELHORADA
 Ele reprovou os roteiros do ouro e da Lua: "estranhos", "entediantes", "muito diferente do jeito que eu falo".
 - Ele EXPLICA uma descoberta em frases de tamanho médio, ligadas umas nas outras. NÃO usar rajada de frases de 2 ou 3 palavras ("Ouro! Quinze segundos! Lua cheia!") nem tom poético ou dramático de trailer.
-- Montagem típica: gancho -> CTA -> "Bem pessoal," + contexto -> "Porém, meus amigos," + quebra -> prova apontada na tela ("nessa cena aqui", "podemos ver que") -> "Ou seja," + conclusão -> opinião dele -> fecho curto ou "Mas e aí? Comenta aí embaixo".
+- Montagem típica: gancho -> "Bem pessoal," + contexto -> "Porém, meus amigos," + quebra -> prova apontada na tela ("nessa cena aqui", "podemos ver que") -> "Ou seja," + conclusão -> opinião dele -> fecho curto ou "Mas e aí? Comenta aí embaixo".
 - Conectores dele: porém, com isso, ou seja, já que, na verdade, logo em seguida, tanto que, além disso, por exemplo, na minha visão, eu acho que.
 - Humor solto e apelidos: "maromba", "coelhão", "nossa mana Ragatha", "pra surpresa de zero pessoas", "o bagulho ficou bom mesmo", "é agora que o bicho pega".
-- CTA dele: o FIXO do creeper, igual em todo vídeo.
+- CTA dele: o curto do creeper, perto do final, igual em todo vídeo.
 - MELHORAR sem trocar a voz: variar o gancho, não repetir "já que" e "bem pessoal" no mesmo roteiro, cortar enrolação, guardar a resposta pro final.

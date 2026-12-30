@@ -26,7 +26,7 @@ Limite: a duração desses vídeos não foi medida e views não provam a causa. 
 
 ## Desenvolvimento e retenção
 1. TAMANHO: TEMPO FIXO de 50s a 1:10 no máximo (regra dele, 28/dez/2026) = 150 a 205 palavras JÁ COM o CTA fixo (ele disse em 28/dez/2026 que o vídeo final sai um pouco mais curto que a conta). Recalibrar quando ele passar a duração real. Passar disso só se cada frase a mais trouxer coisa nova. Nunca passar de 1:10.
-2. Gancho de até 14 palavras. Logo depois, o CTA FIXO, palavra por palavra (28/dez/2026): "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!" Nunca variar.
+2. Gancho de até 14 palavras e DIRETO pra história: nada de like nos primeiros 30s. CTA curto e fixo (30/dez/2026): "Sem like e inscrição, o creeper explode a sua casa!" Ele cai entre 33s e 47s, logo depois de abrir a última pergunta e antes da revelação.
 3. Uma ideia só, aprofundada: um personagem ou objeto que MUDA do começo ao fim. Não empilhar curiosidades.
 4. MEIO: por volta de 45 a 55% do texto, algo derruba o que o vídeo parecia ser (nova pergunta, pista contrária, risco). Não é resumo nem "mas calma".
 5. A cada 2 frases tem imagem nova. Frase que só repete ou comenta a anterior sai.
@@ -42,9 +42,19 @@ Anotar em `regras/ideias-minecraft.md` o território e o formato de cada ideia n
 ## DADOS REAIS (prints do YT Studio, 27/dez/2026) + INTRO E FINAL
 Tempo médio assistido / duração: 0:53/1:15 (71%), 0:45/1:00 (75%), 0:52/1:14 (70%), 0:54/1:12 (75%). Média ~73%. Não se sabe quais vídeos são. O print é a média ao longo das horas, NÃO mostra em que segundo saem: pedir o gráfico de retenção e "Escolheram assistir x Deslizaram". São só 4 vídeos: não tirar regra de duração daqui.
 Ele pediu INTRO e FINAL melhores em todo roteiro. Hipóteses de trabalho, até ter o gráfico de retenção:
-- INTRO: gancho de 8 a 12 palavras, com algo ACONTECENDO (perigo, absurdo ou contradição que se vê), sem entregar a resposta. O CTA fixo leva ~6s, então o gancho precisa deixar uma pergunta que aguente esperar por ele.
-- PRIMEIRA FRASE DEPOIS DO CTA: já é cena e aumenta o problema. Proibido voltar com "É o golem de neve", "Imagina..." ou explicação de contexto. Explicação só dentro da ação.
+- INTRO: gancho de 8 a 12 palavras, com algo ACONTECENDO (perigo, absurdo ou contradição que se vê), sem entregar a resposta. O gancho emenda direto na primeira cena.
+- SEGUNDA FRASE DO VÍDEO: já é cena e aumenta o problema. Proibido voltar com "É o golem de neve", "Imagina..." ou explicação de contexto. Explicação só dentro da ação.
 - RETA FINAL (últimos ~15s): abrir um problema NOVO em vez de só concluir. Nada de resumo, moral ou frase que avisa que está acabando.
 - ÚLTIMA FRASE: revelação ou imagem forte, até ~12 palavras, e corta. Quando couber, ela emenda na primeira frase, pro vídeo recomeçar sem a pessoa notar.
 - CORPO TAMBÉM (28/dez/2026): cada cena cria o problema da próxima, a solução de uma vira a armadilha da outra, e uma pergunta nova abre antes da anterior fechar. Nenhuma cena pode sair sem quebrar a história.
 - Escrever 3 ganchos e 3 finais por roteiro, entregar só o melhor.
+
+## RETENÇÃO POR VÍDEO (4 prints do YT Studio, 30/dez/2026) — vale acima do resto
+- A maior queda é no mesmo ponto, 0:04 a 0:12, bem onde ficava o CTA. Prisão 113,9% > 78,7% (0:08), 54,7% no meio, 35,3% no fim. Armadura 98,6% > 82,8%. Gato 103,3% > 82,9%. O CTA é o suspeito principal; parte da queda no começo é normal em qualquer short. Confirmar comparando os roteiros 28 e 29 com esses.
+- Média: FNAF 82,2% (sem CTA no começo), Minecraft 71,9%.
+- Escolheram assistir: Frase do Herobrine 72,76%, os outros acima de 80%.
+- Views em 30/dez: Mentirosos 169 mil, Oceano 93, Gato 89, Bebê Esqueleto 71, Ouro 61, Armadura 55, Villagers 34, Galinha 23, Prisão 21, Herobrine 13 (os últimos ainda podem subir).
+- RENDE: coisa que todo jogador vê sempre + comportamento escondido; lista com superlativo e mob com personalidade; final que muda o sentido.
+- NÃO RENDE: conta e número em sequência (galinha), mapa e geometria (prisão), seed e Herobrine. No máximo 1 ou 2 números por roteiro.
+- Cada fato responde a pergunta do gancho e abre outra. A explicação principal fica pros últimos segundos.
+- Virada com um toque de emoção no FIM pode (o Gato segurou melhor). Vídeo inteiro emotivo, só se ele pedir.

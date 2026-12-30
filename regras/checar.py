@@ -3,8 +3,8 @@ Uso: python3 regras/checar.py roteiros/minecraft/9-nome.txt"""
 import glob, os, re, sys
 
 RITMO = 2.94
-# CTA fixo dele desde 28/dez/2026: sempre igual, palavra por palavra.
-CTA = "Mas o creeper vai explodir a casa de quem não deixou o like e não se inscreveu no canal!"
+# CTA curto desde 30/dez/2026 (os prints mostraram queda com o CTA nos primeiros 12s).
+CTA = "Sem like e inscrição, o creeper explode a sua casa!"
 DESCANSO = {
     "vila/villager/raid": r"\bvilas?\b|villagers?|aldeã\w*|aldeõ\w*|\braids?\b|saqueador\w*|pillagers?",
     "cavalo/cavaleiro": r"cavalos?\b|cavaleiros?",
@@ -43,8 +43,11 @@ if gancho > 14:
     alertas.append(f"gancho com {gancho} palavras (máximo 14)")
 if texto.count(CTA) != 1:
     alertas.append("o CTA fixo não está exato (ou não aparece uma única vez)")
-elif len(re.split(r"(?<=[.!?])\s+", texto[:texto.index(CTA)].strip())) != 1:
-    alertas.append("o CTA fixo tem que vir logo depois da frase do gancho")
+else:
+    inicio = len(texto[:texto.index(CTA)].split())
+    print(f"CTA aos {inicio / RITMO:.0f}s ({inicio / n:.0%} do texto)")
+    if not 33 <= inicio / RITMO <= 47:
+        alertas.append("o CTA tem que cair entre 33s e 47s, logo antes da revelação")
 for nome, r in DESCANSO.items():
     c = len(re.findall(r, baixo))
     if c:
