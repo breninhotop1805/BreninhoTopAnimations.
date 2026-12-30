@@ -1,6 +1,32 @@
-# FÓRMULA 5.0 — ROBLOX (NUKZI) — 30/dez/2026
+# FÓRMULA 5.0 — ROBLOX (NUKZI) — estilo 100% Archydra, elevado
+
+## CHECAGEM OBRIGATÓRIA (regra dele: "nunca mais vem ideia ruim")
+**A. IDEIA: nota 0 a 10 em cada item. Qualquer item abaixo de 9 = jogar fora e criar outra.**
+1. Cabe em 1 frase e uma criança de 8 anos entende na hora?
+2. A pessoa já viveu a situação de verdade (praia, elevador, bronca da mãe)?
+3. O perigo já está acontecendo na 1ª frase, com um segundo golpe na mesma frase?
+4. Tem alguém teimoso com um motivo bobo que dá raiva e risada?
+5. O congelado do 1º segundo já faz parar de rolar a tela?
+6. A regra do teimoso volta contra ele de um jeito que ninguém adivinha?
+7. Dá pra contar pro amigo em 10 segundos e ele querer ver?
+8. É diferente dos 48 títulos do Archydra e de tudo que já fizemos?
+**B. ROTEIRO: ler cena por cena.** Cada cena é causada pela anterior? Algum trecho de 10 s sem novidade? Toda piada importante foi plantada? Algum furo (alguém devia ver ou ouvir e não viu)? A última surpresa é a melhor piada?
+**C. MÁQUINA:** `python3 regras/checar_roblox.py roteiro.txt "frase do vilão" "objeto" "virada grande"`. Tem que dar APROVADO. Consertar o texto, nunca a régua.
+
+## VIEWS REAIS (@archydra, lidas em 30/dez/2026; mediana dos últimos 48: 3,3 mi)
+Média por tipo, só nos vídeos enviados por ele, sem os 3 mais novos (ainda subindo):
+| Tipo | Média | Exemplos |
+|---|---|---|
+| Preso por adulto/parente teimoso em lugar comum | **6,8 mi** | Piscina 12, Sente Na Frente 7,7, Borda 6,8, Múmia 6,5, Prova 5,5, Cinto 2,5 |
+| Regra de casa/família ao pé da letra | **5,4 mi** | Chorar 7,7, Quarto 7,1, McDonald's 6,2, Buraco 3,1, Dobux 2,9 |
+| Injustiça e vingança | 3,7 mi | Acuse 8,7, Vizinho 4,8, Assinar 3,8, Faixa Preta 2,2, Pia 1,5, Pai 1,4 |
+| Amigo sem noção no desastre | 3,6 mi | Golfinho 4,8, Piloto 4,6, Descarga 2,5, Tornado 2,4 |
+| Fantasia, riqueza, personagem famoso | 3,0 mi | Comida 3,2, Luva 3, Rico 2,9, Jujuba 2,7 |
+Amostra pequena: é direção, não lei. Os dois primeiros tipos são a prioridade. Vilão teimoso rende mais que vilão cruel.
+**Títulos dele, não repetir o tema:** Cuidado Com O Microfone (0.225), Ninguém Abre Essa Porta (0.606), Nunca Carregue O Seu Irmão (1.7), Não Deixe Comida No Prato (3.2), Não Recuse A Jujuba Verde (2.7), Só Entra Quem É Rico (2.9), Nunca Peça Dobux (2.9), Cuidado Com Esse Piloto (4.6), Nunca Siga O Tornado (2.4), Respeite O Meu Pai (1.4), Nunca Acuse Sem Prova (8.7), Nunca Provoque Um Faixa Preta (2.2), Cuidado Com O Vizinho Rico (4.8), Nunca Entre No Quarto Dele (7.1), Não Segure Na Borda (6.8), Nunca Sente Na Frente (7.7), Cuidado Com A Múmia (6.5), Não Tampe Esse Buraco (3.1), Não Dê Descarga (2.5), Cuidado Com A Mãe Saiyajin (2.8), Não Alimente O Golfinho (4.8), Nunca Suba No Bondinho (5.2), Peguei O Seu Nariz (2.1), Não Peça McDonald's Pra Sua Mãe (6.2), Ninguém Solta O Cinto (2.5), Não Encoste Nessa Pia (1.5), Cuidado Com A Luva Do Thanos (3), Não Troque Com O Príncipe (0.93), Ninguém Sai Da Prova (5.5), Cuidado Ao Assinar (3.8), Não Fique Na Piscina (12), Não Faça Ele Chorar (7.7), Não Pegue Esse Martelo (11), Não Saia Da Fila (3.4), Cuidado Com O Teto (3.4), Cuidado Com A Sopa (3.7), Não Escreva No Braço (7.9), Não Me Deixe Em Marte (6.7), Não Brinque Com O Goku (1.6), Não Passe Do Dez (3.5), Não Erre Esse Pênalti (1.8), Não Grite No Museu (0.727), Cuidado Com O Pé Frio (1.7), Não Tire Foto Na Prisão (1.3), Não Escolha A TV (6.2), Cuidado Com O Mágico (0.251), Não Apague Esse Fogo (3.5), Não Vire Comida (6).
+Não deu pra ler: Martelo, Braço, Marte, TV, Vire Comida, Bondinho e outros não enviados (o YouTube pede login).
+
 Base: 28 vídeos virais transcritos palavra por palavra. VALE ACIMA das fórmulas anteriores.
-As visualizações de cada vídeo não foram informadas: o "por que funciona" vem do texto e do ritmo, não de dado de retenção.
 
 ## Números medidos
 | | Referências (28) | Nukzi no ritmo novo |
@@ -59,16 +85,11 @@ Corte: silêncio abaixo de -42 dB, 20 ms antes e 40 ms depois da voz, depois 1,1
 | Ninguém Sai Da Prova | chave pela janela | água subindo | "é só a pia pingando" | pouca emoção |
 | Cuidado Ao Assinar | jogado da própria mansão | contratos | batata | depende de entender contrato |
 
-## Como fazer MELHOR que eles
-- Quase todos são OU engraçados OU emocionantes. O nosso tem os dois: comédia até ~60%, UM golpe no coração em ~70%, vingança, e piada final.
-- O golpe no coração usa o mesmo objeto bobo da comédia.
-- Frase com duplo sentido no clímax ("Esse aqui não tem preço").
-- Final que emenda no começo, pra pessoa assistir de novo.
-- 2 regras no máximo, cada uma mostrada em cena, nunca explicada.
+## Como fazer MAIS CHAMATIVO que ele
+- Situação que TODO brasileiro já viveu, não só um lugar conhecido.
+- Três tentativas que falham por motivos diferentes, e a solução sai da própria regra do teimoso.
+- Pista plantada como piada no começo que vira a última surpresa (montanha que ronca, os trinta botões, a tromba colada).
 - Teste das cenas: se der pra trocar duas de lugar sem quebrar, está errado.
 
 ## O que estava derrubando os nossos (hipótese)
 - Mundo inventado explicado antes do perigo; nomes próprios; saltos de dias; final triste parado; menos acontecimentos por segundo.
-
-## Conferir antes de entregar
-Palavras 645 a 730 | perigo e culpado na 1ª frase | frase do vilão 2 a 3 vezes | objeto 3+ vezes | contagem na tela | algo novo a cada 8 a 12 s | solução plantada | piada final + CTA curto | título de 2 a 5 palavras.

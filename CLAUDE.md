@@ -20,21 +20,20 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 
 ## ROBLOX
 
-### FÓRMULA 5.0 (30/dez/2026, 28 virais) — VALE ACIMA DE TODAS AS OUTRAS
-**Ler `regras/roblox-formula-5.md` antes de qualquer ideia ou roteiro de Roblox.** Resumo:
-- Os vídeos dele estão flopando e ele quer retenção, views e dinheiro. Régua: MELHOR que as referências, não igual.
-- 1ª frase = injustiça já acontecendo, feita por quem devia cuidar. Mundo não se explica antes. Vilão com motivo mesquinho.
-- Um lugar só que toda criança conhece + 1 absurdo, tempo quase real, contagem visível, algo novo a cada 8 a 12 s.
-- Frase do vilão volta contra ele. Objeto bobo com 3+ funções. Solução plantada. Sem nomes próprios (só Nukzi).
-- Comédia até ~60%, UM golpe no coração em ~70% com o objeto bobo, justiça, última surpresa que emenda no começo, CTA curto ligado à história.
-- Falas: podem ser 20 a 35, curtíssimas. Vale acima dos limites antigos de 4 a 6 e 7 a 13.
-- RETENÇÃO DOS ANTIGOS (ele informou 30/dez/2026): saíam entre 1:09 e 1:20 em vídeos de 2:10 a 2:20 (~53 a 57%). Regra: virada GRANDE perto de 0:55 a 1:15, que muda a pergunta da história, e outra virada até 1:50. Medir com comando em que segundo cada uma cai.
-- Feitos com ela (não repetir): 16 fila do mercado (ele gostou, mas quer nível ainda maior); 17 fada do dente e irmão banguela; 18 polvo no gol e regra do juiz; 19 preso na máquina de garra. Frases do vilão já usadas: "A fila não espera ninguém", "Não vai doer nadinha", "Mostra na regra", "Quase! Tenta de novo!".
+### ESTILO ÚNICO: 100% ARCHYDRA, ELEVADO (30/dez/2026) — VALE ACIMA DE TUDO NESTA SEÇÃO
+**Antes de qualquer ideia ou roteiro: ler `regras/roblox-formula-5.md` e passar pela CHECAGEM OBRIGATÓRIA que está nele.** Ele reprovou os roteiros 17 a 19 pela mistura: NÃO existe mais meio a meio nem Custki. Canal de referência: @archydra. Objetivo: ser MAIS chamativo que ele. "Nunca mais vem ideia ruim."
+- Molde que mais rende: pessoa conhecida e TEIMOSA (não malvada) + regra boba do dia a dia + perigo no corpo + um lugar só + contagem. A regra dela vira contra ela no fim.
+- Comédia do começo ao fim, pela lógica de cada personagem. Emoção só de leve e rápida. Nada de sacrifício, choro longo, mundo inventado ou contrato complicado.
+- TESTE DA FRASE: a ideia cabe em 1 frase e qualquer criança já viveu aquilo (ser enterrado na areia, "em casa a gente conversa", criança não aperta botão).
+- Título no formato dele: "Não / Nunca / Cuidado Com / Ninguém ..." + 😭, 😱 ou 😰. 3 a 6 palavras.
+- Virada GRANDE entre 0:50 e 1:20 (os antigos perdiam a galera entre 1:09 e 1:20). Outra até 1:50.
+- Falas: 25 a 42, curtíssimas. Reticências: no máximo 2. Sem nomes próprios.
+- Criar pelo menos 10 ideias, descartar em silêncio e entregar só as que tiram 9 ou 10. Rodar `regras/checar_roblox.py` em cada roteiro.
+- Feitos: 16 fila do mercado (gostou), 17 fada do dente, 18 polvo no gol, 19 máquina de garra (reprovados pela mistura), 20 enterrado na areia, 21 elevador e síndica, 22 mãe calma (aguardando opinião).
 
 ### Formato
 - DURAÇÃO NOVA (30/dez/2026): 2:25 a 2:45, já SEM SILÊNCIOS e em 1,18x. Medido na narração dele: 4,44 palavras/s. Alvo: 645 a 730 palavras (centro 690). SEMPRE contar com comando. Nunca encher linguiça: palavra a mais = acontecimento a mais.
 - Ideias: estilo "histórias do Roblox" (vídeos virais verticais), com gancho, mundo, escalada, pistas, virada e final.
-- Variar os títulos: não usar só "NÃO faça X".
 
 ### Protagonista (skin do canal) — NUNCA ERRAR
 - NOME: **NUKZI** (o canal de Roblox se chama Nukzi). O protagonista/narrador é sempre ele. NUNCA usar Breno/Breninho neste canal, nem pro protagonista nem pra outro personagem.
@@ -45,64 +44,10 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Qualquer poder/mudança no protagonista acontece na cartola, roupa, mãos ou expressão — nunca em cabelo.
 - A cartola é só uma restrição pra os poderes não ficarem estranhos. NÃO usar a cartola como tema, centro ou piada das ideias e roteiros. Só mexer nela quando a história pedir de verdade.
 
-### Fórmula que funciona (análise de ~18 vídeos virais)
-1. Primeira frase = mundo + regra absurda + "e hoje aconteceu comigo" ("Nesta cidade...", "Neste mundo...", "Neste reino...").
-2. 3 exemplos engraçados da regra antes de ficar sério.
-3. Âncoras emocionais simples (mãe, avó, avô, melhor amigo).
-4. Escalada contada em dias/números ("Na segunda... na quarta... na sexta").
-5. Pistas escondidas à vista, pagas na virada.
-6. Virada que reinterpreta tudo; fraqueza vira força; sacrifício espelhado emociona.
-7. Última frase faz callback da primeira com sentido novo.
-8. Números específicos (chave 47, 9.012 palavras, 88 "sim").
-9. Frases curtas, linguagem de criança, cada frase = uma imagem.
-10. Alternar gêneros: terror, romance, comédia, fantasia, drama.
-
-### Fórmula 2.0 (análise de mais 13 virais, dez/2026) — TEM PRIORIDADE sobre a lista acima
-1. MUNDO FÍSICO E GRANDE, não só uma regra fofa: um lugar/mecânica que já é a imagem do vídeo (vila na boca de um dragão, tabuleiro gigante, vila sobre a neve).
-2. AMEAÇA COM ROSTO: vilão ou criatura que age e aperta o cerco. Perder tem consequência física.
-3. Protagonista FAZ coisas: escolhe, arrisca, quebra a regra. Nunca só percebe/entende.
-4. POUCO DIÁLOGO: a NARRAÇÃO conduz a história. Em geral 4 a 6 falas por roteiro (comédia pode chegar a 8), só nos momentos que valem: ameaça, frase-chave, virada, última linha. O resto vira narração ("ele mandou eu sair", "ela contou que..."). Nada de pingue-pongue de falas. Contar as falas antes de entregar.
-5. FRASE-CHAVE de duplo sentido plantada no começo e paga no fim.
-6. TRAIÇÃO ou segredo de alguém próximo é a virada mais forte.
-7. VIRADA DUPLA: resolve o clímax e, nos últimos 10s, vira de novo.
-8. A solução usa uma regra já contada (nada cai do céu).
-9. Final variado: sombrio, épico, cômico ou gancho pra continuação.
-
-### Fórmula 3.0 (mais 7 virais, dez/2026)
-- A primeira frase traz a lei do mundo E o segredo do narrador ("todos somos velas... e eu sou feito de pedaços dos outros").
-- Um OBJETO pequeno carrega a história: aparece cedo, parece detalhe, e resolve ou destrói no final.
-- O poder tem um preço ou uma brecha dita logo no começo. A mesma brecha volta na última frase.
-- O final não resolve: MUDA quem a pessoa acha que o narrador é, ou mostra que a vitória criou o problema novo. A última frase é uma imagem, não uma moral.
-- Presente ou passado, mas sempre ação: ninguém fica explicando o mundo por mais de 3 frases.
+### Temas já feitos
 - Ideias já feitas (não repetir): ver `roteiros/roblox/` e os temas: portas nas costas, monstros embaixo da cama, desfazer nó, mentira pesa, bolso do gigante, esconde-esconde, chefão, cupido e Morte, montanha-russa, nuvem, escola de vilões, nave, casa que corre, museu de cera, dublê, trem 7:50, mansão, prisão de monstros, cidade que não pode parar de andar, quem se apaixona flutua, força que vem do medo, carta do dia pela metade, votação da baleia, corpo roubado.
-- Ele disse que algumas ideias ficaram SIMPLES DEMAIS (27/dez/2026). Equilíbrio: premissa em 1 frase, mas história CHEIA: 2 ou 3 cenas grandes de ação, pista escondida em piada, solução por brecha da regra e virada que muda o sentido da 1ª frase. Batidas no YouTube: todo mundo tem narrador (1,3 mi), abraço troca de corpo (5,1 mi).
-- APRENDIZADO (27/dez/2026): porta nas costas, embaixo da cama e poder inútil FLOPARAM (ele disse). Hipótese: difíceis de explicar em 1 frase e com o mesmo final sombrio em aberto. Regra nova: a premissa tem que caber em 1 frase que uma criança entende na hora e virar título de 2 a 5 palavras; 1 regra só; finais de tipos diferentes na mesma leva.
-
-### EQUILÍBRIO CUSTKI + 4.0 (feedback dele, 27/dez/2026) — VALE ACIMA DE TODAS AS FÓRMULAS
-Ele gostou das ideias da 4.0 (paraquedas, asilo, bilhete, gorila), mas achou HUMOR DEMAIS e sentiu falta do Custki antigo. Gosta dos dois: misturar.
-- ALMA do Custki: mundo com lei própria, segredo do narrador, mistério, traição, sacrifício, vilão que dá medo, virada que muda tudo, emoção de verdade. Referências: NÃO OLHE PARA TRÁS, NÃO CAIA, NÃO CRUZE A LINHA, NÃO FALE, CUIDADO COM O REI.
-- MOTOR da 4.0: perigo na 1ª frase, presente, causa e efeito, objeto que volta, frase do vilão que volta, relógio correndo.
-- HUMOR é tempero: 2 ou 3 piadas curtas, quase todas na primeira metade. Clímax, virada e final são sérios. Nada de onomatopeia em excesso nem solução pastelão.
-- O CTA final não pode quebrar um final emocionante ou sombrio: nesse caso, combinar com o clima ou tirar.
-- LEVA DE 3: 1 mais Custki, 1 meio a meio, 1 mais 4.0. Mesmo padrão profissional de escrita nos três, prendendo até o fim.
-- Mundos grandes e variados (reino, ilha, torre, deserto, espaço), não só casa e cidade comum.
-
-### Fórmula 4.0 (mais 7 virais de outro criador, 27/dez/2026) — misturar com o Custki, conforme o EQUILÍBRIO acima
-Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo, Marte, gêmeo do braço. 2:28 a 2:43, 4,5 a 4,8 palavras/s, frases de 5 a 6 palavras em média.
-1. TEMPO PRESENTE, em cena: "Eu abro. Ele corre." Quem assiste vive junto, não ouve lembrança.
-2. Gancho = INJUSTIÇA ou perigo já acontecendo na 1ª frase, feito por alguém com rosto (amigo, irmão, chefe). Explicação do mundo só depois, em 1 ou 2 frases. Só 2 dos 7 abrem com "Nesta cidade/mundo": alternar.
-3. FRASE DO VILÃO dita no começo volta no fim contra ele, na boca do protagonista.
-4. OBJETO BOBO (batata, pato, chiclete) aparece pelo menos 3 vezes, cada vez com uma função nova, e ajuda a resolver.
-5. CADEIA de causa e efeito: cada cena provoca a próxima. Cabe "por isso" ou "só que" entre elas, nunca "e depois".
-6. Relógio correndo com número na tela (metros, minutos, vezes).
-7. Piada em 3 tempos, a 3ª quebra o padrão. Som na narração: "Crec!", "Tchibum!".
-8. O protagonista é BOM: ajuda até quem fez mal. O vilão cai pela própria ganância.
-9. Final em 3 batidas: justiça, imagem carinhosa ou engraçada, e uma última surpresa.
-10. CTA na última frase, piada curta ligada à história: "Se inscreve, ou o vizinho fica com a batata." (Vale pro Roblox, criar uma nova por roteiro.)
-11. Do Custki, manter: pista escondida, virada que muda o sentido do começo, emoção de verdade.
-- FALAS: aqui podem ser 7 a 13, curtas (até 8 palavras quase sempre). A narração continua conduzindo. Vale acima do limite de 4 a 6.
-- Feitos com ela: paraquedas roubado, asilo dos heróis, bilhete na geladeira, gorila do zoológico (gente fantasiada).
-- Feitos no EQUILÍBRIO (28/dez/2026): torre que afunda na lava por causa do ouro; cidade das cem vidas (duelo perdido de propósito). Finais emocionantes, sem CTA.
+- Também feitos: paraquedas roubado, asilo dos heróis, bilhete na geladeira, gorila do zoológico, torre na lava, cidade das cem vidas.
+- FLOPARAM: porta nas costas, embaixo da cama, poder inútil (difíceis de explicar em 1 frase).
 
 ### VÍDEO LONGO (projeto novo, dez/2026)
 - Uma ideia gera 2 vídeos: o LONGO (história completa) e um SHORTS com a mesma história, um pouco diferente, que corta no CLÍMAX e chama: "O vídeo completo está no canal!".
@@ -152,7 +97,7 @@ Vídeos: McDonald's/mãe do sim, piscina, mansão x barraco, mãe Hulk, martelo,
 - Régua: nada que a maioria já viu, sabe ou parou pra pensar. Canal com 1 milhão de inscritos: conferir cada prova na wiki antes de sugerir.
 
 - DEPOIS DE CADA ROTEIRO: colocar o melhor TÍTULO, cada canal no SEU estilo (não misturar):
-  - ROBLOX (Nukzi) = estilo Custki. Shorts: 2 a 5 palavras, tudo maiúsculo, 😭 ou 😱 ("SOU O MAGO MAIS FRACO 😭"). Longo: frase em 1ª pessoa com a história toda + emojis + "| Animação de Roblox".
+  - ROBLOX (Nukzi) = estilo Archydra nos shorts: "Não Me Enterre Na Areia 😭" (3 a 6 palavras, Primeira Letra Maiúscula, emoji 😭 😱 😰). Longo: frase em 1ª pessoa com a história toda + emojis + "| Animação de Roblox".
   - PRINCIPAL (@BreninhoTop18yt) = estilo dele: 5 a 9 palavras, MAIÚSCULA só nas palavras fortes, nome do jogo no fim, "!" ou "?", e "#shorts". Ex.: "Os Animatronics MAIS RÁPIDOS de CADA FNAF! #shorts" (121 mil). SEM 1ª pessoa estilo Custki.
   - Nos 48 shorts recentes dele, superlativo rendeu mais (MAIS RÁPIDOS 121 mil, MAIS INTELIGENTES 91 mil) que pergunta "Porque..." (média ~43 mil). Preferir superlativo, segredo ou afirmação. Em pergunta o certo é "Por que", separado.
 - PENDENTE NA PRÓXIMA LEVA (ele volta 27/dez/2026 pra ver ideias): reler as referências dele e trazer 3 ideias já nas regras de variedade. Ele já respondeu sobre retenção: saem no meio e no final. Falta só o print do gráfico, se ele quiser mandar.
