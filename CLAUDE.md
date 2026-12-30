@@ -3,6 +3,19 @@ Histórico completo, com o motivo de cada regra e lições por episódio: `regra
 quando a cena pedir. Em conflito, vale ESTE arquivo. Regra nova dele entra aqui, curta, substituindo a antiga; o detalhe vai para o arquivo completo.
 Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pastas `fnaf_*`, ver o fim).
 
+## NOVA FASE (30/12/2026, "nosso novo estilo"; VALE ACIMA de tudo que contradisser abaixo). Pedido completo: `regras/nova_fase/PEDIDO_30-12.txt`; números: `roblox_base/ANALISE_REFERENCIAS_v10.md`
+- **Base para copiar: `roblox_ep56`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
+- **Câmera é o principal.** Um plano longo (média 2–2,3 s, 26 a 35 cortes/min) com VARRIDAS de 0,2–0,35 s dentro dele a cada frase (`CAM` + `k_`), seguindo exatamente o que é falado; entre varridas ela deriva, nunca para. Todo corte escondido num arranque (`varre.js`). A abertura é longa e a mais rápida do vídeo: close extremo → voa para trás e mostra o problema inteiro.
+- **Ritmo igual do começo ao fim:** a retenção cai em 1:09–1:20; entre 45% e 65% do vídeo tem de haver virada de lugar, hora, regra ou perigo, com o contador visível voltando.
+- **Acabamento rico, bem colorido, "realista" no jeito Roblox, sem cara de PNG colado:** relevo de verdade (tijolo, telha, tábua, folha, grama e pedra em 3D com `rico.js`/`natureza.js`), sombra de contato forte (`sombra2.js`), céu azul vivo. **Pele, cabeça e mão 100% lisas; textura só em roupa, objeto e cenário.**
+- **Mão das meninas = mão oficial do corpo `fem`; mão quadrada só nos meninos.**
+- **Proibido texto 3D voando** (número, palavra ou onomatopeia flutuante), só se o roteiro REALMENTE pedir. Texto apenas em objeto do mundo (placa, visor, relógio).
+- **Legenda:** entrada muito rápida e um pouco bruta, crescendo do CENTRO da palavra (nunca vindo de baixo), sem quicar e sem desfoque.
+- **Som:** menos efeitos (≈ 60–75/min com passos; no máximo 10 pancadas graves/min), profissionais e no quadro exato.
+- **Voz:** sem silêncios e `atempo=1.18`. Borrão `SHUT = 0.006`.
+- Bicho, chapéu e objeto nunca sobrepostos (siri × cartola foi bug cobrado).
+- Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
+
 ## Economia de tokens (pedido dele, 27/12/2026: "sem perder nada de qualidade")
 - Checagem automática primeiro; abrir imagem só com ela zerada. Folha do vídeo inteiro UMA vez antes do render e UMA no vídeo final (330 px por quadro); no meio, só cenas mudadas e de risco (mão, bicho, objeto, chão, exceções).
 - Reaproveitar elenco, texturas, sons e ferramentas. Ler só o trecho de código necessário; saídas curtas (`tail`, `grep`). Poucas mensagens no caminho.

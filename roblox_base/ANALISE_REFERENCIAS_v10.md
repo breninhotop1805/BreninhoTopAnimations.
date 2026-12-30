@@ -24,7 +24,7 @@ Régua: `roblox_base/v10/medidas/mede.py` + `ana.py`. Vale mais que v3..v9 onde 
 5. Quase sem borrão, mesmo a 5 larguras/s: o quadro da varrida é nítido.
 
 ## 3. Imagem
-- Pele, cabeça e mão 100% lisas. Textura só em roupa, objeto e cenário, e é LEVE e pintada: reboco claro com manchas suaves, madeira de desenho com veio largo, azulejo com rejunte limpo, folha grande. Nada de mancha escura, ferrugem, cimento sujo, madeira podre.
+- Pele, cabeça e mão 100% lisas. Textura só em roupa, objeto e cenário, mas o acabamento é GEOMETRIA + detalhe (correção dele, 30/12: nada de PNG colado): árvore folha a folha, palmeira com folíolos, telhado telha a telha, muro pedra a pedra, veneziana ripada, areia com grão e relevo, vão entre tábuas, grama 3D, mar com cáustica e espuma, sombra de contato forte. Nada de mancha escura, ferrugem, cimento sujo, madeira podre.
 - Sol quente de um lado, sombra bem recortada e colorida (azul/roxa), céu azul com nuvem. Interior claro com janela grande dando para verde. Noite azul-violeta clara, nunca preta.
 - 6 a 9 cores vivas no quadro: parede creme/amarela/menta + armário turquesa + vermelho forte + roupa do elenco em cor chapada. Cada personagem tem uma cor dona (reconhecível de costas).
 - O mundo muda de verdade no meio (dia → fim de tarde laranja → noite), a paleta troca 3 a 4 vezes.
