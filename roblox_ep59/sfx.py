@@ -38,7 +38,7 @@ def ziper(d, r=1.0, seed=0):  # zipper = real tooth clicks (tic recording) fired
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose
-AMB = dict(ruaP=('topo', .24), busP=('interior', .34), larP=('noite', .16), salaP=('interior', .2), cadernoP=('interior', .16))
+AMB = dict(mercadoP=('interior', .22), dentroP=('interior', .3), estradaP=('topo', .22))
 BEDS_ = []
 for i, (t, n) in enumerate(SH):
     e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
@@ -57,7 +57,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return {'ruaP': 'pedra', 'larP': 'madeira'}.get(k, 'madeira')
+        return {'estradaP': 'pedra', 'mercadoP': 'pedra'}.get(k, 'madeira')
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()
