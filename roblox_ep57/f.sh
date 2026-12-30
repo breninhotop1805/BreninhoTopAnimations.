@@ -1,6 +1,6 @@
 #!/bin/bash
 # f.sh out.jpg "names or A:B" ["fracs"] [cell width] [shots per row] : vertical sheet, one browser
-cd "$(dirname "$0")"; O=$1; D=out/f_$(basename $O .jpg); mkdir -p $D; find $D -name 't*.jpg' -delete; FR=${3:-.12 .5 .9}
+cd "$(dirname "$0")"; bash mkshots.sh >/dev/null || exit 1; O=$1; D=out/f_$(basename $O .jpg); mkdir -p $D; find $D -name 't*.jpg' -delete; FR=${3:-.12 .5 .9}
 python3 - "$2" "$FR" > $D/l <<'P'
 import sys; from shotlist import shots
 S=shots()+[(160.8,'')]; a=sys.argv[1]; r=range(*[int(v) for v in a.split(':')]) if ':' in a else [i for i,s in enumerate(S) if s[1] in a.split()]

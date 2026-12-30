@@ -21,7 +21,7 @@ function comps(m, W) { const n = W.length / 3, par = new Int32Array(n).map((_, i
 const boxOf = (W, ids) => { const b = new THREE.Box3(), v = new THREE.Vector3(); for (const i of ids) b.expandByPoint(v.set(W[i * 3], W[i * 3 + 1], W[i * 3 + 2])); return b; };
 function lumTex(img) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), a = d.data;
   let s = 0, n = 0; for (let i = 0; i < a.length; i += 4) { if (a[i + 3] < 20) continue; s += 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; n++; } const mean = s / Math.max(1, n), k = 200 / mean;
-  for (let i = 0; i < a.length; i += 4) { const l = Math.min(255, (0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]) * k); a[i] = a[i + 1] = a[i + 2] = l; } g.putImageData(d, 0, 0);
+  for (let i = 0; i < a.length; i += 4) { const l = Math.min(255, (0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]) * k) * 0.6 + 100; a[i] = a[i + 1] = a[i + 2] = l; } g.putImageData(d, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; return t; }
 export async function loadHairs(base = '/assets/glb/') { const L = new GLTFLoader();
   for (const [k, S] of Object.entries(SRC)) { const g = await L.loadAsync(base + S.f); g.scene.updateMatrixWorld(true); const byName = n => { let r; g.scene.traverse(o => { if (o.isMesh && o.name === n) r = o; }); return r; };
