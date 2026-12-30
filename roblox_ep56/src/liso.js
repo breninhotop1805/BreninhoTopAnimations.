@@ -1,11 +1,29 @@
 // one-frame pose jumps (found by trancos.sh): the person leaves the pose of frame q-1 and reaches the new one in d seconds. LISO[shot] = [[character, q, d], ...]
 import * as THREE from 'three';
-export const LISO = {
-  abraco_puxa: [['mae', 12, 0.25]], arranca: [['nukzi', 12, 0.17]], puxada: [['kito', 21, 0.17]], grade_2026: [['nukzi', 37, 0.17]], pega_pote: [['nukzi', 37, 0.2]], tampa_boca: [['nukzi', 5, 0.3]], porta_bate: [['nukzi', 19, 0.1]],
-  kito_sai: [['kito', 29, 0.3, 'pula da agua para a areia']], sorveteiro: [['sorveteiro', 24, 0.2], ['noiva', 24, 0.2], ['sorveteiro', 43, 0.2], ['noiva', 43, 0.2]], passos_param: [['contador', 42, 0.17]], kito_pula: [['kito', 6, 0.17]], pulo_colo: [['nukzi', 13, 0.17], ['mae', 13, 0.17]],
-  salva_vidas: [['salvavidas', 29, 0.2], ['porteiro', 29, 0.2], ['salvavidas', 48, 0.2]], mae_travou: [['nukzi', 26, 0.23]], nina_perdida: [['nina', 26, 0.25]], abre_familia: [['nina', 15, 0.17]], nina_conta: [['nina', 70, 0.2], ['nina', 82, 0.2], ['nina', 93, 0.2]], abre_nao_deu: [['nukzi', 22, 0.15]],
-  tatuado: [['tatuado', 35, 0.2], ['velhinho', 35, 0.2], ['tatuado', 54, 0.2]], empurra_ultimos: [['kito', 11, 0.13], ['nukzi', 11, 0.13]], mao_puxa: [['porteiro', 34, 0.15]], primeiro_abraco: [['mae', 30, 0.2]], segura_ombro: [['porteiro', 9, 0.17], ['porteiro', 63, 0.17]], empurro_kito: [['nukzi', 11, 0.13]],
-  chamo_porteiro: [['nukzi', 14, 0.17]], segura_rosto: [['mae', 21, 0.17]], ganha_kito: [['kito', 9, 0.17]], des_bigode: [['kito', 45, 0.13], ['nukzi', 45, 0.13]], esperou_ano: [['kito', 31, 0.2]] };
+export const LISO = { // EP56
+  enterrado: [['irmao', 53, 0.23]],
+  vai_embora: [['irmao', 32, 0.23]],
+  achei_bola: [['menino_bola', 25, 0.15]],
+  distancia: [['menino_bola', 26, 0.2]],
+  nao_sou_bola: [['menino_bola', 26, 0.15]],
+  vinte_criancas: [['c0', 14, 0.15], ['c10', 48, 0.15]],
+  juiz_corda: [['juiz', 14, 0.23]],
+  que_realista: [['juiz', 19, 0.15]],
+  amigo_pula: [['amigo', 24, 0.2]],
+  so_artista: [['juiz', 17, 0.15]],
+  eu_que_fiz: [['irmao', 18, 0.2]],
+  relaxa_so_areia: [['irmao', 84, 0.2]],
+  foi_o_canudo: [['amigo', 34, 0.15], ['juiz', 16, 0.23]],
+  canudo_pode: [['juiz', 18, 0.15]],
+  perde_buggy: [['irmao', 73, 0.2]],
+  pula_e_cava: [['irmao', 47, 0.23]],
+  braco: [['nukzi', 32, 0.15]],
+  corda_de_novo: [['juiz', 13, 0.2]],
+  primeiro_lugar: [['juiz', 23, 0.2]],
+  todos_apontam: [['c0', 3, 0.15], ['c1', 5, 0.15], ['c2', 6, 0.15], ['c4', 9, 0.15], ['c5', 10, 0.15], ['c7', 13, 0.15], ['c9', 14, 0.15], ['c12', 17, 0.15], ['c13', 18, 0.15]],
+  mae_conta: [['mae', 32, 0.15]],
+  tchauzinho: [['pai', 14, 0.15]]
+};
 const PO = new Map(); const nos = c => { const L = []; c.root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh) L.push(o); }); return L; };
 // before anything else in renderAt: poses of frame q-1 (once per shot and character)
 export function lisoGrava(sh, C, roda) { for (const [n, q] of LISO[sh.name] || []) { const k = sh.name + n + q; if (PO.has(k)) continue; roda(sh.t + 0.004 + (q - 1) / 30); const c = C.find(c => c.name === n); PO.set(k, nos(c).map(o => [o, o.position.clone(), o.quaternion.clone()])); } }

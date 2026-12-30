@@ -38,7 +38,7 @@ def ziper(d, r=1.0, seed=0):  # zipper = real tooth clicks (tic recording) fired
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose
-AMB = dict(rcS=('frio', .22), nomesS=('interior', .3), lar=('interior', .3), casaD=('jardim', .2), portaP9=('jardim', .2), desK=('jardim', .2), tor8=('caverna', .3), marN=('marnoite', .2), guaS=('interior', .3), ruaS=('frio', .2), praP=('mardia', .3), mB=('mardia', .3), espS=('interior', .3), banS=('interior', .3), quaS=('interior', .3), M9=('marnoite', .22), TS=('frio', .25), memD=('interior', .3), dentro=('interior', .3), escS=('interior', .3), numG=('fundo', .25), beS=('frio', .2), DES=('passaros', .12), maoCai=('fundo', .25), vazio9=('fundo', .25), pocS=('fundo', .25), glob=('fundo', .2), calS=('fundo', .2), numS=('fundo', .2), ilhaS=('mardia', .2), praS=('uivo', .2), C5=('fundo', .2))
+AMB = dict(praia=('ondas', .2), corteP=('interior', .3), carroP=('barco', .12), baldeP=('interior', .3), fundoP=('caverna', .3), estradaP=('brisa', .24))
 BEDS_ = []
 for i, (t, n) in enumerate(SH):
     e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
@@ -57,7 +57,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return 'terra' if k == 'praP' else 'duro' if k in ('lar', 'casaD', 'portaP9', 'guaS', 'banS', 'quaS', 'escS', 'espS', 'memD') else 'pedra'
+        return 'terra'
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

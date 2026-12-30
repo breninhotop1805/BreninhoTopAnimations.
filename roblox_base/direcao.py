@@ -5,7 +5,7 @@ R='/home/user/BreninhoTopAnimations./roblox_ep%s/'
 def an(ep):
     F=[]
     import glob
-    G=[l.split('LOG DIR ')[1] for g in glob.glob('out/ckr_*.log')+([] if glob.glob('out/ckr_*.log') else glob.glob('out/dir_*.log')) for l in open(g,errors='ignore') if 'LOG DIR ' in l]
+    G=[l.split('LOG DIR ')[1] for g in glob.glob('out/ckr_*.*')+([] if glob.glob('out/ckr_*.*') else glob.glob('out/dir_*.log')) for l in open(g,errors='ignore') if 'LOG DIR ' in l]
     for l in sorted(set(G),key=lambda l:float(l.split()[0])):
         p=l.split(); c=list(map(float,p[2].split(','))); A={}
         for a in p[4:]:
