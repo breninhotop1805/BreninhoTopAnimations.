@@ -13,6 +13,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Legenda:** entrada muito rápida e um pouco bruta, crescendo do CENTRO da palavra (nunca vindo de baixo), sem quicar e sem desfoque.
 - **Som:** menos efeitos (≈ 60–75/min com passos; no máximo 10 pancadas graves/min), profissionais e no quadro exato.
 - **Voz:** sem silêncios e `atempo=1.18`. Borrão `SHUT = 0.006`.
+- **Saia, vestido e avental = pano de verdade** (`saia.js`, `c.panos`, roda todo quadro): a perna nunca atravessa. Conferir com `QX=saiam=1` no check (lista `PERNA_SAIA`) e olhar alguém de saia andando, correndo e sentado (bug do EP58, visto só no vídeo final).
 - Bicho, chapéu e objeto nunca sobrepostos (siri × cartola foi bug cobrado).
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
 
