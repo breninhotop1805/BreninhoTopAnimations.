@@ -1,4 +1,4 @@
-"""EP53 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
+"""EP60 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
 Beds follow the set of each part. Letters read aloud (quotes) get no effect: the score reader refuses events there and the beds go down."""
 import sys, os, re, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx3 import *
@@ -35,15 +35,27 @@ def ziper(d, r=1.0, seed=0):  # zipper = real tooth clicks (tic recording) fired
         u = t / d; q = c[int(g.integers(4))]; i = int(t * SR); m = min(len(q), n - i); y[i:i + m] += q[:m] * (.6 + .4 * g.random()) * (.55 + .45 * u); t += 1 / ((85 + 75 * u) * r) * (.9 + .2 * g.random())
     w = bp(g.standard_normal(n), 1400 * r, 5200 * r, 1); w = w / (np.abs(w).max() + 1e-9) * np.abs(y).max() * .28
     return level(fade(y + w * (.4 + .6 * np.arange(n) / n), .008, .05), .17)
+def rodas(d, seed=0):  # little wheels over paving stones: soft low rumble plus muted stone joints
+    r = np.random.default_rng(seed); n = int(d * SR); x = lp(r.standard_normal(n), 150, 2); x = x / np.abs(x).max(); y = np.zeros(n + SR); q = fade(pitch(real('madeira'), .8)[:int(.07 * SR)], .001, .05); q = lp(q, 900, 2); q = q / np.abs(q).max(); t = 0.0
+    while t < d: i = int(t * SR); y[i:i + len(q)] += q * (.35 + .5 * r.random()); t += .055 * (.8 + .5 * r.random())
+    return level(fade(x * .8 + y[:n] * .55, .08, .12), .12)
+def buzina(d):  # truck horn, low and round
+    t = tt(d); y = sum(np.sign(np.sin(2 * np.pi * f * t)) * a for f, a in ((174.6, 1), (220, .8), (87.3, .7))); y = lp(y, 900, 3); return level(fade(y * (1 - .15 * np.exp(-t * 20)), .03, .09), .16)
+def ronco(d, seed=0):  # snore: throat flutter in, puff out
+    r = np.random.default_rng(seed); t = tt(d); u = t / d; e = np.sin(np.pi * np.clip(u / .62, 0, 1)) ** 1.2; f = .5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(24 + 9 * u) / SR)); x = bp(r.standard_normal(len(t)), 110, 620, 2); x = x / np.abs(x).max() * e * (.25 + .75 * lp(f, 120, 1)); p = bp(r.standard_normal(len(t)), 300, 1300, 1); x += p / np.abs(p).max() * .22 * np.sin(np.pi * np.clip((u - .68) / .3, 0, 1))
+    return level(fade(x, .02, .05), .15)
+def freio(d, seed=0):  # slippers dragging on stone
+    r = np.random.default_rng(seed); t = tt(d); x = bp(r.standard_normal(len(t)), 160, 1700, 1); x *= .6 + .4 * np.sin(2 * np.pi * 17 * t) * r.uniform(.7, 1); return level(fade(x, .03, .25), .17)
+MEUS = dict(rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose
-AMB = dict(mercadoP=('interior', .22), dentroP=('interior', .3), estradaP=('topo', .22))
+AMB = dict(ladeira=('topo', .2), lar=('interior', .22), mar=('ondas', .26))
 BEDS_ = []
 for i, (t, n) in enumerate(SH):
     e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
     if not q: continue
-    if n in ('silencio',): continue
+    if n in ('quieto', 'rua_para'): continue
     if BEDS_ and BEDS_[-1][0] == q[0] and abs(BEDS_[-1][2] - t) < 2.5: BEDS_[-1][2] = e
     else: BEDS_.append([q[0], t, e, q[1]])
 if __name__ == '__main__':
@@ -57,7 +69,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return {'estradaP': 'pedra', 'mercadoP': 'pedra'}.get(k, 'duro')
+        return {'ladeira': 'pedra', 'mar': 'pedra'}.get(k, 'duro')
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()
@@ -68,6 +80,7 @@ if __name__ == '__main__':
         for a, b in Q:
             if a - .02 <= t < b - .06: q = None
         if q is None: continue
+        if q[0] in MEUS: T.add(MEUS[q[0]](float(q[2]) if len(q) > 2 else .6, *([n] if q[0] != 'buzina' else [])), t, g * .9); continue
         if q[0] == 'fecho': T.add(ziper(float(q[2]) if len(q) > 2 else .35, float(q[1]) if len(q) > 1 else 1.0, n), t, g * .9); continue
         T.r(q[0], t, g * .9, pan, float(q[1]) if len(q) > 1 else 1.0, float(q[2]) if len(q) > 2 else None)
     T.q = (); T.save(H + '/out/sfx.wav'); print('sfx', n, 'falas', len(Q), 'por minuto', round(n / D * 60))
