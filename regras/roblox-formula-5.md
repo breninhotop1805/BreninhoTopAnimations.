@@ -114,3 +114,12 @@ Corte: silêncio abaixo de -42 dB, 20 ms antes e 40 ms depois da voz, depois 1,1
 
 ## O que estava derrubando os nossos (hipótese)
 - Mundo inventado explicado antes do perigo; nomes próprios; saltos de dias; final triste parado; menos acontecimentos por segundo.
+
+## 4 REFERÊNCIAS NOVAS (leva seguinte à do Martelo e Braço; transcritas inteiras)
+Views lidas hoje: Viajem No Tempo 3,7 mi (772 palavras), Pare Esse Navio 0,636 (716), Fuja Desse Jogo 0,525 (756), Proibido Pisar Nessa Pedra 0,344 (567). São os 4 mais novos do canal, ainda subindo. Exemplo de subida: o Microfone foi de 0,225 pra 6,3 mi entre as nossas leituras. Não julgar vídeo novo cedo.
+- **Viajem No Tempo:** motivo ridículo e concreto (o lugar da janela). Duas pontas ligadas por um objeto (celular). Piada vira arma (toque de pintinho > a T-Rex acha que é o filhote). O golpe usa a VAIDADE do traidor contra ele. Três frases dele voltam na boca do herói.
+- **Pare Esse Navio:** um personagem entende tudo errado (acha que é show) e acaba resolvendo sem querer. A frase do vilão ("agora o capitão sou eu") termina na boca do amigo.
+- **Fuja Desse Jogo:** cada um com um ponto fraco bobo, e o ponto fraco de um resolve o problema do outro. Termina com problema aberto.
+- **Pedra:** solução na metade (o lanche atrai) e a regra do guarda vira contra ele. Mais simples e curto.
+**Aplicar:** motivo que cabe em 3 palavras; mania ou defeito resolve o clímax; frase do vilão muda de boca; o último problema nasce do objeto do começo.
+Depois destas: 23 Nunca Acorde O Meu Pai (TV desligada acorda o pai; a meia solta a trava de novo) e 24 Não Pule Esse Muro ("caiu no meu quintal, é meu"; carta do carteiro). Não repetir: silêncio, cama, vizinha que fica com tudo, pula-pula, foguete.

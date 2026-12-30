@@ -29,7 +29,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - Virada GRANDE entre 0:50 e 1:20 (os antigos perdiam a galera entre 1:09 e 1:20). Outra até 1:50.
 - Falas: 25 a 42, curtíssimas. Reticências: no máximo 2. Sem nomes próprios.
 - Criar pelo menos 10 ideias, descartar em silêncio e entregar só as que tiram 9 ou 10. Rodar `regras/checar_roblox.py` em cada roteiro.
-- Feitos: 16 fila do mercado (gostou), 17 fada do dente, 18 polvo no gol, 19 máquina de garra (reprovados pela mistura), 20 enterrado na areia, 21 elevador e síndica, 22 mãe calma (ele gostou mais destes 3: são o padrão a superar).
+- Feitos: 16 fila do mercado (gostou), 17 fada do dente, 18 polvo no gol, 19 máquina de garra (reprovados pela mistura), 20 enterrado na areia, 21 elevador e síndica, 22 mãe calma (ele gostou mais destes 3: são o padrão a superar), 23 pai dormindo na ladeira, 24 quintal da vizinha (esperando opinião).
 - NADA DE ANIME (30/dez/2026): ele não curte. Nem ideia, nem piada, nem referência.
 - APRIMORAR SEMPRE: de vez em quando ele manda vídeos novos. Transcrever, ver a view real no canal, atualizar `regras/roblox-formula-5.md` e NÃO entregar roteiro se ele não pedir.
 
