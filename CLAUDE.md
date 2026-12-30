@@ -85,7 +85,7 @@ Sem etiqueta e sem contexto claro: perguntar qual canal.
 - CTA NOVO (30/dez/2026, vale acima de qualquer outra regra de CTA deste canal): "Sem like e inscrição, o creeper explode a sua casa!" Fixo, UMA vez, entre 33s e 47s, logo antes da revelação. NUNCA no começo: a galera saía de 0:04 a 0:12. Ler "RETENÇÃO POR VÍDEO" em `regras/variedade-e-retencao.md`. Rodar `regras/checar.py` antes de entregar.
 
 ### SAIR DA CASINHA (30/dez/2026, vale acima dos modelos antigos)
-Ele gostou das ideias 28 e 29, mas disse "0 novidades", não entendeu bem o vendedor e pediu mudança de verdade: ideia genial, palavra fácil, sem ser tosca. PARAR de fazer aula sobre mob e lista de curiosidade. Ler "FÓRMULA HISTÓRIA COM REGRA" em `regras/variedade-e-retencao.md`. Esperar a opinião dele sobre os roteiros 30 e 31. Não encher a entrega com minutagem: ele disse que o vídeo dele sai mais curto que a conta.
+Ele gostou das ideias 28 e 29, mas disse "0 novidades", não entendeu bem o vendedor e pediu mudança de verdade: ideia genial, palavra fácil, sem ser tosca. PARAR de fazer aula sobre mob e lista de curiosidade. Ler "FÓRMULA HISTÓRIA COM REGRA" em `regras/variedade-e-retencao.md`. Ele disse que os roteiros 30 e 31 "prenderam mais" (30/dez/2026): esse é o estilo agora. Tem medo de flopar por sair do estilo do canal: acompanhar "Escolheram assistir" e a retenção em 0:08 dos 30 a 33. Variar o tipo de final (susto, ironia, esperteza). Não encher a entrega com minutagem: ele disse que o vídeo dele sai mais curto que a conta.
 
 ### Foco atual (dez/2026)
 - INTERAÇÃO (28/dez/2026): ele gostou do modelo dos roteiros 25 e 26 (o do Nether surpreendeu), mas quer ideias ainda mais surpreendentes e mais conversa em 1ª pessoa com a galera, no jeito dele de falar.

@@ -71,3 +71,7 @@ Décima segunda leva (30/dez/2026, formato novo de história com regra):
 30. NEM MORRENDO (quebra-cabeça/fuga | roteiro 30 feito). Clicar ou deitar na cama salva o renascimento; pérola tira 5 de vida; TNT mata e destrói a cama; sem cama, renasce no começo do mundo. Prisão de bedrock tem muito vídeo; o nosso é a cama ser a prisão.
 31. O LIVRO ASSINADO (terror com regra | roteiro 31 feito). Baú do End é separado por jogador; livro assinado mostra o autor e não dá pra editar. O livro que escreve sozinho é ficção.
 CORTADA: um milhão de jogadores e um não dorme (já existe, em alta).
+
+Décima terceira leva (30/dez/2026, história com regra; ele gostou da décima segunda):
+32. NO CORPO DE UM CREEPER (troca de corpo, comédia com ironia | roteiro 32 feito). Creeper pisca a até 3 blocos do jogador, explode em 1,5 s e para se o jogador se afasta; foge de gato. "Creeper quer abraço" já tem vários vídeos pequenos; o nosso é a pessoa presa no corpo tendo que provar quem é, e a base secreta virar armadilha.
+33. ONZE TOCHAS (suspense com contagem | roteiro 33 feito). As tochas que marcam a volta levam a coisa até a casa; 10 > 11 > 13 > 9. A criatura é ficção.
