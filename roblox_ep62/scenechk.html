@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import { loadFonts, sceneCheck } from '/src/kit.js';
+import { loadBodies } from '/src/realbody.js';
+import { carregaAcervo } from '/src/acv.js'; import { buildSets } from '/src/sets.js';
+const Q = new URLSearchParams(location.search).get('set'); window.NOMERGE = true; await loadFonts(); await loadBodies(); await carregaAcervo({ cabelos: ['cachinhos', 'raspado', 'franja_fones', 'chanel_franja', 'cacheado_volumoso', 'coques_duplos', 'topete_lateral', 'degrade'], carros: ['seda_cartoon', 'hatch_cartoon', 'retro_cartoon', 'picape_antiga', 'seda_medio_80'], objetos: ['sofa_vermelho', 'tv_antiga', 'estante_livros', 'poltrona_azul', 'luminaria', 'pato_borracha', 'banheira', 'barraca_azul', 'cesta_frutas', 'caixa_mercado', 'melancia', 'panela', 'telefone_disco'] }); const S = buildSets({ rim: { value: new THREE.Color() }, rimK: { value: 0 } }, Q ? [Q] : null); let tot = 0;
+for (const [k, s] of Object.entries(S)) { if (!s || !s.isScene || (Q && k !== Q)) continue; const t0 = performance.now(); const n = sceneCheck(s, { tag: k }); tot += n; console.log(`LOG SET ${k}: ${n} problemas (${Math.round(performance.now() - t0)} ms)`); }
+console.log('LOG TOTAL ' + tot); window.DONE = 1;
+</script></body></html>
