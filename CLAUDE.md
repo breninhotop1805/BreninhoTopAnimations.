@@ -21,6 +21,8 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Voz:** sem silêncios e `atempo=1.20` (DEFINITIVO, dito por ele). Borrão `SHUT = 0.006`.
 - **Saia, vestido e avental = pano de verdade** (`saia.js`, `c.panos`, roda todo quadro): a perna nunca atravessa. Conferir com `QX=saiam=1` no check (lista `PERNA_SAIA`) e olhar alguém de saia andando, correndo e sentado (bug do EP58, visto só no vídeo final).
 - Bicho, chapéu e objeto nunca sobrepostos (siri × cartola foi bug cobrado).
+- **Memória (EP60/61):** com render rodando (3 navegadores), só UM navegador de teste (`NP=1`); dois a mais já derrubaram o render duas vezes.
+- **Olhar antes do render, porque a checagem não pega:** quadro 0 do rosto (branco de verdade, sem reflexo verde da grama: `keyL` na frente da cabeça), pipa/poste/tronco cruzando rosto ou placa, prato/disco visto pelo verso liso (parece recorte), corpo colado na lente no início do voo de câmera. `trancos.sh` recebe nomes separados por ESPAÇO; saída vazia = não rodou.
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
 
 ## Economia de tokens (pedido dele, 27/12/2026: "sem perder nada de qualidade")
