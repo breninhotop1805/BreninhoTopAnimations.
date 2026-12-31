@@ -1,0 +1,4 @@
+// key words painted red in the subtitles: nouns/verbs that carry the sentence, never two in a row
+const S = `ladrão estátua ninguém pizza meia-noite dez troféu café avó sofá avião lanterna feios casaco boné lágrima nove videogame oito boneca mosca nariz jornal pá olho sete vazia bigode embora porta dinheiro mãe tum serrote asas socorro cinco botão polícia parado congela boneco opa mora roubando confessa clec algema três sirene cochicho jogo gritar apontar onze dois fuuu sorri torto um buraco segundos atchim tapa mexeu algemado boca blém família ótimo preso nome mundo novela parede cadê póf inscreve ganhei`;
+const R = new Set(S.split(/\s+/));
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.toLowerCase().replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 5; if (w.r) last = i; }); return W; }

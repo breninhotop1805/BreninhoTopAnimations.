@@ -1,3 +1,6 @@
 #!/bin/bash
-# fila3.sh [names.json] : 4 workers (measured 31/12: 4 x 3 GB fit in 16 GB and none slows the others; no other browser while it runs) rendering shots into out/shots (resumable: stale locks/tmp are dropped first)
-cd "$(dirname "$0")"; mkdir -p out/shots; rm -f out/shots/*.lock out/shots/*.tmp.mp4; for i in 1 2 3 4; do CRF=${CRF:-17} node render.mjs fila out/shots $1 > out/fila_$i.log 2>&1 & sleep 5; done; wait; ls out/shots/*.mp4 | wc -l; tail -qn1 out/fila_?.log; df -h . | tail -1
+# fila3.sh [names.json] : NW workers (default 4) rendering shots into out/shots (resumable: stale locks/tmp are dropped first)
+# memory limit of the shell is 14 GB and loading is the peak: workers start 40 s apart; a worker that crashes frees its own shot and starts again
+cd "$(dirname "$0")"; mkdir -p out/shots; rm -f out/shots/*.lock out/shots/*.tmp.mp4
+obra() { for v in 1 2 3 4 5 6 7 8; do CRF=${CRF:-17} DONO=$1 node render.mjs fila out/shots $2 > out/fila_$1.log 2>&1 && return; echo "obra $1 caiu ($v)"; for l in $(grep -l "^$1$" out/shots/*.lock 2>/dev/null); do rm -f $l ${l%.lock}.tmp.mp4; done; sleep 20; done; }
+for i in $(seq ${NW:-4}); do obra $i $1 & sleep 40; done; wait; ls out/shots/*.mp4 | wc -l; tail -qn1 out/fila_?.log | cut -c1-200; df -h . | tail -1
