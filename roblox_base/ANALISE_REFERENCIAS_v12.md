@@ -17,13 +17,13 @@ Usar `sai` também na entrada de lugar novo e na revelação (3 a 6 por vídeo, 
 
 ## 4. Cintilação que é SOMBRA ou TEXTURA (mãe do EP60)
 Duas causas: (a) textura de risco fino (`cotele`) nos bobes, que vira chuvisco quando a peça fica pequena; (b) sombra de folhas (`gobo`) presa no mundo varrendo rosto e cabelo de quem corre: a mancha pula a cada quadro.
-- Cabelo e acessório de cabeça: sem textura de risco fino; só mechas em relevo.
+- Cabelo e acessório de cabeça: sem textura de risco fino; só relevo do próprio modelo.
 - Personagem correndo NÃO recebe a sombra picada de folha: só manchas grandes e macias, ou sol inteiro. Sombra picada fica no chão e na parede. Sombra projetada grande (casa, poste) pode passar, uma por vez.
 - Medir variação de luz no rosto e no cabelo entre quadros seguidos, além do `cintila.py` do quadro todo.
 
 ## 5. Modelos
-- **Bigode:** o nosso é fino e chapado. Referência: grosso, volumoso, feito de mechas, pontas enroladas, sai 0,15 a 0,25 da cara e DOBRA com a boca quando fala.
-- **Cabelo de menino:** tufos grossos em camadas, com fios em relevo e silhueta espetada irregular (nunca bolinhas nem capacete liso). **De menina:** franja em mechas separadas, comprimento com peso, coque de fios enrolado com prendedor, mechas soltas do lado. Fios grossos o bastante para não chuviscar.
+- **Bigode:** o nosso é fino e chapado. Referência: grosso, volumoso, pontas enroladas, sai 0,15 a 0,25 da cara e DOBRA com a boca quando fala.
+- **ANULADO por ele em 31/12 ("são tufos mal feitos"): usar os cabelos reais de `roblox_base/acervo/cabelos`.** Texto antigo: - **Cabelo de menino:** tufos grossos em camadas, com fios em relevo e silhueta espetada irregular (nunca bolinhas nem capacete liso). **De menina:** franja em mechas separadas, comprimento com peso, coque de fios enrolado com prendedor, mechas soltas do lado. Fios grossos o bastante para não chuviscar.
 - Variar silhueta: numa turma, nenhum cabelo repetido.
 
 ## 6. Rosto que TRANSITA

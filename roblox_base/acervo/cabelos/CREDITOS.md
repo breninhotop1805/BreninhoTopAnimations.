@@ -1,0 +1,31 @@
+# Créditos dos cabelos (do catálogo do Roblox, tirados de avatares publicados no Sketchfab com licença livre declarada por quem publicou)
+
+- `bacon` (menino): do modelo "Roblox-Bacon-Hair" por Robloxs, licença CC BY, https://sketchfab.com/3d-models/88a62bc6286947e9846c5cd445d2628b
+- `liso_longo` (menina): do modelo "roblox gfx girl" por zariyahwarren872, licença CC BY, https://sketchfab.com/3d-models/10828c3ecb3f49539bcf3f6d7552df8c
+- `topete_curto` (menino): do modelo "My roblox avatar" por Dhog_Thug, licença CC BY, https://sketchfab.com/3d-models/a52951a216c34cb98a2850696e36b8a8
+- `ondas_lado` (menino): do modelo "Linyhall23" por linysdownloadacc, licença CC BY, https://sketchfab.com/3d-models/48daa1bf669047f58e846a58c837ed7e
+- `espetado` (menino): do modelo "My Up-to-date Roblox Avatar" por LennyCormick, licença CC BY, https://sketchfab.com/3d-models/cf45a1f3e4594aca996731a40e4a93be
+- `topete_lateral` (menino): do modelo "The Pals Roblox Recolor" por diamonddoom08, licença CC BY, https://sketchfab.com/3d-models/a0c2c70287774c94b0e0a9cd6e3e437a
+- `degrade` (menino): do modelo "Tom from roblox welcome to bloxburg" por juanporrasa50, licença CC BY, https://sketchfab.com/3d-models/91f11c0bd0b740819153d2260a884a6a
+- `raspado` (menino): do modelo "Bart Montgomery" por creamofcrabrblx, licença CC BY, https://sketchfab.com/3d-models/4c504e72808d46dbbaf2d02819ff90df
+- `longo_franja_lateral` (menina): do modelo "Roblox Avatar: BerthaGizath" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/0ae9e32e182041eea289567c9cdef863
+- `longo_flor` (menina): do modelo "Roblox Isabela Purple Dress" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/e66ca7a004e5458bbda96d7b444387c5
+- `longo_hibisco` (menina): do modelo "Roblox Isabela Blue Dress" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/c779261b507945b5a8e5f84052438f40
+- `ondulado_longo` (menina): do modelo "Roblox Elsa" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/167fd9f4f1134551987dd979b5b363ba
+- `cacheado_laco` (menina): do modelo "Roblox Avatar: MaddieQueen_Crafter" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/7a805702b15d421985fdc0f504d28f37
+- `cacheado_volumoso` (menina): do modelo "Pr3ppy_fr0ggy my rblx avatar" por Mistyytart, licença CC BY, https://sketchfab.com/3d-models/93ee9fe3effe4061bb8ce857bb22746d
+- `cachinhos` (menino): do modelo "Roblox Avatar: Dericks_Roblox375" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/8e52990f47594ae484d51e390f8872c4
+- `bone_cachinhos` (menino): do modelo "Roblox Avatar: Dericks_Roblox375" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/5fcc4fafa8ab48fe8f431c06ef6b29f4
+- `chanel_repicado` (menina): do modelo "Roblox Model 2" por nermin, licença CC BY, https://sketchfab.com/3d-models/a7698cdd56e144f2a0d01b1579322ffd
+- `franja_fones` (menino): do modelo "Roblox Avatar" por jeromyhkel, licença CC BY, https://sketchfab.com/3d-models/294f7681b75449e5886758879cb5a184
+- `trancinha_longo` (menina): do modelo "My Roblox Character 2020" por Clementine.Jade, licença CC BY, https://sketchfab.com/3d-models/97830601c4f54ac5a97d2c6ad8bf5854
+- `partido_medio` (menino): do modelo "Mi avatar De Roblox (FREE TO USE)" por rulox, licença CC BY, https://sketchfab.com/3d-models/b2c76e5103144bf68d7382c51fea2e8e
+- `gorro_franja` (menino): do modelo "My Roblox Avatar" por LennyCormick, licença CC BY, https://sketchfab.com/3d-models/ecdc2198ebd14dd78fa3ca017b1f2d62
+- `mechas_bagunca` (menino): do modelo "BB Player (Roblox Ver)" por johne85, licença CC BY, https://sketchfab.com/3d-models/24452c7e6dfc4547a78a797702a68488
+- `coques_duplos` (menina): do modelo "robloxme1" por Veniceeeeeeeee, licença CC BY, https://sketchfab.com/3d-models/f39411c867864e9e98f74fd3b2d8e4a6
+- `longo_franjinha` (menina): do modelo "mano model roblox" por Amelia_lovesblack, licença CC BY, https://sketchfab.com/3d-models/9310ddb8efff44b3b59e1d553ce18a2c
+- `trancado_princesa` (menina): do modelo "Latina Princess ROBLOX" por MissyAlyssa, licença CC BY, https://sketchfab.com/3d-models/fe6a72f8226e4cf3a12f08eceb34c0d5
+- `chanel_franja` (menina): do modelo "Roblox Gladiator" por nermin, licença CC BY, https://sketchfab.com/3d-models/039ca62d021242a0bd77d429f4b9979a
+- `maria_chiquinha` (menina): do modelo "ROBLOX TEXTURE" por Rhian.Jay, licença CC BY, https://sketchfab.com/3d-models/f341bb65a2bb4e6fab822d21ba6fbd62
+- `espetado_alto` (menino): do modelo "My Character Model" por MateiBlack, licença CC BY, https://sketchfab.com/3d-models/07a78b7833224338b98f46ef3dc1d7e9
+- `ushanka` (menino): do modelo "Vasilyev - roblox" por kotenok.chuber, licença CC BY, https://sketchfab.com/3d-models/cddc6eca31994b7ab2ee93cb3151fbb9
