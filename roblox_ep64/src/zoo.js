@@ -6,10 +6,10 @@ export const PX = 5, PW = 2.9, PH = 4.7, ZW = 9, YT = 7.2, RX = [-12.4, -6.6], L
 Object.assign(envs, {
   zooD: E('#0a62e0', '#22a4f4', '#ffe9a8', '#c8e8f4', '#ffffff', '#c8a878', 1.5, '#fff0c4', 3.1, '#eaffff', 150, 900, [-9, 24, -17], 0, '#ffffff', '#fff4c0', { ck: [0.5, 0.45] }),
   zooN: E('#4a7ae8', '#86b4fa', '#dfeaff', '#cfe0fb', '#f0f6ff', '#a8c4f0', 1.55, '#fff4ea', 2.1, '#ffffff', 70, 420, [-9, 24, -17], 0, '#ffffff', '#ffffff', { ck: [0.85, 0.7] }),
-  casD: E('#3a7ae8', '#7ab0fa', '#ffe0b0', '#ffd0a0', '#fff2e4', '#d8a878', 1.05, '#ffe8c8', 1.5, '#ffe0b0', 110, 700, [-7, 23, 4], 0, '#ffffff', '#ffffff', { ck: [0.6, 0.6] }) });
+  casD: E('#3a7ae8', '#7ab0fa', '#ffeed8', '#ffe8d8', '#f6f6ff', '#c0b0b0', 1.15, '#fff6ec', 1.5, '#ffeedc', 110, 700, [-7, 23, 4], 0, '#ffffff', '#ffffff', { ck: [0.6, 0.6] }) });
 // rock slide: height of the ramp surface at (x, z)
 export const rampaY = z => { const k = cl((9.4 - z) / 11.5); return YT * (1 - (k * k * (3 - 2 * k))); };
-export function zoo(C) { const s = mundo('zoo', C, 'zooD', { ext: 26, far: 170, lamps: [[5.5, 5.7, 14, '#ffc880', 34, 22], [10.4, 3.2, 19.4, '#ff9a4a', 40, 18]] }), u = s.userData; u.bgMaxD = 950; u.bgThr = 0.5;
+export function zoo(C) { const s = mundo('zoo', C, 'zooD', { ext: 26, far: 170, lamps: [[5.5, 5.7, 14, '#fff0dc', 22, 22], [10.4, 3.2, 19.4, '#ffb070', 14, 12]] }), u = s.userData; u.bgMaxD = 950; u.bgThr = 0.5;
   const VERD = ['#2a8a34', '#4fb83a', '#8ade4a', '#c8f060'];
   // ---- ground: yard, path, grass
   { const B = Bd(); B.b(460, 0.5, 460, '#4f9a3a', GR, 0, -0.55, 0); B.b(33, 0.4, 24, '#d8a850', RO, 0, -0.21, -2.6); B.b(33, 1.2, 4, '#4a7a9a', RO, 0, -1.2, -17.5); B.b(460, 0.4, 9, '#e8b890', RO, 0, -0.18, -28); B.done(s, 'chao').userData.ground = true; const K = RK.Rico(); for (let i = 0; i < 64; i++) for (let j = 0; j < 6; j++) K.p('laje', RK.vary(['#ff9a6a', '#ffc07a', '#ffe0a8'][Math.floor(3 * hs(i, j + 7))], i * 7 + j, 0.07), -48 + i * 1.52 + (j % 2) * 0.7, -0.02, -31.8 + j * 1.5, 1.42, 0.2, 1.4); K.done(s, 'lajes');
