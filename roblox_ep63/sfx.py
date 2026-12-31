@@ -1,4 +1,4 @@
-"""EP62 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
+"""EP63 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
 Beds follow the set of each part. Letters read aloud (quotes) get no effect: the score reader refuses events there and the beds go down."""
 import sys, os, re, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx3 import *
@@ -46,11 +46,21 @@ def ronco(d, seed=0):  # snore: throat flutter in, puff out
     return level(fade(x, .02, .05), .15)
 def freio(d, seed=0):  # slippers dragging on stone
     r = np.random.default_rng(seed); t = tt(d); x = bp(r.standard_normal(len(t)), 160, 1700, 1); x *= .6 + .4 * np.sin(2 * np.pi * 17 * t) * r.uniform(.7, 1); return level(fade(x, .03, .25), .17)
-MEUS = dict(motor=lambda d, n=0: bed('motor', d), gaivotas=lambda d, n=0: bed('gaivotas', d), queda=lambda d, n=0: queda(d), tremor=lambda d, n=0: tremor(d), rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
+def mosca(d, n=0):  # fly: low soft buzz with small drifts, far under the voice
+    t = tt(d); r = np.random.default_rng(n); f = 150 + 22 * np.sin(t * 9) + 12 * np.sin(t * 23); ph = 2 * np.pi * np.cumsum(f) / SR; x = lp(np.sign(np.sin(ph)) * .6 + .4 * np.sin(2 * ph), 720, 2) * (.6 + .4 * np.sin(t * 13 + 1)); return level(fade(x, .08, .12), .07)
+def sino(d, n=0):  # big grandfather clock: deep muted strike, no ring on top
+    t = tt(d); x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in ((82, 1, 1.6), (164, .5, 2.4), (197, .35, 3), (246, .2, 4))); q = pitch(real('madeira'), .7); x[:min(len(q), len(x))] += .5 * q[:len(x)] / np.abs(q).max(); return level(fade(lp(x, 900, 2), .002, .3), .2)
+def sirene(d, n=0):  # police siren two streets away: slow, dark
+    t = tt(d); f = 430 + 130 * np.sin(2 * np.pi * .8 * t - 1.5); x = lp(np.sin(2 * np.pi * np.cumsum(f) / SR), 700, 2); return level(fade(x, .2, .4), .06)
+def serra(d, n=0):  # saw strokes on cloth and wood
+    y = np.zeros(int((d + .4) * SR)); q = lp(pitch(real('range3'), .8)[:int(.16 * SR)], 1800, 2); q = fade(q, .02, .05); k = 0
+    while k * .21 < d: i = int(k * .21 * SR); y[i:i + len(q)] += q * (1 if k % 2 else .75); k += 1
+    return level(y, .15)
+MEUS = dict(mosca=mosca, sino=sino, sirene=sirene, serra=serra, motor=lambda d, n=0: bed('motor', d), gaivotas=lambda d, n=0: bed('gaivotas', d), queda=lambda d, n=0: queda(d), tremor=lambda d, n=0: tremor(d), rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose
-AMB = dict(rua=('jardim', .16), feira=('jardim', .14))
+AMB = dict(casa=('noite', .10), ceu=('brisa', .08), cela=('noite', .08), novela=('noite', .1))
 BEDS_ = []
 for i, (t, n) in enumerate(SH):
     e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
@@ -68,7 +78,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return {'rua': 'pedra', 'sala': 'duro', 'banho': 'pedra', 'livro': 'terra'}.get(k, 'pedra')
+        return ('pedra' if 117.8 < t < 120.7 or 50.0 < t < 52.7 or 87.0 < t < 89.4 else 'duro') if k == 'casa' else {'cela': 'pedra', 'novela': 'pedra'}.get(k, 'duro')
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()

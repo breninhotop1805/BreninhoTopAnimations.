@@ -1,7 +1,7 @@
 // one-frame pose jumps (found by trancos.sh): the person leaves the pose of frame q-1 and reaches the new one in d seconds. LISO[shot] = [[character, q, d], ...]
 import * as THREE from 'three';
 export const LISO = {
-  abracados: [['nukzi', 8, 0.2]], pai_entra: [['pai', 3, 0.14], ['pai', 22, 0.26], ['pai', 35, 0.16]], nove_tv: [['ladrao', 14, 0.16]], vai_embora: [['ladrao', 21, 0.16]], estatua_vale: [['ladrao', 21, 0.16]], casaco_braco: [['ladrao', 12, 0.2]],
+  abracados: [['nukzi', 8, 0.24]], pai_entra: [['pai', 3, 0.26], ['pai', 20, 0.3], ['pai', 35, 0.16]], nove_tv: [['ladrao', 14, 0.28]], vai_embora: [['ladrao', 21, 0.22]], estatua_vale: [['ladrao', 21, 0.16]], casaco_braco: [['ladrao', 12, 0.26], ['ladrao', 24, 0.16], ['nukzi', 24, 0.16]], lant_cara: [['ladrao', 14, 0.16]], bone_pai: [['pai', 18, 0.16]], toma_cafe: [['ladrao', 14, 0.16]], jornal_pa: [['ladrao', 43, 0.19], ['nukzi', 44, 0.16]], so_a_pizza: [['ladrao', 7, 0.26]], braco_mae: [['ladrao', 29, 0.28]], tum_dois: [['nukzi', 5, 0.22]], serra_manga: [['ladrao', 18, 0.19]], botao: [['ladrao', 19, 0.16]], desisto: [['nukzi', 3, 0.26]], congela: [['ladrao', 9, 0.22]], roubando_trofeu: [['pai', 23, 0.16]], se_gritar: [['nukzi', 12, 0.16]], atchim: [['ladrao', 3, 0.13], ['mae', 2, 0.16], ['nukzi', 2, 0.16]], tapa_na_cara: [['ladrao', 9, 0.14]], foi_preso: [['donzela', 45, 0.16]], menos_a_avo: [['pai', 37, 0.16]], vo_acabou: [['nukzi', 11, 0.16]], pof: [['vovo', 3, 0.2]], quem_se_mexer: [['nukzi', 9, 0.28], ['pai', 27, 0.16]],
 };
 const PO = new Map(); const nos = c => { const L = []; c.root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh) L.push(o); }); return L; };
 // before anything else in renderAt: poses of frame q-1 (once per shot and character)
