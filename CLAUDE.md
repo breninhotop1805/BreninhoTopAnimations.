@@ -34,7 +34,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
 ## Processo (base para copiar: `roblox_ep60`)
-1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,10 s vira 0,05 s) e **`atempo=1.20`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro.
+1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,10 s vira 0,05 s) e **`atempo=1.20`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro. **A legenda segue a VOZ, não o roteiro:** rodar `roblox_base/legenda_x_voz.py <pasta>` antes das cenas; `SEM_LEGENDA` ou `BURACO` > 0,45 s = consertar. Se ele repetiu uma frase na gravação, cortar a repetição e avisar (erro da intro do EP61).
 2. Tabela fala → cena: lugar, antes > durante > depois, câmera e por quê. Lugares, minimundos e paleta por ato definidos ANTES das cenas. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
 4. Cenas em `src/parts/*.js`, `./mkshots.sh`; nomes só em minúsculas/underscore; nunca `//` no meio de linha.

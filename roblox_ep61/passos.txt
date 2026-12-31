@@ -1,11 +1,4 @@
-0.900 corre -7.00 10.8 vizinha 0.0 0.54
-1.200 corre -2.58 14.9 vizinha 0.0 0.33
-1.633 corre -1.59 14.9 vizinha 0.0 0.54
-1.767 corre -1.32 14.5 vizinha 0.0 0.13
-2.367 anda 0.07 8.1 nukzi 0.9 0.46
-2.667 anda 0.06 8.2 nukzi 0.9 0.58
-2.933 anda 0.08 8.3 nukzi 0.9 0.41
-3.233 anda -0.07 8.1 nukzi 0.9 0.63
+0.633 corre -2.72 11.0 vizinha 0.0 0.51
 9.300 corre -0.01 9.0 nukzi 0.0 0.49
 9.433 corre -0.08 9.7 nukzi 0.0 0.68
 9.733 anda -0.09 12.3 nukzi 0.0 0.75
