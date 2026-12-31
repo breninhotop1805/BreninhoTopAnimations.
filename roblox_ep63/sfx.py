@@ -3,7 +3,7 @@ Beds follow the set of each part. Letters read aloud (quotes) get no effect: the
 import sys, os, re, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx3 import *
 from shotlist import shots
-D = 154.12
+D = 148.12
 W = []
 for l in open(H + '/out/words.txt'):
     p = l.split(); W.append((float(p[0]), p[-1]))

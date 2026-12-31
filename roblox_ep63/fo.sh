@@ -3,7 +3,7 @@
 cd "$(dirname "$0")"; ./mkshots.sh >/dev/null || { ./mkshots.sh; exit 1; }; O=$1; NB=${NB:-3}; rm -rf "out/fo_$O"; mkdir -p "out/fo_$O"
 python3 - "$2" "$3" $NB > out/fo_$O/ts <<'P'
 import sys; from shotlist import shots
-S=shots()+[(154.12,'')]; a=sys.argv[1]; F=[float(f) for f in sys.argv[2].split()]; nb=int(sys.argv[3])
+S=shots()+[(148.12,'')]; a=sys.argv[1]; F=[float(f) for f in sys.argv[2].split()]; nb=int(sys.argv[3])
 r=range(*[int(v) for v in a.split(':')]) if ':' in a else [i for i,s in enumerate(S) if s[1] in a.split()]
 T=[f'{S[i][0]+(S[i+1][0]-S[i][0])*f:.2f}' for i in r if i<len(S)-1 for f in F]
 n=-(-len(T)//nb)
