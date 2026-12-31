@@ -10,7 +10,7 @@
   const NC = t => { if (t >= 142.9) return Math.max(0, 20 - NV(t)); if (t >= 121.2) return Math.min(20, Math.max(0, Math.floor((t - 121.35) / 0.052))); if (t >= 103.42) return 0; let n = 20; for (const k in RASGA) if (t >= RASGA[k]) n = Math.min(n, +k); return n; };
   const NV = t => t < 143.25 ? 0 : t < 143.62 ? 1 : t < 143.95 ? 5 : t < 144.25 ? 10 : 20;
   const ZIP0 = 116.75, NL = t => t < 57.35 ? 0 : t < ZIP0 ? 19 : t < 126 ? Math.max(0, 19 - Math.floor((t - ZIP0) / 0.092)) : 1;
-  nuk.vesteT = t => { nuk.cas.set(nuk.nc ?? NC(t)); nuk.capuz.visible = !!(nuk.cas.n === 18); }; vov.vesteT = t => vov.cas.set(vov.nc ?? NV(t)); lea.vesteT = t => { lea.cas.set(lea.nc ?? NL(t)); lea.cas.aperta(); };
+  nuk.vesteT = t => { nuk.cas.set(nuk.nc ?? NC(t)); nuk.capuz.visible = !!(nuk.cas.n === 18); /* the vest stays inside the coat */ nuk.torsoMesh.scale.set(nuk.cas.n ? 0.9 : 1, 1, nuk.cas.n ? 0.9 : 1); }; vov.vesteT = t => vov.cas.set(vov.nc ?? NV(t)); lea.vesteT = t => { lea.cas.set(lea.nc ?? NL(t)); lea.cas.aperta(); };
   // ---- weather
   const HN = t => t < 70.2 ? 0 : t < 129.5 ? [[70.2, 0], [71.9, 0.3], [80, 0.42], [84.8, 0.6], [86, 0.86], [94, 1.05], [96.3, 1.35], [97.6, 1.66], [108, 1.72], [129.5, 1.5]].reduce((a, [T, h], i, L) => i && t >= L[i - 1][0] ? mix(L[i - 1][1], h, sm(seg(t, L[i - 1][0], T))) : a, 0) : 1.5 * (1 - lp(t, 129.5, 131.0));
   const FNV = t => t < 129.4 ? lp(t, 69.3, 71.6) : 1 - lp(t, 129.4, 130.5); const PT = t => t < 13 ? 0 : t < 22 ? lp(t, 13.0, 13.5) : t < 26 ? 1 - lp(t, 22, 22.6) : t < 76.3 ? 0 : t < 137.5 ? lp(t, 76.3, 76.8) : 1 - lp(t, 137.55, 138.05);
