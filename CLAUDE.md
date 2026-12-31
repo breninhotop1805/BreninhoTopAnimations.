@@ -35,6 +35,8 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Bicho, chapéu e objeto nunca sobrepostos (siri × cartola foi bug cobrado).
 - **Memória (EP60/61):** com render rodando (3 navegadores), só UM navegador de teste (`NP=1`); dois a mais já derrubaram o render duas vezes.
 - **Olhar antes do render, porque a checagem não pega:** quadro 0 do rosto (branco de verdade, sem reflexo verde da grama: `keyL` na frente da cabeça), pipa/poste/tronco cruzando rosto ou placa, prato/disco visto pelo verso liso (parece recorte), corpo colado na lente no início do voo de câmera. `trancos.sh` recebe nomes separados por ESPAÇO; saída vazia = não rodou.
+- **Velocidade (31/12):** `src/fatia.js` + `fila3.sh` com 4 processos (metade do tempo, mesma imagem). Com ele rodando, NENHUM navegador de teste. O comando em segundo plano morre em 2 h: é só rodar `fila3.sh` de novo, continua de onde parou.
+- **Achados no vídeo final do EP62, para não repetir:** `LENTE_TAPADA` no `resu.py` (câmera encostando em carro, bola, parede) = zero antes do render; luz de rosto (`testa`) apagada enquanto a pessoa está virada para a parede (vira lanterna); objeto transparente ou solto nunca passa colado numa luz (teto de brilho no material); mão na testa/bochecha fica do LADO do rosto, nunca na frente; bigode abaixo dos olhos também de cima e de baixo. Depois do render, `flowflick.py` em 4 partes e olhar os piores a 100%.
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
 
 ## Economia de tokens (pedido dele, 27/12/2026: "sem perder nada de qualidade")
