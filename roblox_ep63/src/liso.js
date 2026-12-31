@@ -1,7 +1,7 @@
 // one-frame pose jumps (found by trancos.sh): the person leaves the pose of frame q-1 and reaches the new one in d seconds. LISO[shot] = [[character, q, d], ...]
 import * as THREE from 'three';
 export const LISO = {
-  pai_entra: [['pai', 3, 0.14], ['pai', 22, 0.26], ['pai', 35, 0.16]], nove_tv: [['ladrao', 14, 0.16]], vai_embora: [['ladrao', 21, 0.16]], estatua_vale: [['ladrao', 21, 0.16]], casaco_braco: [['ladrao', 12, 0.2]],
+  abracados: [['nukzi', 8, 0.2]], pai_entra: [['pai', 3, 0.14], ['pai', 22, 0.26], ['pai', 35, 0.16]], nove_tv: [['ladrao', 14, 0.16]], vai_embora: [['ladrao', 21, 0.16]], estatua_vale: [['ladrao', 21, 0.16]], casaco_braco: [['ladrao', 12, 0.2]],
 };
 const PO = new Map(); const nos = c => { const L = []; c.root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh) L.push(o); }); return L; };
 // before anything else in renderAt: poses of frame q-1 (once per shot and character)
