@@ -1,7 +1,7 @@
 # resu.py : problems so far (partial logs too), one line per (shot, kind, who, what)
 import re,glob,collections,sys
 from shotlist import shots
-S=shots(); C=collections.OrderedDict(); sk={'PASSO','DIR','FORA_DO_QUADRO','FUNDO_VAZIO','PRIMEIRO_PLANO','CORO'}|set(sys.argv[2:])
+S=shots(); C=collections.OrderedDict(); sk={'PASSO','DIR','FORA_DO_QUADRO','FUNDO_VAZIO','PRIMEIRO_PLANO','CORO','ESTREIA'}|set(sys.argv[2:])
 for f in glob.glob(sys.argv[1]):
     for l in open(f,errors='ignore'):
         m=re.search(r'LOG ([A-Z_0-9]+) t=([\d.]+) (.*)',l)

@@ -1,0 +1,10 @@
+(31/12, depois do EP61, palavras dele)
+"Enquanto renderiza, gostaria de falar mais bugs pra não se repetirem:
+Parte dos muros tem pedaços de tijolo, e o caminho de pedra das casas são parecidos. Ideia boa, execucão não. Todos estão bordados [borrados]. Nenhuma textura deve ser travada, borrada ou cintilada. Pelo o que eu estou vendo, até a grama fica feia em momentos.
+Também não gosto de itens que aparecem DONADA. Tipo o cronômetro que surgiu do nada. De preferência, nem coloque se o vídeo não pedir. E se pedir, coloque exatamente onde ele aparece, se é desde o começo ou se surge mesmo.
+Também, lá no final, não gostei de algumas coisas, tipo a perna da vizinha atravessando o vestido, nem dá mão do amigo atravessando o papel que o barbudo deu. No foguete, muitos erros, a janela bugada, uma porta surgindo DONADA sem sentido nenhum, e o astronauta saindo do NADA, sem sala lá dentro e teletransportando, atravessando a porta e tudo.
+Tem também o aparelho da vizinha de numeração de itens, que aproxima no cara e a etiqueta surge no nada.
+Tem óculos do amigo de novo entre o cabelo, e o da vizinha que a armação dos lados nem encosta nas lentes.
+Resumindo, desempenho bem ruinzinho deste vídeo.
+E claro, o bug das legendas. E além disso, nem citei mais um bug de atravessar: na parte que eu repeti a frase, logo depois da intro, as mãos dela atravessam meu personagem no meio. Essa cena vai ser cortada de qualquer jeito, mas se fosse parte, já ia ser outro bugs grave, mano!
+Estou decepcionado. Com essas novas regras que já deviam fazer TEMPO estarem gravadas, e com os novos modelos, eu espero o seu reconhecimento pela pancada de erros VELHOS que se repetem toda vez. Já faz um mês de treino e várias referências. Próximos vídeos não vão ter moleza. Espero que tenha entendido. Obrigado."

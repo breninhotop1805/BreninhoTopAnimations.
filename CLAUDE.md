@@ -5,9 +5,17 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 
 ## NOVA FASE (30/12/2026, "nosso novo estilo"; VALE ACIMA de tudo que contradisser abaixo). Pedidos: `regras/nova_fase/PEDIDO_30-12.txt` e `PEDIDO_30-12_v11.txt`; números: `roblox_base/ANALISE_REFERENCIAS_v11.md` (**ler antes de cada roteiro**) e `v10`
 - **31/12, depois do EP60 (ler `roblox_base/ANALISE_REFERENCIAS_v12.md` inteiro antes do próximo roteiro; pedido em `PEDIDO_31-12.txt`):** abertura SAI BRUSCA no quadro 0 (`sai` em `cam11.js`, pico até 0,10 s, mundo aberto e lindo em ≤ 0,45 s; nunca segurar o rosto parado); rosto TRANSITA (olho abrindo, boca passando por tamanhos do meio), não troca seca (substitui a regra antiga); bigode bonito e com volume; **cabelo = modelo real do Roblox em `roblox_base/acervo/cabelos` (nunca tufo/mecha solta feita à mão, ele não gostou), cor natural, duro, com balanço leve no vento;** óculos/tiara nunca enterrados no cabelo; pratos e tudo que se bate ENCOSTAM de verdade e não atravessam a mão; sombra picada de folha não passa em quem corre; corpo mais solto. EP60 e EP61 não são refeitos.
+- **BUGS DO EP61 (31/12; ele ficou decepcionado: "erros VELHOS que se repetem toda vez"; texto em `PEDIDO_31-12_bugs_EP61.txt`). PRIORIDADE MÁXIMA no próximo:**
+  1. **Textura nunca borrada, travada ou cintilando** (tijolo do muro, caminho de pedra, grama). Causa achada: malhas instanciadas dividiam `prevInst` e parede parada ganhava velocidade falsa; corrigido em `mblur.js` do `roblox_ep61` (copiar de lá, nunca do ep60). Abrir foto a 100% COM a câmera em movimento de muro, chão, telhado e grama antes do render.
+  2. **Nada aparece do nada.** Objeto que o roteiro não pede não entra (cronômetro, placar). Se pede, já está no lugar desde o começo da cena/lugar ou nasce de uma causa vista (sai da mão, cai, entra pela borda). Ler a lista `LOG ESTREIA` de cada episódio. Etiqueta sai da boca do aparelho, gruda e fica; peça de objeto (porta do foguete) existe em TODAS as cenas dele.
+  3. **Quem sai de um lugar tem lugar de verdade:** vão aberto, sala com fundo, piso e luz; a porta abre toda ANTES, a pessoa anda por dentro do vão, sem teletransporte. Janela de veículo = furo com vidro e interior, nunca disco azul colado.
+  4. **Mão em papel segura pela borda** (polegar de um lado, palma do outro). Quem é erguido é segurado pelos lados do tronco.
+  5. **Saia sentada/caindo: perna sempre embaixo do pano.**
+  6. **Óculos por FORA do cabelo**, com haste encostada no aro e na orelha; ver em frente, 3/4 e perfil.
+  7. **`noCollide` e `x.osso` não escondem mais nada:** `src/qa12.js` (`SURGIU SUMIU FUNDO_GENTE MAO_NO_PAPEL PORTA_CRUZADA CORPO_NO_OBJETO PERNA_SAIA`) roda sempre e não tem exceção. Zero de verdade antes do render.
 - **Tirando o modelo de skin e a legenda, tudo BEM FIEL às referências (pedido dele).**
 - **Acervo liberado por ele (31/12): `roblox_base/acervo/LEIA.md`** — cabelos, 30 carros com porta que abre, 203 objetos, 37 monstros (só base, remodelar). Usar para encher e enriquecer o cenário; crédito do que for usado vai para ele pôr na descrição.
-- **Base para copiar: `roblox_ep60`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
+- **Base para copiar: `roblox_ep61`** (rodar `cp` sem `out/`; tirar `emenda.py` e a linha dele do `post.sh`). Um vídeo por vez, entregar e só então começar o outro.
 - **Câmera: rápida e em movimento CONSTANTE, sem picos** (as nossas eram "brutas"). Voos longos em sino de 0,5 a 1,15 s (`CAM` + `k_`, `cam11.js`), um emendando no outro, nunca parada; 25 a 30 cortes/min. `ritmo.sh` antes do render: picos ≤ 75/min, 97% ≤ 4, parada ≈ 0, maior pausa < 0,3 s. Alvo ou número de chave nunca muda por `if`: criar outra chave. Corpo inteiro dentro do cenário predomina; close é reação.
 - **Abertura já COMEÇA no desespero:** quadro 0 = close extremo do grito ou do problema → voo único para trás (0,5–1 s) mostrando o problema inteiro → consequência física até 4 s.
 - **Cores VIVAS, nunca pastel:** `cor11.js`; branco e cinza neutros ao lado de cor forte; nada de parede inteira em tom clarinho.
@@ -33,7 +41,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v9.md` (**v9 é a mais recente: ler inteira antes de cada roteiro novo**, é curta).
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
-## Processo (base para copiar: `roblox_ep60`)
+## Processo (base para copiar: `roblox_ep61`)
 1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,10 s vira 0,05 s) e **`atempo=1.20`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro. **A legenda segue a VOZ, não o roteiro:** rodar `roblox_base/legenda_x_voz.py <pasta>` antes das cenas; `SEM_LEGENDA` ou `BURACO` > 0,45 s = consertar. Se ele repetiu uma frase na gravação, cortar a repetição e avisar (erro da intro do EP61).
 2. Tabela fala → cena: lugar, antes > durante > depois, câmera e por quê. Lugares, minimundos e paleta por ato definidos ANTES das cenas. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
