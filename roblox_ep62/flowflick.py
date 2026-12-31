@@ -18,7 +18,7 @@ while True:
     q.append(np.frombuffer(b,np.uint8).reshape(H,W)); i+=1
     if len(q)>3: q.pop(0)
     if len(q)<3: continue
-    t=t0+(i-2)/30; k=int(np.searchsorted(T,t+1e-3))-1; k2=int(np.searchsorted(T,t+1/30+1e-3))-1; k0=int(np.searchsorted(T,t-1/30+1e-3))-1
+    t=t0+(i-2)/60; k=int(np.searchsorted(T,t+1e-3))-1; k2=int(np.searchsorted(T,t+1/60+1e-3))-1; k0=int(np.searchsorted(T,t-1/60+1e-3))-1
     if k2!=k or k0!=k: continue
     a,m1=res(q[1],q[0]); c,m2=res(q[1],q[2]); ok=(np.maximum(m1,m2)<4)&(a*c>0); e=np.where(ok,np.minimum(abs(a),abs(c)),0); e[int(H*.655):int(H*.755),int(W*.1):int(W*.9)]=0
     s=(e>9).reshape(H//B,B,W//B,B).mean((1,3)); n=int((s>.2).sum())

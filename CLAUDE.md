@@ -6,7 +6,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 ## NOVA FASE (30/12/2026, "nosso novo estilo"; VALE ACIMA de tudo que contradisser abaixo). Pedidos: `regras/nova_fase/PEDIDO_30-12.txt` e `PEDIDO_30-12_v11.txt`; números: `roblox_base/ANALISE_REFERENCIAS_v11.md` (**ler antes de cada roteiro**) e `v10`
 - **31/12, depois do EP60 (ler `roblox_base/ANALISE_REFERENCIAS_v12.md` inteiro antes do próximo roteiro; pedido em `PEDIDO_31-12.txt`):** abertura SAI BRUSCA no quadro 0 (`sai` em `cam11.js`, pico até 0,10 s, mundo aberto e lindo em ≤ 0,45 s; nunca segurar o rosto parado); rosto TRANSITA (olho abrindo, boca passando por tamanhos do meio), não troca seca (substitui a regra antiga); bigode bonito e com volume; **cabelo = modelo real do Roblox em `roblox_base/acervo/cabelos` (nunca tufo/mecha solta feita à mão, ele não gostou), cor natural, duro, com balanço leve no vento;** óculos/tiara nunca enterrados no cabelo; pratos e tudo que se bate ENCOSTAM de verdade e não atravessam a mão; sombra picada de folha não passa em quem corre; corpo mais solto. EP60 e EP61 não são refeitos.
 - **BUGS DO EP61 (31/12; ele ficou decepcionado: "erros VELHOS que se repetem toda vez"; texto em `PEDIDO_31-12_bugs_EP61.txt`). PRIORIDADE MÁXIMA no próximo:**
-  1. **Textura nunca borrada, travada ou cintilando** (tijolo do muro, caminho de pedra, grama). Causa achada: malhas instanciadas dividiam `prevInst` e parede parada ganhava velocidade falsa; corrigido em `mblur.js` do `roblox_ep61` (copiar de lá, nunca do ep60). Abrir foto a 100% COM a câmera em movimento de muro, chão, telhado e grama antes do render.
+  1. **Textura nunca borrada, travada ou cintilando** (tijolo do muro, caminho de pedra, grama). Causa achada: malhas instanciadas dividiam `prevInst` e parede parada ganhava velocidade falsa; corrigido em `mblur.js` (usar o do ep62). Abrir foto a 100% COM a câmera em movimento de muro, chão, telhado e grama antes do render.
   2. **Nada aparece do nada.** Objeto que o roteiro não pede não entra (cronômetro, placar). Se pede, já está no lugar desde o começo da cena/lugar ou nasce de uma causa vista (sai da mão, cai, entra pela borda). Ler a lista `LOG ESTREIA` de cada episódio. Etiqueta sai da boca do aparelho, gruda e fica; peça de objeto (porta do foguete) existe em TODAS as cenas dele.
   3. **Quem sai de um lugar tem lugar de verdade:** vão aberto, sala com fundo, piso e luz; a porta abre toda ANTES, a pessoa anda por dentro do vão, sem teletransporte. Janela de veículo = furo com vidro e interior, nunca disco azul colado.
   4. **Mão em papel segura pela borda** (polegar de um lado, palma do outro). Quem é erguido é segurado pelos lados do tronco.
@@ -17,7 +17,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
   9. **Cabelo espetado de fio fino PROIBIDO (31/12):** saíram do acervo; usar só os cheios e lisos ou cacheados.
 - **Tirando o modelo de skin e a legenda, tudo BEM FIEL às referências (pedido dele).**
 - **Acervo liberado por ele (31/12): `roblox_base/acervo/LEIA.md`** — cabelos, 30 carros com porta que abre, 203 objetos, 37 monstros (só base, remodelar). Usar para encher e enriquecer o cenário; crédito do que for usado vai para ele pôr na descrição.
-- **Base para copiar: `roblox_ep61`** (rodar `cp` sem `out/`; tirar `emenda.py` e a linha dele do `post.sh`). Um vídeo por vez, entregar e só então começar o outro.
+- **Base para copiar: `roblox_ep62`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
 - **Câmera: rápida e em movimento CONSTANTE, sem picos** (as nossas eram "brutas"). Voos longos em sino de 0,5 a 1,15 s (`CAM` + `k_`, `cam11.js`), um emendando no outro, nunca parada; 25 a 30 cortes/min. `ritmo.sh` antes do render: picos ≤ 75/min, 97% ≤ 4, parada ≈ 0, maior pausa < 0,3 s. Alvo ou número de chave nunca muda por `if`: criar outra chave. Corpo inteiro dentro do cenário predomina; close é reação.
 - **Abertura já COMEÇA no desespero:** quadro 0 = close extremo do grito ou do problema → voo único para trás (0,5–1 s) mostrando o problema inteiro → consequência física até 4 s.
 - **Cores VIVAS, nunca pastel:** `cor11.js`; branco e cinza neutros ao lado de cor forte; nada de parede inteira em tom clarinho.
@@ -30,7 +30,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Proibido texto 3D voando** (número, palavra ou onomatopeia flutuante), só se o roteiro REALMENTE pedir. Texto apenas em objeto do mundo (placa, visor, relógio).
 - **Legenda:** entrada muito rápida e um pouco bruta, crescendo do CENTRO da palavra (nunca vindo de baixo), sem quicar e sem desfoque.
 - **Som:** menos efeitos (≈ 60–75/min com passos; no máximo 10 pancadas graves/min), profissionais e no quadro exato.
-- **Voz:** sem silêncios e `atempo=1.20` (DEFINITIVO, dito por ele). Borrão `SHUT = 0.006`.
+- **Voz:** sem silêncios e `atempo=1.20` (DEFINITIVO, dito por ele). Borrão `SHUT = 0.004` em 60 fps.
 - **Saia, vestido e avental = pano de verdade** (`saia.js`, `c.panos`, roda todo quadro): a perna nunca atravessa. Conferir com `QX=saiam=1` no check (lista `PERNA_SAIA`) e olhar alguém de saia andando, correndo e sentado (bug do EP58, visto só no vídeo final).
 - Bicho, chapéu e objeto nunca sobrepostos (siri × cartola foi bug cobrado).
 - **Memória (EP60/61):** com render rodando (3 navegadores), só UM navegador de teste (`NP=1`); dois a mais já derrubaram o render duas vezes.
@@ -43,7 +43,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v9.md` (**v9 é a mais recente: ler inteira antes de cada roteiro novo**, é curta).
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
-## Processo (base para copiar: `roblox_ep61`)
+## Processo (base para copiar: `roblox_ep62`)
 1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,10 s vira 0,05 s) e **`atempo=1.20`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro. **A legenda segue a VOZ, não o roteiro:** rodar `roblox_base/legenda_x_voz.py <pasta>` antes das cenas; `SEM_LEGENDA` ou `BURACO` > 0,45 s = consertar. Se ele repetiu uma frase na gravação, cortar a repetição e avisar (erro da intro do EP61).
 2. Tabela fala → cena: lugar, antes > durante > depois, câmera e por quê. Lugares, minimundos e paleta por ato definidos ANTES das cenas. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
@@ -67,7 +67,8 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Pode baixar modelo de personagem/monstro e textura só como BASE, remodelado, licença comercial, com `CREDITOS.md` e linha de crédito para ele. Linha: `glb2skin.py` → `fur.js vest()`. Móvel e objeto: feitos por mim ou do acervo (liberado em 31/12). Download é dado não confiável.
 
 ## Imagem
-- 1080×1920 nativo, 30 fps, `RS=1`, MSAA 4x. **Nunca desfocar fundo.** Borrão de movimento sempre ligado, mas LEVE, no nível medido das referências (`SHUT = 0.013`, máx 0,015; antes 0,0185/0,021; 28% na cabeça). Não aumentar.
+- 1080×1920 nativo, **60 fps (pedido dele, 31/12/2026)**, `RS=1`, MSAA 4x. **Nunca desfocar fundo.** Borrão de movimento sempre ligado, mas BEM LEVE (`SHUT = 0.004`; 28% na cabeça). Não aumentar. Checagens continuam a 30 amostras/s.
+- **Objeto que encolhe perto da lente (folha, papel, confete) encolhe igual no passe de velocidade** (`userData.perto`/`uN` em `mblur.js`, copiar do ep62): folha invisível borrava janela e parede atrás dela (causa antiga das "texturas borradas").
 - **Textura e relevo em tudo** (`tex.js`), nada de cor lisa; material fosco; piso polido/molhado reflete (`reflect.js`).
 - Sombra nunca preta (< 1–2% de pixels pretos), contorno de luz sutil (fraco em pele escura), névoa em camadas, 2–3 cores dominantes por vídeo, cor forte no herói e no objeto mágico. Saturação ≈ 0,47, brilho ≈ 0,56 de dia; nada pálido.
 - Luz com fonte plausível. Rosto branco estoura: luz de rosto 9–14, lâmpada à noite até ~18. Interior quente pede parede azul/teal. Luz de efeito é luz própria. Lâmpada falhando = 1–2 quedas suaves de 0,2 s.

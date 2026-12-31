@@ -17,7 +17,7 @@ page.on('console', m => { if (m.type() === 'error' || m.text().startsWith('LOG')
 page.on('pageerror', e => { console.log('[pageerror]', e.message, (e.stack || '').split('\n').slice(1, 5).map(l => l.trim().replace(/http:..localhost:\d+/, '')).join(' < ')); process.exit(3); });
 await page.goto(`http://localhost:${port}/${process.env.PAGE||'index.html'}?${process.env.QX||''}&w=${Math.round(W * scale)}&h=${Math.round(H * scale)}`);
 await page.waitForFunction(() => window.APP && window.APP.ready, null, { timeout: 240000 }); if (process.env.DBG) await page.evaluate(() => window.DBG = 1);
-const FPS = 30;
+const FPS = mode === "check" || mode === "cor" ? 30 : +(process.env.FPS || 60); // film = 60 fps; checks sample every 1/30 s
 async function grab(t) { for (let k = 0; ; k++) { try { await page.evaluate(t => window.APP.renderAt(t), t); return await page.screenshot({ type: 'jpeg', quality: 98 }); } catch (e) { if (k >= 4 || /TypeError|ReferenceError|SyntaxError/.test(e.message)) throw e; console.log('retry', t, e.message, (e.stack || '').split('\n').slice(1, 4).join(' | ')); await new Promise(r => setTimeout(r, 2000)); } } }
 if (mode === 'eval') { for (const e of a1.split(';;')) console.log(JSON.stringify(await page.evaluate(e))); await browser.close(); process.exit(0); } // node render.mjs eval 'js;;js'
 if (mode === 'lab') { // node render.mjs lab outdir scale : jobs in env JOBS = [[index, js, t], ...]; one page load, many stills
