@@ -46,7 +46,7 @@ def ronco(d, seed=0):  # snore: throat flutter in, puff out
     return level(fade(x, .02, .05), .15)
 def freio(d, seed=0):  # slippers dragging on stone
     r = np.random.default_rng(seed); t = tt(d); x = bp(r.standard_normal(len(t)), 160, 1700, 1); x *= .6 + .4 * np.sin(2 * np.pi * 17 * t) * r.uniform(.7, 1); return level(fade(x, .03, .25), .17)
-MEUS = dict(rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
+MEUS = dict(queda=lambda d, n=0: queda(d), tremor=lambda d, n=0: tremor(d), rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose

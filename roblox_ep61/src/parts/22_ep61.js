@@ -14,7 +14,7 @@
   const PIS = (x, s, side = 'R', txt = '302', k = 0.6, c = viz) => { nas(x, s, P.pis, c, side, V(0, 0.05, 0.05), 0.95, 'pistolaTag'); P.pis.quaternion.copy(c.root.getWorldQuaternion(new THREE.Quaternion())); P.pis.num(txt); P.pis.tira(k); P.pis.updateMatrixWorld(true); return P.pis; };
   const CAO = (x, s, px, pz, ry, pose = {}, o = {}) => bich(x, s, cao, px, pz, ry, pose, o);
   // seated on the plank of the mailman's corner, facing the yard
-  const BANCO = (x, s, c, dz = 0, o = {}) => { ator(x, s, c, CARTX[0] + 0.1, CARTX[1] + dz, PI / 2, { a: 0.6, sit: 1.41, ...o }); (c.senta ||= new Set()).add('bancoC'); return c; };
+  const BANCO = (x, s, c, dz = 0, o = {}) => { ator(x, s, c, CARTX[0] + 0.1, CARTX[1] + dz, PI / 2, { a: 0.6, sit: 1.41, ...o }); (c.senta ||= new Set()).add('bancoC'); c.supOk = true; return c; };
   const quadril = c => c.hip.getWorldPosition(V(0, 0, 0));
   const kr = (t, tg, az, d, h, f = 50, o) => [t, tg.clone().add(V(Math.sin(az) * d, h, Math.cos(az) * d)), tg.clone(), f, o, 1];
   const CM = (x, K) => CAM(x, K);

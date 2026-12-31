@@ -2,7 +2,7 @@
 // yard: x -18..18, z -15..15. right wall (x 18) = the wall everybody falls from. gate at x -5, z 15. her house at the back (z -15). next door: x 19..44. street: z 16..36
 import { THREE, Bd, hs, tubeG, lathe, cyl, sph, tor, V, TAU, PI, mix, cl, mundo, texto, canvasTex, envs, tx, E } from './pecas.js'; import { WM, U38, RB } from './base.js'; import * as RK from './rico.js'; import { moitaG, planta, hera } from './natureza.js'; import { gobo } from './sets60.js'; import { reboco } from './ladeira.js'; import { T61, Tags, pipaG, pipaM } from './tralha.js';
 const LI = tx('liso'), LS = tx('liso', { s: 0.5 }), LN = tx('linho'), VE = tx('veio'), FE = tx('ferro', { s: 0.5 }), RE = tx('reboco'), GR = tx('grama'), RO = tx('rocha', { s: 0.5 }), BRA = '#ffffff';
-export const XM = 18, ZM = 15, HM = 7.4, GX = -5, PULA0 = [-10.5, -5], ALVO = [0, 2], CARTX = [-14.6, 5];
+export const XM = 18, ZM = 15, HM = 7.4, GX = -5, PULA0 = [-9.2, -4.2], ALVO = [0, 2], CARTX = [-14.6, 5];
 Object.assign(envs, {
   quintalD: E('#0a62e0', '#30b0f8', '#c8f0ff', '#a4e0f4', '#ffffff', '#a8c08a', 1.5, '#fff0cc', 3.0, '#fff4e0', 150, 900, [14, 26, 17], 0, '#ffffff', '#fffbe0', { ck: [0.6, 0.5] }),
   quintalF: E('#1c3aa0', '#ff6a4a', '#ffc24a', '#ffa070', '#fff0e4', '#b89a8a', 1.9, '#ffd09a', 3.1, '#ffdcb0', 150, 900, [12, 24, 18], 0, '#ffb890', '#fff0a0', { ck: [0.66, 0.6] }),
