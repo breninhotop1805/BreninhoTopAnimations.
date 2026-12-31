@@ -1,0 +1,94 @@
+{
+"policia": {
+"alt": 7.9
+},
+"caminhao_bau": {
+"alt": 11
+},
+"taxi_antigo": {
+"alt": 7.4
+},
+"picape_alta": {
+"alt": 8.6
+},
+"seda_japones": {
+"alt": 7.4
+},
+"picape_78": {
+"alt": 7.4
+},
+"mini_ingles": {
+"alt": 7.4
+},
+"seda_americano_88": {
+"alt": 7.4
+},
+"hotrod_verde": {
+"alt": 7.4
+},
+"conversivel_57": {
+"alt": 7.4
+},
+"carrinho_eletrico": {
+"alt": 7.4
+},
+"picape_90": {
+"alt": 8.4
+},
+"carrinho_sovietico": {
+"alt": 7.4
+},
+"calhambeque": {
+"alt": 8,
+"so_cenario": 1
+},
+"furgao_amarelo": {
+"alt": 7.6
+},
+"hatch_cartoon": {
+"alt": 7.8
+},
+"jipe": {
+"alt": 8.2
+},
+"caminhao_cartoon": {
+"alt": 10,
+"so_cenario": 1
+},
+"seda_cartoon": {
+"alt": 7.8
+},
+"esportivo_71": {
+"alt": 7.4
+},
+"seda_americano_80": {
+"alt": 7.4
+},
+"van_antiga": {
+"alt": 8.6
+},
+"perua_80": {
+"alt": 7.4
+},
+"seda_medio_80": {
+"alt": 7.4
+},
+"hotrod_preto": {
+"alt": 7.4
+},
+"retro_cartoon": {
+"alt": 7.8
+},
+"fusca": {
+"alt": 7.4
+},
+"ambulancia": {
+"alt": 10.5
+},
+"suv_60": {
+"alt": 8.2
+},
+"picape_antiga": {
+"alt": 7.4
+}
+}
