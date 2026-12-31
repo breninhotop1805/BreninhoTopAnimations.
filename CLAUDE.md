@@ -13,6 +13,8 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
   5. **Saia sentada/caindo: perna sempre embaixo do pano.**
   6. **Óculos por FORA do cabelo**, com haste encostada no aro e na orelha; ver em frente, 3/4 e perfil.
   7. **`noCollide` e `x.osso` não escondem mais nada:** `src/qa12.js` (`SURGIU SUMIU FUNDO_GENTE MAO_NO_PAPEL PORTA_CRUZADA CORPO_NO_OBJETO PERNA_SAIA`) roda sempre e não tem exceção. Zero de verdade antes do render.
+  8. **ROUPA NUNCA BRIGA NEM VOA (31/12, flores da roupa das meninas voando e farpas no cotovelo):** flor, botão, pérola, crachá e bolso são ASSENTADOS na superfície real do pano (`prende()`, `flores()`, `perolasV` de `cast.js` do ep62; nunca `b.max.z` num corpo curvo) e a manga não solta lasca na dobra (`bend.js` do ep62, copiar de lá). `roupaQA` (`LOG ROUPA_VOANDO`) roda sozinha ao abrir; olhar todo mundo em 3/4 e perfil, cotovelo, gola e cintura, a 100% antes das cenas.
+  9. **Cabelo espetado de fio fino PROIBIDO (31/12):** saíram do acervo; usar só os cheios e lisos ou cacheados.
 - **Tirando o modelo de skin e a legenda, tudo BEM FIEL às referências (pedido dele).**
 - **Acervo liberado por ele (31/12): `roblox_base/acervo/LEIA.md`** — cabelos, 30 carros com porta que abre, 203 objetos, 37 monstros (só base, remodelar). Usar para encher e enriquecer o cenário; crédito do que for usado vai para ele pôr na descrição.
 - **Base para copiar: `roblox_ep61`** (rodar `cp` sem `out/`; tirar `emenda.py` e a linha dele do `post.sh`). Um vídeo por vez, entregar e só então começar o outro.
