@@ -17,7 +17,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
   9. **Cabelo espetado de fio fino PROIBIDO (31/12):** saíram do acervo; usar só os cheios e lisos ou cacheados.
 - **Tirando o modelo de skin e a legenda, tudo BEM FIEL às referências (pedido dele).**
 - **Acervo liberado por ele (31/12): `roblox_base/acervo/LEIA.md`** — cabelos, 30 carros com porta que abre, 203 objetos, 37 monstros (só base, remodelar). Usar para encher e enriquecer o cenário; crédito do que for usado vai para ele pôr na descrição.
-- **Base para copiar: `roblox_ep62`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
+- **Base para copiar: `roblox_ep65`** (rodar `cp` sem `out/`). Um vídeo por vez, entregar e só então começar o outro.
 - **Câmera: rápida e em movimento CONSTANTE, sem picos** (as nossas eram "brutas"). Voos longos em sino de 0,5 a 1,15 s (`CAM` + `k_`, `cam11.js`), um emendando no outro, nunca parada; 25 a 30 cortes/min. `ritmo.sh` antes do render: picos ≤ 75/min, 97% ≤ 4, parada ≈ 0, maior pausa < 0,3 s. Alvo ou número de chave nunca muda por `if`: criar outra chave. Corpo inteiro dentro do cenário predomina; close é reação.
 - **Abertura já COMEÇA no desespero:** quadro 0 = close extremo do grito ou do problema → voo único para trás (0,5–1 s) mostrando o problema inteiro → consequência física até 4 s.
 - **Cores VIVAS, nunca pastel:** `cor11.js`; branco e cinza neutros ao lado de cor forte; nada de parede inteira em tom clarinho.
@@ -36,6 +36,13 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Memória (EP60/61):** com render rodando (3 navegadores), só UM navegador de teste (`NP=1`); dois a mais já derrubaram o render duas vezes.
 - **Olhar antes do render, porque a checagem não pega:** quadro 0 do rosto (branco de verdade, sem reflexo verde da grama: `keyL` na frente da cabeça), pipa/poste/tronco cruzando rosto ou placa, prato/disco visto pelo verso liso (parece recorte), corpo colado na lente no início do voo de câmera. `trancos.sh` recebe nomes separados por ESPAÇO; saída vazia = não rodou.
 - **Velocidade (31/12):** `src/fatia.js` + `fila3.sh` com 4 processos (metade do tempo, mesma imagem). Com ele rodando, NENHUM navegador de teste. O comando em segundo plano morre em 2 h: é só rodar `fila3.sh` de novo, continua de onde parou.
+- **Lições do EP63 ao EP65 (31/12):**
+  - `fila3.sh` com `NW=3` (4 estoura a memória). Com render rodando, nada pesado junto: nem navegador de teste, nem transcrição (`legenda_x_voz.py` derrubou 2 processos). Rodar a transcrição ANTES do render.
+  - **Rosto inteiro no quadro:** `TE()` marca quem importa e `ENQ()` (`22_ep65.js`) desliza a câmera para a cabeça caber acima da legenda. Nunca trocar `x.enq` por `if` no meio da cena.
+  - Quem está fora do quadro (girassol, varal, vela, personagem) ainda pode cruzar a lente: olhar o trajeto da câmera, não só o alvo.
+  - Modelo do acervo com esqueleto precisa ser assado (`assa` em `acv.js`), senão aparece na origem do mundo.
+  - Objeto solto na cena (jato, vapor, "Z z z") sai no começo da cena seguinte; `visible` só com true/false; `LISO` nunca vazio. "Z z z" voando conta como texto 3D: proibido.
+  - Roupa dividida: esconder o que fica embaixo dela (papo, corpo), senão fura o pano.
 - **Achados no vídeo final do EP62, para não repetir:** `LENTE_TAPADA` no `resu.py` (câmera encostando em carro, bola, parede) = zero antes do render; luz de rosto (`testa`) apagada enquanto a pessoa está virada para a parede (vira lanterna); objeto transparente ou solto nunca passa colado numa luz (teto de brilho no material); mão na testa/bochecha fica do LADO do rosto, nunca na frente; bigode abaixo dos olhos também de cima e de baixo. Depois do render, `flowflick.py` em 4 partes e olhar os piores a 100%.
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
 
@@ -45,7 +52,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - Não reanalisar referências antigas: os números estão aqui e em `roblox_base/ANALISE_REFERENCIAS_v3..v9.md` (**v9 é a mais recente: ler inteira antes de cada roteiro novo**, é curta).
 - Nunca economizar pulando checagem, conferência final ou acabamento.
 
-## Processo (base para copiar: `roblox_ep62`)
+## Processo (base para copiar: `roblox_ep65`)
 1. Voz: `prep_voice.sh` (`assets/voz_original.wav` → `voz_final.wav`): sem silêncios (pausa ≥ 0,10 s vira 0,05 s) e **`atempo=1.20`**; média ≈ −14 dB, pico ≤ −1 dB. Transcrever o áudio FINAL (`roblox_base/transcribe.py`) e comparar com o roteiro. **A legenda segue a VOZ, não o roteiro:** rodar `roblox_base/legenda_x_voz.py <pasta>` antes das cenas; `SEM_LEGENDA` ou `BURACO` > 0,45 s = consertar. Se ele repetiu uma frase na gravação, cortar a repetição e avisar (erro da intro do EP61).
 2. Tabela fala → cena: lugar, antes > durante > depois, câmera e por quê. Lugares, minimundos e paleta por ato definidos ANTES das cenas. Não pedir aprovação de storyboard; não fazer render extra sem ele pedir.
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
