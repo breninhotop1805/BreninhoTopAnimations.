@@ -1,0 +1,39 @@
+# Créditos: monstros (licença CC BY ou CC0/BY-SA declarada por quem publicou; dar o crédito na descrição quando usar)
+
+- `cogumelo_bravo`: "Monster Mushroom" por valdsonr, licença CC BY, https://sketchfab.com/3d-models/d66457ec74db400f903f946ab0bf21b4
+- `inseto_dentuco`: "Viernes" por jonasaguilar, licença CC BY, https://sketchfab.com/3d-models/8ce82f26e9f346379fe854bb0bbfa227
+- `cordeiro_noturno`: "Night Lamb" por SatiKudasati, licença CC BY, https://sketchfab.com/3d-models/9e45860b8bdc40d3b99b747ba4900739
+- `gato_monstro`: "Cat creature" por dorin, licença CC BY, https://sketchfab.com/3d-models/b475f985a90640648746a8e5371f0505
+- `alho_vivo`: "Chibi Garlic" por danielbar_on, licença CC BY, https://sketchfab.com/3d-models/40eb591bef0443b781a8a09db5195b65
+- `dinossauro`: "Tyrannosaurus Rex 2.0" por 3dCoast, licença CC BY, https://sketchfab.com/3d-models/512712b314404760a860389ebd0ce78a
+- `grifo`: "Griffin Animated" por VitSh, licença CC BY, https://sketchfab.com/3d-models/a8852f113416426bb06e6bba49a525a9
+- `ave_pimenta`: "Chilli Model" por SkaterGators, licença CC BY, https://sketchfab.com/3d-models/fdc886b6b5ce47cbb611cdd769d7f3fe
+- `cogumelo_fofo`: "Mushy Buddy" por gorgonseason, licença CC BY, https://sketchfab.com/3d-models/669e6965b975416eac05cf1625b21f16
+- `monstro_petalas`: "Monster Hunter" por RaulNivelazo, licença CC BY, https://sketchfab.com/3d-models/6754c6ddfdfe49f08ab7dd6662226557
+- `espirito_agua`: "Chara Design 03 - PikMidzora ?" por sheerochana, licença CC BY, https://sketchfab.com/3d-models/201bb782d56d408ab6778dd79e9893f1
+- `planta_carnivora`: "Monster Plant" por Batuhan13, licença CC BY, https://sketchfab.com/3d-models/b7e677ebca4e4b6ea247fba10a356bd4
+- `raposa_fofa`: "PBR Low-poly Fox Character" por Ida..Faber, licença CC BY, https://sketchfab.com/3d-models/88ed6191446749b9a9e24b995bcb5e1d
+- `kraken`: "The Kraken" por FabianvanDorst, licença CC BY, https://sketchfab.com/3d-models/55d900af1bfa460fb0f9304ab9fc594b
+- `peixe_criatura`: "Sea Creature 2" por Comitre, licença CC BY, https://sketchfab.com/3d-models/ec3085f2df2b4cf9bfa426d14bc5a363
+- `olho_besta`: "Eyebeast - Animated" por nodoxi, licença CC BY, https://sketchfab.com/3d-models/b458af2e4e6f4c61849ad4e1d69e89b1
+- `dragao_azul`: "Adult Dragon" por jose.ranieri, licença CC BY, https://sketchfab.com/3d-models/b1667e01947148e5bea733b3b69cdccc
+- `dragao_azul_filhote`: "Young Dragon" por jose.ranieri, licença CC BY, https://sketchfab.com/3d-models/fd27df134ab04945ac3d8678accc112b
+- `lobo_cartoon`: "Mesh 9 furry" por keh, licença CC BY, https://sketchfab.com/3d-models/05d40efd0a5d4ad2976560b9fa066f21
+- `homem_pedra`: "Big Guy" por romasharf, licença CC BY, https://sketchfab.com/3d-models/ddcb274982ba4d7c94c6948ffcb1d3ec
+- `sapo_cacador`: "Leopard Hunter - 3D Character Assessment" por Rexotec, licença CC BY, https://sketchfab.com/3d-models/483e728e72dc4164b68e98ba4a7f41de
+- `dragao_vermelho_filhote`: "Low-poly Dragon cub, downloadable." por TiZeta, licença CC BY, https://sketchfab.com/3d-models/9ff38817962b44ed95c75de191c3821e
+- `criatura_tentaculos`: "Fantasy creature" por danielcr677, licença CC BY, https://sketchfab.com/3d-models/0155b64dca2245b59714c3d0df0ad8a0
+- `golem_pedra`: "Idle animation Golem" por dimitricoquet, licença CC BY, https://sketchfab.com/3d-models/d897a9c635304bd986c3e84d85bad268
+- `alien`: "Ayy Lmao Zeta Reticolian Alien Demon Lam Crowley" por ShaxerTakkuY, licença CC BY, https://sketchfab.com/3d-models/fb52f5f712054e8892645d25f74b3c0e
+- `goblin`: "Gobelin_monster" por XialiMu.Bell, licença CC BY, https://sketchfab.com/3d-models/f71b5e7f9cff48e8b470d921c15643f7
+- `verme_areia`: "Gold Sandworm" por electricToy, licença CC BY, https://sketchfab.com/3d-models/41f03702289940b29831dcb771fb5f3a
+- `morcego_olho`: "Monster Eye Bat" por acetonecat, licença CC BY, https://sketchfab.com/3d-models/a8f779a2778c4c9996b89767409df1a7
+- `porco_acougueiro`: "Cute Pig Butcher with yummy animation 打拋豬肉販" por outcast945, licença CC BY, https://sketchfab.com/3d-models/92d20c23f451457cb10e0d2e9b3b9b73
+- `escavadeira_goblin`: "Goblin Azerite Excavator" por Batuhan13, licença CC BY, https://sketchfab.com/3d-models/946fef5a20f540cd971a1243360985f9
+- `caranguejo_eremita`: "Little Hermit Crab" por allegory.fake, licença CC BY, https://sketchfab.com/3d-models/3fc91d811ae54de5b5fc5bb0e3db538a
+- `lobisomem`: "werewolf" por silvercrow101, licença CC BY, https://sketchfab.com/3d-models/2dd83cb880f047d3bb2085f13e1efc08
+- `dragao_negro`: "European Dragon" por Nonexistent101, licença CC BY, https://sketchfab.com/3d-models/82f393a2e6c048ad80c171ce3b3a7b87
+- `dragao_fofo`: "Dragon Idle" por KaitlynAndrus, licença CC BY, https://sketchfab.com/3d-models/ec2f9fd32e9148eaae2ae5110da3804f
+- `esqueleto`: "Free Animated Low Poly Cartoon Skeleton" por overactiongamestudio, licença CC BY, https://sketchfab.com/3d-models/9550b93d28354568adceb360981caa1b
+- `demonio_alado`: "Flint Maw" por Spinnee, licença CC BY, https://sketchfab.com/3d-models/f301bd397cd6492b9df719313ecc51fe
+- `jacare_gigante`: "Creature Box Gator" por nataliedesign, licença CC BY, https://sketchfab.com/3d-models/824bb4d5085645eb9d09b517f642599c
