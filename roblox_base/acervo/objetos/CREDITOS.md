@@ -1,0 +1,205 @@
+# Créditos: objetos (licença CC BY ou CC0/BY-SA declarada por quem publicou; dar o crédito na descrição quando usar)
+
+- `foguete_astronauta`: "Cosmonaut on a rocket" por Tim0, licença CC BY, https://sketchfab.com/3d-models/e93cbbdb9a2144fb9f63d062566f3e63
+- `banco_praca`: "Classic Park Bench (Low Poly)" por berkgedik, licença CC BY, https://sketchfab.com/3d-models/01a5b64427984632bb44242da3813bb1
+- `barril`: "Old Barrel (Free Download)" por neversleep, licença CC BY, https://sketchfab.com/3d-models/5dab1dc5474b4bfc8a6f284fe25ab40b
+- `bau_verde`: "Animated Old Chest" por not_lonely, licença CC BY, https://sketchfab.com/3d-models/4477ee9446b34d8e857906816ca5245a
+- `camera_foto`: "Canon AT-1 Retro Camera" por AleixoAlonso, licença CC BY, https://sketchfab.com/3d-models/9de66868d0f240e985da00c9480bfc82
+- `camera_azul`: "DAE - Bilora Bella 46 Camera - Game Ready Asset" por MartijnVaes, licença CC BY, https://sketchfab.com/3d-models/eeb9d9f0627f4783b5d16a8732f0d1a4
+- `cogumelo_magico`: "Stylized mushrooms" por QumoDone, licença CC BY, https://sketchfab.com/3d-models/9d22e02ce2a548959b1c4c4c1d546842
+- `livro_aberto`: "Viking book" por katrin.701, licença CC BY, https://sketchfab.com/3d-models/c23b8c487c3c455cb8ff970a3ec3a5c2
+- `livro_magico`: "Paladin's Book | Ancient Knight's Secrets" por joaobaltieri, licença CC BY, https://sketchfab.com/3d-models/07bc6364101c4bd4adaa3d0cee1aaa3e
+- `livros`: "Old Books" por zian_0912, licença CC BY, https://sketchfab.com/3d-models/f92ca232c92648a2aa28fa1ca3f9b907
+- `tv_antiga`: "Retro Television" por bloodmeat08, licença CC BY, https://sketchfab.com/3d-models/e938241a182a4229ad48a1fc589e676e
+- `tv_antiga_2`: "Old Television" por NathanSioui, licença CC BY, https://sketchfab.com/3d-models/86c2567eddd0460cb3127be05cc66450
+- `barquinho`: "Rowboat" por sofiemhoffmann, licença CC BY, https://sketchfab.com/3d-models/496e7294637b43dd8979898745056137
+- `radio_antigo`: "Vintage radio" por loichuet1, licença CC BY, https://sketchfab.com/3d-models/e2b64f5031fa45e8be661a89baeae3f0
+- `estante_livros`: "Bookshelf" por idmental.id, licença CC BY, https://sketchfab.com/3d-models/8df6adc634bd4004894a5e70565dc52a
+- `estante_alta`: "bookshelf" por filthycent, licença CC BY, https://sketchfab.com/3d-models/3c782b0787cc41f1b5974dbd7a1f8f53
+- `cama_casal`: "Bed" por Ankledot, licença CC BY, https://sketchfab.com/3d-models/679c0f112f894623917b0599e9bb9d17
+- `relogio_engrenagem`: "Broken Steampunk Clock" por VassKacsoHunor, licença CC BY, https://sketchfab.com/3d-models/c440d78639b74e77ba6ae375f9cbf5b7
+- `despertador`: "Alarm-clock VITYAZ(Будильник Витязь)" por medvedprived18, licença CC BY, https://sketchfab.com/3d-models/215a41d8b6d44ecdbd70cc9680c0f585
+- `sofa_vermelho`: "Victorian Lounge Sofa" por jamiemcfarlane, licença CC BY, https://sketchfab.com/3d-models/c7b7999b5c3d425bae23e74b669e97d6
+- `poltrona_azul`: "Victorian Two Seat Sofa" por jamiemcfarlane, licença CC BY, https://sketchfab.com/3d-models/e12fbec651a84a1b9263f6c02e78c741
+- `sofa_branco`: "Modern  Sofa" por 3dimentionalben, licença CC BY, https://sketchfab.com/3d-models/ac92f6e97eaa43c4ad6cb8f7c65ac43f
+- `cofre`: "Old iron safe" por Kirill_Rostovtsev, licença CC BY, https://sketchfab.com/3d-models/8f5ed6f1b2f0400f8630349e7b484a99
+- `computador_antigo`: "Retro Computer Setup (FREE)" por dr.badass2142, licença CC BY, https://sketchfab.com/3d-models/82eaf2047e0447a1bfea22482f1d1404
+- `barco_remo`: "Rowing Boat" por jw202471, licença CC BY, https://sketchfab.com/3d-models/748e9f5262a24a489d10af0d87e0e9f7
+- `fliperama`: "Arcade Cabinet" por joshtmc, licença CC BY, https://sketchfab.com/3d-models/b0cf90709d634eee9b104bd6cb13cb1d
+- `pocoes`: "Potion Bottles" por shedmon, licença CC BY, https://sketchfab.com/3d-models/728fcf56c04c4784a3354d1c1a79e1c2
+- `pote_magico`: "Potion Bottle" por shedmon, licença CC BY, https://sketchfab.com/3d-models/d69aa4d74c804a70b026c9239476d5fc
+- `ovni_azul`: "Ufo" por yanix, licença CC BY, https://sketchfab.com/3d-models/2d55eec1da344c9a9943abafbd07f0f9
+- `ovni_amarelo`: "Chibi UFO - Low Poly" por dammne, licença CC BY, https://sketchfab.com/3d-models/26fc3ada37264aa482b02e3d38ed1ba6
+- `lampiao`: "Kerosene Lamp (Vintage, WW2)" por warkarma, licença CC BY, https://sketchfab.com/3d-models/8311e7e4233a429ab7e70c451d9c0367
+- `luminaria`: "Old Desk Lamp" por maxencerouillet, licença CC BY, https://sketchfab.com/3d-models/693529b6817a4632bc812394a48f06b0
+- `poste_antigo`: "Street Lamp" por bez_glaza, licença CC BY, https://sketchfab.com/3d-models/6881aa1e84b047d79860fa9297e05e22
+- `piano`: "Dusty Piano" por vincent074, licença CC BY, https://sketchfab.com/3d-models/fe58e81e5fa940319e79796e23053182
+- `piano_cauda`: "Old Wooden Grand Piano" por mikaelhyttinen, licença CC BY, https://sketchfab.com/3d-models/c7c82e2445544191b541f2240ae8c4e7
+- `grade`: "Low Poly Metal Fence | Agustin Honnun" por Agustin_Honnun, licença CC BY, https://sketchfab.com/3d-models/5458243c794b4b6bba523c63306c79c8
+- `melancia_prato`: "Watermelon" por VapTor, licença CC BY, https://sketchfab.com/3d-models/30a614e79b2e4c9b8f2b50419cb47622
+- `melancia`: "Watermelon lowpoly [FREE]" por xxxaaa444, licença CC BY, https://sketchfab.com/3d-models/b7200500836a46d1b0407f2b67f4e296
+- `quadriciclo`: "Quad Bike 3d" por Deepu.Dra, licença CC BY, https://sketchfab.com/3d-models/aa9d465112c8419a832f204e0d97fa52
+- `mala`: "Texturing Suitcase Challenge" por warkarma, licença CC BY, https://sketchfab.com/3d-models/a073561befef4547a4edd426d9e0eac7
+- `malas`: "Suitcases" por Olli_one, licença CC BY, https://sketchfab.com/3d-models/998cccab49ed496586994d9f4774daa0
+- `geladeira_abre`: "Old Fridge" por sergeilihandristov, licença CC BY, https://sketchfab.com/3d-models/6b2862c241754f5d81690e8664e41091
+- `geladeira`: "House Props : Fridge" por whitend.3d, licença CC BY, https://sketchfab.com/3d-models/2fdaa56bbd85404cb4206dcaedc16658
+- `parquinho`: "Abandoned Playground" por sergeilihandristov, licença CC BY, https://sketchfab.com/3d-models/fee40d7bf3e24de5b694d7aa3486066a
+- `mesa_gamer`: "Cyberpunk Desk" por Ciscow, licença CC BY, https://sketchfab.com/3d-models/8bc4ca48b2e244ff8b5ba714a2ec1963
+- `mesa_escritorio`: "Desk Low-Poly" por pxdrosilva, licença CC BY, https://sketchfab.com/3d-models/ed62a64f51bf4d80a13e1344093c3909
+- `escrivaninha`: "Antique wooden desk" por LorenzoDrago, licença CC BY, https://sketchfab.com/3d-models/67cc4558a0e74bb6be61a1af1eb13b66
+- `lixeira_rodas`: "Trash can" por Holydust, licença CC BY, https://sketchfab.com/3d-models/576e6bcadb764bb5ad91bf48d93a95a5
+- `lata_lixo`: "Trash Can 02" por katykate, licença CC BY, https://sketchfab.com/3d-models/a4ca1a1764e841cc9ce9259e699aebd9
+- `cacamba`: "trash can" por Gleg3002, licença CC BY, https://sketchfab.com/3d-models/33dbd28d8f894f1091e7a4112ee20e3b
+- `pia_armario`: "Marble Bathroom Sink (FREE)" por dr.badass2142, licença CC BY, https://sketchfab.com/3d-models/0c183eb640234ab38bd64980458d65e3
+- `pia_parede`: "Sink" por shiningsalt, licença CC BY, https://sketchfab.com/3d-models/ce1a06f7cbe1425099a145f851fc5dee
+- `aquario`: "Fishless Aquarium" por Gabriela_Ojeda, licença CC BY, https://sketchfab.com/3d-models/f0a50d4d635d4eb28088ba65c5dfb175
+- `aquario_2`: "Aquarium" por lennartburgold, licença CC BY, https://sketchfab.com/3d-models/e954de85f1f64c7eb5657c8f644fc066
+- `poltrona_antiga`: "Victorian Armchair" por Graham.Jolliffe, licença CC BY, https://sketchfab.com/3d-models/8ab8caf90a0b4d47ac2dc7911febfa66
+- `barraca_madeira`: "Medieval stall" por Cyril43, licença CC BY, https://sketchfab.com/3d-models/4a5a40e78e4b481bafbb576303f992cd
+- `barraca_noite`: "Japanese Ramen Stall" por ilchampo, licença CC BY, https://sketchfab.com/3d-models/2e3ea2a141324c29be0a20d3bfe0c90d
+- `moto_scooter`: "3December 2021 Day 2: Scooter" por LiberiArcano, licença CC BY, https://sketchfab.com/3d-models/db9f2f8c6c4f418c9a2ca170ee60a737
+- `patinete`: "Scooter" por zirodesign, licença CC BY, https://sketchfab.com/3d-models/27346d353af74ef3bd6ab71fe33377f5
+- `escudo`: "Medieval Shield" por CGArtem, licença CC BY, https://sketchfab.com/3d-models/b98b8f64d935415aab0fe9b70074511f
+- `privada`: "Dirty Toilet" por shedmon, licença CC BY, https://sketchfab.com/3d-models/389d5427a1f344c4aa4883ec5a6aaf05
+- `banheiro_quimico`: "Abandoned Toilet Cabin (Low Poly)" por berkgedik, licença CC BY, https://sketchfab.com/3d-models/8083b3d2134f4e98a34d891fa7915dcc
+- `fogao_velho`: "Gas Stove" por longtail, licença CC BY, https://sketchfab.com/3d-models/056ccf898f9e49acb6e3e370deabf184
+- `ursinhos`: "Teddy bears" por hectopod, licença CC BY, https://sketchfab.com/3d-models/e84b12b4ac20402aaf4d40f2219cd0e2
+- `urso_pelucia`: "teddy bear" por maestronoov, licença CC BY, https://sketchfab.com/3d-models/1b99b250bced4666b709b6d911f1f152
+- `urso_baloes`: "Bear On Balloons" por VitSh, licença CC BY, https://sketchfab.com/3d-models/f2f13a8630004b1c82730d8b9ffa0e1f
+- `balao_colorido`: "Viva Balloon" por KevinAz61, licença CC BY, https://sketchfab.com/3d-models/ab7a88ee339a4a1b9c36ddbae44ae4a2
+- `aviaozinho`: "Cartoon Airplane" por n7sr2rb, licença CC BY, https://sketchfab.com/3d-models/5d92244ad9db4af197853a1376cbe0c9
+- `hidroaviao`: "WW1 Airplane Hansa-Brandenburg W.12 Stylized" por tim.van.wassenhove, licença CC BY, https://sketchfab.com/3d-models/f49f66f6e160498ca1a7b102f5b52f8b
+- `bolo_doces`: "Candy-covered cake draft" por rixael, licença CC BY, https://sketchfab.com/3d-models/170683a4e5c54b0e9e202064fb53f52a
+- `bolo_chocolate`: "Birthday Cake !" por yenvydinh2295, licença CC BY, https://sketchfab.com/3d-models/87f446798bb544c6b0dca2504b1f9d50
+- `cupcake_vela`: "Cake for #SketchfabDay!" por warkarma, licença CC BY, https://sketchfab.com/3d-models/c6e603381a3d47e28f84da2bc932b133
+- `coroa`: "Golden crown" por Badboy17Aiden, licença CC BY, https://sketchfab.com/3d-models/5689a9525a2c425d93f7d483b93d8cfa
+- `cacamba_verde`: "LOW POLY - DUMPSTER" por Colin.Greenall, licença CC BY, https://sketchfab.com/3d-models/093e5b05faa947729b1be24c013e563b
+- `cacamba_azul`: "Dumpster" por megore, licença CC BY, https://sketchfab.com/3d-models/bed7cc2208ae481f800a1d8516839be5
+- `telefone_antigo`: "Eiffel Tower Telephone" por 3dvachevsky, licença CC BY, https://sketchfab.com/3d-models/9af10b553f104601b10c0c9faab6f6fd
+- `telefone_disco`: "Vintage Telephone" por mvrc.art, licença CC BY, https://sketchfab.com/3d-models/5b5d2f1ece3745279f2129fff13933d5
+- `mochila`: "A Backpack For An Adventure" por thomaslean, licença CC BY, https://sketchfab.com/3d-models/2ad86321197a49feb54b7726743d7fd0
+- `bomba_gasolina`: "Retro Vending Machine" por Ebethrone, licença CC BY, https://sketchfab.com/3d-models/2390b6696cde4fc9bb999e0bb923a785
+- `maquina_vendas`: "Old Caffee Vending Machine" por gorzi90, licença CC BY, https://sketchfab.com/3d-models/eb605bea59574e43a6abc4109798d36d
+- `poco`: "Stone well" por longtail, licença CC BY, https://sketchfab.com/3d-models/885951c7fc0646f4bb5b136475ee2f6c
+- `poco_cartoon`: "Low Poly Well" por abdullahyeahyea, licença CC BY, https://sketchfab.com/3d-models/8420dd12c2b74f50b0b04cd7614774e2
+- `escada`: "Fiberglass Step Ladder 6' (New)" por OliverTriplett, licença CC BY, https://sketchfab.com/3d-models/4f0a875a047d451cb65316f590bbcdc2
+- `ponto_onibus`: "Bus Stop" por grox777, licença CC BY, https://sketchfab.com/3d-models/90fbd043c83a423598d425bb3a641dfc
+- `armario_baixo`: "Wooden Wardrobe" por shedmon, licença CC BY, https://sketchfab.com/3d-models/b9db1b526f86472c9cd2f6a925169fd2
+- `guarda_roupa`: "Antique Wardrobe" por matejbiskup97, licença CC BY, https://sketchfab.com/3d-models/9e194868da754d55afc876127dc8f74b
+- `saco_paes`: "Bought Bread" por kenko_art, licença CC BY, https://sketchfab.com/3d-models/f7848ac0804d461f9493a87b412bc011
+- `banheira`: "Bathtub" por roughdominator, licença CC BY, https://sketchfab.com/3d-models/3350f81025974c53808a2efd2b31d4fd
+- `cesta_frutas`: "Low Poly Fruits v2" por Edwin3D, licença CC BY, https://sketchfab.com/3d-models/7032a06ecb9b4370bdae87f656012356
+- `moinhos`: "Windmill" por Tim0, licença CC BY, https://sketchfab.com/3d-models/0730705327e045bd8cb98a888bd0f954
+- `moinho_cartoon`: "Windmill Stylized" por a_l_e_x_a_n_d_e_r, licença CC BY, https://sketchfab.com/3d-models/a7780e3667954bbf97bb619cb8a3e272
+- `barraca_camping`: "Tent" por Tactical_Beard, licença CC BY, https://sketchfab.com/3d-models/9006af5d7af4491dbb573fdddaf8b30b
+- `barraca_azul`: "Tent" por alexxx_xarchenko, licença CC BY, https://sketchfab.com/3d-models/f6fef44f1e11487e8aec68123042cf03
+- `telescopio`: "Telescope" por topfrank2013, licença CC BY, https://sketchfab.com/3d-models/7220b6283360440fbbf8ccff08e25a7f
+- `guitarra`: "Bass Guitar Low Poly Freebie" por Geug, licença CC BY, https://sketchfab.com/3d-models/d575093cdc0d474f94e6ae474af5ecdc
+- `canhao`: "Cannon" por longtail, licença CC BY, https://sketchfab.com/3d-models/84d7315b51c9473cb3cfd1501a5e5e03
+- `cactos`: "Stylized Cactus" por rubenve, licença CC BY, https://sketchfab.com/3d-models/d515ed6d19184b80830a6feba04863a8
+- `cacto_vaso`: "Cactus" por potapome, licença CC BY, https://sketchfab.com/3d-models/bdc28ad13f194d5cb94aceb4112bdc8f
+- `cacto_vivo`: "Cactus Lowpoly" por duongbui04, licença CC BY, https://sketchfab.com/3d-models/6dc068400e4f49b6b42b0acfa15b4a7e
+- `guarda_sol`: "White outdoor Umbrella" por Ngo.Phuoc.Truong, licença CC BY, https://sketchfab.com/3d-models/d6c9705a4f8e421ea473196ab9910088
+- `guarda_sol_colorido`: "Beach Umbrella" por stealth86, licença CC BY, https://sketchfab.com/3d-models/1014ad7c8a4c4aa8ba5e88fc6151aa4f
+- `beliche`: "Low Poly Bunk Bed #2" por JustBlender, licença CC BY, https://sketchfab.com/3d-models/7e5f290cf4474aba93979b6c7244f142
+- `poste_lampiao`: "Street lights" por ulikebot, licença CC BY, https://sketchfab.com/3d-models/71853da424aa4b208e14f6cf430339ae
+- `martelo`: "Hammer Game Ready" por re1monsen, licença CC BY, https://sketchfab.com/3d-models/eb371236ff14403dabb065506ac124eb
+- `marreta`: "Dwarven Hammer" por MattDonlan, licença CC BY, https://sketchfab.com/3d-models/6237aaf3b7884fddb553f9454a07ab74
+- `caldeirao`: "Cauldron : The Witch's House" por ReinoFeanor, licença CC BY, https://sketchfab.com/3d-models/4604543653494c789f6ab7a981bf8996
+- `caldeirao_fogo`: "Stylised cauldron of strange mixture" por Totor_17, licença CC BY, https://sketchfab.com/3d-models/24df5679d9c24d3ea9a6d4d9d1ecfd6f
+- `cadeira_rodas`: "Wheelchair" por maxencerouillet, licença CC BY, https://sketchfab.com/3d-models/54911b7d81a44991804c87c6fc58c4df
+- `fones`: "Headphones Skullcandy Crusher Wireless" por Ankledot, licença CC BY, https://sketchfab.com/3d-models/4e902017e4624547b440da0a6658a689
+- `lareira`: "Fireplace" por filthycent, licença CC BY, https://sketchfab.com/3d-models/081def605e6f4c4e8244fdf0cad87375
+- `fogueira_lowpoly`: "Low Poly Fireplace" por oscar5055, licença CC BY, https://sketchfab.com/3d-models/f19fc1b20f6d47939e05f9b647b8b4cd
+- `frigideira`: "Old frying pan" por Irina.Tuchna, licença CC BY, https://sketchfab.com/3d-models/a976c9fadff94869919f4210b887586f
+- `panela`: "Pan (кастрюля)" por Tim0, licença CC BY, https://sketchfab.com/3d-models/f01d3d83f83048619740dcc4aa64dd34
+- `sushi`: "Sushi Bar" por yenvydinh2295, licença CC BY, https://sketchfab.com/3d-models/f699052fd5d7428ca67ba8e84afa1246
+- `escorregador`: "Abandoned children's slide" por sergeilihandristov, licença CC BY, https://sketchfab.com/3d-models/11de2b21ec264c0a814ac024c45ab425
+- `presente_azul`: "gift loot box thing wip" por jondameron5, licença CC BY, https://sketchfab.com/3d-models/d634252e1a254057ad8861b6e7786f1f
+- `presente_verde`: "Gift - 3December" por zhixson, licença CC BY, https://sketchfab.com/3d-models/742efa7beef24cbfb2ffe4bef1d2cbc1
+- `carrinho_mercado`: "Shopping Cart" por adrianxy, licença CC BY, https://sketchfab.com/3d-models/b96f896453b240ae804d0399f1faf027
+- `carrinho_mercado_amarelo`: "Cartoon Shopping Cart" por ilhanfehimovski, licença CC BY, https://sketchfab.com/3d-models/f9d4c719cb474a8f938d13116e498c94
+- `balde`: "Metal Bucket" por cihangurbuz, licença CC BY, https://sketchfab.com/3d-models/ca65bbda65534f3fb077951beee8ed3a
+- `lata_tinta`: "Paint Bucket" por macriciox, licença CC BY, https://sketchfab.com/3d-models/a1babccfb597490e84dc407a1e47a7fb
+- `submarino`: "Ancient submarine" por epilogueronin, licença CC BY, https://sketchfab.com/3d-models/595ad0edc92749ae8b2f7ad084d34663
+- `bonsai`: "Bonsai" por Vermos, licença CC BY, https://sketchfab.com/3d-models/8b73fd97545b468288cd9ba03c93d358
+- `arvore_lowpoly`: "Low-poly Bonsai Tree" por AlicePandaArt, licença CC BY, https://sketchfab.com/3d-models/40cf5dc6c7854745a5e9c3615d076d06
+- `palmeira_cartoon`: "Palm tree" por galaxxxy, licença CC BY, https://sketchfab.com/3d-models/95cd1a77789241ee82a960bad5dfe809
+- `palmeiras`: "Palm Trees" por ElectroNick, licença CC BY, https://sketchfab.com/3d-models/20f8a8d5054b4191afb7cf3270dbd586
+- `bau_tesouro`: "Low poly treasure chest" por cattleya, licença CC BY, https://sketchfab.com/3d-models/ca63751326084866b8df9a6b4c196b3d
+- `bau_abre`: "Treasure Chest" por Multipainkiller_Studio, licença CC BY, https://sketchfab.com/3d-models/b124919b7bc3470c82daeef72823f941
+- `bancada_ferramentas`: "Toolbox" por roughdominator, licença CC BY, https://sketchfab.com/3d-models/7cbe6ce8acc4422dbdd2c00ae5f6d370
+- `caixa_ferramentas`: "Toolbox" por beyondmatter, licença CC BY, https://sketchfab.com/3d-models/37b56969cd1d4ddaa9b152a58f6ed8fa
+- `triciclo`: "Bicycle" por longtail, licença CC BY, https://sketchfab.com/3d-models/25aa85eeba944baea33ce5cde985ca49
+- `bicicleta_amarela`: "Yellow bicycle" por volkovatatyana, licença CC BY, https://sketchfab.com/3d-models/4cc719f387cb4cb4aea6e12a27e06e2e
+- `bicicleta_verde`: "Bicycle ^^" por andyvargas, licença CC BY, https://sketchfab.com/3d-models/467c6873188044ee85066fa3cea957f5
+- `fonte`: "Stylized fountain 3DEX tutorial" por hermiMarske, licença CC BY, https://sketchfab.com/3d-models/1b88af909c6d4862a268823d0b0f1eed
+- `balanco_redondo`: "Garden Swing Chair 3D Model" por alkangozar, licença CC BY, https://sketchfab.com/3d-models/54cadb86f3db4aa6920f673aeff0d1e3
+- `semaforo`: "Subway Traffic Light // GameReady" por Xlay3D, licença CC BY, https://sketchfab.com/3d-models/45468d0083e94b05971ed2c7c47027b6
+- `semaforo_cartoon`: "traffic light + animation" por daniel.brueck, licença CC BY, https://sketchfab.com/3d-models/30f361478c8143fbb463dcf9b2a0cb61
+- `microfone`: "Microphone" por anathlyst, licença CC BY, https://sketchfab.com/3d-models/cf9580db045e4bd6818306d50f2fa2ce
+- `microfone_antigo`: "Old Microphone" por gozdemrl, licença CC BY, https://sketchfab.com/3d-models/812ed8c6fee44602a376159f7990a765
+- `boneco_neve`: "Snowman - Low Poly" por Bharad, licença CC BY, https://sketchfab.com/3d-models/1390c6cae6b34933a06a88502e284236
+- `gaiola`: "Birdcage" por maria_stashko, licença CC BY, https://sketchfab.com/3d-models/d5d03e42d4d1495691cbdb7b46d47a7b
+- `hidrante`: "Fire Hydrant (Low Poly)" por berkgedik, licença CC BY, https://sketchfab.com/3d-models/069176742f1c4b7f8f57aaa86c53f0d5
+- `megafone`: "Megaphone" por toxicaura_, licença CC BY, https://sketchfab.com/3d-models/737126c497f048e388935ffad2355f35
+- `hamburguer_gato`: "Cat burger" por kwituki, licença CC BY, https://sketchfab.com/3d-models/c5c9b0c4722a4cb5a5752c6459394881
+- `hamburguer`: "Burger Time  🍔 ( FREE )" por yourejustjellyfish, licença CC BY, https://sketchfab.com/3d-models/70c38d63785a4dc8a9f9a68aa30ab9ec
+- `vassoura`: "Broom Stick" por IainHeap, licença CC BY, https://sketchfab.com/3d-models/e7f0a34a36f14c9292557673da4375fe
+- `caminhao_sorvete`: "Ice Cream Truck" por Koha.Ha, licença CC BY, https://sketchfab.com/3d-models/57ba94f1def5409d8588a15d497e1368
+- `carrinho_sorvete`: "Stylized Toon Ice Cream Hand Car" por ozcanburak8, licença CC BY, https://sketchfab.com/3d-models/8fb592ee30ea450f9e2c42c81ee5c837
+- `sorvete`: "Neon Ice Cream" por sweet.p, licença CC BY, https://sketchfab.com/3d-models/7da02269f3984896b8d9a73a111aee08
+- `gira_gira`: "Carousel" por shedmon, licença CC BY, https://sketchfab.com/3d-models/25b14611faa14bae992a7e26f1cafc4b
+- `gira_gira_velho`: "Abandoned Carousel" por sergeilihandristov, licença CC BY, https://sketchfab.com/3d-models/f472e10e4ed54bd5a0871da3ec753fcc
+- `carrossel`: "Carousel" por KaitlynAndrus, licença CC BY, https://sketchfab.com/3d-models/43372a3a4f5c4ecbb78566048f26e66b
+- `skate`: "Skateboard" por vikask, licença CC BY, https://sketchfab.com/3d-models/45216c79e4a64f73a1df7739cb040300
+- `tambor_azul`: "Oil Drum (Game Model)" por makivic, licença CC BY, https://sketchfab.com/3d-models/6a6a7ece4bc04105b8a229594d30b5ef
+- `carrinho_mao`: "Rusty Wheelbarrow" por MrM0lten, licença CC BY, https://sketchfab.com/3d-models/2be2971dbfa742c292bfff11451d5bb8
+- `roda_gigante`: "Ferris Wheel" por emmabonfanti, licença CC BY, https://sketchfab.com/3d-models/30a3a9483e824fefb8f59d5ec09d20bf
+- `caixa_correio_eua`: "Old mailbox" por few_blend, licença CC BY, https://sketchfab.com/3d-models/e4fc2f46453a40509628ee0a21e9023f
+- `caixa_correio`: "Home US Mailbox" por ra3id, licença CC BY, https://sketchfab.com/3d-models/132c790ac74c42a0bb1a5fc7e3d43d7e
+- `microscopio`: "The old Soviet microscope ATOM RPG Props" por kifir, licença CC BY, https://sketchfab.com/3d-models/d40fdecddc254175996276153ea5ed7d
+- `aspirador`: "Vacuum Cleaner" por rescue3d, licença CC BY, https://sketchfab.com/3d-models/ff52b849a1c84e7d89a9319977a6cdbc
+- `pato_borracha`: "Rubber duck" por ikki_3d, licença CC BY, https://sketchfab.com/3d-models/f1de4fc390db4266a509b9739350512a
+- `maquina_cafe`: "Commercial Coffee Machine" por mreslan, licença CC BY, https://sketchfab.com/3d-models/bab05bc7805d4b0dbc2cdcbb48441956
+- `torradeira_fofa`: "Cute Toaster" por blkelly, licença CC BY, https://sketchfab.com/3d-models/9f6d03cf29f245ad97c51a56e9b1ca90
+- `torradeira`: "Toaster" por topfrank2013, licença CC BY, https://sketchfab.com/3d-models/68a31a8eb07d4b84aeb3b13484d4c9e8
+- `microondas_aberto`: "Microwave Oven" por aqpetteri, licença CC BY, https://sketchfab.com/3d-models/5af99db17fb645bba7e55ace9e7b6b34
+- `microondas`: "Microwave [XYZ School Homework]" por erinsavel, licença CC BY, https://sketchfab.com/3d-models/6e4cc39012504c99b7841314f2218e0e
+- `hidrante_amarelo`: "Yellow Rusted Hydrant" por pchcz, licença CC BY, https://sketchfab.com/3d-models/e4f1c395626d49fa906b03cb5e31de18
+- `pizza_caixa`: "Pizza Time!" por DoobiDooba, licença CC BY, https://sketchfab.com/3d-models/2b251df3fcdf4cf4b483633699928953
+- `pizza`: "Pizza" por 380660711785, licença CC BY, https://sketchfab.com/3d-models/f8e13d5694464e8581907dde27bb59c8
+- `dados`: "Dices" por rogozhko, licença CC BY, https://sketchfab.com/3d-models/ac93361d354144fcbc9ea13c6bf9e11b
+- `bola_futebol`: "Soccer Ball" por al0sral0, licença CC BY, https://sketchfab.com/3d-models/80b94ea2406c4ff28b4120995764c6ed
+- `bola_futebol_2`: "Soccer Ball" por typhomnt, licença CC BY, https://sketchfab.com/3d-models/46c91864ef384158b0078e20bdbfe3e9
+- `food_truck`: "FOOD TRUCK" por argylle, licença CC BY, https://sketchfab.com/3d-models/ea0bfe0e409843c887dbf9f7a0634bfb
+- `lapides`: "Stylized Tombstones" por adjective.george, licença CC BY, https://sketchfab.com/3d-models/44b8e3ce8d0842b395d80c5b76bd5d7e
+- `motosserra`: "Chainsaw" por rescue3d, licença CC BY, https://sketchfab.com/3d-models/8d1c55a879b046ba940414f5ee57f401
+- `barraca_feira`: "market stall" por kiselevmiki, licença CC BY, https://sketchfab.com/3d-models/6bb15dc7056241bfac6ee747fc866e45
+- `catapulta`: "Low poly Catapult" por thomas005, licença CC BY, https://sketchfab.com/3d-models/6ac82d7d7ae84d859d4962aae3771c9b
+- `caixoes`: "Wooden Coffins" por Shaddy, licença CC BY, https://sketchfab.com/3d-models/23f49c5ab417455a9d8fca828919354e
+- `cadeira_gamer`: "Gaming Chair [XYZ School Homework]" por erinsavel, licença CC BY, https://sketchfab.com/3d-models/bf97c7e91abb4eec93b69b96415862c0
+- `cadeira_gamer_2`: "Gaming Chair" por 9arts, licença CC BY, https://sketchfab.com/3d-models/6ca81f60846648609b4208c9e7f31b14
+- `caixa_eletronico`: "ATM Machine" por oscarherry3d, licença CC BY, https://sketchfab.com/3d-models/22ca75eb5e0d4ee0a02c5b5100a55006
+- `caixa_mercado`: "Cash Register" por bretzel44, licença CC BY, https://sketchfab.com/3d-models/1efcbed7fd124a89a9265c693d91b655
+- `paraquedas`: "Army Parachute" por amaraklov, licença CC BY, https://sketchfab.com/3d-models/af52e08feebc4d94a244692212ac25bb
+- `parapente`: "Parachute - Low Poly" por calebcram, licença CC BY, https://sketchfab.com/3d-models/c6208b577e6b4d83a8bd5d5402ee485e
+- `pranchas_surf`: "Low Poly Surfboards" por gabrielmendesm, licença CC BY, https://sketchfab.com/3d-models/b1ba04cd49ef417db7c5f5bfdd7d2ff0
+- `carrinho_montanha_russa`: "Abandonded Roller Coaster Cart" por Matt-AeroLab, licença CC BY, https://sketchfab.com/3d-models/e557ecfcacb74d148ca25422d7685331
+- `robo_brinquedo`: "Vintage Robot Toy" por berilbaska, licença CC BY, https://sketchfab.com/3d-models/0454cbfcca314e6380fc770b69c75227
+- `robo_bravo`: "Robot Toy - Asset" por kaleljuarez, licença CC BY, https://sketchfab.com/3d-models/a3275806b3ed4715b83b2343b93ff8ba
+- `balao_azul`: "Hot Air Balloon - Low Poly" por Styro_, licença CC BY, https://sketchfab.com/3d-models/a420e9196b744919806ae532b3a11bf7
+- `balao_amarelo`: "Low poly hot air balloon" por stormsurgestudio, licença CC BY, https://sketchfab.com/3d-models/3eff436e33ce4db3a54d4d8edc43528b
+- `cesta_basquete`: "Basketball Hoop" por paethon, licença CC BY, https://sketchfab.com/3d-models/d3fc2490cbe54e37b6d5b159704c787f
+- `cortador_grama`: "Lawn Mower" por sixpence, licença CC BY, https://sketchfab.com/3d-models/0b63793c9cc44cd589938f940f9a0df6
+- `lupa`: "Magnifying Glass" por justincrazyeyes, licença CC BY, https://sketchfab.com/3d-models/ed7b462d7ddd422c8c84e5ab9ebf82d2
+- `pula_pula`: "Trampoline" por muammar.yacoob, licença CC BY, https://sketchfab.com/3d-models/4c6f1f120c1446d6a28792f3eb0dd096
+- `cama_elastica`: "Trampoline" por 321_Blender, licença CC BY, https://sketchfab.com/3d-models/fa137911ee274a5697d2573b93d588d1
+- `pipoqueira`: "Popcorn Cart" por paolo.mercoglia, licença CC BY, https://sketchfab.com/3d-models/039185662b954bb48dbeb8ea75713b87
+- `pipoca_lanche`: "Movie Theater Props - Hotdog, Drink, Popcorn" por ra3id, licença CC BY, https://sketchfab.com/3d-models/91e7e2400313491fb27fd01e68668f29
+- `pipoqueira_rosa`: "Popcorn Cart" por djcarson, licença CC BY, https://sketchfab.com/3d-models/3e85ddb0afc04930bf9574e944e05333
+- `batata_frita`: "Hamburger" por hawksandwich, licença CC BY, https://sketchfab.com/3d-models/ae7770933ab341c2b8489eb95ef55064
+- `hamburguer_cartoon`: "Hamburger" por Rickerson.Martines.Aparecido, licença CC BY, https://sketchfab.com/3d-models/cab10f9eb7d6453db458046e3d1ce32b
+- `berco`: "Wooden Baby Crib" por LincolnLabs, licença CC BY, https://sketchfab.com/3d-models/c05d9d2c510d4ddfa98bd25f08358211
+- `casinha_cachorro`: "Doghouse Final Obj2" por worldpaz, licença CC BY, https://sketchfab.com/3d-models/39b5ee69f61f4c7d94669d6f8cee41dc
+- `carrinho_cachorro_quente`: "Hot Dog Cart by Justin Zummo" por jzummoGBS, licença CC BY, https://sketchfab.com/3d-models/9a778fd6a6be483181acbb83365d659d
