@@ -30,7 +30,7 @@ const catup = () => g2('catupiry', b => { b.add(sph(0.17, 22, 16), '#ffe9a0', LS
 const buque = () => g2('buque', b => { b.add(cyl(0.12, 0.05, 0.6, 16), '#ffffff', LN, 0, -0.35, 0); for (let i = 0; i < 22; i++) { const a = i * 2.4, r = 0.09 * Math.sqrt(i); b.add(sph(0.13, 14, 10), ['#ffffff', '#ff8ab8', '#ffd0e0'][i % 3], LS, Math.sin(a) * r, 0.12 - r * r * 0.5, Math.cos(a) * r); } b.box(0.3, 0.1, 0.08, '#ff5a9a', LN, 0, -0.18, 0.12, 0.03); });
 const biblia = () => g2('biblia', b => { b.box(0.98, 0.06, 0.74, '#a8282a', LN, 0, -0.03, 0, 0.02); for (const s of [-1, 1]) b.box(0.45, 0.1, 0.66, '#fffaf0', LI, s * 0.235, 0.04, 0, 0.03, 0, 0, s * 0.12); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) b.box(0.32, 0.006, 0.03, '#b8a890', LI, s * 0.24, 0.1 + 0.024 * 1, -0.22 + i * 0.11, 0.002, 0, 0, s * 0.12); });
 const cueca = () => { const g = G('cuecaS'); const q = cuecaM(); g.add(q); return dyn(g); };
-const bicic = () => { const g = G('bicicleta'); const q = ACV.obj('bicicleta_amarela', 3.4); if (q) g.add(q); return dyn(g); };
+const bicic = () => { const g = G('bicicleta'); const q = ACV.obj('bicicleta_amarela', 3.4); if (q) { const h = new THREE.Group(); h.rotation.y = -1.78; h.position.x = 0.13; h.add(q); g.add(h); } return dyn(g); };
 const cadS = () => { const g = cadeadoG(); g.name = 'cadeadoS'; return dyn(g); };
 const maoMae = () => g2('maoMae', b => { b.add(rb(1.5, 1.7, 1.2, 0.42), '#f2b88e', LI, 0, 0.75, 0); b.add(rb(1.9, 5.4, 1.6, 0.5), '#ffc91f', LN, 0, 4.2, 0); b.add(rb(2.05, 0.4, 1.75, 0.18), '#ffe06a', LN, 0, 1.68, 0); });
 const vaporN = i => g2('bufo' + i, b => { b.add(sph(0.3, 18, 14), '#ffffff', LS); });
