@@ -59,7 +59,7 @@ def bed(name, d, off=0.0, ref=0.12):  # looped with crossfade
 # the sound of the object that is moving, and the place.
 FORA = {'pano', 'vulto', 'vulto2', 'vento2', 'vento3', 'vento4', 'asinha'}
 PISO = {'duro': (542, 3200, 1.0), 'pedra': (539, 3000, .95), 'grama': (1232, 2600, .95), 'terra': (1236, 2600, .9)}  # surface -> (recording of someone walking, low-pass, pitch)
-_B = {}
+_B = {}; IDS = sorted(set(IDS) | {v[0] for v in PISO.values()})  # the walking recordings too: a new machine did not fetch them (EP66)
 def banco(k):  # one recording cut into single steps, each levelled: no two equal steps in a row
     if k not in _B:
         i, f, r = PISO[k]; x = _raw(i, 0, 30); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same'))[::240]; m = np.percentile(e, 99.5); L = []
