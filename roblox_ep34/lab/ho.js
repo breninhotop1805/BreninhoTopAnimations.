@@ -1,0 +1,16 @@
+import * as THREE from 'three'; import { casa, mansao, caixinha } from '../src/houses31.js';
+export const W = 520, H = 640, cols = 4;
+export default async () => { const mk = (bg = '#8fb4e0', k = 1) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); s.add(new THREE.HemisphereLight('#dfe8ff', '#8a7a90', 1.4 * k)); const d = new THREE.DirectionalLight('#ffe4b8', 2.4 * k); d.position.set(-40, 80, 70); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -70, right: 70, top: 110, bottom: -40, near: 1, far: 260 }); d.shadow.bias = -0.0006; d.shadow.normalBias = 0.1; s.add(d); const g = new THREE.Mesh(new THREE.CircleGeometry(300, 40), new THREE.MeshStandardMaterial({ color: '#7aa86a' })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; s.add(g); return s; };
+  const C = casa(), M = mansao(), X = caixinha(); const out = []; const D = mk(), N = mk('#28306a', 0.55); const sh = (name, scene, pos, look, fov, f) => out.push({ name, scene, pos, look, fov, run: () => { for (const a of [C, M, X]) { a.reset(); } f(); } });
+  sh('casa frente', D, [6, 13, 34], [0, 12, 0], 46, () => { D.add(C.root); C.solve(); });
+  sh('casa correndo', D, [30, 10, 16], [0, 11, 0], 46, () => { D.add(C.root); C.pose({ ph: 0.2, A: 7, lift: 3, rx: 0.1, bob: 0.6 }); C.solve(); });
+  sh('casa porta', D, [0, 13, 21], [0, 12, 0], 40, () => { D.add(C.root); C.door.open(1); C.flor.glow(1); C.solve(); });
+  sh('casa agachada', D, [-20, 8, 24], [0, 6, 0], 44, () => { D.add(C.root); C.pose({ h: 0.22, spread: 1.35 }); C.light(0); C.solve(); });
+  sh('mansao', D, [30, 30, 165], [0, 62, 0], 46, () => { D.add(M.root); M.solve(); });
+  sh('mansao noite', N, [-60, 14, 120], [0, 60, 0], 56, () => { N.add(M.root); M.pose({ ph: 0.3, A: 22, lift: 10 }); M.win((i, c, r) => c > 2 ? 1 : 0, 0.4, 0.3); M.solve(); });
+  sh('mansao porta', N, [6, 46, 62], [0, 50, 15], 50, () => { N.add(M.root); M.light(1); M.door.open(1); M.flor.glow(1); M.solve(); });
+  sh('mansao ajoelha', N, [44, 20, 110], [0, 28, 0], 50, () => { N.add(M.root); M.pose({ h: 0.16, spread: 1.28 }); M.light(1); M.solve(); N.add(C.root); C.root.position.set(0, 0, 40); C.root.rotation.y = Math.PI; C.pose({ h: 0.6 }); C.solve(); });
+  sh('caixinha', D, [2.4, 2.4, 6.4], [0, 1.7, 0], 40, () => { D.add(X.root); X.solve(); });
+  sh('caixinha espirro', D, [-3, 1.8, 6], [0, 1.7, 0], 40, () => { D.add(X.root); X.door.open(1); X.eyes(0); X.flag(1); X.pose({ ph: 0.2, A: 0.9, lift: 0.4, rx: -0.15 }); X.solve(); });
+  sh('caixinha lado', D, [7, 2.4, 1], [0, 1.7, 0], 40, () => { D.add(X.root); X.pose({ ph: 0.2, A: 0.9, lift: 0.4 }); X.solve(); });
+  sh('flores', N, [-1.7, 15.6, 14], [-1.7, 14.7, 4], 40, () => { N.add(C.root); C.flor.glow(1); C.solve(); }); return out; };

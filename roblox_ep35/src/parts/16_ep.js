@@ -1,0 +1,29 @@
+  // ======================= EP35 helpers =======================
+  const { nuk, lia, bar, cp1, cp2, k1, k2, k3, v: vv } = C; const { vila: VI, banho: BA, quarto: QU, escada: ES } = S; const TAU = Math.PI * 2, PI = Math.PI; const { nu, nu2 } = P;
+  const hsh = (i, k = 0) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const F = { calm: { eyes: 'normal', mouth: 'smile' }, joy: { eyes: 'happy', mouth: 'bigsmile' }, laugh: { eyes: 'happy', mouth: 'laugh' }, sad: { eyes: 'sad', mouth: 'frown', brow: -1 }, cry: { eyes: 'sad', mouth: 'wavy', brow: -1, cry: 0.7 }, wail: { eyes: 'closed', mouth: 'wail', brow: -1, cry: 1 }, scream: { eyes: 'circle', mouth: 'scream', brow: -1 }, shock: { eyes: 'shock', mouth: 'o', browUp: 1 }, wide: { eyes: 'wide', mouth: 'smallo', browUp: 0.7 }, angry: { eyes: 'angry', mouth: 'flat', brow: 1 }, shout: { eyes: 'angry', mouth: 'shout', brow: 1 }, smug: { eyes: 'smug', mouth: 'smirk', brow: 0.5 }, tired: { eyes: 'tired', mouth: 'flat', brow: -0.6 }, det: { eyes: 'angry', mouth: 'teeth', brow: 1 }, grin: { eyes: 'normal', mouth: 'grin' }, talk: { eyes: 'normal', mouth: 'open' } };
+  // face timeline: [[t, f], ...] hard switch on the syllable
+  const faceT = (x, c, L, seed = 0) => { let f = L[0][1]; for (const [t, q] of L) if (x.L >= t) f = q; face(c, f, x.t, seed); };
+  const reachT = (c, side, tp, w = 1, o = {}) => { c.root.updateMatrixWorld(true); reach(c, c['arm' + side], c.torso.localToWorld(tp.clone()), w, o); };
+  const reachH = (c, side, tp, w = 1, o = {}) => { c.root.updateMatrixWorld(true); reach(c, c['arm' + side], c.head.localToWorld(tp.clone()), w, o); };
+  const pinch = (x, t0, amt = 0.14) => { camera.fov *= 1 - amt * eo(seg(x.L, t0, t0 + 0.22)); };
+  const camFly = (x, K, o = {}) => { const n = K.length; const a = o.t0 ?? 0, b = o.t1 ?? x.d; let u = seg(x.L, a, b); u = o.ease ? o.ease(u) : (o.lin ? u : mix(u, sm(u), 0.65)); const pc = new THREE.CatmullRomCurve3(K.map(k => k[0]), false, 'centripetal'), lc = K.map(k => k[1]); const p = n === 2 ? K[0][0].clone().lerp(K[1][0], u) : pc.getPoint(u); const f = u * (n - 1), i = Math.min(n - 2, Math.floor(f)), q = f - i; const l = lc[i].clone().lerp(lc[i + 1], sm(q)); const fv = mix(K[i][2] ?? 45, K[i + 1][2] ?? 45, sm(q)); camAt(x, p, l, fv); };
+  const keyL = (s, p, i = 30, col = '#ffd8a0', d = 22) => { const l = s.userData.kl || P.key; if (!s.userData.kl) s.add(l); l.position.copy(p); l.intensity = i; l.color.set(col); l.distance = d; };
+  const setP = (o, p, rx = 0, ry = 0, rz = 0, sc = 1) => { o.position.copy(p); o.rotation.set(rx, ry, rz); o.scale.setScalar(sc); return o; };
+  const lag = (k, p) => { LAG.now[k] = p.clone(); const o = LAG.old[k]; if (!LAG.k || !o || o.distanceTo(p) > 3) return V(0, 0, 0); return o.clone().sub(p).multiplyScalar(LAG.k).clampLength(0, 1.4); };
+  const twoHand = (c, a, b, w = 1, o) => { c.root.updateMatrixWorld(true); reach(c, c.armR, a, w, o); reach(c, c.armL, b, w, o); };
+  const IN = s => x => { x.set = s; if (s !== VI) x.indoor = true; s.userData.tick?.(x.t); return s; }; const banho = IN(BA), quarto = IN(QU), escada = IN(ES); const outV = IN(VI);
+  // mood: seca | noite | temporal | chuva | sol. wet/green/rio states
+  const vila = (x, m = 'seca', o = {}) => { const s = outV(x), u = s.userData; u.env(m, o.to, o.f ?? 0); u.wet(o.wet ?? 0); u.green(o.green ?? 0); u.rio(o.rio ?? 0); u.noite(o.luz ?? (m === 'noite' ? 1 : m === 'temporal' ? 0.6 : 0)); if (o.at) u.sun(o.at); return s; };
+  const stand = (x, s, c, px, pz, ry = 0, y = 0) => put(x, s, c, px, pz, ry, y);
+  // cloud placed in the world, scale k (1 = small one, body 3.6 wide). Bobs and breathes; o.face etc go to nu.set
+  const SZ = 0.62; const cloudAt = (x, s, p, o = {}, n = nu) => { s.add(n); const b = o.still ? 0 : 0.14 * Math.sin(x.t * 2.6 + (o.ph || 0)); n.position.copy(p).add(V(0, b, 0)); n.rotation.set(o.rx || 0, o.ry || 0, (o.rz || 0) + 0.04 * Math.sin(x.t * 1.9)); n.scale.setScalar(o.sc ?? SZ); n.set({ t: x.t, ...o }); return n.position; };
+  const overH = (c, dy = 0) => { const p = headP(c); return V(p.x, c.root.position.y + (4.9 + 2.6) * (c.baseScale || 1) + dy, p.z - 0.25); };
+  // rain under the small cloud onto one head/ground
+  P.chu.cam = camera; const flr = f => typeof f === 'function' ? f : () => f;
+  const drizz = (x, s, p, o = {}) => { const R = P.chu; s.add(R); if (!o.more) R.begin(); R.add_(x.t, { c: p.clone().add(V(0, -0.55, 0)), r: o.r ?? 0.95, floor: flr(o.floor ?? 0.05), n: o.n ?? 70, v: o.v ?? 17, sz: o.sz ?? 1, len: o.len ?? 1, wind: o.wind, on: o.on }); return R; };
+  const storm = (x, s, p, o = {}) => { const R = P.chu; s.add(R); if (!o.more) R.begin(); R.add_(x.t, { c: V(p.x, p.y + (o.h ?? 18), p.z), box: o.box || [44, 34], floor: flr(o.floor ?? 0.05), n: o.n ?? 700, v: o.v ?? 38, sz: o.sz ?? 1.4, len: o.len ?? 1.8, wind: o.wind ?? [-0.14, 0.02], sk: o.sk ?? 2 }); };
+  const thunder = (x, s, a, b, t0, o = {}) => { const u = x.L - t0; if (u < 0 || u > 0.5) return; const k = u < 0.09 ? 1 : u < 0.14 ? 0.25 : u < 0.24 ? 0.85 : Math.max(0, 1 - (u - 0.24) / 0.26); const r = o.rai || P.rai; s.add(r); r.set(a, b, { t: Math.floor(x.t * 22), w: (o.w ?? 1) * k }); const fl = s.userData.fl || P.key; if (!s.userData.fl) s.add(fl); fl.position.copy(o.at || b.clone().add(V(0, 2, 2))); fl.intensity = (o.i ?? 260) * k; fl.color.set('#cfe4ff'); fl.distance = 90; grade.flash.value = Math.max(grade.flash.value, (o.fl ?? 0.16) * k); if (o.shk !== 0) shkCam(x, (o.shk ?? 0.1) * k); };
+  const sob = (x, s, c, n = 12, amt = 1) => { s.add(P.lag); P.lag.setL(sobDrops(c, x.t, n, amt)); };
+  const holdP = (o, c, side, tp, off = V(0, 0, 0), w = 1, oo) => { reachT(c, side, tp, w, oo); c.root.updateMatrixWorld(true); o.position.copy(palm(c, side)).add(off); };
+  const crowdL = (x, s, L) => CRW.place(s, L);

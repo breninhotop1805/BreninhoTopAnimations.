@@ -1,0 +1,15 @@
+import * as THREE from 'three';
+import { scarecrow } from './scarecrow.js';
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 540, H = +q.get('h') || 960;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.9; document.body.appendChild(R.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color('#7ab8f0'); const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 500);
+const sun = new THREE.DirectionalLight('#fff1dc', 3); sun.position.set(-12, 20, 16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -12; s.add(sun); s.add(new THREE.HemisphereLight('#cfe6ff', '#b89a7a', 1.2));
+const g = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: '#6cc455' })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; s.add(g);
+const A = scarecrow({ seed: 1, watch: true, name: 'pai' }); A.root.position.set(-4, 0, 0); s.add(A.root); A.pose({ post: true });
+const B = scarecrow({ seed: 2, crooked: true, hat: 'torn', shirt: ['#3a3a3a', '#6a5a4a', '#1a1a1a'], pants: '#4a3a2a', sack: '#a08050', scale: 1.15, name: 'torto' }); B.root.position.set(0, 0, 0); s.add(B.root); B.pose({ drop: 0.9, head: [0.15, 0, 0] });
+const C = scarecrow({ seed: 3, tank: true, pants: '#1e1e22', name: 'heroi' }); C.root.position.set(4, 0, 0); s.add(C.root); C.pose({ post: true });
+const D = scarecrow({ seed: 4, shirt: ['#c83a2a', '#f4e0b0', '#3a1a0a'], name: 'sofa' }); D.root.position.set(8.5, 0, 0); s.add(D.root); D.pose({ sit: 1, drop: 0.95 });
+const box = new THREE.Mesh(new THREE.BoxGeometry(2, 1.3, 2), new THREE.MeshStandardMaterial({ color: '#8a5ad8' })); box.position.set(8.5, 0.65, -0.3); s.add(box);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const views = [[V(2.2, 4.5, 22), V(2.2, 3.6, 0), 40], [V(-4, 5.9, 3.2), V(-4, 5.75, 0), 34], [V(0.6, 6.3, 3.6), V(0.2, 6.3, 0), 34], [V(-1.0, 5.2, 7.5), V(-4, 4.4, 0), 36], [V(-10, 4.5, 0.5), V(-4, 4.2, 0), 40], [V(8.5, 3.6, 9), V(8.5, 2.6, 0), 38], [V(4, 5.9, 3.2), V(4, 5.6, 0), 36], [V(-2.6, 3.3, 2.0), V(-3.0, 3.0, 0), 36]];
+window.APP = { ready: true, duration: views.length, renderAt: t => { const v = views[Math.round(t)]; cam.position.copy(v[0]); cam.lookAt(v[1]); cam.fov = v[2]; cam.updateProjectionMatrix(); R.render(s, cam); } };

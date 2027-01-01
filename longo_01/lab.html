@@ -1,0 +1,9 @@
+<!doctype html><html><body><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; window.THREE = THREE;
+const q = new URLSearchParams(location.search); const mod = await import('/lab/' + q.get('m') + '.js'); const shots = await mod.default(THREE); const W = mod.W || 420, H = mod.H || 520, cols = mod.cols || 4; const rows = Math.ceil(shots.length / cols);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.16; r.localClippingEnabled = true;
+const cv = document.createElement('canvas'); cv.width = W * cols; cv.height = H * rows; const g = cv.getContext('2d'); const cam = new THREE.PerspectiveCamera(40, W / H, 0.3, 2600);
+for (let i = 0; i < shots.length; i++) { const o_ = shots[i]; o_.run?.(cam); const { scene, pos, look, fov, name } = o_; if (pos) { cam.fov = fov || 40; cam.position.set(...pos); cam.lookAt(...look); cam.updateProjectionMatrix(); } r.render(scene, cam); g.drawImage(r.domElement, (i % cols) * W, Math.floor(i / cols) * H); g.fillStyle = '#ff0'; g.font = 'bold 18px sans-serif'; g.fillText(name || '' + i, (i % cols) * W + 6, Math.floor(i / cols) * H + 20); }
+window.OUT = cv.toDataURL('image/jpeg', 0.9); window.DONE = true;
+</script></body></html>

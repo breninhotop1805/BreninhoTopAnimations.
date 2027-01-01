@@ -1,0 +1,20 @@
+  if (window.LAB) { SHOTS_.length = 0; const F = (n, fn) => at(SHOTS_.length, 'lab' + n, x => { x.L = 0.5; return fn(x); }); const line = (x, s, L, z = 0, gap = 3.4, y, ry = 0) => L.forEach((c, i) => { stand(x, s, c, (i - (L.length - 1) / 2) * gap, z, ry, y); alive(c, 0); });
+    F(0, x => { const s = pra(x); line(x, s, [nuk, sol1, sol3], 12, 3.6); camAt(x, V(0, 4, 23), V(0, 2.8, 12), 55); return s; });
+    F(1, x => { const s = pra(x); line(x, s, [cav1, cav2, cav3], 12, 3.8); camAt(x, V(0, 4, 23), V(0, 2.8, 12), 55); return s; });
+    F(2, x => { const s = pra(x); line(x, s, [padeiro, leiteira, velha, ferreiro], 12, 3.6); camAt(x, V(0, 4, 26), V(0, 2.8, 12), 55); return s; });
+    F(3, x => { const s = pra(x); line(x, s, [lavrador, moca, menino, menina], 12, 3.6); camAt(x, V(0, 4, 26), V(0, 2.8, 12), 55); return s; });
+    F(4, x => { const s = pra(x); home(s); kingOn(x); camAt(x, V(0, 19, -52), V(0, 18, -70), 50); return s; });
+    F(5, x => { const s = pra(x); stuck(s); stand(x, s, nuk, 0, 4, 0.0); holdD(nuk, 'R', V(-1.3, 1.6, 1.0)); alive(nuk, 0); camAt(x, V(0, 4, 14), V(0, 3.5, 2), 50); return s; });
+    F(6, x => { const s = pra(x); camAt(x, V(26, 40, 70), V(0, 6, -30), 55); return s; });
+    F(7, x => { const s = pra(x, 12, 3); smokeUp(x, s, 3, 30); camAt(x, V(0, 9, 24), V(0, 6, -10), 55); return s; });
+    F(8, x => { const s = pra(x); camAt(x, V(0, 18, -62), V(0, 3, 20), 60); return s; });
+    F(9, x => { const s = cav(x); s.add(MON.root); MON.setFace({ jaw: 0.4 }); s.add(P.rei2); P.rei2.position.set(5, 2, 6); camAt(x, V(0, 9, 30), V(0, 8, 0), 55); return s; });
+    F(10, x => { const s = cla(x); stuck(s); stand(x, s, nuk, -4, 2, 0.4); camAt(x, V(0, 5, 19), V(0, 3.5, 0), 55); return s; });
+    F(11, x => { const s = sal(x); throne(s, V(0, 1.2, -14), { plug: 0 }); kingOn(x); stand(x, s, sol1, -5.5, -8, 0.3); camAt(x, V(0, 6, 12), V(0, 6, -14), 55); return s; });
+    F(12, x => { const s = pra(x, 12, 3); paws(x, s, V(5, 0.7, 3.6), V(-5, 0.7, 3.6)); camAt(x, V(0, 8, 24), V(0, 2, 0), 55); return s; });
+    F(13, x => { const s = pra(x, 12, 3); s.add(EYE.root); EYE.root.position.y = 0.4; camAt(x, V(0, 5, 17), V(0, 1.5, 0), 50); return s; });
+    F(14, x => { const s = pra(x, 14, 3); PR.userData.party(1); throne(s, V(0, 0, 0)); kingOn(x); s.add(P.unha); P.unha.position.set(3, 0, 2.6); camAt(x, V(0, 8, 24), V(0, 4, 0), 55); return s; });
+    F(15, x => { const s = pra(x); throne(s, V(0, 5.15, 8)); kingOn(x); s.add(P.var); P.var.position.set(0, 4.95, 8); const L = []; let i = 0; for (const q of [-1, 1]) for (const e of [-1, 1]) for (const z of [3.6, 5.5, 7.4, 9.3, 11.0]) L.push({ x: q * 3.1, z: 8 + e * z, ry: 0, v: i++ % 4, p: ['hold', 'hold2', 'hold3'][i % 3] }); people(x, s, L, 'sold'); camAt(x, V(13, 9, 32), V(0, 5, 8), 60); return s; });
+    F(16, x => { const s = pra(x); s.add(HORSE.root); HORSE.root.position.set(0, 0, 8); HORSE.root.rotation.y = 1.0; s.add(COW.root); COW.root.position.set(-6, 0, 12); COW.root.rotation.y = 0.8; stand(x, s, nuk, 4, 12, 0); camAt(x, V(0, 5, 27), V(0, 3, 10), 52); return s; });
+    F(17, x => { const s = pra(x); s.add(P.pil, P.mesa, P.brl, P.nariz, P.peru, P.ano); P.mesa.position.set(-3, 0, 10); P.pil.position.set(-3, 2.4, 10); setD(s, V(-3.6, 3.3, 10), 0, 0, PI / 2); P.brl.position.set(4, 0, 10); P.peru.position.set(1, 0, 13); P.nariz.position.set(-1.5, 0.4, 14); P.ano.position.set(8, 0, 8); camAt(x, V(0, 5, 25), V(0, 2.5, 9), 55); return s; });
+  }

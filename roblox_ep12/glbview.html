@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#888"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search); const W = 1600, H = 900;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.autoClear = false; document.body.appendChild(r.domElement); r.outputColorSpace = THREE.SRGBColorSpace;
+const s = new THREE.Scene(); s.background = new THREE.Color('#9ab'); s.add(new THREE.HemisphereLight('#fff', '#667', 1.6)); const d = new THREE.DirectionalLight('#fff', 2); d.position.set(3, 5, 6); s.add(d);
+const g = await new GLTFLoader().loadAsync('/assets/glb/' + q.get('f')); const root = g.scene; s.add(root); root.updateMatrixWorld(true); const only = q.get('only'); if (only) root.traverse(o => { if (o.isMesh && !only.split(',').includes(o.name)) o.visible = false; });
+const box = new THREE.Box3(); root.traverse(o => { if (o.isMesh && o.visible) box.expandByObject(o); }); const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()); const R = Math.max(sz.x, sz.y, sz.z);
+const info = []; root.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); info.push([o.name, o.material.name, o.geometry.attributes.position.count, b.min.toArray().map(v => v.toFixed(2)).join(','), b.max.toArray().map(v => v.toFixed(2)).join(','), o.isSkinnedMesh ? 'skin' : '']); } });
+window.INFO = { size: sz.toArray(), center: c.toArray(), meshes: info };
+const cam = new THREE.PerspectiveCamera(30, (W / 4) / H, 0.01, 1000); r.clear();
+const views = [[0, 0], [0.7, 0.15], [1.57, 0], [3.14, 0.1]];
+views.forEach(([a, e], i) => { const dist = R * 2.2; cam.position.set(c.x + Math.sin(a) * dist, c.y + sz.y * e + 0, c.z + Math.cos(a) * dist); cam.lookAt(c); r.setViewport(i * W / 4, 0, W / 4, H); r.setScissor(i * W / 4, 0, W / 4, H); r.setScissorTest(true); r.clear(); r.render(s, cam); });
+window.DONE = 1;
+</script></body></html>

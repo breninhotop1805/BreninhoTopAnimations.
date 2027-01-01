@@ -1,0 +1,277 @@
+# time (shot+offset or @word[#n]+offset)  sound[:rate[:cut]]  gain  [pan]
+fuga+0 baque .7 -.2
+fuga+.05 vidrada .8 .2
+fuga+.3 cacos .6 .3
+fuga+.5 vulto:.8 .6
+voou+.05 vulto2:.9 .6 -.2
+voou+.3 galho:.8 .5
+dono_ve+.05 cacos:1.2 .4 .3
+dono_ve+.42 pano:.8 .5
+tranca+.0 range_porta:1.2 .5 .2
+tranca+.32 portao .9 .2
+tranca+.42 metal:.7 .7
+jaula+.05 metal2:1.1 .5 -.2
+jaula+.4 baque:1.2 .5 .2
+jaula+.8 metal:1.1 .4 -.2
+enfia+.05 fofo:.8 .7 -.2
+fantasia+.02 pano:.8 .6 .2
+fantasia+.25 fofo:1.2 .4
+peluda+.05 remexe:1.4:.6 .4
+puxa_ziper+.08 fecho .8 -.2
+costas_zip+.0 fecho:1.2 .7 .1
+costas_zip+.3 tranca:1.5 .5
+vender+.05 caixa:1.3 .4 .2
+vender+.35 tralha:1.4:.5 .35 -.2
+pipoca+.05 papel:1.2 .5
+pipoca+.2 estala:1.3 .4 .2
+pipoca+.36 estala:1.6 .35 -.1
+pipoca+.5 estala:1.1 .35 .1
+vidro+.05 vulto:1.3 .4 -.2
+vidro+.4 fofo:1.5 .3
+quinhentas+.05 vulto:.8 .5
+quinhentas+.6 pisao:1.2 .3 .3
+sovaco+.1 remexe:1.8:.5 .6 -.1
+sovaco+.45 fofo:1.6 .4
+loucura+.0 viva .4
+loucura+.3 palmas:1:1.1 .35 .2
+peito+.06 baque2:.8 .8
+peito+.24 baque2:.9 .7 .1
+peito+.42 baque2:.8 .8 -.1
+peito+.6 baque2:.95 .7
+joga_banana+.02 vulto2:1.3 .6 .2
+banana+.0 fofo:1.4 .6
+banana+.2 fofo:1.7 .4 .3
+pneu+.05 corda:.9 .6
+pneu+.5 vulto:.8 .5 -.3
+pneu2+.05 range:1.2 .5 .2
+arrebenta+.0 rasga:1.1 .9
+arrebenta+.12 corda:1.4 .6 .2
+arrebenta+.25 vulto2:.8 .6
+balde+.35 baque2:.8 .9
+balde+.38 lata:.8 .7 .2
+balde+.55 desaba:1.6:.7 .35
+balde+.9 lata:1.3 .35 -.2
+dinheiro+.05 papelada:1.4:.9 .55
+@dinheiro+.05 papel2:1.3 .5 .2
+dinheiro+.8 papel:1.4 .4 .1
+apaga+.14 metal:.7 .5
+apaga+.32 tranca:.7 .9
+embora+.05 pisao:1.1 .5 .2
+embora+.35 pisao:1.0 .45
+escuro+.1 vento1:.8:1.0 .4
+escuro+.5 metal2:.7 .35 .2
+voz+.1 rosna:.7:1.3 .45
+voz+.8 pisafolha:.8 .4
+voz+1.3 pisafolha:.9 .4 .2
+psiu+.0 fofo:1.5 .3
+de_pe+.1 pano:.7 .5
+de_pe+.4 pisao:1.2 .4
+tira_cabeca+.1 remexe:1.2:.5 .5
+tira_cabeca+.45 fofo:.9 .6
+contador+.05 vulto2:1.4 .4
+contador+.4 tic .4 -.2
+emprego+.1 papel:1.1 .5
+emprego+.45 papel2:1.3 .35
+dois_anos+.1 risca:1.5:.4 .5
+dois_anos+.5 risca:1.7:.3 .4 .2
+girafa+.05 pano:.7 .4
+irmaos+.28 rasga2:1.4 .5
+irmaos+.35 pano:.9 .6 .2
+em_cima+.05 vulto:1.2 .4
+em_cima+.5 suspiro:.8 .4
+de_baixo+.05 fofo:1.2 .4
+nunca_viu+.2 pano:1.1 .4 .2
+elefante+.0 pisao:.7 .7
+elefante+.22 pisao:.65 .6 .2
+familia+.3 rasga2:1.1 .5
+familia+.4 vulto2:.8 .5
+familia+.65 fofo:1.1 .4
+vendeu+.12 vulto:1.2 .5
+vendeu+.34 baque:.9 .9
+vendeu+.8 papel2:1.2 .3
+um_por_um+.0 baque:1.1 .7 -.4
+um_por_um+.24 baque:1.0 .8
+um_por_um+.5 baque:.9 .8 .4
+trancando+.05 range_porta:1.4 .4
+trancando+.38 portao:.9 .9 .2
+gente_lugar+.05 metal2:1.0 .5 -.2
+gente_lugar+.45 metal:1.4 .4 .2
+abre+.1 tic:.9 .5
+abre+.3 tic:1.2 .5 .1
+abre+.5 chave:1.3 .5
+abre+.7 tic:1.4 .4
+clipe+.08 tic:1.1 .5
+clipe+.34 tranca:1.2 .8
+clipe+.45 metal:1.2 .5
+pontinha+.1 range2:1.3 .3
+pontinha+.45 fofo:1.6 .3 .2
+pe+.1 fofo:1.3 .45
+pe+.45 fofo:1.4 .4 .2
+g2+.05 pano:.8 .4
+e2+.05 pisao:.8 .4
+l2+.1 fofo:1.4 .4
+eu2+.1 fofo:1.5 .35 -.2
+eu2+.45 rosna:.8:.5 .3 .3
+ziperes+.15 fecho:.8:.3 .5
+ziperes+.42 fecho:.9:.2 .4
+barulho+.1 fecho:1.1:.2 .5 .2
+barulho+.4 pisao:1.4 .3
+trec1+.0 fecho:.75:.22 1
+trec2+.0 fecho:.9:.22 1 -.2
+trec3+.0 fecho:.65:.22 1 .2
+segura+.15 fofo:1.3 .5
+segura+.5 pano:1.2 .4 .2
+vizinho+.1 desliza:1.2 .5 .2
+leao_segura+.08 fofo:1.2 .5
+leao_segura+.4 fecho:1.2:.15 .4
+estico+.2 pano:.9 .45
+estico+.7 vulto:1.4 .3
+proc_cima+.05 remexe:1.3:.5 .6
+proc_baixo+.05 remexe:1.1:.5 .6 .2
+sem_ziper+.1 vulto:.8 .5
+sem_ziper+.7 respira:.6 .5
+paro+.05 coracao:1.1 .8
+paro+.5 respira:1.3 .4
+baixinho+.05 coracao2:1.1 .6
+vira+.05 rosna:.8:.8 .7
+vira+.6 rosnag:.8 .5
+corre+.02 leaor:1.1:.6 .5
+corre+.16 galope2:1.2:.4 .6
+divide+.1 rasga:.9 .5
+divide+.42 rasga2:.9 .9
+divide+.5 vulto2:.9 .5
+duas+.02 galope:1.3:.6 .6
+elefante_corre+.0 galoperua:.8:1.0 .7
+elefante_corre+.5 pisao:.6 .7 .2
+dez_pernas+.0 galoperua:1.0:.9 .8
+escorrego+.38 desliza:.9 .8
+escorrego+.45 vulto2:1.1 .6
+casca+.0 mastiga:1.2:.3 .5
+casca+.14 desliza:1.1 .8 .2
+deslizo+.0 arrasta:1.3:.75 .8
+deslizo+.1 vento4:1.2:.6 .5
+bate+.12 portao:.8 1
+bate+.16 metal:.6 .7 .2
+bate+.4 metal2:1.2 .4
+trancado+.02 metal:1.0 .7
+trancado+.2 metal:1.2 .6 -.2
+trancado+.36 metal2:1.3 .6 .2
+vem+.1 rosna:.7:.7 .7
+passo1+.16 pisao:.55 1 -.2
+passo2+.16 pisao:.5 1 .2
+fecho+.1 coracao:1.2 .7
+sinto+.1 pisafolha:.7 .4
+sinto+.6 fofo:.7 .7
+enorme+.3 respira:.7 .5
+enorme+.8 coracao2:.9 .5
+barriga+.1 fofo:.8 .4
+barriga+.5 suspiro:.7 .4
+tremendo+.05 remexe:1.8:.7 .4
+ultimo+.1 vento2:.9:1.2 .5
+ultimo+.9 suspiro:.6 .4
+fugir+.3 fofo:.9 .4
+fugir+.9 suspiro:.8 .35
+olha_cox+.1 papel:1.4 .4
+olha_cox+.7 pano:1.2 .3
+olha_tigre+.1 vulto:1.4 .35
+chora+.1 suspiro:1.1 .5
+entrega+.1 papel2:1.3 .4
+entrega+.42 mastiga .8 .2
+entrega+.7 mastiga2 .6 .2
+luzes+.2 tranca:.8 .9
+luzes+.24 metal2:.7 .6 .3
+luzes+.35 vulto2:1.2 .4
+dono_volta+.05 portao:1.2 .6
+dono_volta+.4 pisao:.8 .6
+chaves+.05 chave .8 -.2
+chaves+.4 chave:1.3 .6 -.1
+chaves+.7 metal2:1.5 .3
+portao_abre+.05 tranca .6
+portao_abre+.1 range_igreja:1.3:.7 .5
+portao_abre+.55 portao:1.1 .6
+multidao+.0 galoperua:.9:1.0 .7
+multidao+.1 viva .35
+grita+.05 pano:.8 .5
+grita+.4 vulto:1.1 .35
+fera+.1 rugido:1.1 .4
+fera+.6 baque2:1.1 .5 -.2
+fera+.8 baque2:1.0 .5 -.2
+olho_leao+.1 vulto2:1.5 .4
+leao_olha+.12 vulto2:1.3 .4
+leao_olha+.6 fofo:1.3 .3
+cada_um+.4 pano:1.1 .45
+cada_um+.75 fofo:1.3 .4
+puxa_todos+.1 fofo:1.4 .4
+puxa_todos+.6 fecho:1.2:.2 .6
+ziiip+.04 fecho:.8 1
+ziiip+.1 fecho:1.2 .7 -.3
+ziiip+.42 rasga2:1.2 .6 .3
+ziiip+.5 vulto2:.8 .6
+mudo+.1 vento1:.7:1.2 .45
+mudo+1.0 estala:.8 .3 .3
+crianca+.5 pano:1.4 .35
+branco+.1 vulto:.7 .5
+branco+.6 pingo .5 .2
+branco+.85 pingo:1.2 .4 -.2
+enfia2+.05 pisafolha .5
+enfia2+.35 pisafolha:1.1 .5
+enfia2+.72 vulto:1.2 .5
+enfia2+1.0 fofo:.8 .8
+disfarcado+.2 fofo:1.4 .4
+disfarcado+.7 fofo:1.5 .4 .2
+emperra+.1 fecho:1.1:.2 .7
+emperra+.45 fecho:1.3:.15 .7 .1
+emperra+.75 fecho:.9:.2 .8
+emperra+1.1 tranca:1.4 .6
+emperra+1.3 fecho:1.4:.12 .6
+dez_ponto+.1 tac:1.1 .7
+dez_ponto+.4 tac:.7 1
+caminhao2+.0 aviaopassa:.65:1.2 .5
+caminhao2+.95 solta:1.2:.6 .5
+homens+.15 pisao:.6 .9 -.2
+homens+.4 pisao:.6 .8 .2
+homens+.8 pisao:.55 .9
+papel+.05 papel .7 -.2
+papel+.45 papel2:.9 .5
+braco+.1 fofo:.8 .8
+braco+.35 vulto:.9 .4
+esperneia+.05 pano:1.2 .6
+esperneia+.3 pano:1.5 .5 .2
+esperneia+.5 fofo:1.3 .5
+piscam+.1 vento2:1.1:.7 .35
+piscam+.6 estala:.8 .3
+grade+.1 pisao:1.3 .4 .2
+grade+.45 pisao:1.2 .4 .1
+grade+.8 pisao:1.3 .35
+grade+1.0 metal:1.2 .35 -.2
+tchau+.15 vulto2:1.7 .35 .2
+tchau+.45 vulto2:1.8 .3 .2
+floresta+.1 pisafolha:.7 .5 .2
+floresta+.5 pisafolha:.8 .5
+floresta+.9 pisafolha:.7 .5 -.1
+leva+.1 pisafolha:1.2 .4 -.2
+leva+.45 pisafolha:1.3 .4 -.1
+coxinha_boca+.4 mastiga:1.1 .7
+domingo+.05 mastiga2:1.0 .4
+domingo+.4 fofo:1.2 .35
+parque+.05 festa:1:1.0 .3
+parque+.5 vulto2:1.2 .3
+chefe+.05 madeira:.8 .5
+chefe+.55 range:1.1 .3
+terno+.1 pano:1.1 .5
+terno+.8 pano:1.3 .3
+paga+.2 papel2 .5
+paga+.55 papelada:1.5:.5 .45 .2
+salario+.0 vulto:1.4 .4
+salario+.36 fofo:.9 .8
+perfeito+.1 pano:1.2 .4
+ontem+.42 pano:.8 .5
+ontem+.6 pisao:1.2 .35
+fechar+.1 range2:1.2 .5 .2
+fechar+.6 madeira:.8 .7
+vi+.16 vulto2:1.2 .5
+ziper_vi+.12 fecho:.9:.4 .9
+inscreve+.04 vulto2:1.4 .4
+confere+.1 remexe:1.8:.4 .5
+confere+.5 vulto:1.0 .6
+confere+.7 baque:.8 .5

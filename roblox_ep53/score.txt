@@ -1,0 +1,248 @@
+# time (shot+offset or @word[#n]+offset)  sound[:rate[:cut]]  gain  [pan]
+engole+0 desaba .8
+engole+.1 grave:.7 .8
+engole+.55 bum_agua:.7 .8 -.2
+engole+1.0 quebra:.8 .6 .2
+engole+1.5 bum_agua2:.7 .8 .2
+engole+1.7 entulho:.8 .45 -.2
+engole+2.2 baque:.6 .6
+vez_do_meu+.05 bolhao:.6 .8 .2
+vez_do_meu+.45 coracao:.9 .6
+vez_do_meu+1.05 baque2:.7 .8
+mar_de_fogo+.05 range:.6 .6 -.2
+mar_de_fogo+.55 metal2:.6 .5 -.2
+mar_de_fogo+1.25 bum_agua:.6 .8
+mar_de_fogo+1.8 metal:.6 .4 -.1
+mar_de_fogo+2.35 grave:.7 .7 .1
+cem_andares+.0 grave:.9 .5
+cem_andares+.9 baque:.6 .7
+cem_andares+1.15 bolhas:.6:1.0 .35
+pedagio+.45 moedas .7 -.1
+pedagio+.85 estala:.8 .4 .2
+pedagio+1.36 range2:.9 .55 .2
+pedagio+1.6 madeira:.7 .5 .2
+fica+.02 baque:.7 .8
+fica+.65 tranca:.8 .6
+so_uma+.35 fofo:.8 .4
+so_uma+1.0 moedas:.9 .6
+empurrou+.1 corpo:.8 .8
+empurrou+.22 fofo:.7 .6
+empurrou+.75 tabuas:.9 .4 .1
+porta_fecha+.02 range_porta:1.1:.55 .6 -.1
+porta_fecha+.55 porta:.75 1.0
+tres_batidas+.36 madeira:.8 1.0 .1
+tres_batidas+.60 madeira:.8 1.0 .1
+tres_batidas+.84 madeira:.78 1.0 .1
+boa_noite+.1 fofo:.9 .5
+boa_noite+.75 desliza:.8 .4
+boa_noite+1.2 tranca:1.2 .35 .2
+moro_no_91+.95 baque:.8 .6
+moro_no_91+1.45 soco:.9 .6
+moro_no_91+1.95 soco:1.0 .6
+moro_no_91+2.2 fofo:.8 .4
+cresce+.05 range2:1.1 .4 .2
+cresce+1.6 grave:.8 .7
+cresce+2.2 entulho:.7:1.0 .3
+almoca_bem+.1 colher .4 .2
+almoca_bem+.7 mastiga:.9 .5
+almoca_bem+1.35 mastiga2:.9 .5
+almoca_bem+1.85 baque2:.9 .4
+esquenta+.22 chama:.8 .6
+esquenta+.45 estala:.8 .5 -.2
+bolsos+.36 saco:.9 .5 -.1
+bolsos+.55 fofo:1.0 .5 .1
+dentro_do_bolso+.0 grave:1.0 .4
+dentro_do_bolso+.45 moedas:.8 .6
+dentro_do_bolso+.85 moedas2:.8 .5
+uma+.03 baque:.8 .9
+barao_desce+.3 madeira:.6 .5
+barao_desce+.75 baque2:.7 .5 -.1
+barao_desce+1.1 moedas2:.8 .4
+barao_desce+1.45 baque2:.7 .5
+nem_olha+.15 madeira:.7 .5 -.2
+nem_olha+.5 moedas:.8 .3 -.2
+peso_morto-.14 madeira:.65 .5
+plano+.05 fofo:.9 .4
+plano+.95 grave:.9 .4
+outro_lado+.1 baque2:.7 .5
+outro_lado+.9 range3:.8 .5
+moeda_dele+.3 moedas:.9 .7
+moeda_dele+.75 fofo:.8 .4
+tranca+.1 porta:.7 1.0
+tranca+.36 portao:.9 .8 -.2
+tranca+.52 metal:.7 .6 -.2
+lava_entra+.05 quebra:.7 .8 .2
+lava_entra+.3 bum_agua:.7:1.0 .7
+lava_entra+.85 bolhas:.6:.9 .5
+lava_entra+1.3 estala:.7 .5 -.2
+tapete+.25 pegafogo:.9:.9 .8
+tapete+.6 chama:.9 .6 .2
+sapato+.1 chama:.7:.6 .5
+sapato+.7 bolhao:.7 .6
+sapato+1.1 bolhao:.6 .6 .1
+pula_janela+.05 tabuas:.8 .6
+pula_janela+.55 fofo:.7 .6
+escala+.02 pisao:1.0 .8 .1
+escala+.55 quebra:1.2 .5 .2
+escala+.95 baque2:.8 .6 -.1
+escala+1.4 baque2:.9 .5 .1
+noventa_e_dois+.05 pisao:1.1 .7 -.2
+noventa_e_dois+.4 baque:.7 .7
+noventa_e_tres+.05 pisao:1.0 .7 .2
+noventa_e_tres+.45 baque:.75 .7
+vento+.05 vento1:.6 .5 -.3
+vento+.5 galho:.7 .5 .2
+vento+.9 pisao:1.1 .5
+pedra_quebra+.3 pisao:1.0 .5
+pedra_quebra+.98 quebra:.8 1.0
+pedra_quebra+1.15 entulho:.9:1.2 .5 -.1
+uma_mao+.05 baque:.7 .8
+uma_mao+.5 estala:.7 .5 .2
+uma_mao+.95 pisafolha:.6 .4 -.1
+olha_montanha+.1 fofo:.8 .3
+olha_montanha+.7 grave:.7 .7
+cresceu_de_novo+.05 desaba:.7:1.4 .7
+cresceu_de_novo+.9 baque:.55 .7
+nao_cresce+.05 entulho:.8:.8 .3
+nao_cresce+.75 baque:.6 .8
+sangue_gela+.2 grave:.6 .7
+sangue_gela+1.05 coracao:.8 .8
+parada+.1 bolhas:.6:.8 .4
+parada+1.0 coracao:.75 .7
+parada+1.45 baque:.6 .6
+afundando+.02 range_igreja:.6 .6
+afundando+.6 bum_agua2:.6 1.0
+afundando+.75 desaba:.7:1.2 .7
+arrasta_bau+.05 arrasta:.7 .7 .1
+arrasta_bau+.75 arrasta:.65 .8
+arrasta_bau+1.1 moedas2:.9 .4 -.2
+arrasta_bau+1.6 baque:.7 .6
+desce_um_palmo+.02 range_igreja:.7 .8
+desce_um_palmo+.9 desaba:.8:1.3 .8
+desce_um_palmo+1.0 bum_agua:.6 .9
+desce_um_palmo+1.3 tralha:.9:.6 .5 .2
+e_o_ouro+.05 moedas:.8 .6 .2
+e_o_ouro+.3 baque:.7 .9
+balanca+.62 moedas:.9 .6 -.2
+balanca+.7 bolhao:.6 .7
+balanca+1.16 moedas:.85 .6 .2
+balanca+1.24 bolhao:.55 .7
+balanca+1.72 moedas:.8 .6 -.1
+balanca+1.8 bolhao:.5 .7
+balanca+2.3 moedas2:.8 .6 .1
+balanca+2.38 bum_agua:.7 .9
+entra_cofre+.1 pisao:1.0 .5
+entra_cofre+.5 fofo:.8 .4
+entra_cofre+.94 baque:.8 .9
+entra_cofre+.98 moedas2:.9 .7 .1
+ate_o_teto+.1 moedas:.85 .4 .2
+ate_o_teto+.45 moedas2:.8 .5 .3
+ate_o_teto+.9 grave:.9 .5
+grita_verdade+.05 fofo:.8 .4
+grita_verdade+.45 baque:.7 .8
+eu_sei+.1 rangel:.7 .4
+eu_sei+.55 moedas:.8 .3
+eu_sei+1.35 baque:.55 .5
+aponta_telhado+.08 madeira:.65 .6
+aponta_telhado+.5 grave:1.0 .4
+um_lugar+.05 chama:.7 .5
+um_lugar+.55 corda:.7 .5 .2
+um_lugar+1.1 range3:.7 .5
+estala+.52 estala:1.0 .8
+estala+.8 metal:.7 .6 -.2
+arrasta+.08 metal:.65 .7
+arrasta+.45 moedas2:.9 .4 -.1
+arrasta+.85 arrasta:.8 .6
+arrasta+1.4 moedas:.85 .4 .1
+mao_tremendo+.1 metal:.8:.2 .3
+mao_tremendo+.4 metal:.85:.2 .3 .1
+mao_tremendo+.7 metal:.8:.2 .35
+mao_tremendo+.95 coracao:.9 .6
+dentro_capacete+.1 grave:.9 .5
+dentro_capacete+.65 metal2:.7 .5
+e_o_teo+.02 metal:.6 .6
+e_o_teo+.3 baque:.7 .9
+olha_e_olha+.05 coracao:1.0 .5
+olha_e_olha+.75 fofo:.9 .4
+corta_corda+.1 metal2:.9 .4 -.2
+corta_corda+.5 corda:.6 1.0 -.1
+corta_corda+.56 baque:.7 .8
+corta_corda+.75 chicote:.6 .4 .1
+balao_vazio+.1 chama:.7 .6
+balao_vazio+.7 grave:1.0 .4 .2
+primeiro_bau+.05 arrasta:.7 .8
+primeiro_bau+.7 arrasta:.75 .8
+primeiro_bau+1.42 baque:.7 .9
+primeiro_bau+1.6 moedas2:.8 .6
+sobe_um_palmo+.12 bum_agua2:.6 .9
+sobe_um_palmo+.6 grave:.7 .9
+sobe_um_palmo+1.05 pisao:.8 .7
+povo_sente+.13 pisao:.8 .8
+povo_sente+.4 tabuas:.8 .4 .2
+povo_corre+.05 casco:.7:1.2 .3
+povo_corre+.85 tabuas:.8 .4 -.2
+bau+.05 baque:.7 .9
+bau+.2 moedas2:.8 .6 .2
+estatua+.05 arrasta2:.7 .7
+estatua+.42 baque:.6 .8
+coroa+.05 metal:.7 .7
+coroa+.35 moedas:.8 .4 .2
+tudo_voa+.05 tralha:.8:.9 .8
+tudo_voa+.6 baque:.7 .7 .2
+tudo_voa+.9 moedas2:.75 .5 -.2
+so_o_trono+.3 moedas:.9 .5 .1
+so_o_trono+.85 moedas:.8 .3 .1
+so_o_trono+1.35 grave:.7 .8
+agarrado+.05 arrasta:.6 .9
+agarrado+.75 arrasta:.62 .9
+agarrado+1.35 baque2:.7 .6
+escorrega+.05 arrasta:.65 .8
+escorrega+.45 pisao:.7 .9
+escorrega+.62 entulho:1.0:.7 .5 .1
+segura_mao+.42 corpo:.8 .9
+segura_mao+.8 rangel:.6 .6 -.2
+solta_o_ouro+.02 rangel:.65 .5
+solta_o_ouro+1.14 entulho:1.1:.6 .3 -.2
+olha_pro_ouro+.75 grave:.9 .5
+olha_pro_ouro+1.05 coracao:.8 .7
+solta_a_mao+.24 fofo:.7 .8
+solta_a_mao+.45 range:.6 .8
+solta_a_mao+.85 baque:.6 .9
+peso_morto_fica+.1 vento1:.6 .4
+peso_morto_fica+1.86 grave:.6 .6
+some_na_fumaca+.1 vento1:.55 .4
+some_na_fumaca+1.12 bum_agua:.55 1.0
+dispara+.02 pisao:.7 .8
+dispara+.35 desaba:.8:1.5 .8
+dispara+.8 bum_agua2:.6 1.0
+dispara+1.35 grave:.7 .7
+noventa_volta+.1 bum_agua:.65 .9
+noventa_volta+.65 entulho:.8:.9 .5
+noventa_volta+1.2 apaga:.7 .6 .2
+oitenta_nove+.12 baque:.6 1.0
+oitenta_nove+.2 bum_agua2:.7 .6 -.2
+oitenta_oito+.4 baque:.58 1.0
+oitenta_oito+.5 bum_agua:.7 .6 .2
+abraca+.02 viva:.9:1.8 .45
+abraca+.42 corpo:.8 .7
+grita+.02 festa:.9:.95 .5
+grita+.4 pisao:.8 .7
+eu_nao+.02 baque:.6 .7
+desce_correndo+.3 tabuas:.8 .4 -.2
+desce_correndo+1.1 tabuas:.75 .4 .2
+desce_correndo+1.7 respira:.9 .4
+ate_o_84+.05 respira:1.0:.5 .35
+ate_o_84+.4 baque:.7 .7
+porta_preta+.2 estala:.7 .5 -.2
+porta_preta+1.05 estala:.6 .4 .2
+porta_preta+1.4 tranca:.7 .7
+bate_tres+.3 fofo:.7 .5
+bate_tres+1.0 madeira:.72 .9
+bate_tres+1.24 madeira:.72 .9
+bate_tres+1.48 madeira:.7 .9
+nada+.5 estala:.6 .3 -.2
+testa_na_porta+.75 corpo:.6 .5
+testa_na_porta+1.4 suspiro:.85 .35
+tres_batidinhas+1.40 madeira:.9 .8 .1
+tres_batidinhas+1.66 madeira:.9 .8 .1
+tres_batidinhas+1.92 madeira:.88 .85 .1

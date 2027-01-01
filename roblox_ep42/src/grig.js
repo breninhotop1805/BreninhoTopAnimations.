@@ -1,0 +1,7 @@
+// EP38 — hand skeleton of the giant (a person is ~5 tall, the hand ~34 long). Origin = wrist, fingers point -y, palm faces +z. k 'R' has the thumb at -x.
+import * as THREE from 'three';
+export const HD = { L: [[6.0, 4.4, 3.4], [6.7, 4.9, 3.6], [6.1, 4.5, 3.4], [4.8, 3.5, 2.9]], X: [-5.5, -1.85, 1.8, 5.2], Y: [-14.6, -15.3, -14.7, -13.2], R: [2.05, 2.15, 2.0, 1.72], T: [5.4, 4.6, 3.6] };
+export function handRig(k = 'R') { const s = k === 'R' ? 1 : -1; const O = (p, x, y, z, n) => { const o = new THREE.Group(); o.position.set(x, y, z); o.name = n; p?.add(o); return o; }; const root = O(null, 0, 0, 0, 'mao' + k), arm = O(root, 0, 0, 0, 'arm'), hand = O(arm, 0, 0, 0, 'hand'); const F = [];
+  for (let i = 0; i < 4; i++) { const a = O(hand, s * HD.X[i], HD.Y[i], 0, 'a' + i), b = O(a, 0, -HD.L[i][0], 0, 'b' + i), c = O(b, 0, -HD.L[i][1], 0, 'c' + i); F.push([a, b, c]); }
+  const t0 = O(hand, -s * 4.4, -4.6, 1.6, 't0'), t1 = O(t0, 0, -HD.T[0], 0, 't1'), t2 = O(t1, 0, -HD.T[1], 0, 't2'); const R = { root, arm, hand, F, T: [t0, t1, t2], s, k }; R.bones = { arm, hand, t0, t1, t2 }; F.forEach((f, i) => { R.bones['a' + i] = f[0]; R.bones['b' + i] = f[1]; R.bones['c' + i] = f[2]; });
+  R.bind = () => { F.forEach(([a, b, c], i) => { a.rotation.set(-0.12, 0, s * (i - 1.4) * 0.13); b.rotation.set(-0.18, 0, 0); c.rotation.set(-0.14, 0, 0); }); t0.rotation.set(-0.45, 0, -s * 0.85); t1.rotation.set(-0.12, 0, s * 0.18); t2.rotation.set(-0.12, 0, s * 0.1); root.updateMatrixWorld(true); }; return R; }

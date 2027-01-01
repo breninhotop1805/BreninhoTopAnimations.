@@ -1,0 +1,4 @@
+// key words painted red in the subtitles: nouns/verbs that carry the sentence, never two in a row
+const S = `irmão enterrou pescoço sorvete maré subindo tira areia braços pernas orelha pazinha janela carro mãe balde água mar fundo grito barulho onda dez bola oito siri nariz cava buraco dorme vinte cabeça linda muro torres quatro concha juiz corda concurso castelo encosta obra vivo realista afogar som cinco montanha ronca amigo pula artista prêmio buggy amarelo eu único estragar dois boca cuspo palma chafariz torre queixo canudo acorda clec respiração perde derruba vala desce fundo ombro braço cabelo perna saio maior splash moço primeiro praia ganho vento vazia segundo mão tchauzinho inscreve pai`;
+const R = new Set(S.split(/\s+/));
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.toLowerCase().replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 3; if (w.r) last = i; }); return W; }

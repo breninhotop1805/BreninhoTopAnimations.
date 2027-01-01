@@ -1,0 +1,4 @@
+// key words painted red in the subtitles: nouns/verbs that carry the sentence, never two in a row
+const S = `cama pai ladeira penhasco pontinha oito louça teto dez nove sete seis cinco quatro três duas uma culpa meia trava rodinha pilha tv controle ontem feira laranja shhh sono pastel caminhão buzina chinelo ninguém desculpa banda pratos doeu chorando cidade amigo tábua cobertor rápida relógio olha acorda grita ronca água cócega pena segunda pulo freio balanço escorrego forte peraí comigo desligar respirar coragem branca botão nada bate gira roda mar clic apaga olhos assistindo pés fumaça beirinha quem mim praia horas senta travesseiro cobre cochicha empurra subida barulhinho prato chão ufa enroscada clec ih porta abraçada inscreve`;
+const R = new Set(S.split(/\s+/));
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.toLowerCase().replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 5; if (w.r) last = i; }); return W; }

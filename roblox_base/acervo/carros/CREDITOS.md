@@ -1,0 +1,32 @@
+# Créditos dos carros (todos com licença que permite uso comercial, com crédito)
+
+- `policia`: "80s Generic police car - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/61766c1e6e1e4b2b803c174f33433a74
+- `caminhao_bau`: "'90 Light Commercial Truck - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa
+- `taxi_antigo`: "Old Taxicab - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/9e8f92a215784f3d8aaaaeab1bef54c4
+- `picape_alta`: "Lightbody Pickup '85 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/67beae18c3d24be68f9c8f0ec382d8e3
+- `seda_japones`: "Japanese sedan '86 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a
+- `picape_78`: "Compact Pickup '78 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/30700a84311c4bea9ef722f0773ce92a
+- `mini_ingles`: "British Compact '67 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/1269720ec7b84c899eac77c1d325141e
+- `seda_americano_88`: "88 American Sedan - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/8509a7f82665442592627940b7a1cfab
+- `hotrod_verde`: "'33 Hot rod - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/c880d700b7ec445ea9718e1b73f97e3e
+- `conversivel_57`: "Classic american sportcar '57 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/a6840c4f4b4b45ca805d0f76e809f042
+- `carrinho_eletrico`: "ComutaCar '80 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/bc2f89ad9ace4f45b074b13172c7168f
+- `picape_90`: "Generic 90s light pickup - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/6c48c94be8974dc7a5932f697c0ba68f
+- `carrinho_sovietico`: "SMZ 3D - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/c0b923a8a35b4bd78295481e1cb61e06
+- `calhambeque`: "Ford Model A downloadable" por robinmikart, licença CC BY, https://sketchfab.com/3d-models/a47c505c928c4706b32231ac4c8f802a
+- `furgao_amarelo`: "British compact car - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/e9dd83b45ce841ac85da3feaa02b9274
+- `hatch_cartoon`: "Low Poly Small car" por scailman, licença CC BY, https://sketchfab.com/3d-models/ebe7c5e98a7448b5abb2eaf0cb22b766
+- `jipe`: "Real Car New" por MakerGamesStudios, licença CC BY, https://sketchfab.com/3d-models/d90c7f830f9c41398bb55de4a2e001be
+- `caminhao_cartoon`: "Farm truck stylized" por nikita.nt.1998, licença CC BY, https://sketchfab.com/3d-models/8fc57a06e2034185ae1431a13c2b1c16
+- `seda_cartoon`: "Low-Poly Sedan car" por scailman, licença CC BY, https://sketchfab.com/3d-models/aeb2699532b4402e8b75ec8888b800b9
+- `esportivo_71`: "American Muscle '71 - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/955edc733c6d44fabc0ad7c246a15896
+- `seda_americano_80`: "80 American Sedan - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/892b2684fb37442299bfad9222cf331c
+- `van_antiga`: "Old Chevy van - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/09d718c9cf72401b8534d265a06a803f
+- `perua_80`: "'80s Generic USA Station wagon - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/aa0becb6e854422596cac6b21bf79787
+- `seda_medio_80`: "80s Generic midsize sedan - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/e2678da920cc4be68dbc193727919ffb
+- `hotrod_preto`: "'33 Ford Hot rod - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/1d7124aecbe44c6e9faeefb9df8255df
+- `retro_cartoon`: "Cicada - Retro Cartoon Car" por retrovalorem, licença CC BY, https://sketchfab.com/3d-models/135b16b4f77249d8ad13185270f94251
+- `fusca`: "Beetle/Fusca (Version 2)" por soujagah, licença CC BY, https://sketchfab.com/3d-models/2f3bea70178345c8b7cc4424886f9386
+- `ambulancia`: "Old Ambulance van - Low Poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/2856dd3c61f940909dced9a5c0379484
+- `suv_60`: "60s Classic American SUV - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/22015d1863d6455aa31cfd738b972c50
+- `picape_antiga`: "Old Ford Lifted Pickup - Low poly model" por DanielZhabotinsky, licença CC BY, https://sketchfab.com/3d-models/aa216ce078814eb5b0e07906a8e9e072

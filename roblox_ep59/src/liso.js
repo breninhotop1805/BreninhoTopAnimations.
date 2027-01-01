@@ -1,0 +1,47 @@
+// one-frame pose jumps (found by trancos.sh): the person leaves the pose of frame q-1 and reaches the new one in d seconds. LISO[shot] = [[character, q, d], ...]
+import * as THREE from 'three';
+export const LISO = { // EP59
+  largou: [['moca', 90, 0.17]],
+  segura_lugar: [['mae', 44, 0.17]],
+  bolso: [['moco_bigode', 60, 0.13]],
+  nem_pisca: [['moca', 32, 0.17]],
+  tres_noventa: [['moca', 23, 0.17]],
+  faltam_dois: [['velhinha', 9, 0.17], ['mae0', 13, 0.17]],
+  apita: [['moca', 19, 0.17]],
+  pula_balcao: [['moca', 44, 0.17]],
+  vovo_moedas: [['vovo', 29, 0.17]],
+  amo_vovo: [['nukzi', 9, 0.17], ['vovo', 9, 0.17]],
+  conta_moeda: [['vovo', 9, 0.17]],
+  quatro: [['vovo', 35, 0.17]],
+  comecou_tudo: [['moca', 33, 0.17]],
+  tapa_botao: [['nukzi', 40, 0.17]],
+  dinheiro_cartao: [['nukzi', 20, 0.17]],
+  pe_papelao: [['nukzi', 11, 0.17], ['moca', 11, 0.17]],
+  barriga_papelao: [['nukzi', 23, 0.17]],
+  boca_desenho: [['nukzi', 28, 0.17]],
+  etiqueta_testa: [['moca', 27, 0.17]],
+  vale_mais: [['moca', 26, 0.17]],
+  joga_cestao: [['moca', 7, 0.17]],
+  vejo_mae: [['mae', 46, 0.17]],
+  cade_filho: [['mae', 41, 0.17], ['moca', 55, 0.17]],
+  olha_cestao: [['mae', 42, 0.13]],
+  passa_direto: [['mae', 8, 0.17]],
+  mao_pega: [['menino', 24, 0.17]],
+  leva_esse: [['menino', 36, 0.17], ['mae_menino', 42, 0.17]],
+  poe_esteira: [['menino', 17, 0.17], ['mae_menino', 31, 0.17]],
+  pega_colo: [['mae', 49, 0.17]],
+  corre_etiqueta: [['moca', 54, 0.17]],
+  fila_responde: [['velhinha', 29, 0.17], ['mae0', 29, 0.17], ['mae1', 29, 0.17], ['mae2', 29, 0.17], ['mae3', 29, 0.17], ['mae7', 29, 0.17], ['freg0', 29, 0.17], ['freg1', 29, 0.17]],
+  desespera: [['moca', 21, 0.17]],
+  nem_olha: [['vovo', 27, 0.17]],
+  papelao_vira: [['mae', 5, 0.17], ['nukzi', 58, 0.17]],
+  aperta: [['mae', 12, 0.17]],
+  quadro_despenca: [['gerente', 72, 0.17]],
+  por_que: [['nukzi', 48, 0.17]],
+  barrinha_volta: [['mae', 57, 0.17]],
+  inscreve: [['velhinha', 29, 0.17], ['mae0', 33, 0.13]],
+};
+const PO = new Map(); const nos = c => { const L = []; c.root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh) L.push(o); }); return L; };
+// before anything else in renderAt: poses of frame q-1 (once per shot and character)
+export function lisoGrava(sh, C, roda) { for (const [n, q] of LISO[sh.name] || []) { const k = sh.name + n + q; if (PO.has(k)) continue; roda(sh.t + 0.004 + (q - 1) / 30); const c = C.find(c => c.name === n); PO.set(k, nos(c).map(o => [o, o.position.clone(), o.quaternion.clone()])); } }
+export function lisoAplica(sh, x) { for (const [n, q, d, voo] of LISO[sh.name] || []) { const w0 = (x.t - sh.t - (0.004 + (q - 1) / 30)) / d; if (w0 <= 0 || w0 >= 1) continue; const w = w0 * w0 * (3 - 2 * w0); for (const [o, p, r] of PO.get(sh.name + n + q)) { o.position.lerpVectors(p, o.position, w); o.quaternion.copy(r.clone().slerp(o.quaternion, w)); } if (voo) { const c = x.live.find(c => c.name === n); if (c) c.voo = voo; } if (x.tq) x.tq = x.tq.filter(z => !z.nm.split('_').includes(n)); } }

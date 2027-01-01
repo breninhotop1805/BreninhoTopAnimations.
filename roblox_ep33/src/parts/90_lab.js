@@ -1,0 +1,21 @@
+  if (window.LAB) { SHOTS_.length = 0; const F = (n, fn) => at(SHOTS_.length, 'lab' + n, x => { x.L = 0.5; return fn(x); }); const line = (x, s, L, z = 0, gap = 3.6, y, ry = 0) => L.forEach((c, i) => { stand(x, s, c, (i - (L.length - 1) / 2) * gap, z, ry, y); alive(c, 0); if (CP.has(c)) cape(x, s, c); });
+    const cam = (x, a, b, f) => camAt(x, V(...a), V(...b), f);
+    F(0, x => { const s = cid(x); line(x, s, [nuk, cap, capF], 6, 4); cam(x, [0, 4, 20], [0, 2.9, 6], 50); return s; });
+    F(1, x => { const s = est(x); line(x, s, [vil, mar, dub], 0, 5.4); cam(x, [0, 5, 20], [0, 3.6, 0], 50); return s; });
+    F(2, x => { const s = est(x); line(x, s, [nuk, mar, cap], 0, 5.4, 0, 0.7); mar.helm.visible = false; cam(x, [0, 5, 20], [0, 3.6, 0], 50); return s; });
+    F(3, x => { const s = base(x); line(x, s, [kid, mae, nuk], 0, 3.6); nuk.band(2); cam(x, [0, 5, 14], [0, 3, 0], 54); return s; });
+    F(4, x => { const s = cid(x); stand(x, s, cap, 0, 6, PI - 0.5); cape(x, s, cap); cam(x, [0, 4, 15], [0, 2.9, 6], 46); return s; });
+    F(5, x => { const s = cid(x); cam(x, [30, 95, 40], [0, 34, -96], 60); return s; });
+    F(6, x => { const s = cid(x); cam(x, [3, 5, 30], [0, 14, -96], 60); return s; });
+    F(7, x => { const s = est(x); cam(x, [50, 70, 80], [0, 8, -10], 62); return s; });
+    F(8, x => { const s = est(x); capBox(x, s); screenCap(x, s); cam(x, [2, 5, 20], [0, 22, -60], 62); return s; });
+    F(9, x => { const s = base(x); cam(x, [3, 8, 13], [-1, 5, -10], 68); return s; });
+    F(10, x => { const s = hos(x); cam(x, [3, 8, 11], [0, 4, -8], 68); return s; });
+    F(11, x => { const s = mon(x); s.add(P.mont); P.mont.position.set(0, 0, -30); P.mont.split(0.6); cam(x, [3, 6, 24], [0, 10, -30], 60); return s; });
+    F(12, x => { const s = cid(x); s.add(P.trem); P.trem.position.set(0, 0, 0); s.add(P.tub); P.tub.position.set(0, 13, 6); P.tub.rotation.y = 0.8; P.tub.flap(0.6); P.tub.bite(0.8); cam(x, [9, 9, 22], [0, 8, 0], 60); return s; });
+    F(13, x => { const s = cid(x); const W = [P.car, P.san, P.trave, P.cart, P.mic, P.pad, P.bolo, P.reg, P.pop, P.pow]; const X = [[-4, 0, 0, 1], [-4, 5, 4, 1], [4, 1.2, 0, 0.7], [-3.4, 11, 0, 0.7], [0, 5, 6, 1], [1.6, 5, 6, 1], [3.4, 5, 5, 1], [3, 7.4, 0, 0.7], [-1.8, 5, 6, 1], [0.5, 9.5, 2, 1.5]]; W.forEach((w, i) => { s.add(w); w.position.set(...X[i].slice(0, 3)); w.scale.setScalar(X[i][3]); }); P.trave.set(1); P.pow.set(1.4); P.car.rotation.y = 0.6; cam(x, [0, 8, 24], [0, 6.5, 0], 50); return s; });
+    F(14, x => { const s = est(x); stand(x, s, nuk, 0, 0, 0); alive(nuk, 0); nuk.setFace({ eyes: 'normal', mouth: 'smile' }); cape(x, s, nuk); cam(x, [0.8, 4.4, 5.6], [0, 3.8, 0], 40); return s; });
+    F(15, x => { const s = est(x); stand(x, s, mar, 0, 0, 0.4); alive(mar, 0); mar.helm.visible = false; mar.setFace({ eyes: 'normal', mouth: 'smile' }); cam(x, [0.6, 6.4, 8], [0, 5.4, 0], 40); return s; });
+    F(16, x => { const s = est(x); crowdRow(x, s, 0, 4, ['booA', 'booB', 'cheerA', 'shockA'], { rows: 2 }); cam(x, [0, 5, 15], [0, 3, 0], 50); return s; });
+    F(17, x => { const s = cid(x); stand(x, s, nuk, -2, 6, 0); poseHero(nuk); cape(x, s, nuk); stand(x, s, cap, 2, 6, 0); cross(cap); cape(x, s, cap); smoke(x, s, V(0, 0, -2), 1); cam(x, [0, 4, 18], [0, 3, 6], 50); return s; });
+  }

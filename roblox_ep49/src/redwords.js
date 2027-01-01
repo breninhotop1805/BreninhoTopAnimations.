@@ -1,0 +1,4 @@
+// key words painted red in the subtitles (asked back on 24/12/2026): nouns/verbs that carry the sentence, never two in a row
+const S = `bilhete seis abre vinte campainha chave salto maçaneta ursinho ninguém sargento acertou telefone alguém sangue mãe esmurra acredita escrevi baixinho seguro ué cortina noite vazia parou nunca quem estava cortado continua responder range corro escada luzes direção duas iguaizinhas certeza pior peito quebrei vovó amor você quê janela crash fera coisa magra rosto inclina falsa rápido plaft rolando carteiro vizinho cachorro ralo fininho silêncio geladeira abraça estala vaso castigo trinta feliz bronca acesa sofá caquinho canta fio atendo chorando voz esqueci inscreve confere pedindo`.split(/\s+/);
+const R = new Set(S);
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.replace(/["“”()]/g, ''); w.r = R.has(k) && i - last > 2; if (w.r) last = i; }); return W; }

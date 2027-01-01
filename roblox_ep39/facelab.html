@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:M;src:url(assets/fonts/x)}body{margin:0;background:#888;font:700 20px sans-serif}</style></head><body><canvas id="c"></canvas><script type="module">
+import { drawFace, FACE_W, FACE_H } from './src/face35.js';
+const F = {
+ 'feliz':{eyes:'normal',mouth:'smile'}, 'O (susto)':{eyes:'normal',mouth:'o',brow:-0.3}, 'triste':{eyes:'sad',mouth:'frown'}, 'bravo':{eyes:'angry',mouth:'flat'}, 'bravo2':{eyes:'angry',mouth:'frown'},
+ 'sorrisão':{eyes:'happy',mouth:'mega',grin:1}, 'malvado':{eyes:'happy',mouth:'mega',brow:1}, 'grin':{eyes:'normal',mouth:'grin'}, 'rindo':{eyes:'happy',mouth:'laugh'}, 'apavorado':{eyes:'circle',mouth:'scream',brow:-1},
+ 'choque':{eyes:'shock',mouth:'o',brow:-0.6}, 'choro leve':{eyes:'sad',mouth:'frown',cry:0.7,ct:0.9}, 'choro forte':{eyes:'squeeze',mouth:'wail',brow:-1,cry:1,ct:0.5}, 'choro t2':{eyes:'closed',mouth:'wail',brow:-1,cry:1,ct:1.4}, 'nervoso':{eyes:'normal',mouth:'grimace',brow:-0.8,sweat:1},
+ 'convencido':{eyes:'smug',mouth:'smirk',brow:[0.6,-0.3]}, 'desânimo':{eyes:'closed',mouth:'frown',brow:-1}, 'dor':{eyes:'squeeze',mouth:'grimace'}, 'cansado':{eyes:'tired',mouth:'flat'}, 'desmaio':{eyes:'dead',mouth:'flat'},
+ 'fala calma':{eyes:'normal',mouth:'smile',talk:1}, 'fala meia':{eyes:'normal',mouth:'smile',talk:0.4}, 'fala brava':{eyes:'angry',mouth:'frown',talk:1}, 'fala triste':{eyes:'sad',mouth:'frown',talk:1}, 'encantado':{eyes:'spark',mouth:'smile',blush:1},
+ 'anime':{anime:true,eyes:'normal',mouth:'smile'}, 'anime fala':{anime:true,eyes:'normal',mouth:'smile',talk:1}, 'anime susto':{anime:true,eyes:'wide',mouth:'o',brow:-1}, 'anime feliz':{anime:true,eyes:'happy',mouth:'laugh'}, 'anime choro':{anime:true,eyes:'sad',mouth:'frown',cry:1,ct:0.8},
+ 'bochecha':{eyes:'squeeze',mouth:'puff',blush:1}, 'fuligem':{eyes:'normal',mouth:'flat',soot:1}, 'lingua':{eyes:'happy',mouth:'tongue'}, 'dúvida':{eyes:'normal',mouth:'wavy',brow:[-0.8,0.2]}, 'olho virado':{eyes:'roll',mouth:'flat'} };
+const cv = document.getElementById('c'), K = Object.keys(F), W = 300, H = 215; cv.width = W * 5; cv.height = H * 7; const g = cv.getContext('2d'); const t = document.createElement('canvas'); t.width = FACE_W; t.height = FACE_H; const tg = t.getContext('2d');
+K.forEach((k, i) => { const x = (i % 5) * W, y = Math.floor(i / 5) * H; g.fillStyle = F[k].anime ? '#f2c9a4' : i % 3 == 1 ? '#f0c08c' : '#f4f1ec'; g.fillRect(x + 4, y + 4, W - 8, H - 8); drawFace(tg, F[k]); g.drawImage(t, x + 4, y + 8, W - 8, (W - 8) / 1.634); g.fillStyle = '#356'; g.font = '700 15px sans-serif'; g.fillText(k, x + 10, y + H - 10); }); window.APP = { ready: true, renderAt() {} };
+</script></body></html>

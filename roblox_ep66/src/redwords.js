@@ -1,0 +1,4 @@
+// key words painted red in the subtitles: nouns/verbs that carry the sentence, never two in a row
+const S = `tubarão boia três visita dois quebrado roda careca nhac seis cinco força remo metade quatro chiclete funcionou coragem mascado ploc cara um dente meu favorito brilha quero empresta pula ajuda tarde foge salvo escuro navio filhote mãe prédio mar chinelo maior pera fora para cabeça barbatana costas educação praia devolve colar vermelha calção solta rápido nossa semana tchibum vida campainha boca cabelo lisa embora tapete furada cama pequena pensar beicinho inteiro`;
+const R = new Set(S.split(/\s+/));
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.toLowerCase().replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 5; if (w.r) last = i; }); return W; }

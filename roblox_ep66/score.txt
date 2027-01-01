@@ -1,0 +1,183 @@
+# EP66: time sound[:rate[:cut]] gain [pan]
+0.03 mastiga:.7 .55 .3
+0.10 bum_agua:.9 .45
+0.55 agua:.9 .4
+0.95 mastiga2:.7 .5 .3
+1.30 salpico:.9 .4 .3
+2.40 infla:1:.5 .25
+3.85 pisao:1 .3
+4.15 remo2:1 .3
+7.28 portaabre:1 .4
+7.60 corpo:1.1 .35 -.2
+8.10 pisao:.9 .35
+8.95 fofo:.6 .5
+10.42 quebra:.9 .55
+10.48 tabuas:1 .4
+11.10 chao:.9 .45
+11.45 caixa:1.3 .3
+12.02 tralha:1.3:.6 .4
+12.45 entulho:1.5:.5 .3
+12.80 pedal:1:.5 .35 -.3
+13.18 metal2:.9 .45
+13.35 corpo:.9 .45
+13.62 rodas:1:.6 .35 .4
+14.45 corpo:1.3 .3
+17.22 mergulho2:1 .5 .5
+17.44 mastiga:.6 .65 .5
+17.47 bum_agua2:1 .5 .5
+18.95 solta:1:.7 .5
+19.60 solta:.85:.6 .4
+20.10 afunda:1 .35
+20.72 remo:1 .45 -.2
+21.12 remo2:1 .45 -.2
+21.52 remo:.95 .45 -.2
+23.35 pisao:1.1 .35
+24.45 pisao:.9 .45
+26.55 risca:.8:.5 .3
+26.95 risca:.9:.5 .3
+27.34 galho:.9 .6
+27.38 madeira:.9 .45
+27.90 madeira:1.1 .35
+29.44 mergulho:1 .5 .5
+29.49 mastiga2:.6 .65 .5
+29.52 bum_agua:1 .5 .5
+30.00 solta:1:.5 .4
+30.25 jatoar:1:.7 .35
+31.25 fofo:.8 .45
+31.42 desliza:.8 .3
+31.95 baque:1.2 .35
+33.55 range2:1.2:.5 .25
+36.46 bexiga:1.6:.12 .45
+36.48 jatoar:.95:.8 .4
+37.10 mastiga3:1:.5 .35
+37.75 bum_agua2:1.1 .5
+37.80 jatoar:1:1.4 .4
+38.95 gole:1 .35
+39.72 solta:.9:.6 .4
+39.80 bolhao:.8 .45
+40.38 mastiga:.6 .65 .5
+40.42 bum_agua:.95 .5 .5
+41.10 agua:1 .35
+42.30 range2:.9:.6 .25
+43.72 corredagua:1:.9 .4 .4
+44.85 rugido:.7:1.2 .35
+45.60 grave:.8 .3
+48.45 corda:1 .3
+49.00 baque:.9 .35
+50.75 corpo:.9 .45
+50.80 salpico:1 .4
+54.20 mastiga2:.9 .4 .3
+56.62 range2:1:.5 .3
+60.00 pisao:.9 .4
+64.00 corpo:.9 .45 .2
+64.05 salpico:.9 .45 .2
+64.45 agua:1 .35
+66.45 corpo:1 .35
+67.15 bexiga:1:.5 .35
+67.85 baque:1.1 .4
+68.62 mastiga3:.8:.6 .35
+69.25 rangel:1.2:.5 .3
+69.55 tralha:1.5:.4 .3
+70.10 jatoar:1:1.0 .4
+70.30 bum_agua2:1.1 .4
+71.20 agua:1.1 .35 .3
+72.75 fofo:.8 .4
+75.92 grave:.7 .5
+76.10 trovoada:.8:1.2 .4
+76.95 bolhas:.7:1.0 .4
+77.20 tremor:1:1.4 .5
+78.20 corredagua:.9:1.0 .4
+78.95 grave:.6 .5
+79.50 ondasobe:.9 .4
+80.70 rangel:.7:.6 .25
+81.52 salpico:1 .35
+82.75 grave:.7 .5
+82.95 bufa:.6 .4
+84.95 fofo:.9 .4
+85.30 bufa:.55 .4
+86.40 rugido:.55:1.6 .55
+87.12 grave:.6 .5
+87.40 bum_agua:.7 .45
+88.55 corredagua:.8:1.6 .5
+89.30 ondabate:.8 .45
+90.45 remo:1.1 .4
+90.72 remo2:1.1 .4
+91.00 madeira:1.2 .3
+91.25 remo:1.1 .4
+91.75 salpico:1.1 .4
+92.05 salpico:1.25 .4
+92.60 salpico:1.15 .4
+93.02 pisao:.7 .5
+93.46 pisao:.65 .5
+93.78 pisao:.6 .55
+94.05 grave:.8 .35
+94.75 desaba:.7:.9 .35
+96.02 pisao:.55 .6
+97.25 mergulho2:.7 .45
+97.60 bolhas:.9:1.2 .35
+98.40 bolhao:.8 .35
+99.72 corpo:1.1 .35
+100.10 range2:.9:.5 .25
+102.12 baque2:.6 .6
+102.20 tremor:1:.6 .35
+103.00 pingo:.8 .4
+103.50 range2:.8:.5 .25
+104.10 agua:.8 .35
+104.55 bufa:.6 .35
+105.42 soco:.9 .55
+105.44 salpico:1 .45
+107.15 salpico:1 .35
+108.10 corpo:1 .4
+108.80 remo2:.8 .35
+109.60 agua:1 .35
+111.55 ondabate:1 .5
+112.15 arrasta:.7:.6 .35
+112.50 corpo:.9 .35
+114.68 desliza:.8 .35
+116.36 bolhao:1.1 .3
+118.15 pilha:1.3:.4 .3
+119.45 grave:.7 .4
+119.65 chama:.7:1.0 .3
+120.10 bufa:.5 .45
+120.60 tremor:1:.9 .4
+121.30 ondasobe:.9 .35
+121.72 mastiga2:.8 .4
+122.05 corda:.8 .45
+122.35 fofo:.7 .4
+126.08 arrasta:1.1:.5 .4
+129.95 fofo:.7 .45
+130.15 tralha:1.3:.5 .3
+132.82 bum_agua2:.65 .65
+132.84 mergulho:.7 .6
+133.05 ondabate:.7 .5
+133.45 fofo:.6 .4
+133.60 rangel:1:.7 .25
+134.62 caixa:1.4 .25
+136.20 grave:.7 .4
+136.72 sinal:1:1.1 .6
+136.74 baque:1.2 .35
+137.02 portaabre:1.1 .45
+137.35 grave:.6 .5
+137.80 rangel:.8:.6 .3
+138.62 corpo:1 .45
+141.20 range2:1.7:.3 .2
+141.65 range2:1.6:.3 .2
+142.70 ondabate:.8 .45
+143.10 mergulho2:.7 .4
+143.80 corpo:1.1 .3
+144.30 corpo:.8 .45 .3
+144.80 madeira:1.3 .3
+145.90 infla:1.1:.4 .25
+146.45 solta:1.1:.4 .5
+146.85 fofo:.7 .4
+148.85 range2:.7:.6 .35
+149.35 madeira:.8 .35
+150.08 fofo:.6 .5
+150.45 rangel:1.2:.4 .25
+152.90 bolhao:1.2 .3
+155.35 corpo:1.3 .3
+155.92 fofo:.6 .45
+156.40 mastiga:.7 .5
+156.50 papelada:1.1:.7 .35
+156.95 mastiga2:.75 .45
+157.05 rangel:1:.3 .25

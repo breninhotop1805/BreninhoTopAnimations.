@@ -1,0 +1,4 @@
+// key words painted red in the subtitles (asked back on 24/12/2026): nouns/verbs that carry the sentence, never two in a row
+const S = `lava torre meu fogo cem noventa moeda fica empurrou três madeira boa 91 montanha almoçar esquentar bolsos uma! barão ouro peso téo outro tranca parede tapete derreter janela pedra arrancar quebra pendurado mão cresceu cresce sangue parada subiu afundando baú desce pesada entro teto grito sei telhado balão lugar dedos arrasta tremendo capacete corda vazio sobe povo corre estátua coroa tudo trono agarrado escorrega solta morto fumaça dispara 90 89 88 abraça grita respirar 84 preta trancada bato nada testa olhos fraquinho batidinhas`.split(/\s+/);
+const R = new Set(S);
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 2; if (w.r) last = i; }); return W; }

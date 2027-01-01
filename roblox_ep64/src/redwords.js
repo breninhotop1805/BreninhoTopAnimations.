@@ -1,0 +1,4 @@
+// key words painted red in the subtitles: nouns/verbs that carry the sentence, never two in a row
+const S = `leão vinte casacos avó tira zíper quarenta redondo rolando boca portinha póin passo fugir almoço resfriado pata rááá dezenove dezoito dezessete quinze doze dez bolinha barriga bola bife capuz desculpa corda puxam ploc caio nove cinco quatro três dois amarelinho enorme atchim espirrou nariz frio gravata floquinho nevando falei esfriar vida entala bumbum neve joelho pessoa bolsa nunca congelar pinguim regra larguinho longe treme neto muro trator pequenininho orelha vergonha zip desentala queixo agulha tricota girafa sol ela todos percebe calor falou sai moça gorro óculos primo peludo avô inscreve casaco`;
+const R = new Set(S.split(/\s+/));
+export function markRed(W) { let last = -9; W.forEach((w, i) => { const k = w.w.toLowerCase().replace(/["“”().,!?:]/g, ''); w.r = R.has(k) && i - last > 5; if (w.r) last = i; }); return W; }

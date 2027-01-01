@@ -1,0 +1,360 @@
+# time (shot+offset or @word[#n]+offset)  sound[:rate[:cut]]  gain  [pan]
+nesta+0 gemido:.5 .95
+nesta+.02 bum_agua .7 -.2
+nesta+.1 ondabate .6 .4
+nesta+.42 sopro:.7:1.0 .5
+todoano+0 vulto2 .8 -.5
+todoano+.05 vento2 .5 .4
+todoano+.42 ondabate:.8 .5 .2
+vota+.02 papelada:1.1:.9 .6 .2
+vota+.3 papel .6 -.2
+vota+.52 papel2 .5 .2
+engolido+0 vulto:.9 .8 -.3
+engolido+.1 bum_agua2 .6
+engolido+.42 baque:.6 1.0
+engolido+.43 soco:.7 .8
+baleia+.05 gemido:.42 1.0
+baleia+.2 ondabate:.7 .6 -.3
+esteano+.04 desliza .5 -.2
+esteano+.36 pano .7
+esteano+.44 papelada:1.0:1.3 .85 .1
+esteano+.62 pilha .6 .2
+trezentos+.03 papelada:1.2:1.0 .7 -.3
+trezentos+.3 pilha .6 .3
+trezentos+.62 papel2 .45 -.2
+nome+.05 papel .7 -.1
+nome+.4 abre .7
+nome+.72 baque2 .55
+nome+.95 vulto .4 .3
+todos+.05 pisao:1.2 .75
+todos+.12 papelada:1.2:.6 .5
+amigo+.05 pano .5 -.3
+amigo+.4 papel2 .5 -.1
+prof+.05 pano:1.1 .5 .3
+prof+.42 papel .5 .2
+papel+.05 vento3 .4 .2
+papel+.5 folha .5
+dobrado+.08 abre:.9 .7
+dobrado+.34 papel2:.9 .45
+letra+.1 coracao .75
+mae+.05 vulto2 .5 -.2
+mae+.12 papel .4
+regra+.02 madeira:.7 .8
+regra+.3 range .4 .3
+regra+.72 madeira .5
+leva+.05 vento2 .5 -.3
+leva+.42 papelada:1.0:1.2 .55 .3
+leva+.95 bum_agua .55
+sobe+.02 bum_agua .95
+sobe+.12 ondasobe .8 -.2
+sobe+.42 gemido:.42 .95
+sobe+.8 corredagua:1:1.0 .7 .3
+aboca+.05 range3:.5 .8
+aboca+.4 sopro:.6 .7
+aboca+.9 ondabate:.7 .5 -.3
+eleito+.04 salpico .5 -.2
+eleito+.3 salpico:.9 .5 .1
+eleito+.5 vento1:.8:.9 .5
+ninguem+.1 vento4 .5 -.2
+ninguem+.62 baque2:.7 .45
+crianca+.1 suspiro .35 .1
+crianca+.7 pano .3 -.2
+adultos+.06 pano .4 -.3
+adultos+.55 madeira:.6 .4
+assunto+.05 pano:1.2 .5 -.2
+assunto+.35 vulto .4 .3
+doido+0 vento2:1.2 .7
+doido+.32 papelada:1.2:1.0 .6
+doido+.36 pisao:1.3 .6
+rico+.02 moedas .8 -.4
+rico+.14 moedas2 .8 .4
+rico+.3 saco .6
+rico+.42 moedas:1.2 .7 .2
+rico+.6 moedas2:.9 .7 -.3
+rico+.8 moedas .6 .3
+passa+.05 madeira .6 -.4
+passa+.28 vulto .5 .3
+passa+.5 vulto2 .5 -.3
+pedindo+.05 chao .5 -.2
+pedindo+.3 pano .5
+elemesmo+.1 madeira .5 .2
+elemesmo+.46 baque2 .5
+corri+.02 pano .5
+corri+.1 vento2:1.1 .5 .3
+atras+.1 porta .8 -.5
+atras+.4 arrasta:1.3:.6 .7
+atras+.8 colher .5 .4
+cozinha+.05 vulto .4 -.2
+cozinha+.4 tralha:1:.8 .35 .3
+fazendo+.05 tesoura:.8 .4 .1
+fazendo+.3 madeira:1.4 .6
+fazendo+.52 madeira:1.5 .6
+fazendo+.74 madeira:1.4 .6
+fazendo+1.1 colher .4 .3
+marmitaz+.03 baque .8
+marmitaz+.05 lata:.8 .4
+quemfaz+.06 vulto2 .45 .2
+quemfaz+.42 lata .5 -.2
+comida+.05 vento3 .5
+comida+.42 mastiga .6
+comida+.72 gole:.8 .7
+botou+.05 pano:.8 .8 -.1
+botou+.42 rasga2:1.4 .4
+botou+.68 pano .6 .2
+verao+.06 fofo .6
+verao+.4 vento1:1:.6 .3
+olhar+.1 pano .35
+olhar+.62 respira:1:.8 .4
+fugi+.03 arrasta2 .5 -.3
+fugi+.1 porta:1.1 .7 .4
+farolz+.05 range2 .5 -.2
+farolz+.24 grave .6
+farolz+.42 vulto .5 .3
+cavernaz+.06 pingo .6 .3
+cavernaz+.32 asas .5 -.4
+cavernaz+.5 pingo:.8 .5 -.3
+barril+.06 madeira:.7 .7
+barril+.36 madeira:.9 .8
+barril+.5 peixe .8 -.2
+barril+.78 peixe:1.2 .7 .3
+barril+1.05 salpico .4
+adiantou+.04 madeira:.6 .8
+adiantou+.2 pano .4 .4
+adiantou+.34 pano:1.2 .4 -.4
+pequena+.05 vulto2 .6 .3
+pequena+.6 ondabate:.9 .5
+nasci+.04 vulto .5 -.3
+nasci+.3 pano .4
+doze+.04 vulto2 .4 .2
+doze+.38 madeira:1.3 .6 -.4
+doze+.46 madeira:1.35 .55 -.3
+doze+.54 madeira:1.4 .55 -.2
+doze+.62 madeira:1.45 .5 -.1
+doze+.70 madeira:1.5 .5
+doze+.78 madeira:1.55 .5 .1
+doze+.86 madeira:1.6 .45 .2
+doze+.94 madeira:1.65 .45 .3
+doze+1.3 ondabate .4
+hoje+.03 ondasobe:1.2:1.0 .8
+hoje+.36 ondabate .7 .2
+hoje+.72 madeira .6 -.2
+hoje+.9 madeira:.9 .6 .2
+meianoite+.06 sinoperto:.8:2.4 .7
+abriu+0 bum_agua .95 -.2
+abriu+.06 corredagua:.9:1.4 .8 .3
+abriu+.4 ondasobe:.8:1.2 .7
+maior+.05 gemido:.4 .95
+maior+.55 bum_agua2:.7 .5
+maior+1.05 corredagua:1:.7 .4 -.3
+levaram+.1 metal2:.6 .3 -.3
+levaram+.7 range .4 .3
+escancarou+.06 range3:.45 .7
+escancarou+.28 sopro:.55 .85
+escancarou+.36 bum_agua2:.8 .6
+enorme+.08 sopro2:.6 .6
+enorme+.5 pano:.8 .5
+ladentro+.05 vento1:.7:1.4 .55
+ladentro+.9 pingo:.7 .5 -.3
+ladentro+1.3 vulto .4 .2
+cadeira+.1 baque:.7 .6
+cadeira+.44 madeira:.8 .6
+almofada+.12 fofo .9
+almofada+.42 fofo:1.2 .6
+cinto+.08 desliza .7
+cinto+.5 fecho:.8 1.0
+cinto+.72 metal:1.3 .4
+entendi+.1 pano .4
+entendi+.62 pingo:.6 .3 .2
+nessahora+.05 pisao:1.2 .5 .3
+nessahora+.35 vulto2 .5 -.2
+empurrao+.65 soco:.8 1.0
+empurrao+.66 baque .7
+empurrao+.7 vulto .7 -.4
+pulou+.03 vento2:1.1 .8
+pulou+.3 pano .5 .3
+gritou+.12 fofo:.7 1.0
+gritou+.14 madeira:.6 .7
+careta+.1 roncobicho:.45 .9
+careta+.45 range3:.5 .5
+careta+.7 gemido:.5:.6 .5
+cuspiu+.1 sopro2:.7 .6
+cuspiu+.3 bum_agua2:1.2 .9
+cuspiu+.34 salpico:.7 .9
+cuspiu+.4 vulto2 .8 .3
+telhado+.05 vento2:1.2 .6
+telhado+.33 desaba:1.1:1.4 .85
+telhado+.35 pisao .9
+telhado+.62 baque:1.2 .7
+telhado+.8 domino:1.2:.8 .5 .3
+onda+.1 ondasobe:1.1:1.2 .7
+onda+.62 bum_agua .8
+onda+.7 ondabate .8 .2
+onda+1.05 madeira:.7 .6
+conta+.1 vulto2 .4
+conta+.5 papel .4
+conta+1.0 papel2 .4
+dezanos+.25 escreve .7 .1
+dezanos+.7 escreve:1.1 .6 .1
+sumiram+.05 bolhas:.9:1.1 .7
+sumiram+.4 madeira:.5 .6 -.2
+sumiram+.8 bolhao .6
+afundando+.03 bum_agua2:.6 .7
+afundando+.2 range_porta:.5:1.0 .55
+afundando+.6 bolhas:1.1:.6 .5 .3
+naocome+.05 gemido:.48 .8
+naocome+.75 sopro2:.6 .5
+salva+.05 ondabate:.8 .5
+salva+.35 coracao .6
+soleva+.08 sopro:.55:1.1 .6
+soleva+.62 fecho:.8 .5
+umavez+.1 vulto2:.8 .5
+umavez+.5 vulto2 .5 .3
+umavez+.85 vulto2:1.1 .5 -.3
+ninguemt+.74 papel .7
+ninguemt+.86 baque2:1.2 .4
+livrar+.1 pano .4
+trezp+.06 vulto .5 -.3
+trezp+.35 papelada:1.1:.6 .45
+chance+.2 abre .5
+chance+.75 coracao2 .7
+chance+1.2 coracao2 .6
+deram+.06 vento4 .4
+deram+.42 pano .4 -.3
+deram+.78 pano:1.1 .4 .3
+maeaperta+.1 pano:.9 .5
+maeaperta+.8 pano:.8 .7
+maeaperta+1.0 coracao .5
+ultimo+.1 papel .6
+ultimo+.55 abre:.9 .6
+joelho+.05 ondabate:.9 .7 -.3
+joelho+.4 corredagua:1:1.0 .7
+joelho+1.0 salpico .6 .3
+olheicad+.1 vento1:.8:.7 .4
+olheicad+.45 metal:1.2 .4
+olheiurna+.12 salpico .6
+olheiurna+.4 madeira:.8 .5
+olheiurna+.72 salpico:.8 .5 .3
+lembrei+.08 vulto2 .7
+lembrei+.34 baque2 .5
+aregra+.05 grave:1:.8 .5
+aregra+.62 madeira .5
+aregra+1.2 madeira:.9 .5
+masregra+.08 vulto .5 -.3
+masregra+.62 pisao:1.2 .5
+masregra+1.05 pano .4
+empate+.05 vira .6 -.2
+empate+.17 vira:1.1 .6 .2
+empate+.29 vira .6 -.2
+empate+.4 baque:.9 .9
+empate+.42 domino:1.3:.4 .4
+agarrei+.16 baque .8
+agarrei+.2 mergulho .7
+agarrei+.3 corredagua:1:.6 .5
+berrei+.12 pisao:1.1 .8
+berrei+.16 vulto .5
+votar+.4 viva:1:1.1 .45
+votar+.5 salpico .5 -.3
+votar+.72 salpico:1.1 .5 .3
+emtodo+.0 vulto2 .6 -.4
+emtodo+.28 vulto2:1.1 .6
+emtodo+.54 vulto2:1.2 .6 .4
+aguacint+.05 corredagua:1:1.6 .8
+aguacint+.7 ondabate .5 -.3
+aguacint+1.15 salpico .6 .2
+aguacint+1.55 vento2:.8 .5
+escrevendo+.05 escreve .8 -.1
+escrevendo+.36 escreve:1.1 .8 .1
+escrevendo+.62 assina:1.2:.4 .6
+treznomes+.03 abre .7
+treznomes+.3 escreve:1.2 .5
+cadauma+.03 papel .6 -.4
+cadauma+.16 papel2 .6 .3
+cadauma+.3 papel:1.1 .6
+acabou+.14 vento3 .6
+acabou+.18 folha .7 .3
+camisa+.06 pano .8
+camisa+.35 rasga2:1.2 .35
+camisa+.6 escreve .7 -.2
+camisa+.95 escreve:1.1 .7
+tinta+.05 madeira:1.8 .5
+tinta+.15 madeira:1.9 .5
+tinta+.25 madeira:1.8 .5
+tinta+.35 madeira:1.9 .45
+carvaoz+.06 escreve:.7 .9 .1
+carvaoz+.36 escreve:.75 .9 .1
+carvaoz+.64 escreve:.7 .8 .1
+carvaoz+.85 fofo .4
+sino+.02 sinoperto:.9:.9 .85
+sino+.42 afunda:1.2:1.4 .7
+sino+.75 sinoperto:.75:1.6 .6
+enfiei+.1 vento4 .5
+enfiei+.95 papel .7
+enfiei+1.02 baque:1.1 .9
+engoliu+0 range3:.45 .8
+engoliu+.1 sopro:.55:1.3 .8
+engoliu+.5 vento2:.7 .8
+engoliu+1.02 bum_agua .9
+engoliu+1.04 baque:.55 1.0
+engoliu+1.25 gole:.5 .9
+mastigou+.04 mastiga:.55 .9 -.2
+mastigou+.28 mastiga2:.5 .9 .2
+mastigou+.52 mastiga3:.55 .9 -.2
+mastigou+.74 mastiga:.5 .8 .2
+pensou+.1 roncobicho:.4 .7
+abriuceu+.03 bum_agua .85
+abriuceu+.12 range3:.42 .8
+abriuceu+.45 gemido:.42 1.0
+abriuceu+.5 corredagua:.9:1.2 .8 .2
+ceu+.05 papelada:.9:1.6 .7
+ceu+.3 sopro:.5 .7
+lugartodos+.02 viva:1:2.2 .4
+lugartodos+.1 pano .5 -.3
+lugartodos+.5 palmas:1:1.2 .45
+dariotelha+.1 pano .35
+telhacab+.38 vulto .4
+telhacab+.66 madeira:1.3 .7
+telhacab+.7 lata:.7 .4
+demanha+.05 sopro:.6:1.2 .6
+demanha+.3 ondabate .6
+deixou+.1 grama .5
+deixou+.3 grama:1.1 .5
+linda+.06 vulto2:.8 .6
+linda+.42 asas .4 .4
+enormez+.02 vento2:.8 .7
+eleitosz+.05 pano .5 -.4
+eleitosz+.58 pano:1.1 .5
+eleitosz+1.1 pano .5 .4
+acenando+.1 grama .4
+acenando+.68 festa:1:1.3 .35
+maeriu+.1 pano .35
+maeriu+.5 coracao .6
+primeirav+.05 grama .5 -.3
+primeirav+.3 fofo:1.2 .5
+corripier+.1 vento3 .4 .3
+piernovo+.1 vento2:1.1 .5
+piernovo+.18 sopro2:.6 .5
+agradecer+.18 pano:.9 .5
+abaleia+.02 gemido:.5:1.0 .7
+conteiz+.12 madeira:1.3 .6 -.4
+conteiz+.21 madeira:1.35 .6 -.3
+conteiz+.30 madeira:1.4 .6 -.2
+conteiz+.39 madeira:1.45 .6 -.1
+conteiz+.48 madeira:1.5 .6
+conteiz+.57 madeira:1.55 .6 .1
+conteiz+.66 madeira:1.6 .6 .2
+conteiz+.75 madeira:1.65 .6 .3
+conteiz+.84 madeira:1.7 .6 .2
+conteiz+.93 madeira:1.75 .6 .1
+conteiz+1.02 madeira:1.8 .6
+conteiz+1.11 madeira:1.85 .6 -.1
+dozez+.03 baque:1.2 .8
+ondabate+.02 ondasobe:1.4:.7 .8
+ondabate+.36 bum_agua 1.0
+ondabate+.4 ondabate .9 .2
+denovoz+.1 pingo .6
+denovoz+.3 pingo:.8 .5 .3
+denovoz+.42 madeira:.8 .4
+onzez+.02 baque:.8 1.0
+onzez+.04 grave .5
+onzez+.36 pisao .9
+onzez+.4 bum_agua2:.6 .7

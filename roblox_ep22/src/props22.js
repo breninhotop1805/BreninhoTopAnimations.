@@ -1,0 +1,56 @@
+// EP22 props: the THOUGHT BALLOON (3D puffy cloud + live text, billboard), pencil, pencil case that spills, milk glass, cereal bowl, suspects list.
+import * as THREE from 'three';
+import { mat, bx, canvasTex, WORLD_FONT } from './kit.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const tag = g => g.traverse(o => { o.userData.dyn = true; o.userData.noOcc = true; o.userData.lensOk = true; });
+const wrap = (q, txt, maxW) => { const words = txt.split(' '); const L = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (q.measureText(t).width > maxW && cur) { L.push(cur); cur = w; } else cur = t; } if (cur) L.push(cur); return L; };
+// thought balloon: puffy cloud (spheres around an ellipse, flattened) + text on the front + 3 small puffs trailing down to the thinker.
+// set({ text, k: pop 0..1, side: -1|1 (trail to the left/right), heart, t }) ; col: pink (her) / blue (him)
+export function thought(col = 'pink', small = false) { const g = new THREE.Group(); g.name = 'pensamento'; const C = col === 'blue' ? { c: '#bfe0ff', e: '#4a9aff', t: '#123a8a' } : { c: '#ffb2d6', e: '#ff5aa8', t: '#8a124a' };
+  const m = new THREE.MeshStandardMaterial({ color: C.c, emissive: C.e, emissiveIntensity: 0.1, roughness: 0.55 }); const geo = new THREE.IcosahedronGeometry(1, 3); const cloud = new THREE.Group(); g.add(cloud);
+  const A = 2.15, B = 1.12; for (let i = 0; i < 11; i++) { const a = i / 11 * Math.PI * 2; const s = new THREE.Mesh(geo, m); const r = 0.78 + 0.16 * Math.sin(i * 2.3); s.position.set(Math.cos(a) * A, Math.sin(a) * B, 0); s.scale.set(r, r, r * 0.55); cloud.add(s); }
+  const core = new THREE.Mesh(geo, m); core.scale.set(A * 1.02, B * 1.15, 0.62); cloud.add(core);
+  const cv = document.createElement('canvas'); cv.width = small ? 256 : 1024; cv.height = small ? 140 : 560; const q = cv.getContext("2d"); if (small) q.scale(0.25, 0.25); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const txt = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 4.3 * 560 / 1024), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false })); txt.position.z = 0.72; txt.renderOrder = 3; g.add(txt);
+  const trail = []; for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(geo, m); const r = 0.42 - i * 0.11; s.scale.set(r, r, r * 0.6); g.add(s); trail.push(s); }
+  const bigHeart = (x, y, s) => { q.fillStyle = '#ff2a6a'; q.strokeStyle = '#ffffff'; q.lineWidth = s * 0.16; q.beginPath(); q.moveTo(x, y + s * 0.9); q.bezierCurveTo(x - s * 1.4, y, x - s * 0.6, y - s * 0.9, x, y - s * 0.2); q.bezierCurveTo(x + s * 0.6, y - s * 0.9, x + s * 1.4, y, x, y + s * 0.9); q.closePath(); q.stroke(); q.fill(); };
+  let last = null; const draw = (text, heart) => { const key = text + '|' + heart; if (key === last) return; last = key; q.clearRect(0, 0, 1024, 560); if (!text) { tex.needsUpdate = true; return; } if (text === '<3') { bigHeart(512, 250, 170); tex.needsUpdate = true; return; }
+    if (text === '...') { q.fillStyle = C.t; for (const k of [-1, 0, 1]) { q.beginPath(); q.arc(512 + k * 150, 290, 46, 0, 7); q.fill(); } tex.needsUpdate = true; return; }
+    let fs = 150; let L; for (;;) { q.font = `900 ${fs}px ${WORLD_FONT}`; L = wrap(q, text, 900); if ((L.length * fs * 1.08 <= 470 && L.every(l => q.measureText(l).width <= 900)) || fs < 50) break; fs -= 6; }
+    q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = C.t; q.lineJoin = 'round'; const h0 = 280 - (L.length - 1) * fs * 0.54; L.forEach((l, i) => { q.lineWidth = fs * 0.16; q.strokeStyle = '#ffffff'; q.strokeText(l, 512, h0 + i * fs * 1.08); q.fillText(l, 512, h0 + i * fs * 1.08); });
+    if (heart) { const x = 905, y = 92, s = 60; q.fillStyle = '#ff2a6a'; q.beginPath(); q.moveTo(x, y + s * 0.9); q.bezierCurveTo(x - s * 1.4, y, x - s * 0.6, y - s * 0.9, x, y - s * 0.2); q.bezierCurveTo(x + s * 0.6, y - s * 0.9, x + s * 1.4, y, x, y + s * 0.9); q.fill(); }
+    tex.needsUpdate = true; };
+  g.userData.billboard = true;
+  g.set = (o = {}) => { draw(o.text ?? '', !!o.heart); const k = o.k ?? 1; const side = o.side ?? -1; const t = o.t || 0; const p = Math.max(0, k);
+    const pop = p <= 0 ? 0.001 : (p < 1 ? 1 + 0.18 * Math.sin(p * Math.PI * 2.2) * (1 - p) : 1) * Math.min(1, p * 1.6); cloud.scale.setScalar(Math.max(0.001, pop)); txt.scale.setScalar(Math.max(0.001, pop)); txt.material.opacity = Math.min(1, p * 2);
+    cloud.rotation.z = 0.03 * Math.sin(t * 1.7); trail.forEach((s, i) => { const kk = Math.min(1, Math.max(0, p * 3 - (2 - i) * 0.6)); s.position.set(side * (0.9 + i * 0.55), -1.55 - i * 0.62, 0); s.visible = kk > 0.02; s.scale.setScalar(Math.max(0.001, (0.42 - i * 0.11) * kk)); s.scale.z *= 0.6; });
+    g.visible = p > 0.001; };
+  g.set({ k: 0 }); g.traverse(o => { if (o.isMesh) o.castShadow = false; }); tag(g); return g; }
+// pencil (yellow hex, pink eraser), long axis = local +y, tip at +y
+export function pencil(col = '#f4c03a', sc = 1) { const g = new THREE.Group(); g.name = 'lapis'; const b = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 1.2, 6), mat(col, { rough: 0.5 })); g.add(b);
+  const w = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.24, 6), mat('#f0d0a0')); w.position.y = 0.72; g.add(w); const gr = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.09, 8), mat(col === '#f4c03a' ? '#2a2a2a' : col)); gr.position.y = 0.81; g.add(gr);
+  const fe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.12, 10), mat('#c8c8d0', { metal: 0.6, rough: 0.3 })); fe.position.y = -0.66; g.add(fe); const er = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.14, 10), mat('#ff8aa8')); er.position.y = -0.79; g.add(er);
+  g.scale.setScalar(sc); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); tag(g); return g; }
+// pencil case + 8 colored pencils. set(k, from, to): k 0 = closed on the desk; 0..1 = falling (case tumbles to the floor, pencils fly out in arcs and land)
+export function pencilCase() { const g = new THREE.Group(); g.name = 'estojo'; const box = new THREE.Group(); g.add(box); bx(box, 1.7, 0.42, 0.62, '#b84ae8', 0, 0.21, 0, { r: 0.18 }); bx(box, 1.6, 0.04, 0.06, '#f4c03a', 0, 0.43, 0, { r: 0.01 }); const zp = bx(box, 0.08, 0.14, 0.1, '#c8c8d0', 0.62, 0.45, 0, { r: 0.02 });
+  const cols = ['#e8283a', '#f4843a', '#f4d03a', '#3ab04a', '#2a8ad8', '#6a3ad8', '#ff5ab0', '#3a2a1a']; const pens = cols.map((c, i) => { const p = pencil(c, 0.7); g.add(p); p.userData.a = i * 0.79; return p; });
+  g.set = (k, o = {}) => { const fall = o.fall || 2.0; const kk = Math.min(1, Math.max(0, k)); const ft = Math.min(1, kk * 1.6); box.position.set(0.6 * ft, -fall * ft * ft, 0.25 * ft); box.rotation.set(0, 0.5 * ft, 2.3 * ft);
+    if (kk >= 0.62) { box.position.y = -fall + 0.0; box.rotation.z = Math.PI; box.position.y = -fall + 0.42; }
+    pens.forEach((p, i) => { const a = p.userData.a; const rr = 0.4 + 1.6 * ((i * 0.37) % 1); const u = Math.min(1, Math.max(0, (kk - 0.05 - i * 0.02) * 1.4)); const vx = Math.cos(a) * rr, vz = Math.sin(a) * rr * 0.8; const y = u <= 0 ? 0.25 : (1.6 * u * (1 - u) * 1.6) - fall * u * u + 0.25 * (1 - u) + (u >= 1 ? 0.06 : 0);
+      if (u <= 0) { p.position.set(-0.55 + i * 0.15, 0.25, 0); p.rotation.set(0, 0, Math.PI / 2); p.visible = false; } else { p.visible = true; p.position.set(0.3 * u + vx * u, Math.max(y, -fall + 0.06), vz * u); p.rotation.set(u * 6 * (i % 2 ? 1 : -1) * (1 - u) + (u >= 1 ? Math.PI / 2 : 0), a, Math.PI / 2 + u * 4 * (1 - u)); if (u >= 1) p.rotation.set(Math.PI / 2, 0, a); } }); };
+  g.set(0); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); tag(g); return g; }
+// milk glass (glass + milk column + rim)
+export function milkGlass() { const g = new THREE.Group(); g.name = 'copo'; const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.8, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: 0.35, roughness: 0.1, side: THREE.DoubleSide })); gl.position.y = 0.4; g.add(gl);
+  const mk = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.235, 0.6, 24), mat('#fbfbf6', { rough: 0.35 })); mk.position.y = 0.32; g.add(mk); const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 24), new THREE.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: 0.5 })); bt.position.y = 0.02; g.add(bt); g.userData.milk = mk; tag(g); return g; }
+// cereal bowl
+export function cerealBowl() { const g = new THREE.Group(); g.name = 'tigela'; const pts = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push(new THREE.Vector2(0.15 + 0.6 * Math.sin(a), 0.5 - 0.5 * Math.cos(a))); } const b = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), new THREE.MeshStandardMaterial({ color: '#ff6a5a', side: THREE.DoubleSide, roughness: 0.4 })); g.add(b);
+  const ml = new THREE.Mesh(new THREE.CircleGeometry(0.66, 28), mat('#fbfbf6')); ml.rotation.x = -Math.PI / 2; ml.position.y = 0.4; g.add(ml); const cc = ['#f4c03a', '#e8283a', '#3ab04a', '#ff8a3a', '#8a3ad8']; for (let i = 0; i < 24; i++) { const a = i * 2.39, r = 0.55 * Math.sqrt((i + 0.5) / 24); const o = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.028, 6, 12), mat(cc[i % 5])); o.rotation.x = -Math.PI / 2 + 0.3 * Math.sin(i); o.position.set(Math.cos(a) * r, 0.42, Math.sin(a) * r); g.add(o); }
+  const sp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.03, 0.9), mat('#c8c8d0', { metal: 0.7, rough: 0.25 })); sp.position.set(0.3, 0.55, 0.1); sp.rotation.set(-0.5, 0.6, 0); g.add(sp); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); tag(g); return g; }
+// suspects list: a notebook page. set(n strikes, k reveal of the last item, title)
+export function suspectList() { const g = new THREE.Group(); g.name = 'lista'; const cv = document.createElement('canvas'); cv.width = 512; cv.height = 680; const q = cv.getContext('2d'); const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const pg = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.02, 2.4), [0, 0, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), 0, 0, 0].map(m => m || mat('#f4f4ee'))); g.add(pg);
+  const items = ['1. A POPULAR', '2. A NOVA', '3. ???']; let last = '';
+  g.set = (strikes = 0, k = 1) => { const key = strikes + '|' + Math.round(k * 20); if (key === last) return; last = key; q.fillStyle = '#fbfbf2'; q.fillRect(0, 0, 512, 680); q.strokeStyle = '#9ac8f0'; q.lineWidth = 3; for (let y = 150; y < 680; y += 64) { q.beginPath(); q.moveTo(0, y); q.lineTo(512, y); q.stroke(); } q.strokeStyle = '#ff8a9a'; q.beginPath(); q.moveTo(70, 0); q.lineTo(70, 680); q.stroke();
+    q.fillStyle = '#d81e5a'; q.font = `900 68px ${WORLD_FONT}`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('SUSPEITAS', 280, 80); q.textAlign = 'left'; q.font = `900 46px ${WORLD_FONT}`; q.fillStyle = '#1a2a6a';
+    const nShow = Math.ceil(items.length * Math.min(1, Math.max(0, k))); items.slice(0, nShow).forEach((it, i) => { q.fillText(it, 90, 245 + i * 128); if (i < strikes) { q.strokeStyle = '#e8283a'; q.lineWidth = 10; q.lineCap = 'round'; q.beginPath(); q.moveTo(80, 248 + i * 128); q.lineTo(90 + q.measureText(it).width + 12, 240 + i * 128); q.stroke(); } }); tex.needsUpdate = true; };
+  g.set(0, 1); pg.castShadow = true; tag(g); return g; }

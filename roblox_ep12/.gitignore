@@ -1,0 +1,7 @@
+node_modules
+__pycache__/
+out/*
+!out/STORYBOARD_EP12_*.jpg
+!out/FINAL_EP12_*.jpg
+!out/LU10.jpg
+!out/T_BIRD.jpg

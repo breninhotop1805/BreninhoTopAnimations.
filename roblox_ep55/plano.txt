@@ -1,0 +1,96 @@
+# time name [source] [dt] [speed]
+3.79 volta_relogio
+5.17 falta_um
+6.09 pega_pote - 0.2 1.25
+7.50 porta_bate
+8.33 chave_gira
+9.15 ouvido_porta
+10.99 arrepia
+11.80 voz_minha
+12.43 sala_dez
+13.75 conta_4321
+15.06 silencio - 0 1.4
+16.23 porta_abre - 0 1.4
+16.98 sala_vazia
+17.55 comida_quente
+18.66 olha_tv
+19.36 tela_preta
+20.06 reflexo_cheio
+21.69 pula_ri
+23.08 abraco_apertado
+24.68 mesma_cara
+25.74 bate_tela
+26.66 nina_para
+27.43 ele_me_ve
+28.25 puxa_toalha
+28.98 tapa_tv
+29.97 arranca
+31.06 des_mae2 des_ninguem 0.75 1
+32.40 guarda_papel arranca 0.8 1
+33.13 corre_garagem
+33.85 nove_fogos
+35.30 mar_vidro - 0.15 1.35
+36.24 voz_longe
+37.84 ele_anda
+39.57 tres_metros
+40.84 cara_relogio
+43.16 aponta_padaria - 0 1.75
+44.10 padaria_some
+45.63 folha_branca - 0.3
+47.44 sozinho_rua folha_branca 1.95 1
+48.62 vira_pra_mim
+50.22 ninguem_procura
+52.10 corre_muito
+53.11 mao_puxa
+54.23 uniforme
+55.55 terceira_virada
+56.98 aponta_rua segura_ombro 0.3 1
+57.80 abraco_puxa
+60.01 igual
+61.00 esquecido cracha_branco 1.0 1.5
+62.29 ele_chora
+63.82 de_pe
+64.98 globo_manaus
+66.17 globo_lista
+67.06 apaga_um - 2.5 1
+67.84 reflexo_porta vidro_amolece 0 0.8
+69.81 dez_segundos
+72.22 entra_casa
+73.28 frente_espelho
+74.68 fogo_pisca
+75.99 manaus
+77.26 espelho_agua
+78.25 enfia_bracos
+79.55 abre_bracos
+80.77 maos_encostam
+82.05 puxada
+83.27 agarra_cartola
+84.49 olhos_agua
+85.79 nunca_mais
+88.27 quem_e_voce
+89.42 tristeza
+90.92 devia_saber
+92.12 endurece
+92.80 dez_corredor
+94.77 dentro_casa
+96.62 enfia_cama
+98.06 tampa_boca - 0.15 2.0
+98.73 maos_azuis
+100.63 e_tinta
+101.34 cartola_pintada
+102.80 era_vermelha
+104.40 puxa_desenho
+105.96 duas_vezes
+107.73 des_azul
+108.67 des_vermelho - 0.45 1
+109.92 cama_baixo
+111.80 cama_cima
+114.12 olha_cima
+115.21 madeira
+116.26 frase_prego
+118.25 dois_nomes
+120.00 esqueci_dele olha_cima 0.3 1
+121.17 olha_chave
+121.71 giro_chave
+122.88 so_dez bate_madeira 0.6 1
+123.64 onde_era_porta

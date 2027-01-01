@@ -1,0 +1,10 @@
+// Subtitles (new style, dec/2026): MONTSERRAT BLACK, lowercase, thick ROUND black outline — same type as the
+// references — with OUR approach/pop animation (elastic ~6%, 0.32 s, origin at the base, tiny blur).
+export const approach = x => { if (x <= 0) return 0; if (x >= 1) return 1; return 1 - Math.exp(-8 * x) * Math.cos(9 * x); };
+export function drawSubs(ui, W, H, words, t, o = {}) { let cur = null; for (const w of words) { if (w.t0 <= t + 1e-4) cur = w; else break; }
+  if (!cur || t > cur.t1 + (o.hold ?? 0.2)) return; const age = t - cur.t0; const k = approach(Math.min(1, age / 0.32)); const s = 0.45 + 0.55 * k; const a = Math.min(1, age / 0.03);
+  const size = (o.size || 0.083) * W; const y = (o.y ?? 0.705) * H; const blur = Math.max(0, 1 - age / 0.1) * 2.2 * (W / 1080);
+  ui.save(); ui.globalAlpha = a; ui.translate(W / 2, y + size * 0.42); ui.scale(s, s); ui.translate(0, -size * 0.42); if (blur > 0.15) ui.filter = `blur(${blur.toFixed(2)}px)`;
+  ui.font = `900 ${size.toFixed(1)}px Montserrat`; ui.textAlign = 'center'; ui.textBaseline = 'middle'; ui.lineJoin = 'round'; ui.lineCap = 'round';
+  ui.shadowColor = 'rgba(0,0,0,0.45)'; ui.shadowBlur = size * 0.08; ui.shadowOffsetY = size * 0.05; ui.lineWidth = size * 0.25; ui.strokeStyle = '#000'; ui.strokeText(cur.w, 0, 0); ui.shadowColor = 'transparent';
+  ui.fillStyle = '#ffffff'; /* ALWAYS white (his rule, 22/12/2026) */ ui.fillText(cur.w, 0, 0); ui.restore(); }
