@@ -1,20 +1,18 @@
-# Créditos dos modelos usados no EP65 (para a descrição)
-- `bacon` (menino): do modelo "Roblox-Bacon-Hair" por Robloxs, licença CC BY, https://sketchfab.com/3d-models/88a62bc6286947e9846c5cd445d2628b
-- `cacheado_volumoso` (menina): do modelo "Pr3ppy_fr0ggy my rblx avatar" por Mistyytart, licença CC BY, https://sketchfab.com/3d-models/93ee9fe3effe4061bb8ce857bb22746d
-- `chanel_franja` (menina): do modelo "Roblox Gladiator" por nermin, licença CC BY, https://sketchfab.com/3d-models/039ca62d021242a0bd77d429f4b9979a
-- `degrade` (menino): do modelo "Tom from roblox welcome to bloxburg" por juanporrasa50, licença CC BY, https://sketchfab.com/3d-models/91f11c0bd0b740819153d2260a884a6a
-- `longo_franjinha` (menina): do modelo "mano model roblox" por Amelia_lovesblack, licença CC BY, https://sketchfab.com/3d-models/9310ddb8efff44b3b59e1d553ce18a2c
-- `longo_hibisco` (menina): do modelo "Roblox Isabela Blue Dress" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/c779261b507945b5a8e5f84052438f40
+# Créditos dos modelos usados no EP66 (para a descrição)
 - `ondulado_longo` (menina): do modelo "Roblox Elsa" por DericksRoblox375, licença CC BY, https://sketchfab.com/3d-models/167fd9f4f1134551987dd979b5b363ba
-- `partido_medio` (menino): do modelo "Mi avatar De Roblox (FREE TO USE)" por rulox, licença CC BY, https://sketchfab.com/3d-models/b2c76e5103144bf68d7382c51fea2e8e
-- `raspado` (menino): do modelo "Bart Montgomery" por creamofcrabrblx, licença CC BY, https://sketchfab.com/3d-models/4c504e72808d46dbbaf2d02819ff90df
-- `topete_curto` (menino): do modelo "My roblox avatar" por Dhog_Thug, licença CC BY, https://sketchfab.com/3d-models/a52951a216c34cb98a2850696e36b8a8
 - `topete_lateral` (menino): do modelo "The Pals Roblox Recolor" por diamonddoom08, licença CC BY, https://sketchfab.com/3d-models/a0c2c70287774c94b0e0a9cd6e3e437a
-- `trancado_princesa` (menina): do modelo "Latina Princess ROBLOX" por MissyAlyssa, licença CC BY, https://sketchfab.com/3d-models/fe6a72f8226e4cf3a12f08eceb34c0d5
-- `bicicleta_amarela`: "Yellow bicycle" por volkovatatyana, licença CC BY, https://sketchfab.com/3d-models/4cc719f387cb4cb4aea6e12a27e06e2e
-- `poco_cartoon`: "Low Poly Well" por abdullahyeahyea, licença CC BY, https://sketchfab.com/3d-models/8420dd12c2b74f50b0b04cd7614774e2
-- `carrinho_mao`: "Rusty Wheelbarrow" por MrM0lten, licença CC BY, https://sketchfab.com/3d-models/2be2971dbfa742c292bfff11451d5bb8
+- `palmeira_cartoon`: "Palm tree" por galaxxxy, licença CC BY, https://sketchfab.com/3d-models/95cd1a77789241ee82a960bad5dfe809
+- `guarda_sol_colorido`: "Beach Umbrella" por stealth86, licença CC BY, https://sketchfab.com/3d-models/1014ad7c8a4c4aa8ba5e88fc6151aa4f
+- `guarda_sol`: "White outdoor Umbrella" por Ngo.Phuoc.Truong, licença CC BY, https://sketchfab.com/3d-models/d6c9705a4f8e421ea473196ab9910088
+- `pranchas_surf`: "Low Poly Surfboards" por gabrielmendesm, licença CC BY, https://sketchfab.com/3d-models/b1ba04cd49ef417db7c5f5bfdd7d2ff0
+- `barco_remo`: "Rowing Boat" por jw202471, licença CC BY, https://sketchfab.com/3d-models/748e9f5262a24a489d10af0d87e0e9f7
+- `estante_livros`: "Bookshelf" por idmental.id, licença CC BY, https://sketchfab.com/3d-models/8df6adc634bd4004894a5e70565dc52a
+- `luminaria`: "Old Desk Lamp" por maxencerouillet, licença CC BY, https://sketchfab.com/3d-models/693529b6817a4632bc812394a48f06b0
 - `balde`: "Metal Bucket" por cihangurbuz, licença CC BY, https://sketchfab.com/3d-models/ca65bbda65534f3fb077951beee8ed3a
-- `moinho_cartoon`: "Windmill Stylized" por a_l_e_x_a_n_d_e_r, licença CC BY, https://sketchfab.com/3d-models/a7780e3667954bbf97bb619cb8a3e272
-- `barril`: "Old Barrel (Free Download)" por neversleep, licença CC BY, https://sketchfab.com/3d-models/5dab1dc5474b4bfc8a6f284fe25ab40b
-- `escada`: "Fiberglass Step Ladder 6' (New)" por OliverTriplett, licença CC BY, https://sketchfab.com/3d-models/4f0a875a047d451cb65316f590bbcdc2
+- `bola_futebol`: "Soccer Ball" por al0sral0, licença CC BY, https://sketchfab.com/3d-models/80b94ea2406c4ff28b4120995764c6ed
+- `bau_tesouro`: "Low poly treasure chest" por cattleya, licença CC BY, https://sketchfab.com/3d-models/ca63751326084866b8df9a6b4c196b3d
+- `caixa_correio`: "Home US Mailbox" por ra3id, licença CC BY, https://sketchfab.com/3d-models/132c790ac74c42a0bb1a5fc7e3d43d7e
+- `guarda_roupa`: "Antique Wardrobe" por matejbiskup97, licença CC BY, https://sketchfab.com/3d-models/9e194868da754d55afc876127dc8f74b
+- `casinha_cachorro`: "Doghouse Final Obj2" por worldpaz, licença CC BY, https://sketchfab.com/3d-models/39b5ee69f61f4c7d94669d6f8cee41dc
+
+Tubarões, bote, mar, casa, gato careca e o resto dos objetos foram feitos para o canal.

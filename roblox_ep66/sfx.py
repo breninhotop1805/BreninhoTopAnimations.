@@ -1,4 +1,4 @@
-"""EP65 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
+"""EP66 sound effects: real recordings (rsfx3). score.txt lines: "time sound[:rate[:cut]] gain [pan]"; time = shot+offset, @word[#n]+offset or seconds.
 Beds follow the set of each part. Letters read aloud (quotes) get no effect: the score reader refuses events there and the beds go down."""
 import sys, os, re, glob; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'roblox_base')); sys.path.insert(0, H)
 from rsfx3 import *
@@ -56,11 +56,15 @@ def serra(d, n=0):  # saw strokes on cloth and wood
     y = np.zeros(int((d + .4) * SR)); q = lp(pitch(real('range3'), .8)[:int(.16 * SR)], 1800, 2); q = fade(q, .02, .05); k = 0
     while k * .21 < d: i = int(k * .21 * SR); y[i:i + len(q)] += q * (1 if k % 2 else .75); k += 1
     return level(y, .15)
-MEUS = dict(mosca=mosca, sino=sino, sirene=sirene, serra=serra, motor=lambda d, n=0: bed('motor', d), gaivotas=lambda d, n=0: bed('gaivotas', d), queda=lambda d, n=0: queda(d), tremor=lambda d, n=0: tremor(d), rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
+def sinal(d, n=0):  # two-note old house bell: soft, dark, no sparkle on top
+    t = tt(d); x = np.zeros(len(t))
+    for f, a in ((392, 0), (311, .42)): u = np.clip(t - a, 0, None); x += (t >= a) * (np.sin(2 * np.pi * f * u) + .25 * np.sin(4 * np.pi * f * u)) * np.exp(-u * 5) * (1 - np.exp(-u * 300))
+    return level(fade(lp(x, 1100, 2), .003, .3), .16)
+MEUS = dict(sinal=sinal, mosca=mosca, sino=sino, sirene=sirene, serra=serra, motor=lambda d, n=0: bed('motor', d), gaivotas=lambda d, n=0: bed('gaivotas', d), queda=lambda d, n=0: queda(d), tremor=lambda d, n=0: tremor(d), rodas=rodas, buzina=buzina, ronco=ronco, freio=freio)
 import json
 K = json.load(open(H + '/setof.json')); SH = shots()
 # place sound of each set; the frozen midnight world stays almost silent on purpose
-AMB = dict(sitio=('jardim', .08), sitN=('noite', .08), igreja=('interior', .06), trilhos=('brisa', .07), prato=('interior', .05), sonho=('brisa', .06))
+AMB = dict(mar=('mardia', .09), marE=('marbravo', .10), praia=('ondas', .08), sala=('interior', .06), quintal=('jardim', .07), quarto=('interior', .05), fundo=('fundo', .10), gengiva=('caverna', .06))
 BEDS_ = []
 for i, (t, n) in enumerate(SH):
     e = SH[i + 1][0] if i + 1 < len(SH) else D; q = AMB.get(K.get(n, '?'))
@@ -78,7 +82,7 @@ if __name__ == '__main__':
         T.add(x, a - .1 if a > .1 else 0, g * ambiente(nm))
     def piso(t):
         n = [m for a, m in SH if a <= t][-1]; k = K.get(n, '')
-        return ('terra' if 57 < t < 82.5 else 'grama') if k in ('sitio', 'sitN') else {'trilhos': 'terra', 'igreja': 'pedra'}.get(k, 'duro')
+        return {'praia': 'terra', 'quintal': 'grama', 'gengiva': 'grama'}.get(k, 'duro')
     print('passos', passos(T, H + '/passos.txt', piso, .62))  # every step on the frame the foot lands
     for l in open(H + '/score.txt'):
         l = l.split('#t')[0].strip()
