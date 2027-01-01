@@ -1,0 +1,4 @@
+tub [0, 1.57, {}, 16, 3, 40, 1.0]
+tub [0, 1.57, {c: (C.F.rosto.visible=false, {})}, 16, 3, 40, 1.0]
+tub [0, 1.57, {c: (C.F.root.traverse(o=>{o.receiveShadow=false}), {})}, 16, 3, 40, 1.0]
+tub [0, 0.5, {}, 13, 7, 40, 1.2]
