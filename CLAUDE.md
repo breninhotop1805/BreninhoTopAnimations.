@@ -53,6 +53,11 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
   - Câmera que recua sozinha (`ENQ`) com bicho correndo para ela atravessa cerca e girassol: nessas cenas `x.enq = null` e chave própria até o fim do plano. Olhar os ÚLTIMOS quadros de cada cena.
   - `OSSO_ATRAVESSA` de 1 quadro pode ser vários quadros no vídeo (perna na tábua da cerca): olhar 8 quadros antes do render, nunca deixar para depois.
   - Perna quadrada em pano precisa dos 4 cantos (`QUINA`); pele nua sem dobra pintada; braço dentro de manga solta veste o pano; objeto montado (bicicleta) aponta para onde anda.
+- **Lições do EP66 (01/01/2027, mar e bote):**
+  - Som de passo: as gravações não estavam na lista baixada em máquina nova; corrigido em `rsfx3.py`.
+  - Gente em bote/plataforma: limitar a posição pelo raio (`NB`, 3,25) e registrar bote e bicho como sólidos. Pulo em cima de bicho: calcular hora e altura da chegada (`VT()`) e suavizar o pouso em `liso.js`.
+  - Objeto na mão (remo): olhar 5 quadros do gesto, a ponta sobe na frente da boca. Deitado (rede): virar a cabeça para a lente, senão só aparece a nuca.
+  - Câmera que faz arco dentro de casa cruza poste e batente no meio do caminho; dentro de boca, não partir atrás de um dente. `tapada.py` mostra os dois: olhar o MEIO do voo antes do render.
 - **Achados no vídeo final do EP62, para não repetir:** `LENTE_TAPADA` no `resu.py` (câmera encostando em carro, bola, parede) = zero antes do render; luz de rosto (`testa`) apagada enquanto a pessoa está virada para a parede (vira lanterna); objeto transparente ou solto nunca passa colado numa luz (teto de brilho no material); mão na testa/bochecha fica do LADO do rosto, nunca na frente; bigode abaixo dos olhos também de cima e de baixo. Depois do render, `flowflick.py` em 4 partes e olhar os piores a 100%.
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
 
