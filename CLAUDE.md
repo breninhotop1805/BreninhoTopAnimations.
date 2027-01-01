@@ -47,6 +47,12 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
   - Modelo do acervo com esqueleto precisa ser assado (`assa` em `acv.js`), senão aparece na origem do mundo.
   - Objeto solto na cena (jato, vapor, "Z z z") sai no começo da cena seguinte; `visible` só com true/false; `LISO` nunca vazio. "Z z z" voando conta como texto 3D: proibido.
   - Roupa dividida: esconder o que fica embaixo dela (papo, corpo), senão fura o pano.
+- **Lições do final do EP65 (01/01/2027; ele cobrou demora e tokens):**
+  - Close de TODO rosto (frente, 3/4, perfil) no laboratório ANTES das cenas: o ajuste de mecha do cabelo amassava o rosto da mãe e só foi visto no fim. Ajuste de cabelo mexe só em malha de cabelo.
+  - Juntar os consertos e rodar a checagem completa UMA vez; durante o render, nada de abrir imagem nem de conferir.
+  - Câmera que recua sozinha (`ENQ`) com bicho correndo para ela atravessa cerca e girassol: nessas cenas `x.enq = null` e chave própria até o fim do plano. Olhar os ÚLTIMOS quadros de cada cena.
+  - `OSSO_ATRAVESSA` de 1 quadro pode ser vários quadros no vídeo (perna na tábua da cerca): olhar 8 quadros antes do render, nunca deixar para depois.
+  - Perna quadrada em pano precisa dos 4 cantos (`QUINA`); pele nua sem dobra pintada; braço dentro de manga solta veste o pano; objeto montado (bicicleta) aponta para onde anda.
 - **Achados no vídeo final do EP62, para não repetir:** `LENTE_TAPADA` no `resu.py` (câmera encostando em carro, bola, parede) = zero antes do render; luz de rosto (`testa`) apagada enquanto a pessoa está virada para a parede (vira lanterna); objeto transparente ou solto nunca passa colado numa luz (teto de brilho no material); mão na testa/bochecha fica do LADO do rosto, nunca na frente; bigode abaixo dos olhos também de cima e de baixo. Depois do render, `flowflick.py` em 4 partes e olhar os piores a 100%.
 - Checagens: `ckall.sh` → `lim.sh`, `trancos.sh`, `direcao.py` (metas antigas de corte médio e lugares não valem aqui), folha do filme inteiro.
 

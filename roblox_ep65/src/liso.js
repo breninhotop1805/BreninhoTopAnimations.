@@ -1,7 +1,7 @@
 // one-frame pose jumps (found by trancos.sh): the person leaves the pose of frame q-1 and reaches the new one in d seconds. LISO[shot] = [[character, q, d], ...]
 import * as THREE from 'three';
 export const LISO = {
-  desmaia: [['noiva', 12, 0.2]], um_lado: [['nukzi', 36, 0.14], ['irmao', 36, 0.14]], agua: [['nukzi', 5, 0.12]], orelha: [['mae', 32, 0.16]], pula: [['nukzi', 8, 0.12], ['irmao', 8, 0.12], ['nukzi', 35, 0.12], ['irmao', 35, 0.12]], conta: [['mae', 42, 0.14]],
+  sobe_cerca: [['mae', 18, 0.14]], desmaia: [['noiva', 12, 0.2]], um_lado: [['nukzi', 36, 0.14], ['irmao', 36, 0.14]], agua: [['nukzi', 5, 0.12]], orelha: [['mae', 32, 0.16]], pula: [['nukzi', 8, 0.12], ['irmao', 8, 0.12], ['nukzi', 35, 0.12], ['irmao', 35, 0.12]], conta: [['mae', 42, 0.14]],
   igreja: [['p1', 23, 0.16], ['p2', 23, 0.16], ['p3', 29, 0.16], ['p4', 29, 0.16], ['p5', 34, 0.16], ['p6', 34, 0.16], ['p7', 40, 0.16], ['p8', 34, 0.16]],
   puxa: [['nukzi', 8, 0.14], ['irmao', 8, 0.14]],
   pula_lado: [['nukzi', 5, 0.14], ['irmao', 5, 0.14], ['nukzi', 28, 0.14], ['irmao', 28, 0.14]],
