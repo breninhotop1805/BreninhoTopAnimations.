@@ -5,6 +5,7 @@ Object.assign(envs, {
   praD: E('#0a62e8', '#2ab0fa', '#fff2c8', '#c4ecfa', '#ffffff', '#e0c088', 1.5, '#fff0c4', 3.0, '#eaffff', 180, 1300, [-15, 24, 13], 0, '#ffffff', '#fff4c0', { ck: [0.5, 0.45] }),
   praT: E('#3458e0', '#ff8a6a', '#ffdc78', '#ffc8a0', '#fff2e4', '#d8a078', 1.6, '#ffd098', 3.2, '#ffe0b0', 150, 1100, [-15, 14, 12], 0, '#ffd0d8', '#ffb060', { ck: [0.65, 0.5] }),
   praM: E('#2a80f0', '#8ad0ff', '#ffe4d0', '#e0f0ff', '#ffffff', '#e0c0a0', 1.5, '#ffecd0', 2.9, '#ffffff', 170, 1200, [14, 20, 14], 0, '#ffffff', '#ffe8c0', { ck: [0.45, 0.4] }),
+  praG: E('#0a62e8', '#2ab0fa', '#ffe8b8', '#c4ecfa', '#ffffff', '#e0c088', 1.6, '#fff0c4', 3.0, '#eaffff', 180, 1300, [12, 24, -15], 0, '#ffffff', '#fff4c0', { ck: [0.5, 0.45] }),
   salD: E('#2a80e0', '#8ad4ff', '#fff0d0', '#ffe8d0', '#fff6ea', '#d8a078', 1.3, '#fff0cc', 2.3, '#ffe8d0', 90, 600, [9, 20, 12], 0, '#ffffff', '#ffffff', {}),
   salN: E('#101c5a', '#2a3c9a', '#5a5ad0', '#4a4a90', '#d8d0ff', '#9a6a7a', 1.0, '#ffd8a8', 1.5, '#ffd0a0', 60, 500, [9, 20, 12], 1, '#ffffff', '#ffffff', {}),
   quiD: E('#0a62e0', '#30a8f8', '#fff0b8', '#cceaf6', '#ffffff', '#b8c078', 1.5, '#fff0c4', 3.0, '#f4ffea', 130, 800, [-13, 22, 14], 0, '#ffffff', '#fff4c0', { ck: [0.5, 0.45] }),
