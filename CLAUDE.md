@@ -37,6 +37,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Olhar antes do render, porque a checagem não pega:** quadro 0 do rosto (branco de verdade, sem reflexo verde da grama: `keyL` na frente da cabeça), pipa/poste/tronco cruzando rosto ou placa, prato/disco visto pelo verso liso (parece recorte), corpo colado na lente no início do voo de câmera. `trancos.sh` recebe nomes separados por ESPAÇO; saída vazia = não rodou.
 - **Velocidade (31/12):** `src/fatia.js` + `fila3.sh` com 4 processos (metade do tempo, mesma imagem). Com ele rodando, NENHUM navegador de teste. O comando em segundo plano morre em 2 h: é só rodar `fila3.sh` de novo, continua de onde parou.
 - **Lições do EP63 ao EP65 (31/12):**
+  - Arquivo de cena pode sair cortado se o ffmpeg cair: `render.mjs` do ep65 recusa (`FFMPEG_CAIU`) e `quadros.py` confere todas antes de montar.
   - `fila3.sh` com `NW=3` (4 estoura a memória). Com render rodando, nada pesado junto: nem navegador de teste, nem transcrição (`legenda_x_voz.py` derrubou 2 processos). Rodar a transcrição ANTES do render.
   - **Rosto inteiro no quadro:** `TE()` marca quem importa e `ENQ()` (`22_ep65.js`) desliza a câmera para a cabeça caber acima da legenda. Nunca trocar `x.enq` por `if` no meio da cena.
   - Quem está fora do quadro (girassol, varal, vela, personagem) ainda pode cruzar a lente: olhar o trajeto da câmera, não só o alvo.
