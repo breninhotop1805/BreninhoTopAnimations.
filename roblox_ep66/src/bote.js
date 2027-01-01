@@ -16,4 +16,4 @@ export function bote() { const R = new THREE.Group(); R.name = 'bote'; const B =
   B.boia = (x, z, t, o = {}) => { const [dz, dx] = decl(x, z, t); const k = o.k ?? 0.9; R.position.set(x, onda(x, z, t) + 0.0 + (o.y || 0), z); R.rotation.set(Math.atan(dz) * k + (o.rx || 0) + 0.015 * Math.sin(t * 2.3), o.ry || 0, -Math.atan(dx) * k + (o.rz || 0) + 0.015 * Math.sin(t * 1.9 + 1), 'YXZ'); R.updateMatrixWorld(true); return B; };
   /* floor point in world */ B.chao = (x, z) => { R.updateMatrixWorld(true); return R.localToWorld(V(x, PISO, z)); };
   B.zera = () => { R.removeFromParent(); R.scale.setScalar(1); R.rotation.set(0, 0, 0); B.estado(6); }; void bits; void rb; void plastic; void sm;
-  R.traverse(q => { q.userData.dyn = true; if (q.isMesh) { q.castShadow = q.receiveShadow = true; if (!/fatia|gomoT/.test(q.name)) q.raycast = () => {}; } }); B.estado(6); return B; }
+  R.traverse(q => { q.userData.dyn = true; if (q.isMesh) { q.castShadow = q.receiveShadow = true; if (!/gomoP|gomoT/.test(q.name)) q.raycast = () => {}; } }); B.estado(6); return B; }
