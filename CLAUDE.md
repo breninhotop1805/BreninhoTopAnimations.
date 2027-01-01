@@ -38,7 +38,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 - **Velocidade (31/12):** `src/fatia.js` + `fila3.sh` com 4 processos (metade do tempo, mesma imagem). Com ele rodando, NENHUM navegador de teste. O comando em segundo plano morre em 2 h: é só rodar `fila3.sh` de novo, continua de onde parou.
 - **Lições do EP63 ao EP65 (31/12):**
   - Arquivo de cena pode sair cortado se o ffmpeg cair: `render.mjs` do ep65 recusa (`FFMPEG_CAIU`) e `quadros.py` confere todas antes de montar.
-  - `fila3.sh` com `NW=3` (4 estoura a memória). Com render rodando, nada pesado junto: nem navegador de teste, nem transcrição (`legenda_x_voz.py` derrubou 2 processos). Rodar a transcrição ANTES do render.
+  - `fila3.sh` do ep65 com `NW=4` (medido 01/01: rende 25% a mais que 3; o processo se recicla entre cenas se a memória livre cair de 2,5 GB; se ainda assim cair, voltar a `NW=3`). Com render rodando, nada pesado junto: nem navegador de teste, nem transcrição (`legenda_x_voz.py` derrubou 2 processos). Rodar a transcrição ANTES do render.
   - **Rosto inteiro no quadro:** `TE()` marca quem importa e `ENQ()` (`22_ep65.js`) desliza a câmera para a cabeça caber acima da legenda. Nunca trocar `x.enq` por `if` no meio da cena.
   - **Lente dentro de pelo/juba não aparece no `resu.py`:** rodar `tapada.py VIDEO` no vídeo final (EP64: câmera atravessava a juba do leão) e olhar os quadros listados.
   - Tempo da cena em `at(` é sempre número puro (`42.26`, nunca `41.98 + 0.28`): conta escondia a cena da montagem e da checagem (EP64); `shotlist.py` do ep65 acusa.
@@ -69,7 +69,7 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
 3. Elenco, mundo e peças novas em close (frente, 3/4, perfil, costas, boca aberta/fechada, andando, sentado) ANTES das cenas. `scenechk.mjs . <set>` em cenário novo (ler com `grep -a`).
 4. Cenas em `src/parts/*.js`, `./mkshots.sh`; nomes só em minúsculas/underscore; nunca `//` no meio de linha.
 5. `ckall.sh`, `ck.sh "cenas"`, `render.mjs zf`, `render.mjs cor`, `logsum.py`: zero. `CHECAGEM CAIU` não é zero, refazer. `colorqa.py`. Folha `fast.sh out/f "0.03 0.5 0.93" 0.25`.
-6. `df -h` (≥ 10 GB), render `fila3.sh` (3 processos, por cena, retomável) → `post.sh` (quadros, join, efeitos, enc, mux, scan, flicker), em segundo plano com timeout 7200000. Com render rodando, no máximo 2 navegadores de teste e `NP=1`.
+6. `df -h` (≥ 10 GB), render `NW=4 fila3.sh` (por cena, retomável) → `post.sh` (quadros, join, efeitos, enc, mux, scan, flicker), em segundo plano com timeout 7200000. Com render rodando, no máximo 2 navegadores de teste e `NP=1`.
 7. Conferir: nº de cenas/quadros, duração, níveis, `scan.py`, `flicker.py`/`flowflick.py`, `cmpfoto.py` (vídeo x fotos novas) e a folha final contra a FALA. Corrigir = apagar só o mp4 da cena e refazer.
 8. Entregar `NOME.mp4` (voz + efeitos + música) e `NOME_SO_NARRACAO.mp4`; commit + push na branch da sessão; apagar intermediários do episódio.
 - Cada arquivo < 100 MB no GitHub (`enc.sh`, 2 passadas, ~5,7 Mbps para 2 min); envio até 400 MB. Vídeo longo: 16:9 1920×1080, base `longo_02` (2 partes ≤ 400 MB), legenda baixa. AAC com `-aac_tns 0 -b:a 320k` (sem isso o pico estoura).
