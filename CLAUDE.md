@@ -40,6 +40,9 @@ Dois canais: **Roblox** (principal, pastas `roblox_*`) e **FNAF/Minecraft** (pas
   - Arquivo de cena pode sair cortado se o ffmpeg cair: `render.mjs` do ep65 recusa (`FFMPEG_CAIU`) e `quadros.py` confere todas antes de montar.
   - `fila3.sh` com `NW=3` (4 estoura a memória). Com render rodando, nada pesado junto: nem navegador de teste, nem transcrição (`legenda_x_voz.py` derrubou 2 processos). Rodar a transcrição ANTES do render.
   - **Rosto inteiro no quadro:** `TE()` marca quem importa e `ENQ()` (`22_ep65.js`) desliza a câmera para a cabeça caber acima da legenda. Nunca trocar `x.enq` por `if` no meio da cena.
+  - **Lente dentro de pelo/juba não aparece no `resu.py`:** rodar `tapada.py VIDEO` no vídeo final (EP64: câmera atravessava a juba do leão) e olhar os quadros listados.
+  - Tempo da cena em `at(` é sempre número puro (`42.26`, nunca `41.98 + 0.28`): conta escondia a cena da montagem e da checagem (EP64); `shotlist.py` do ep65 acusa.
+  - Gesto falado (orelha puxada) tem de sair do pelo/cabelo e a boca de quem fala fica visível: esticar a orelha, subir a pessoa.
   - Quem está fora do quadro (girassol, varal, vela, personagem) ainda pode cruzar a lente: olhar o trajeto da câmera, não só o alvo.
   - Modelo do acervo com esqueleto precisa ser assado (`assa` em `acv.js`), senão aparece na origem do mundo.
   - Objeto solto na cena (jato, vapor, "Z z z") sai no começo da cena seguinte; `visible` só com true/false; `LISO` nunca vazio. "Z z z" voando conta como texto 3D: proibido.
