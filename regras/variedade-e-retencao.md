@@ -68,3 +68,13 @@ Busca no YouTube em 30/dez: em PT, o que passa de 1 mi é história com UMA regr
 5. Virada: um objeto comum muda de papel (a cama vira a prisão, o livro amigo vira a isca). A pista já apareceu no começo.
 6. Última frase curta, que muda tudo ou faz a pessoa responder.
 7. Teste do vendedor: se precisar de 2 informações do jogo pra entender o final, simplificar. Regra do jogo entra em 1 frase, dentro da cena.
+
+## ANÁLISE DOS 16 SHORTS (YT Studio, 01/jan/2027) — ele chamou de OURO, vale acima do resto
+Médias: continuaram assistindo 78,5%, porcentagem vista 68,35%. Views são das PRIMEIRAS 3 HORAS (Mentirosos foi fraco na análise e já tinha 169 mil em 30/dez): comparar só na mesma janela.
+- Abre forte: lava por 100 dias (27,3 mil), lugar do Herobrine (26 mil). Trava: GTA 6 + megabyte (1,3 mil; 62% continuaram), ouro (4,9), lugar que cresce (5,0; 54,8% vistos, final "comenta aí").
+- Final sombrio ou que muda o sentido segura: gato 78,8%, lugar mais seguro 74,4%.
+1. Imagem forte e conflito nos 2 primeiros segundos. Nada de "essa é a história de como".
+2. CTA fora do começo, 2 segundos, perto do fim.
+3. Microgancho a cada ~12 s, saindo da própria história (pista ou perigo novo), não frase pronta.
+4. Frase que não aumenta a curiosidade sai. Final é soco, sem pergunta genérica nem despedida.
+5. Títulos: "E Se...", "O MOTIVO MACABRO...", conflito imediato.

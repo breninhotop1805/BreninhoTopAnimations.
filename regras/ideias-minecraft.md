@@ -75,3 +75,8 @@ CORTADA: um milhão de jogadores e um não dorme (já existe, em alta).
 Décima terceira leva (30/dez/2026, história com regra; ele gostou da décima segunda):
 32. NO CORPO DE UM CREEPER (troca de corpo, comédia com ironia | roteiro 32 feito). Creeper pisca a até 3 blocos do jogador, explode em 1,5 s e para se o jogador se afasta; foge de gato. "Creeper quer abraço" já tem vários vídeos pequenos; o nosso é a pessoa presa no corpo tendo que provar quem é, e a base secreta virar armadilha.
 33. ONZE TOCHAS (suspense com contagem | roteiro 33 feito). As tochas que marcam a volta levam a coisa até a casa; 10 > 11 > 13 > 9. A criatura é ficção.
+
+Décima terceira leva (02/jan/2027, provas na wiki):
+34. O MAR SOBE 1 BLOCO POR DIA (oceano | "e se" sobrevivência | roteiro 34 feito). Esponja só existe no monumento, em salas com ~30 molhadas no teto; é o que seca água. Mar subindo e "segurando o mar" = invenção.
+35. AREIA DAS ALMAS (Nether | motivo macabro, teoria | roteiro 35 feito). Areia desacelera; correr com Velocidade das Almas solta almas e gasta a bota (4% por bloco); bota vem de baú de bastião e troca com piglin; Wither = 4 areias + 3 cabeças. Pedido de ajuda = teoria.
+36. DOIS NO MAPA (mapas | terror em 1ª pessoa | roteiro 36 feito). Outro jogador só aparece no mapa se levar uma cópia dele; o mapa não mostra altura. História fictícia, regra real.

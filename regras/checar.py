@@ -4,7 +4,7 @@ import glob, os, re, sys
 
 RITMO = 2.94
 # CTA curto desde 30/dez/2026 (os prints mostraram queda com o CTA nos primeiros 12s).
-CTA = "Sem like e inscrição, o creeper explode a sua casa!"
+CTA = "Se inscreve, ou o creeper explode!"  # versão de 2s (02/jan/2027, análise do YT Studio)
 DESCANSO = {
     "vila/villager/raid": r"\bvilas?\b|villagers?|aldeã\w*|aldeõ\w*|\braids?\b|saqueador\w*|pillagers?",
     "cavalo/cavaleiro": r"cavalos?\b|cavaleiros?",
@@ -46,8 +46,8 @@ if texto.count(CTA) != 1:
 else:
     inicio = len(texto[:texto.index(CTA)].split())
     print(f"CTA aos {inicio / RITMO:.0f}s ({inicio / n:.0%} do texto)")
-    if not 33 <= inicio / RITMO <= 47:
-        alertas.append("o CTA tem que cair entre 33s e 47s, logo antes da revelação")
+    if not .68 <= inicio / n <= .88:
+        alertas.append("o CTA tem que cair entre 68% e 88% do texto, logo antes da revelação")
 for nome, r in DESCANSO.items():
     c = len(re.findall(r, baixo))
     if c:
