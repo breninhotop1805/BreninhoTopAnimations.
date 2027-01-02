@@ -80,3 +80,7 @@ Décima terceira leva (02/jan/2027, provas na wiki):
 34. O MAR SOBE 1 BLOCO POR DIA (oceano | "e se" sobrevivência | roteiro 34 feito). Esponja só existe no monumento, em salas com ~30 molhadas no teto; é o que seca água. Mar subindo e "segurando o mar" = invenção.
 35. AREIA DAS ALMAS (Nether | motivo macabro, teoria | roteiro 35 feito). Areia desacelera; correr com Velocidade das Almas solta almas e gasta a bota (4% por bloco); bota vem de baú de bastião e troca com piglin; Wither = 4 areias + 3 cabeças. Pedido de ajuda = teoria.
 36. DOIS NO MAPA (mapas | terror em 1ª pessoa | roteiro 36 feito). Outro jogador só aparece no mapa se levar uma cópia dele; o mapa não mostra altura. História fictícia, regra real.
+
+Décima quarta leva (02/jan/2027; ele achou a 13ª "dá pra ser melhor": quer ideia genial, diferente, muito chamativa e fácil de entender):
+37. VOCÊ ENCOLHE TODA NOITE (limites do mundo | "e se" com loop | roteiro 37 feito). Ficção. O gritinho do dia 1 é o próprio jogador.
+38. SUA CASA É O LUGAR MAIS PERIGOSO (versões/regra escondida | superlativo + teoria | roteiro 38 feito). wiki/Difficulty: dificuldade regional sobe com o "inhabited time" do chunk, até 50 h; aumenta chance de armadura e encantamento; no fácil quase não muda. Construções vazias por causa disso = teoria.
